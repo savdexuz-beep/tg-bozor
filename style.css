@@ -189,3 +189,13 @@ button.prow{width:100%;text-align:left}
 .mini{overflow:hidden}
 .oi a{color:var(--accent2);font-weight:700;cursor:pointer}
 .btn[disabled]{opacity:.55;pointer-events:none}
+
+/* 09.12: WhatsApp-кнопка, оценка заказа, отзывы */
+.btn.wa { background: #25D366; color: #fff; text-decoration: none; text-align: center; }
+a.btn { text-decoration: none; text-align: center; }
+.rate { display: flex; align-items: center; gap: 4px; width: 100%; }
+.rate button { background: #FEF3C7; border: 0; border-radius: 10px; font-size: 18px; padding: 6px 8px; cursor: pointer; }
+.rate button:hover, .rate button:active { background: #FDE68A; }
+.rev { padding: 10px 0; border-bottom: 1px solid #F3F4F6; font-size: 14px; line-height: 1.45; }
+.rev b { color: #F59E0B; letter-spacing: 1px; }
+.rev b .muted { color: #E5E7EB; }

@@ -33,7 +33,7 @@
       queueShops: 'Tekshiruvdagi do‘konlar', queueProducts: 'Tekshiruvdagi mahsulotlar', queueEmpty: 'Navbat bo‘sh', allOrders: 'So‘nggi buyurtmalar', reason: 'Sabab (ixtiyoriy)',
       sum: 'so‘m', nothing: 'Hech narsa topilmadi', sPop: 'Ommabop', sCheap: 'Arzonroq', sExp: 'Qimmatroq', sNew: 'Yangi', products: 'mahsulot', seeAll: 'Hammasi',
       banner1: 'Telegramdan chiqmasdan xarid qiling', banner1s: 'Do‘konlar va mahsulotlar bir joyda', banner2: 'Do‘koningizni 5 daqiqada oching', banner2s: 'Bepul. Komissiyasiz.', banner3: 'Sotuvchilar uchun', banner3s: 'O‘z havolangiz — Instagram va kanal uchun',
-      copied: 'Havola nusxalandi', postBtn: '📋 Guruhlar uchun matn', postCopied: 'E’lon matni nusxalandi — guruhga joylang', pasteLbl: 'Telegramdagi e’loningizni joylang — maydonlar o‘zi to‘ladi', pasteBtn: '✨ To‘ldirish', pasted: 'To‘ldirildi, tekshiring', dupBtn: '📄 Nusxa', allCities: 'Barcha shaharlar', similar: 'O‘xshash mahsulotlar', order: 'Buyurtma', added: 'Savatga qo‘shildi', welcome: 'Salom', guest: 'Mehmon', youPhone: 'Telefoningizni faqat sotuvchi, buyurtmani qabul qilgach ko‘radi.',
+      copied: 'Havola nusxalandi', msgSeller: 'Sotuvchiga yozish', msgWa: 'WhatsApp’da yozish', msgTg: 'Telegram’da yozish', okGuest: 'Buyurtma sotuvchiga yuborildi. Tezroq javob olish uchun sotuvchiga yozing:', guestNote: 'Holatni sotuvchidan so‘rang. Telegram’da ochsangiz, holat avtomatik ko‘rinadi.', rate: 'Baholang', thanks: 'Rahmat! Baho qabul qilindi', reviewQ: 'Izoh (ixtiyoriy):', reviewsT: 'Sharhlar', noReviews: 'Hali sharh yo‘q', webOrder: 'saytdan', hello: 'Assalomu alaykum! TG-Bozor orqali buyurtma', fromSite: 'Ism', postBtn: '📋 Guruhlar uchun matn', postCopied: 'E’lon matni nusxalandi — guruhga joylang', pasteLbl: 'Telegramdagi e’loningizni joylang — maydonlar o‘zi to‘ladi', pasteBtn: '✨ To‘ldirish', pasted: 'To‘ldirildi, tekshiring', dupBtn: '📄 Nusxa', allCities: 'Barcha shaharlar', similar: 'O‘xshash mahsulotlar', order: 'Buyurtma', added: 'Savatga qo‘shildi', welcome: 'Salom', guest: 'Mehmon', youPhone: 'Telefoningizni faqat sotuvchi, buyurtmani qabul qilgach ko‘radi.',
       openShop: 'Do‘konni ko‘rish', addFirst: 'Hali mahsulot yo‘q — birinchisini qo‘shing', empty: 'Hozircha mahsulotlar yo‘q', emptyS: 'Birinchi sotuvchi bo‘ling — do‘kon ochish bepul!',
       openTg: 'Bu amal uchun ilovani Telegramda oching', openTgBtn: 'Telegramda ochish', loading: 'Yuklanmoqda…', err: 'Xatolik. Qayta urinib ko‘ring.', saved: 'Saqlandi',
       gone: 'Ba’zi mahsulotlar sotuvdan chiqdi yoki tugadi — savat yangilandi', uploading: 'Rasm yuklanmoqda…', buyer: 'Xaridor', newShopSent: 'Do‘kon tekshiruvga yuborildi', report: 'Shikoyat qilish', reported: 'Shikoyat yuborildi', reasonQ: 'Nima noto‘g‘ri?',
@@ -62,7 +62,7 @@
       queueShops: 'Магазины на проверке', queueProducts: 'Товары на проверке', queueEmpty: 'Очередь пуста', allOrders: 'Последние заказы', reason: 'Причина (необязательно)',
       sum: 'сум', nothing: 'Ничего не найдено', sPop: 'Популярные', sCheap: 'Дешевле', sExp: 'Дороже', sNew: 'Новые', products: 'товаров', seeAll: 'Все',
       banner1: 'Покупки, не выходя из Telegram', banner1s: 'Магазины и товары в одном месте', banner2: 'Откройте магазин за 5 минут', banner2s: 'Бесплатно. Без комиссии.', banner3: 'Для продавцов', banner3s: 'Своя ссылка-витрина для Instagram и канала',
-      copied: 'Ссылка скопирована', postBtn: '📋 Текст для групп', postCopied: 'Текст объявления скопирован — вставьте в группу', pasteLbl: 'Вставьте ваше объявление из Telegram — поля заполнятся сами', pasteBtn: '✨ Заполнить', pasted: 'Заполнено, проверьте', dupBtn: '📄 Копия', allCities: 'Все города', similar: 'Похожие товары', order: 'Заказ', added: 'Добавлено в корзину', welcome: 'Привет', guest: 'Гость', youPhone: 'Телефон увидит только продавец и только после принятия заказа.',
+      copied: 'Ссылка скопирована', msgSeller: 'Написать продавцу', msgWa: 'Написать в WhatsApp', msgTg: 'Написать в Telegram', okGuest: 'Заказ отправлен продавцу. Чтобы ответили быстрее, напишите продавцу:', guestNote: 'Статус уточняйте у продавца. В Telegram статус виден автоматически.', rate: 'Оцените', thanks: 'Спасибо! Оценка принята', reviewQ: 'Отзыв (необязательно):', reviewsT: 'Отзывы', noReviews: 'Отзывов пока нет', webOrder: 'с сайта', hello: 'Здравствуйте! Заказ через TG-Bozor', fromSite: 'Имя', postBtn: '📋 Текст для групп', postCopied: 'Текст объявления скопирован — вставьте в группу', pasteLbl: 'Вставьте ваше объявление из Telegram — поля заполнятся сами', pasteBtn: '✨ Заполнить', pasted: 'Заполнено, проверьте', dupBtn: '📄 Копия', allCities: 'Все города', similar: 'Похожие товары', order: 'Заказ', added: 'Добавлено в корзину', welcome: 'Привет', guest: 'Гость', youPhone: 'Телефон увидит только продавец и только после принятия заказа.',
       openShop: 'Посмотреть магазин', addFirst: 'Товаров пока нет — добавьте первый', empty: 'Товаров пока нет', emptyS: 'Станьте первым продавцом — открыть магазин бесплатно!',
       openTg: 'Для этого откройте приложение в Telegram', openTgBtn: 'Открыть в Telegram', loading: 'Загрузка…', err: 'Ошибка. Попробуйте ещё раз.', saved: 'Сохранено',
       gone: 'Часть товаров закончилась или снята с продажи — корзина обновлена', uploading: 'Загружаю фото…', buyer: 'Покупатель', newShopSent: 'Магазин отправлен на проверку', report: 'Пожаловаться', reported: 'Жалоба отправлена', reasonQ: 'Что не так?',
@@ -81,7 +81,7 @@
   const COLORS = ['#FDE2E4', '#FCE7F3', '#E0F2FE', '#E0E7FF', '#FEF3C7', '#FFEDD5', '#DCFCE7', '#FEF9C3', '#EDE9FE', '#CCFBF1'];
 
   // ---------- состояние ----------
-  const def = () => ({ lang: '', cart: [], favs: [], user: { name: '', phone: '', addr: '' } });
+  const def = () => ({ lang: '', cart: [], favs: [], user: { name: '', phone: '', addr: '' }, gorders: [] });
   let S; try { S = Object.assign(def(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = def(); }
   const tgUser = (W && W.initDataUnsafe && W.initDataUnsafe.user) || null;
   if (!S.lang) S.lang = tgUser && tgUser.language_code === 'uz' ? 'uz' : (navigator.language || '').startsWith('uz') ? 'uz' : 'ru';
@@ -246,7 +246,7 @@
     return header({ back: true, title: L(catById(p.cat)) }) + gallery + '<div class="pp">' +
       '<div class="row"><div class="price">' + money(p.price) + '</div>' + (p.old ? '<span class="old">' + money(p.old) + '</span>' : '') + '<span style="margin-left:auto;font-size:22px" data-fav="' + p.id + '">' + (S.favs.includes(p.id) ? '❤️' : '🤍') + '</span></div>' +
       '<h1>' + esc(L(p)) + '</h1><div class="small muted">' + t('stock') + ': ' + p.stock + ' ' + t('pcs') + (p.sold ? ' · ' + p.sold + ' ' + t('sold') : '') + '</div><div style="height:10px"></div>' + vars +
-      '<button class="shopbox" data-go="#shop/' + sh.id + '"><div class="slogo" style="background:' + color(sh) + '">' + esc(sh.emoji || '🏪') + '</div><div style="flex:1"><b>' + esc(sh.name || '') + '</b><div class="small muted">' + esc(sh.city || '') + '</div></div>›</button>' +
+      '<button class="shopbox" data-go="#shop/' + sh.id + '"><div class="slogo" style="background:' + color(sh) + '">' + esc(sh.emoji || '🏪') + '</div><div style="flex:1"><b>' + esc(sh.name || '') + '</b><div class="small muted">' + esc(sh.city || '') + (sh.reviews ? ' · ⭐ ' + (+sh.rating).toFixed(1) + ' (' + sh.reviews + ')' : '') + '</div></div>›</button>' +
       '<div class="h2">' + t('desc') + '</div><div class="desc">' + (p.descr ? esc(p.descr).replace(/\n/g, '<br>') : t('noDesc')) + '</div>' +
       '<div class="row" style="gap:8px;margin-top:14px"><button class="chip" data-sharep="' + p.id + '">🔗 ' + t('share') + '</button>' + (D.me && D.me.shop && D.me.shop.id === p.shop ? '<button class="chip" data-post="' + p.id + '">' + t('postBtn') + '</button>' : '') + '<button class="link small" style="margin-left:auto" data-report="' + p.id + '">⚑ ' + t('report') + '</button></div>' +
       (more.length ? '<div class="h2" style="margin-top:18px">' + esc(sh.name || '') + '</div>' + grid(more) : '') +
@@ -254,13 +254,20 @@
       '<div class="action"><div class="in">' + (sh.contact ? '<button class="btn sec2" data-contact-seller="' + esc(sh.contact) + '" aria-label="' + t('writeSeller') + '">💬</button>' : '') +
       (p.stock > 0 && p.status === 'ok' ? '<button class="btn" data-buy="' + p.id + '">' + t('buyNow') + '</button>' : '<button class="btn" disabled>' + (p.status !== 'ok' ? t('st')[p.status] || '' : '—') + '</button>') + '</div></div>' + tabbar('catalog');
   };
+  const REV = {};
+  function reviewsBlock(sh) {
+    if (!sh.reviews) return '';
+    if (!REV[sh.id]) { REV[sh.id] = 'loading'; api('shopReviews', { shop: sh.id }).then((d) => { REV[sh.id] = d.reviews || []; if (route() === 'shop/' + sh.id) render(); }).catch(() => { REV[sh.id] = []; }); }
+    const r = Array.isArray(REV[sh.id]) ? REV[sh.id] : [];
+    return '<div class="h2" style="margin-top:18px">⭐ ' + t('reviewsT') + ' · ' + (+sh.rating).toFixed(1) + '</div>' + (r.length ? r.map((x) => '<div class="rev"><b>' + '★'.repeat(x.stars) + '<span class="muted">' + '★'.repeat(5 - x.stars) + '</span></b> <span class="small muted">' + esc(x.name || '') + ' · ' + new Date(x.at).toLocaleDateString('ru-RU') + '</span>' + (x.text ? '<div>' + esc(x.text) + '</div>' : '') + '</div>').join('') : '<div class="muted small">' + (REV[sh.id] === 'loading' ? t('loading') : t('noReviews')) + '</div>');
+  }
   V.shop = (id) => {
     const sh = shopById(id);
     if (!sh) return header({ back: true, title: '' }) + (D.loaded ? '<div class="empty"><div>🏪</div>' + t('nothing') + '</div>' : loading()) + tabbar('catalog');
     const list = D.products.filter((p) => p.shop === id);
     return header({ back: true, title: sh.name }) +
-      '<div class="shead"><div class="slogo" style="background:' + color(sh) + '">' + esc(sh.emoji || '🏪') + '</div><div style="flex:1"><h1>' + esc(sh.name) + '</h1><div class="small muted">📍 ' + esc(sh.city) + '</div>' + (sh.about ? '<div class="small" style="margin-top:4px">' + esc(sh.about) + '</div>' : '') + '</div></div>' +
-      '<div class="sec" style="padding-top:0"><div class="row" style="margin-bottom:10px"><div class="muted small">' + plural(list.length) + '</div>' + (sh.contact ? '<button class="chip" style="margin-left:auto" data-contact-seller="' + esc(sh.contact) + '">💬 ' + t('writeSeller') + '</button>' : '') + '<button class="chip" data-share="' + sh.id + '">🔗 ' + t('share') + '</button></div>' + grid(list) + '</div>' + tabbar('catalog');
+      '<div class="shead"><div class="slogo" style="background:' + color(sh) + '">' + esc(sh.emoji || '🏪') + '</div><div style="flex:1"><h1>' + esc(sh.name) + '</h1><div class="small muted">📍 ' + esc(sh.city) + (sh.reviews ? ' · ⭐ ' + (+sh.rating).toFixed(1) + ' (' + sh.reviews + ')' : '') + '</div>' + (sh.about ? '<div class="small" style="margin-top:4px">' + esc(sh.about) + '</div>' : '') + '</div></div>' +
+      '<div class="sec" style="padding-top:0"><div class="row" style="margin-bottom:10px"><div class="muted small">' + plural(list.length) + '</div>' + (sh.contact ? '<button class="chip" style="margin-left:auto" data-contact-seller="' + esc(sh.contact) + '">💬 ' + t('writeSeller') + '</button>' : '') + '<button class="chip" data-share="' + sh.id + '">🔗 ' + t('share') + '</button></div>' + grid(list) + reviewsBlock(sh) + '</div>' + tabbar('catalog');
   };
   V.cart = () => {
     const items = S.cart.map((c) => Object.assign({ p: prodById(c.pid) }, c)).filter((c) => c.p);
@@ -282,12 +289,11 @@
   let way = 'courier', busy = false;
   V.checkout = () => {
     if (!S.cart.length) return V.cart();
-    if (!tg) return header({ back: true, title: t('checkout') }) + needTg() + tabbar('cart');
     const total = S.cart.reduce((a, c) => a + ((prodById(c.pid) || { price: 0 }).price * c.q), 0);
     return header({ back: true, title: t('checkout') }) + '<div class="sec">' +
       '<div class="field"><label>' + t('name') + '</label><input id="f_name" autocomplete="name" value="' + esc(S.user.name) + '"></div>' +
       '<div class="field"><label>' + t('phone') + '</label><input id="f_phone" type="tel" autocomplete="tel" placeholder="+998 __ ___ __ __" value="' + esc(S.user.phone) + '"></div>' +
-      '<button class="btn ghost" style="width:100%;margin:-4px 0 6px" data-contact="1">📱 ' + t('shareContact') + '</button>' +
+      (tg ? '<button class="btn ghost" style="width:100%;margin:-4px 0 6px" data-contact="1">📱 ' + t('shareContact') + '</button>' : '') +
       '<div class="small muted" style="margin:0 0 12px">' + t('youPhone') + '</div>' +
       '<div class="field"><label>' + t('way') + '</label><div class="seg"><button data-way="courier" class="' + (way === 'courier' ? 'on' : '') + '">🚚 ' + t('courier') + '</button><button data-way="pickup" class="' + (way === 'pickup' ? 'on' : '') + '">🏪 ' + t('pickup') + '</button></div></div>' +
       (way === 'courier' ? '<div class="field"><label>' + t('address') + '</label><input id="f_addr" autocomplete="street-address" value="' + esc(S.user.addr || '') + '" placeholder="Toshkent, ..."></div>' : '') +
@@ -296,7 +302,8 @@
       '<div class="sum total"><span>' + t('total') + '</span><span>' + money(total) + '</span></div><div style="height:70px"></div></div>' +
       '<div class="action"><div class="in"><button class="btn" data-place="1"' + (busy ? ' disabled' : '') + '>' + t('place') + '</button></div></div>' + tabbar('cart');
   };
-  V.ok = () => header({ title: t('orders') }) + '<div class="ok-screen"><div>🎉</div><h2>' + t('okTitle') + '</h2><p class="muted">' + t('okText') + '</p>' + (V._okNos ? '<p><b>' + esc(V._okNos) + '</b></p>' : '') + '<br><button class="btn" style="padding:12px 22px" data-go="#orders">' + t('myOrders') + '</button></div>' + tabbar('orders');
+  const msgBtns = (list) => (list || []).map((o) => { const m = sellerMsg(o); return m ? '<a class="btn ' + (m.kind === 'wa' ? 'wa' : '') + '" style="display:block;margin:8px auto;max-width:320px;padding:12px" data-msg="' + o.no + '" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + (m.kind === 'wa' ? '🟢 ' + t('msgWa') : '✈️ ' + t('msgTg')) + ' · №' + o.no + '</a>' : ''; }).join('');
+  V.ok = () => header({ title: t('orders') }) + '<div class="ok-screen"><div>🎉</div><h2>' + t('okTitle') + '</h2><p class="muted">' + (tg ? t('okText') : t('okGuest')) + '</p>' + msgBtns(V._okOrders) + (V._okNos ? '<p><b>' + esc(V._okNos) + '</b></p>' : '') + '<br><button class="btn" style="padding:12px 22px" data-go="#orders">' + t('myOrders') + '</button></div>' + tabbar('orders');
   const FLOW = ['new', 'accepted', 'shipped', 'done'];
   function orderCard(o, mode) {
     const step = FLOW.indexOf(o.status);
@@ -307,18 +314,22 @@
       else if (o.status === 'accepted') btns = '<button class="btn" data-os="' + o.id + ':shipped">' + t('ship') + '</button><button class="btn danger" data-os="' + o.id + ':cancel">' + t('decline') + '</button>';
       else if (o.status === 'shipped') btns = '<button class="btn" data-os="' + o.id + ':done">' + t('finish') + '</button>';
     } else if (o.status === 'new') btns = '<button class="btn danger" data-os="' + o.id + ':cancel">' + t('cancelOrder') + '</button>';
+    else if (o.status === 'done' && !o.rated) btns = '<div class="rate"><span class="small muted">' + t('rate') + ':</span>' + [1, 2, 3, 4, 5].map((n) => '<button data-rate="' + o.id + ':' + n + '">⭐</button>').join('') + '</div>';
     const sh = o.bz_shops || {};
     let who;
     if (mode === 'buyer') who = esc(sh.emoji || '🏪') + ' ' + esc(sh.name || '') + (sh.contact && o.status !== 'cancel' ? ' · <a data-contact-seller="' + esc(sh.contact) + '">💬 ' + t('writeSeller') + '</a>' : '');
     else if (mode === 'admin') who = '🏪 ' + esc(sh.name || '') + ' · 👤 ' + esc(o.name);
-    else who = '👤 ' + esc(o.name) + (o.phone ? ' · <a href="tel:' + esc(o.phone.replace(/[^\d+]/g, '')) + '">' + esc(o.phone) + '</a>' : '') + '<br>' + (o.way === 'pickup' ? '🏪 ' + t('pickup') : '📍 ' + esc(o.addr)) + (o.comment ? '<br>💬 ' + esc(o.comment) : '');
+    else who = (o.source === 'web' ? '<span class="st new">🌐 ' + t('webOrder') + '</span> ' : '') + '👤 ' + esc(o.name) + (o.phone ? ' · <a href="tel:' + esc(o.phone.replace(/[^\d+]/g, '')) + '">' + esc(o.phone) + '</a>' : '') + '<br>' + (o.way === 'pickup' ? '🏪 ' + t('pickup') : '📍 ' + esc(o.addr)) + (o.comment ? '<br>💬 ' + esc(o.comment) : '');
     const date = new Date(o.created_at).toLocaleString(S.lang === 'uz' ? 'uz-UZ' : 'ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
     return '<div class="ocard"><div class="oh"><b>№' + o.no + ' <span class="small muted" style="font-weight:500">' + date + '</span></b><span class="st ' + o.status + '">' + t('st')[o.status] + '</span></div>' +
       '<div class="oi">' + who + '<br>' + (o.items || []).map((i) => esc(i.emoji || '') + ' ' + esc(S.lang === 'uz' ? i.title_uz : i.title_ru) + (i.v ? ' (' + esc(i.v) + ')' : '') + ' × ' + i.q).join('<br>') + '<br><b>' + money(o.total) + '</b></div>' + steps +
       (btns ? '<div class="obtns">' + btns + '</div>' : '') + '</div>';
   }
   V.orders = () => {
-    if (!tg) return header({ title: t('myOrders') }) + needTg() + tabbar('orders');
+    if (!tg) {
+      const g = S.gorders || [];
+      return header({ title: t('myOrders') }) + '<div class="sec">' + (g.length ? '<div class="note">ℹ️ ' + t('guestNote') + '</div><div class="olist">' + g.map((o) => '<div class="ocard"><div class="oh"><b>№' + o.no + ' <span class="small muted" style="font-weight:500">' + new Date(o.at).toLocaleDateString('ru-RU') + '</span></b></div><div class="oi">🏪 ' + esc(o.shop) + '<br>' + (o.items || []).map((i) => esc(S.lang === 'uz' ? i.tu || i.t : i.t) + (i.v ? ' (' + esc(i.v) + ')' : '') + ' × ' + i.q).join('<br>') + '<br><b>' + money(o.total) + '</b></div>' + msgBtns([o]) + '</div>').join('') + '</div>' : '<div class="empty"><div>📦</div>' + t('noOrders') + '</div>') + needTg() + '</div>' + tabbar('orders');
+    }
     if (!D.myOrders) { api('myOrders').then((d) => { D.myOrders = d.orders || []; render(); }).catch(fail); return header({ title: t('myOrders') }) + loading() + tabbar('orders'); }
     return header({ title: t('myOrders') }) + '<div class="sec">' + (D.myOrders.length ? '<div class="olist">' + D.myOrders.map((o) => orderCard(o, 'buyer')).join('') + '</div>' : '<div class="empty"><div>📦</div>' + t('noOrders') + '</div>') + '</div>' + tabbar('orders');
   };
@@ -430,6 +441,17 @@
   function restoreForm() { Object.keys(formCache).forEach((id) => { const i = document.getElementById(id); if (i) { if (i.type === 'checkbox') i.checked = formCache[id]; else i.value = formCache[id]; } }); }
   const rerender = () => { keepForm(); render(); restoreForm(); };
   const val = (id) => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
+  // ссылка «написать продавцу» с готовым текстом заказа: телефон → WhatsApp, @username → Telegram
+  function sellerMsg(o) {
+    const c = String(o.contact || '').trim(); if (!c) return null;
+    const lines = (o.items || []).map((i) => '• ' + (S.lang === 'uz' ? i.tu || i.t : i.t) + (i.v ? ' (' + i.v + ')' : '') + ' × ' + i.q + ' — ' + money(i.p * i.q));
+    const txt = t('hello') + ' №' + o.no + '\n' + lines.join('\n') + '\n' + t('total') + ': ' + money(o.total) + '\n' + t('fromSite') + ': ' + (S.user.name || '') + ', ' + (S.user.phone || '') + (way === 'courier' && S.user.addr ? '\n📍 ' + S.user.addr : '');
+    const digits = c.replace(/\D/g, '');
+    if (!c.startsWith('@') && digits.length >= 9) { const num = digits.length === 9 ? '998' + digits : digits; return { kind: 'wa', url: 'https://wa.me/' + num + '?text=' + encodeURIComponent(txt), txt: txt }; }
+    const u = c.replace(/^@/, '').replace(/^https?:\/\/t\.me\//, '');
+    if (/^[a-z][\w]{3,}$/i.test(u)) return { kind: 'tg', url: 'https://t.me/' + u, txt: txt };
+    return null;
+  }
   function openContact(c) {
     c = String(c).trim();
     const digits = c.replace(/[^\d+]/g, '');
@@ -440,7 +462,7 @@
 
   // ---------- действия ----------
   document.addEventListener('click', async (e) => {
-    const el = e.target.closest('[data-act],[data-go],[data-lang],[data-add],[data-fav],[data-var],[data-buy],[data-q],[data-way],[data-place],[data-contact],[data-sort],[data-semo],[data-pemo],[data-color],[data-saveshop],[data-saveprod],[data-newp],[data-editp],[data-hidep],[data-delp],[data-rmph],[data-copy],[data-share],[data-os],[data-mod],[data-contact-seller],[data-report],[data-sharep],[data-post],[data-parse],[data-dupp],[data-city]');
+    const el = e.target.closest('[data-act],[data-go],[data-lang],[data-add],[data-fav],[data-var],[data-buy],[data-q],[data-way],[data-place],[data-contact],[data-sort],[data-semo],[data-pemo],[data-color],[data-saveshop],[data-saveprod],[data-newp],[data-editp],[data-hidep],[data-delp],[data-rmph],[data-copy],[data-share],[data-os],[data-mod],[data-contact-seller],[data-report],[data-sharep],[data-post],[data-parse],[data-dupp],[data-city],[data-rate],[data-msg]');
     if (!el) return;
     const d = el.dataset;
     if (d.fav) { e.stopPropagation(); const i = S.favs.indexOf(d.fav); i >= 0 ? S.favs.splice(i, 1) : S.favs.push(d.fav); save(); haptic(); render(); return; }
@@ -470,6 +492,13 @@
     if (d.rmph) { photos.splice(+d.rmph, 1); rerender(); return; }
     if (d.copy) { (navigator.clipboard ? navigator.clipboard.writeText(d.copy) : Promise.reject()).then(() => toast(t('copied')), () => toast(d.copy, '🔗')); return; }
     if (d.share) { const sh = shopById(d.share) || {}; const url = 'https://t.me/share/url?url=' + encodeURIComponent(shopLink(d.share)) + '&text=' + encodeURIComponent('🛍️ ' + (sh.name || 'TG-Bozor')); if (tg) tg.openTelegramLink(url); else window.open(url, '_blank'); return; }
+    if (d.msg) { e.preventDefault(); const url = el.getAttribute('href'); if (tg && url.startsWith('https://t.me/')) tg.openTelegramLink(url); else if (tg) tg.openLink(url); else window.open(url, '_blank'); if (url.startsWith('https://t.me/') && navigator.clipboard) { const o = (V._okOrders || []).concat(S.gorders || []).find((x) => String(x.no) === d.msg); const m = o && sellerMsg(o); if (m) navigator.clipboard.writeText(m.txt).then(() => toast(t('copied')), () => {}); } return; }
+    if (d.rate) {
+      const [id, n] = d.rate.split(':'); const txt = prompt(t('reviewQ'), ''); if (txt === null) return;
+      el.disabled = true;
+      try { await api('review', { id: id, stars: +n, text: txt }); haptic('medium'); toast(t('thanks'), '⭐'); D.myOrders = null; render(); loadCatalog(); } catch (x) { fail(x); el.disabled = false; }
+      return;
+    }
     if (d.city !== undefined) { cityF = d.city; render(); return; }
     if (d.sharep) { const p = prodById(d.sharep) || {}; const url = 'https://t.me/share/url?url=' + encodeURIComponent(prodLink(d.sharep)) + '&text=' + encodeURIComponent((p.e || '🛍️') + ' ' + L(p) + ' — ' + money(p.price)); if (tg) tg.openTelegramLink(url); else window.open(url, '_blank'); return; }
     if (d.post) { const p = prodById(d.post) || D.myProducts.find((x) => x.id === d.post); if (!p) return; const txt = postText(p); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast(t('postCopied'), '📋'), () => { prompt('', txt); }); return; }
@@ -535,7 +564,9 @@
     S.user = { name: name, phone: phone, addr: addr || S.user.addr || '' }; save();
     busy = true; keepForm(); render(); restoreForm();
     try {
-      const r = await api('placeOrder', { items: S.cart, name: name, phone: phone, way: way, addr: addr, comment: comment });
+      const r = await api(tg ? 'placeOrder' : 'guestOrder', { items: S.cart, name: name, phone: phone, way: way, addr: addr, comment: comment });
+      V._okOrders = r.orders || [];
+      if (!tg) { S.gorders = V._okOrders.map((o) => ({ no: o.no, shop: o.shop, total: o.total, at: Date.now(), contact: o.contact, items: o.items })).concat(S.gorders || []).slice(0, 30); }
       S.cart = []; save(); D.myOrders = null;
       V._okNos = (r.orders || []).map((o) => '№' + o.no + ' — ' + o.shop).join(', ');
       try { tg.HapticFeedback.notificationOccurred('success'); } catch (x) {}
