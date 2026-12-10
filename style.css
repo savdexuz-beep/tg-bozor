@@ -206,3 +206,27 @@ a.btn { text-decoration: none; text-align: center; }
 .vb{position:absolute;left:8px;bottom:8px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;padding-left:2px}
 .avid{margin-top:10px}
 .avid video{width:100%;max-height:320px;border-radius:12px;background:#111;display:block}
+/* доставка, оплата, инструкция */
+.terms{border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-top:14px;font-size:13.5px;line-height:1.4}
+.terms div{display:flex;gap:8px;margin-top:7px}
+.terms div span{margin-left:auto;text-align:right;font-weight:600}
+.sum .bad{color:var(--danger);font-weight:700;text-align:right}
+.fh{margin:-4px 0 10px;line-height:1.45}
+.field.drow{display:flex;gap:8px;align-items:center}
+.drow select{flex:1.3;min-width:0}.drow input{flex:1;min-width:0}
+.drow button{flex:0 0 40px;height:40px;border-radius:10px;background:var(--bg2);color:var(--danger);font-weight:800}
+.chk{margin:0 0 8px;font-size:14px}.chk input{width:auto}
+.paybox{background:var(--accent-soft);border-radius:12px;padding:12px;margin-top:10px;font-size:13.5px;line-height:1.45}
+.paybox .linkbox{background:var(--bg);margin:8px 0}
+.paybox code{font-size:16px;font-weight:700}
+.payok{background:var(--accent-soft);color:var(--accent2);border-radius:10px;padding:9px 12px;margin-top:10px;font-size:13.5px;font-weight:700}
+.payok.wait{background:#FDF6B2;color:#723B13}
+.rc{margin-top:8px;font-size:13.5px}.rc summary{cursor:pointer;color:var(--accent2);font-weight:700}.rc img{width:100%;border-radius:10px;margin-top:8px}
+.cnt{font-style:normal;background:var(--danger);color:#fff;border-radius:10px;padding:2px 7px;font-size:12px;font-weight:800}
+.helpl{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:16px;font-weight:600;text-align:left}.helpl span{margin-left:auto}
+.hstep{display:flex;gap:12px;margin-bottom:22px}
+.hstep>div:last-child{flex:1;min-width:0}
+.hstep p{margin:4px 0 10px;font-size:14px;line-height:1.5;color:#374151}
+.hstep img{width:100%;height:auto;border:1px solid var(--line);border-radius:14px;display:block}
+.hn{flex:0 0 30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.hrules{margin:0;padding-left:20px;font-size:14px;line-height:1.5}.hrules li{margin-bottom:8px}

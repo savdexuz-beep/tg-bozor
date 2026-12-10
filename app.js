@@ -33,10 +33,19 @@
       queueShops: 'Tekshiruvdagi do‘konlar', queueProducts: 'Tekshiruvdagi mahsulotlar', queueEmpty: 'Navbat bo‘sh', allOrders: 'So‘nggi buyurtmalar', reason: 'Sabab (ixtiyoriy)',
       sum: 'so‘m', nothing: 'Hech narsa topilmadi', sPop: 'Ommabop', sCheap: 'Arzonroq', sExp: 'Qimmatroq', sNew: 'Yangi', products: 'mahsulot', seeAll: 'Hammasi',
       banner1: 'Telegramdan chiqmasdan xarid qiling', banner1s: 'Do‘konlar va mahsulotlar bir joyda', banner2: 'Do‘koningizni 5 daqiqada oching', banner2s: 'Bepul. Komissiyasiz.', banner3: 'Sotuvchilar uchun', banner3s: 'O‘z havolangiz — Instagram va kanal uchun',
-      copied: 'Havola nusxalandi', msgSeller: 'Sotuvchiga yozish', msgWa: 'WhatsApp’da yozish', msgTg: 'Telegram’da yozish', okGuest: 'Buyurtma sotuvchiga yuborildi. Tezroq javob olish uchun sotuvchiga yozing:', guestNote: 'Holatni sotuvchidan so‘rang. Telegram’da ochsangiz, holat avtomatik ko‘rinadi.', rate: 'Baholang', thanks: 'Rahmat! Baho qabul qilindi', reviewQ: 'Izoh (ixtiyoriy):', reviewsT: 'Sharhlar', noReviews: 'Hali sharh yo‘q', webOrder: 'saytdan', hello: 'Assalomu alaykum! TG-Bozor orqali buyurtma', fromSite: 'Ism', postBtn: '📋 Guruhlar uchun matn', postCopied: 'E’lon matni nusxalandi — guruhga joylang', pasteLbl: 'Telegramdagi e’loningizni joylang — maydonlar o‘zi to‘ladi', pasteBtn: '✨ To‘ldirish', pasted: 'To‘ldirildi, tekshiring', dupBtn: '📄 Nusxa', allCities: 'Barcha shaharlar', similar: 'O‘xshash mahsulotlar', order: 'Buyurtma', added: 'Savatga qo‘shildi', welcome: 'Salom', guest: 'Mehmon', youPhone: 'Telefoningizni faqat sotuvchi, buyurtmani qabul qilgach ko‘radi.',
+      copied: 'Havola nusxalandi', msgSeller: 'Sotuvchiga yozish', msgWa: 'WhatsApp’da yozish', msgTg: 'Telegram’da yozish', okGuest: 'Buyurtma sotuvchiga yuborildi. Tezroq javob olish uchun sotuvchiga yozing:', guestNote: 'Buyurtma holati shu yerda ko‘rinadi. Ro‘yxat faqat shu brauzerda saqlanadi.', rate: 'Baholang', thanks: 'Rahmat! Baho qabul qilindi', reviewQ: 'Izoh (ixtiyoriy):', reviewsT: 'Sharhlar', noReviews: 'Hali sharh yo‘q', webOrder: 'saytdan', hello: 'Assalomu alaykum! TG-Bozor orqali buyurtma', fromSite: 'Ism', postBtn: '📋 Guruhlar uchun matn', postCopied: 'E’lon matni nusxalandi — guruhga joylang', pasteLbl: 'Telegramdagi e’loningizni joylang — maydonlar o‘zi to‘ladi', pasteBtn: '✨ To‘ldirish', pasted: 'To‘ldirildi, tekshiring', dupBtn: '📄 Nusxa', allCities: 'Barcha shaharlar', similar: 'O‘xshash mahsulotlar', order: 'Buyurtma', added: 'Savatga qo‘shildi', welcome: 'Salom', guest: 'Mehmon', youPhone: 'Telefoningizni faqat sotuvchi, buyurtmani qabul qilgach ko‘radi.',
       openShop: 'Do‘konni ko‘rish', addFirst: 'Hali mahsulot yo‘q — birinchisini qo‘shing', empty: 'Hozircha mahsulotlar yo‘q', emptyS: 'Birinchi sotuvchi bo‘ling — do‘kon ochish bepul!',
       openTg: 'Bu amal uchun ilovani Telegramda oching', openTgBtn: 'Telegramda ochish', loading: 'Yuklanmoqda…', err: 'Xatolik. Qayta urinib ko‘ring.', saved: 'Saqlandi',
       gone: 'Ba’zi mahsulotlar sotuvdan chiqdi yoki tugadi — savat yangilandi', uploading: 'Rasm yuklanmoqda…', videoL: 'Video (30 soniyagacha)', addVideo: '+ Video', vLinkL: 'Yoki videoga havola (Instagram, YouTube, Telegram, TikTok)', vPrep: 'Tayyorlanmoqda', vUp: 'Yuklanmoqda', vWait: 'Video hali yuklanmoqda, biroz kuting', vOk: 'Video qo‘shildi', vCut: 'Video qo‘shildi: birinchi 30 soniyasi olindi', vBad: 'Bu video ochilmadi. Boshqa video tanlang yoki havola qo‘ying', vBig: 'Video juda katta. Qisqaroq video tanlang yoki havola qo‘ying', vFull: 'Video uchun joy tugadi. Havola qo‘ying', badLink: 'Havola Instagram, YouTube, Telegram yoki TikTok’dan bo‘lsin', vKeep: 'Video tayyor bo‘lguncha ekranni yopmang', watch: 'Videoni ko‘rish', buyer: 'Xaridor', newShopSent: 'Do‘kon tekshiruvga yuborildi', report: 'Shikoyat qilish', reported: 'Shikoyat yuborildi', reasonQ: 'Nima noto‘g‘ri?',
+      youPhoneG: 'Telefoningizni faqat sotuvchi ko‘radi.',
+      dSec: 'Yetkazib berish narxi', dHint: 'Shahar va narxni yozing (0 — bepul). Qo‘shmasangiz, xaridorga «sotuvchi bilan kelishiladi» deb ko‘rinadi.', dAdd: '＋ Shahar qo‘shish', dOther: 'Boshqa shaharlar', dPrice: 'Narx, so‘m', dFree: 'Shu summadan boshlab yetkazish bepul (ixtiyoriy)', dPick: 'Olib ketish mumkin', dNoPrice: 'Yetkazib berish narxini yozing (0 — bepul)',
+      free: 'bepul', freeFrom: '%dan boshlab bepul', noDeliv: 'bu shaharga yetkazmaydi', noDelivT: 'Do‘kon bu shaharga yetkazmaydi. Boshqa shahar yoki olib ketishni tanlang', noPick: 'olib ketish yo‘q', noPickT: 'Bu do‘konda olib ketish yo‘q. Yetkazib berishni tanlang', cityBuy: 'Qaysi shaharga?', cityPick: 'Shaharni tanlang', dAtCheckout: 'rasmiylashtirishda hisoblanadi', plusDel: '+ yetkazib berish (sotuvchi bilan kelishiladi)', dTerms: 'Yetkazib berish va to‘lov',
+      cardSec: 'To‘lov uchun karta (ixtiyoriy)', cardNum: 'Karta raqami (16 ta raqam)', cardName: 'Karta egasi (kartadagi ism)', cardHint: 'Karta raqamini faqat buyurtmasi qabul qilingan xaridor ko‘radi. Pul to‘g‘ridan-to‘g‘ri sizga tushadi. PIN va SMS kodni hech kimga aytmang.', badCard: 'Karta raqami 16 ta raqamdan iborat bo‘lsin', badCardName: 'Karta egasining ismini yozing',
+      payNoteCard: 'Qabul qilganda naqd yoki sotuvchi kartasiga o‘tkazma. Karta raqami sotuvchi buyurtmani qabul qilgach, «Buyurtmalar» bo‘limida chiqadi.', canCard: 'kartaga o‘tkazish mumkin', payTo: 'Kartaga o‘tkazish', payWarn: 'Pul to‘g‘ridan-to‘g‘ri sotuvchiga tushadi, TG-Bozor pul qabul qilmaydi. O‘tkazishdan oldin qabul qiluvchi ismini tekshiring.', payAsk: 'Yetkazib berish narxini avval sotuvchidan so‘rang.', sendRc: '📎 Chek rasmini yuborish', againRc: 'Chekni qayta yuborish', rcSent: 'Chek yuborildi, sotuvchi tekshiryapti', rcOk: 'To‘lov tasdiqlandi', rcUp: 'Chek yuborilmoqda…', rcCheck: 'Chekni ko‘rish', rcWarn: 'Avval bank ilovasida pul tushganini tekshiring: chekni soxtalashtirish mumkin.', rcYes: 'Pul tushdi', rcNo: 'Pul tushmadi', rcNoQ: 'Pul tushmadimi? Xaridordan chekni qayta so‘raymiz.', payCancel: 'Pul o‘tkazgan bo‘lsangiz, qaytarish uchun sotuvchiga yozing.', cardCopied: 'Karta raqami nusxalandi', stateErr: 'Buyurtma holati o‘zgardi. Sahifani yangilang', badImg: 'Rasm ochilmadi. Boshqa rasm tanlang',
+      rePend: 'Rasm yoki video o‘zgardi: mahsulot qayta tekshiriladi', reHint: 'Yangi rasm yoki video qo‘ysangiz, mahsulot qayta tekshiriladi va shu vaqtda xaridorlarga ko‘rinmaydi. Narx va sonini istalgan payt o‘zgartirish mumkin.', reBadge: '🔁 O‘zgartirildi, sotuvda',
+      help: 'Sotuvchilar uchun qo‘llanma', helpLead: 'Do‘kon ochishdan birinchi sotuvgacha — 6 qadam.', helpShare: 'Qo‘llanmani ulashish', helpRules: 'Bilib qo‘ying',
+      helpS: [['Do‘kon oching', '«Profil» → «Sotuvchi bo‘lish». Do‘kon nomi, shahar, kategoriya va aloqa uchun @username yoki telefonni yozing. Do‘kon tekshiriladi, odatda 24 soatgacha.'], ['Yetkazib berish va kartani sozlang', '«Mening do‘konim» → ⚙️. Shaharlar va narxini qo‘shing — xaridor umumiy summani darhol ko‘radi. Xohlasangiz, karta raqamini ham yozing.'], ['Mahsulot qo‘shing', '«Mahsulot qo‘shish» tugmasini bosing. Rasm, 30 soniyagacha video, nom va narxni kiriting. Tayyor e’loningiz bo‘lsa, matnini joylang — maydonlar o‘zi to‘ladi.'], ['Havolani tarqating', 'Do‘kon havolasini Instagram profiliga va kanalingizga qo‘ying. Mahsulot ichidagi «Guruhlar uchun matn» tugmasi tayyor e’lon beradi.'], ['Buyurtmani qabul qiling', 'Buyurtma «Mening do‘konim»da chiqadi. «Qabul qilish»ni bosing va xaridorga yozing. Jo‘natgach — «Yuborildi», topshirgach — «Bajarildi».'], ['To‘lovni tekshiring', 'Xaridor chek yuborsa, avval bank ilovasida pul tushganini ko‘ring, keyin «Pul tushdi»ni bosing. Chek rasmining o‘ziga ishonmang.']],
+      helpR: ['Do‘kon ochish bepul, komissiya yo‘q. Pul to‘g‘ridan-to‘g‘ri sizga tushadi.', 'Yangi mahsulot, yangi rasm yoki video avval tekshiriladi, keyin xaridorlarga ko‘rinadi.', 'PIN va SMS kodni hech kimga aytmang. TG-Bozor ularni hech qachon so‘ramaydi.'],
       catOther: 'Boshqa', rules: 'Taqiqlangan: qurol, dori-darmon (retsept bo‘yicha), alkogol va tamaki, qalbaki mahsulotlar, kattalar uchun mahsulotlar.'
     },
     ru: {
@@ -62,10 +71,19 @@
       queueShops: 'Магазины на проверке', queueProducts: 'Товары на проверке', queueEmpty: 'Очередь пуста', allOrders: 'Последние заказы', reason: 'Причина (необязательно)',
       sum: 'сум', nothing: 'Ничего не найдено', sPop: 'Популярные', sCheap: 'Дешевле', sExp: 'Дороже', sNew: 'Новые', products: 'товаров', seeAll: 'Все',
       banner1: 'Покупки, не выходя из Telegram', banner1s: 'Магазины и товары в одном месте', banner2: 'Откройте магазин за 5 минут', banner2s: 'Бесплатно. Без комиссии.', banner3: 'Для продавцов', banner3s: 'Своя ссылка-витрина для Instagram и канала',
-      copied: 'Ссылка скопирована', msgSeller: 'Написать продавцу', msgWa: 'Написать в WhatsApp', msgTg: 'Написать в Telegram', okGuest: 'Заказ отправлен продавцу. Чтобы ответили быстрее, напишите продавцу:', guestNote: 'Статус уточняйте у продавца. В Telegram статус виден автоматически.', rate: 'Оцените', thanks: 'Спасибо! Оценка принята', reviewQ: 'Отзыв (необязательно):', reviewsT: 'Отзывы', noReviews: 'Отзывов пока нет', webOrder: 'с сайта', hello: 'Здравствуйте! Заказ через TG-Bozor', fromSite: 'Имя', postBtn: '📋 Текст для групп', postCopied: 'Текст объявления скопирован — вставьте в группу', pasteLbl: 'Вставьте ваше объявление из Telegram — поля заполнятся сами', pasteBtn: '✨ Заполнить', pasted: 'Заполнено, проверьте', dupBtn: '📄 Копия', allCities: 'Все города', similar: 'Похожие товары', order: 'Заказ', added: 'Добавлено в корзину', welcome: 'Привет', guest: 'Гость', youPhone: 'Телефон увидит только продавец и только после принятия заказа.',
+      copied: 'Ссылка скопирована', msgSeller: 'Написать продавцу', msgWa: 'Написать в WhatsApp', msgTg: 'Написать в Telegram', okGuest: 'Заказ отправлен продавцу. Чтобы ответили быстрее, напишите продавцу:', guestNote: 'Статус заказа виден здесь. Список хранится только в этом браузере.', rate: 'Оцените', thanks: 'Спасибо! Оценка принята', reviewQ: 'Отзыв (необязательно):', reviewsT: 'Отзывы', noReviews: 'Отзывов пока нет', webOrder: 'с сайта', hello: 'Здравствуйте! Заказ через TG-Bozor', fromSite: 'Имя', postBtn: '📋 Текст для групп', postCopied: 'Текст объявления скопирован — вставьте в группу', pasteLbl: 'Вставьте ваше объявление из Telegram — поля заполнятся сами', pasteBtn: '✨ Заполнить', pasted: 'Заполнено, проверьте', dupBtn: '📄 Копия', allCities: 'Все города', similar: 'Похожие товары', order: 'Заказ', added: 'Добавлено в корзину', welcome: 'Привет', guest: 'Гость', youPhone: 'Телефон увидит только продавец и только после принятия заказа.',
       openShop: 'Посмотреть магазин', addFirst: 'Товаров пока нет — добавьте первый', empty: 'Товаров пока нет', emptyS: 'Станьте первым продавцом — открыть магазин бесплатно!',
       openTg: 'Для этого откройте приложение в Telegram', openTgBtn: 'Открыть в Telegram', loading: 'Загрузка…', err: 'Ошибка. Попробуйте ещё раз.', saved: 'Сохранено',
       gone: 'Часть товаров закончилась или снята с продажи — корзина обновлена', uploading: 'Загружаю фото…', videoL: 'Видео (до 30 секунд)', addVideo: '+ Видео', vLinkL: 'Или ссылка на видео (Instagram, YouTube, Telegram, TikTok)', vPrep: 'Готовлю', vUp: 'Загружаю', vWait: 'Видео ещё загружается, подождите немного', vOk: 'Видео добавлено', vCut: 'Видео добавлено: взяты первые 30 секунд', vBad: 'Это видео не открылось. Выберите другое или вставьте ссылку', vBig: 'Видео слишком большое. Выберите короче или вставьте ссылку', vFull: 'Место для видео закончилось. Вставьте ссылку', badLink: 'Нужна ссылка из Instagram, YouTube, Telegram или TikTok', vKeep: 'Не закрывайте экран, пока видео готовится', watch: 'Смотреть видео', buyer: 'Покупатель', newShopSent: 'Магазин отправлен на проверку', report: 'Пожаловаться', reported: 'Жалоба отправлена', reasonQ: 'Что не так?',
+      youPhoneG: 'Телефон увидит только продавец.',
+      dSec: 'Цена доставки', dHint: 'Укажите город и цену (0 — бесплатно). Если ничего не добавить, покупатель увидит «по договорённости с продавцом».', dAdd: '＋ Добавить город', dOther: 'Другие города', dPrice: 'Цена, сум', dFree: 'Бесплатная доставка от суммы (необязательно)', dPick: 'Есть самовывоз', dNoPrice: 'Укажите цену доставки (0 — бесплатно)',
+      free: 'бесплатно', freeFrom: 'бесплатно при заказе от %', noDeliv: 'в этот город не доставляет', noDelivT: 'Магазин не доставляет в этот город. Выберите другой город или самовывоз', noPick: 'самовывоза нет', noPickT: 'У этого магазина нет самовывоза. Выберите доставку', cityBuy: 'В какой город?', cityPick: 'Выберите город', dAtCheckout: 'посчитаем при оформлении', plusDel: '+ доставка по договорённости', dTerms: 'Доставка и оплата',
+      cardSec: 'Карта для оплаты (необязательно)', cardNum: 'Номер карты (16 цифр)', cardName: 'Владелец карты (имя как на карте)', cardHint: 'Номер карты увидит только покупатель, чей заказ вы приняли. Деньги приходят сразу вам. Никому не сообщайте PIN и код из СМС.', badCard: 'В номере карты должно быть 16 цифр', badCardName: 'Укажите имя владельца карты',
+      payNoteCard: 'Наличными при получении или переводом на карту продавца. Номер карты появится в разделе «Заказы», когда продавец примет заказ.', canCard: 'можно перевести на карту', payTo: 'Перевод на карту', payWarn: 'Деньги идут сразу продавцу, TG-Bozor денег не принимает. Перед переводом проверьте имя получателя.', payAsk: 'Сначала уточните у продавца цену доставки.', sendRc: '📎 Отправить фото чека', againRc: 'Отправить чек ещё раз', rcSent: 'Чек отправлен, продавец проверяет', rcOk: 'Оплата подтверждена', rcUp: 'Отправляю чек…', rcCheck: 'Посмотреть чек', rcWarn: 'Сначала проверьте поступление в приложении банка: чек можно подделать.', rcYes: 'Деньги пришли', rcNo: 'Денег нет', rcNoQ: 'Деньги не пришли? Попросим покупателя отправить чек ещё раз.', payCancel: 'Если вы уже перевели деньги, напишите продавцу о возврате.', cardCopied: 'Номер карты скопирован', stateErr: 'Статус заказа изменился. Обновите страницу', badImg: 'Фото не открылось. Выберите другое',
+      rePend: 'Фото или видео изменились: товар снова на проверке', reHint: 'Если поставить новое фото или видео, товар снова пройдёт проверку и на это время скроется. Цену и количество можно менять в любой момент.', reBadge: '🔁 Изменён, в продаже',
+      help: 'Инструкция для продавцов', helpLead: 'От открытия магазина до первой продажи — 6 шагов.', helpShare: 'Поделиться инструкцией', helpRules: 'Важно знать',
+      helpS: [['Откройте магазин', '«Профиль» → «Стать продавцом». Напишите название, город, категорию и контакт: @username или телефон. Магазин проверяется, обычно до 24 часов.'], ['Настройте доставку и карту', '«Мой магазин» → ⚙️. Добавьте города и цены — покупатель сразу увидит общую сумму. По желанию укажите номер карты.'], ['Добавьте товар', 'Нажмите «Добавить товар». Загрузите фото, видео до 30 секунд, название и цену. Если есть готовое объявление, вставьте его текст — поля заполнятся сами.'], ['Разместите ссылку', 'Поставьте ссылку на магазин в профиль Instagram и в свой канал. Кнопка «Текст для групп» внутри товара даёт готовое объявление.'], ['Примите заказ', 'Заказ появится в «Мой магазин». Нажмите «Принять» и напишите покупателю. Когда отправили — «Отправлен», когда вручили — «Выполнен».'], ['Проверьте оплату', 'Если покупатель прислал чек, сначала посмотрите поступление в приложении банка, потом нажмите «Деньги пришли». Одному фото чека не верьте.']],
+      helpR: ['Открыть магазин бесплатно, комиссии нет. Деньги приходят сразу вам.', 'Новый товар, новое фото или видео сначала проверяются, потом их видят покупатели.', 'Никому не сообщайте PIN и код из СМС. TG-Bozor никогда их не спрашивает.'],
       catOther: 'Другое', rules: 'Запрещено: оружие, лекарства по рецепту, алкоголь и табак, подделки, товары для взрослых.'
     }
   };
@@ -89,9 +107,9 @@
   const save = () => localStorage.setItem(KEY, JSON.stringify(S));
   const t = (k) => T[S.lang][k] || T.ru[k] || k;
   const L = (o) => (o && (o[S.lang] || o.ru)) || '';
-  const D = { shops: [], products: [], loaded: false, me: null, myProducts: [], shopOrders: null, myOrders: null, admin: null };
+  const D = { shops: [], products: [], loaded: false, me: null, myProducts: [], shopOrders: null, myOrders: null, admin: null, gst: {} };
 
-  const pmap = (p) => ({ id: p.id, shop: p.shop, cat: p.cat, uz: p.title_uz, ru: p.title_ru, descr: p.descr || '', price: +p.price, old: +p.old_price || 0, e: p.emoji || '📦', vars: p.vars || [], stock: p.stock, sold: p.sold || 0, views: p.views || 0, photos: p.photos || [], video: p.video || '', vlink: p.video_link || '', status: p.status || 'ok', reason: p.reject_reason, created: Date.parse(p.created_at) || 0 });
+  const pmap = (p) => ({ id: p.id, shop: p.shop, cat: p.cat, uz: p.title_uz, ru: p.title_ru, descr: p.descr || '', price: +p.price, old: +p.old_price || 0, e: p.emoji || '📦', vars: p.vars || [], stock: p.stock, sold: p.sold || 0, views: p.views || 0, photos: p.photos || [], video: p.video || '', vlink: p.video_link || '', status: p.status || 'ok', recheck: !!p.recheck, reason: p.reject_reason, created: Date.parse(p.created_at) || 0 });
   const shopById = (id) => D.shops.find((s) => s.id === id) || (D.me && D.me.shop && D.me.shop.id === id ? D.me.shop : null);
   const prodById = (id) => D.products.find((p) => p.id === id) || D.myProducts.find((p) => p.id === id);
   const catById = (id) => CATS.find((c) => c.id === id) || CATS[CATS.length - 1];
@@ -150,12 +168,12 @@
       const live = new Set(D.products.map((p) => p.id));
       const before = S.cart.length; S.cart = S.cart.filter((c) => live.has(c.pid)); if (before !== S.cart.length) save();
     } catch (e) { D.loaded = true; D.loadErr = true; }
-    render();
+    rerender();
   }
   async function loadMe() {
     if (!tg) return;
     try { const d = await api('me'); D.me = d; D.myProducts = (d.products || []).map(pmap); } catch (e) { D.me = { error: true }; }
-    render();
+    rerender();
   }
   const needTg = () => '<div class="empty"><div>📱</div>' + t('openTg') + '<br><br><a class="btn" style="display:inline-block;padding:12px 22px" href="https://t.me/' + BOT + '?startapp=home">' + t('openTgBtn') + '</a></div>';
 
@@ -167,7 +185,7 @@
     el.innerHTML = '<i>' + (icon || '✅') + '</i><div>' + esc(text) + '</div>';
     el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
   }
-  const fail = (e) => { toast(t({ fill: 'fill', link: 'badLink', video: 'vBad', 'too big': 'vBig', 'storage full': 'vFull' }[e && e.message] || 'err'), '⚠️'); try { tg && tg.HapticFeedback.notificationOccurred('error'); } catch (x) {} };
+  const fail = (e) => { toast(t({ fill: 'fill', link: 'badLink', video: 'vBad', 'too big': 'vBig', 'storage full': 'vFull', card: 'badCard', cardname: 'badCardName', nodeliv: 'noDelivT', nopickup: 'noPickT', state: 'stateErr', image: 'badImg' }[e && e.message] || 'err'), '⚠️'); try { tg && tg.HapticFeedback.notificationOccurred('error'); } catch (x) {} };
 
   // ---------- общие куски ----------
   function header(o) {
@@ -204,6 +222,55 @@
     const ex = S.cart.find((c) => c.pid === pid && c.v === (v || ''));
     if (ex) { if (ex.q < p.stock) ex.q++; } else S.cart.push({ pid: pid, v: v || '', q: 1 });
     save(); haptic('medium'); toast(t('added')); render();
+  }
+
+  // ---------- доставка и оплата ----------
+  const DC = CITIES.slice(0, -1);
+  const dcName = (c) => (c === '*' ? t('dOther') : c);
+  // цена доставки магазина: число, null — по договорённости, -1 — так получить нельзя (сервер считает заново)
+  function dprice(sh, goods) {
+    const l = sh.delivery || [];
+    if (way === 'pickup') return sh.pickup === false && l.length ? -1 : 0;
+    if (!l.length || !S.user.city) return null;
+    const d = l.find((x) => x.c === S.user.city) || l.find((x) => x.c === '*');
+    return !d ? -1 : sh.free_from > 0 && goods >= sh.free_from ? 0 : +d.p;
+  }
+  const dtext = (v) => (v === null ? t('byShop') : v === -1 ? t(way === 'pickup' ? 'noPick' : 'noDeliv') : v ? money(v) : t('free'));
+  function terms(sh) {
+    const l = sh.delivery || []; if (!l.length && !sh.pay_card) return '';
+    return '<div class="terms"><b>' + t('dTerms') + '</b>' + (l.length ? l.map((d) => '<div>🚚 ' + esc(dcName(d.c)) + '<span>' + (+d.p ? money(d.p) : t('free')) + '</span></div>').join('') + (sh.free_from > 0 ? '<div>🎁 ' + t('freeFrom').replace('%', money(sh.free_from)) + '</div>' : '') + (sh.pickup === false ? '' : '<div>🏪 ' + t('pickup') + '<span>✓</span></div>') : '<div>🚚 ' + t('delivery') + '<span>' + t('byShop') + '</span></div>') + (sh.pay_card ? '<div>💳 ' + t('canCard') + '</div>' : '') + '</div>';
+  }
+  const delRow = (o) => (o.way === 'pickup' || o.delivery === undefined ? '' : '🚚 ' + t('delivery') + ': ' + (o.delivery === null ? t('byShop') : +o.delivery ? money(o.delivery) : t('free')) + '<br>');
+  const card4 = (n) => String(n).replace(/(\d{4})(?=\d)/g, '$1 ');
+  // ref: 'id:<заказ>' в Telegram или 'key:<ключ>' для заказа с сайта
+  function payBlock(o, ref) {
+    if (o.status === 'cancel') return o.pay && o.pay !== 'none' ? '<div class="note" style="margin:10px 0 0">💳 ' + t('payCancel') + '</div>' : '';
+    if (o.pay === 'ok') return '<div class="payok">✅ ' + t('rcOk') + '</div>';
+    const sent = o.pay === 'sent' ? '<div class="payok wait">🧾 ' + t('rcSent') + '</div>' : '';
+    if (!o.card) return sent;
+    const inp = '<input type="file" accept="image/*" data-rc="' + esc(ref) + '" hidden>';
+    if (sent) return sent + '<label class="link small" style="display:inline-block;margin-top:6px">' + t('againRc') + inp + '</label>';
+    return '<div class="paybox"><b>💳 ' + t('payTo') + ' · ' + money(o.total) + '</b><div class="linkbox"><code>' + card4(esc(o.card.n)) + '<br><span class="small muted">' + esc(o.card.name) + '</span></code><button class="chip on" data-copy="' + esc(o.card.n) + '" data-cp="cardCopied">' + t('copy') + '</button></div><div class="small muted">' + (o.way !== 'pickup' && o.delivery === null ? '🚚 ' + t('payAsk') + '<br>' : '') + t('payWarn') + '</div><label class="btn" style="display:block;margin-top:10px;padding:11px">' + t('sendRc') + inp + '</label></div>';
+  }
+  const rcView = (o) => (o.receipt_url ? '<details class="rc"><summary>' + t('rcCheck') + '</summary><img loading="lazy" src="' + esc(o.receipt_url) + '" alt=""></details>' : '');
+  function paySeller(o) {
+    if (o.pay === 'ok') return '<div class="payok">✅ ' + t('rcOk') + '</div>' + rcView(o);
+    if (o.pay !== 'sent') return '';
+    return '<div class="paybox">🧾 ' + t('rcWarn') + rcView(o) + '<div class="obtns"><button class="btn" data-paychk="' + o.id + ':1">' + t('rcYes') + '</button><button class="btn danger" data-paychk="' + o.id + ':0">' + t('rcNo') + '</button></div></div>';
+  }
+  async function sendReceipt(inp) {
+    const f = (inp.files || [])[0]; if (!f) return;
+    const [k, id] = inp.dataset.rc.split(':'); toast(t('rcUp'), '⏳');
+    try {
+      const data = await compress(f);
+      if (k === 'id') { await api('payProof', { id: id, data: data }); D.myOrders = (await api('myOrders')).orders || []; } else { await api('guestPayProof', { key: id, data: data }); await loadGuest(); }
+      haptic('medium'); toast(t('rcSent'), '🧾'); render();
+    } catch (x) { fail(x); }
+  }
+  // заказы с сайта: статус по секретным ключам из этого браузера
+  async function loadGuest() {
+    const keys = (S.gorders || []).map((o) => o.key).filter(Boolean); if (!keys.length) return;
+    const d = await api('guestStatus', { keys: keys }); D.gst = {}; (d.orders || []).forEach((o) => { D.gst[o.key] = o; });
   }
 
   // ---------- экраны ----------
@@ -251,7 +318,7 @@
       '<div class="row"><div class="price">' + money(p.price) + '</div>' + (p.old ? '<span class="old">' + money(p.old) + '</span>' : '') + '<span style="margin-left:auto;font-size:22px" data-fav="' + p.id + '">' + (S.favs.includes(p.id) ? '❤️' : '🤍') + '</span></div>' +
       '<h1>' + esc(L(p)) + '</h1><div class="small muted">' + t('stock') + ': ' + p.stock + ' ' + t('pcs') + (p.sold ? ' · ' + p.sold + ' ' + t('sold') : '') + '</div><div style="height:10px"></div>' + (p.vlink ? '<div style="margin-bottom:12px">' + vbtn(p) + '</div>' : '') + vars +
       '<button class="shopbox" data-go="#shop/' + sh.id + '"><div class="slogo" style="background:' + color(sh) + '">' + esc(sh.emoji || '🏪') + '</div><div style="flex:1"><b>' + esc(sh.name || '') + '</b><div class="small muted">' + esc(sh.city || '') + (sh.reviews ? ' · ⭐ ' + (+sh.rating).toFixed(1) + ' (' + sh.reviews + ')' : '') + '</div></div>›</button>' +
-      '<div class="h2">' + t('desc') + '</div><div class="desc">' + (p.descr ? esc(p.descr).replace(/\n/g, '<br>') : t('noDesc')) + '</div>' +
+      '<div class="h2">' + t('desc') + '</div><div class="desc">' + (p.descr ? esc(p.descr).replace(/\n/g, '<br>') : t('noDesc')) + '</div>' + terms(sh) +
       '<div class="row" style="gap:8px;margin-top:14px"><button class="chip" data-sharep="' + p.id + '">🔗 ' + t('share') + '</button>' + (D.me && D.me.shop && D.me.shop.id === p.shop ? '<button class="chip" data-post="' + p.id + '">' + t('postBtn') + '</button>' : '') + '<button class="link small" style="margin-left:auto" data-report="' + p.id + '">⚑ ' + t('report') + '</button></div>' +
       (more.length ? '<div class="h2" style="margin-top:18px">' + esc(sh.name || '') + '</div>' + grid(more) : '') +
       (simil.length ? '<div class="h2" style="margin-top:18px">' + t('similar') + '</div>' + grid(simil) : '') + '<div style="height:70px"></div></div>' +
@@ -271,7 +338,7 @@
     const list = D.products.filter((p) => p.shop === id);
     return header({ back: true, title: sh.name }) +
       '<div class="shead"><div class="slogo" style="background:' + color(sh) + '">' + esc(sh.emoji || '🏪') + '</div><div style="flex:1"><h1>' + esc(sh.name) + '</h1><div class="small muted">📍 ' + esc(sh.city) + (sh.reviews ? ' · ⭐ ' + (+sh.rating).toFixed(1) + ' (' + sh.reviews + ')' : '') + '</div>' + (sh.about ? '<div class="small" style="margin-top:4px">' + esc(sh.about) + '</div>' : '') + '</div></div>' +
-      '<div class="sec" style="padding-top:0"><div class="row" style="margin-bottom:10px"><div class="muted small">' + plural(list.length) + '</div>' + (sh.contact ? '<button class="chip" style="margin-left:auto" data-contact-seller="' + esc(sh.contact) + '">💬 ' + t('writeSeller') + '</button>' : '') + '<button class="chip" data-share="' + sh.id + '">🔗 ' + t('share') + '</button></div>' + grid(list) + reviewsBlock(sh) + '</div>' + tabbar('catalog');
+      '<div class="sec" style="padding-top:0"><div class="row" style="margin-bottom:10px"><div class="muted small">' + plural(list.length) + '</div>' + (sh.contact ? '<button class="chip" style="margin-left:auto" data-contact-seller="' + esc(sh.contact) + '">💬 ' + t('writeSeller') + '</button>' : '') + '<button class="chip" data-share="' + sh.id + '">🔗 ' + t('share') + '</button></div>' + grid(list) + terms(sh) + reviewsBlock(sh) + '</div>' + tabbar('catalog');
   };
   V.cart = () => {
     const items = S.cart.map((c) => Object.assign({ p: prodById(c.pid) }, c)).filter((c) => c.p);
@@ -286,25 +353,31 @@
           '<div class="qty"><button data-q="' + i + ':-1">−</button><span>' + c.q + '</span><button data-q="' + i + ':1">+</button></div></div>';
       }).join('') + '</div>';
     }).join('') +
-      '<div class="sum"><span>' + t('goods') + ' (' + cartCount() + ')</span><span>' + money(total) + '</span></div><div class="sum"><span>' + t('delivery') + '</span><span class="muted">' + t('byShop') + '</span></div>' +
+      '<div class="sum"><span>' + t('goods') + ' (' + cartCount() + ')</span><span>' + money(total) + '</span></div><div class="sum"><span>' + t('delivery') + '</span><span class="muted">' + t(Object.keys(by).some((id) => ((shopById(id) || {}).delivery || []).length) ? 'dAtCheckout' : 'byShop') + '</span></div>' +
       '<div class="sum total"><span>' + t('total') + '</span><span>' + money(total) + '</span></div><div style="height:70px"></div></div>' +
       '<div class="action"><div class="in"><button class="btn" data-go="#checkout">' + t('checkout') + ' · ' + money(total) + '</button></div></div>' + tabbar('cart');
   };
   let way = 'courier', busy = false;
   V.checkout = () => {
     if (!S.cart.length) return V.cart();
-    const total = S.cart.reduce((a, c) => a + ((prodById(c.pid) || { price: 0 }).price * c.q), 0);
+    const by = {}; S.cart.forEach((c) => { const p = prodById(c.pid); if (p) by[p.shop] = (by[p.shop] || 0) + p.price * c.q; });
+    const ds = Object.keys(by).map((id) => { const sh = shopById(id) || {}; return { sh: sh, v: dprice(sh, by[id]) }; });
+    const goods = Object.values(by).reduce((a, b) => a + b, 0), total = goods + ds.reduce((a, x) => a + Math.max(0, x.v || 0), 0);
+    const bad = ds.some((x) => x.v === -1), ask = way === 'courier' && ds.some((x) => x.v === null), cards = ds.some((x) => x.sh.pay_card);
+    const needCity = way === 'courier' && !S.user.city && ds.some((x) => (x.sh.delivery || []).length);
     return header({ back: true, title: t('checkout') }) + '<div class="sec">' +
       '<div class="field"><label>' + t('name') + '</label><input id="f_name" autocomplete="name" value="' + esc(S.user.name) + '"></div>' +
       '<div class="field"><label>' + t('phone') + '</label><input id="f_phone" type="tel" autocomplete="tel" placeholder="+998 __ ___ __ __" value="' + esc(S.user.phone) + '"></div>' +
       (tg ? '<button class="btn ghost" style="width:100%;margin:-4px 0 6px" data-contact="1">📱 ' + t('shareContact') + '</button>' : '') +
-      '<div class="small muted" style="margin:0 0 12px">' + t('youPhone') + '</div>' +
+      '<div class="small muted" style="margin:0 0 12px">' + t(tg ? 'youPhone' : 'youPhoneG') + '</div>' +
       '<div class="field"><label>' + t('way') + '</label><div class="seg"><button data-way="courier" class="' + (way === 'courier' ? 'on' : '') + '">🚚 ' + t('courier') + '</button><button data-way="pickup" class="' + (way === 'pickup' ? 'on' : '') + '">🏪 ' + t('pickup') + '</button></div></div>' +
-      (way === 'courier' ? '<div class="field"><label>' + t('address') + '</label><input id="f_addr" autocomplete="street-address" value="' + esc(S.user.addr || '') + '" placeholder="Toshkent, ..."></div>' : '') +
+      (way === 'courier' ? '<div class="field"><label>' + t('cityBuy') + '</label><select id="f_city"><option value="">' + t('cityPick') + '</option>' + DC.map((c) => '<option' + (c === S.user.city ? ' selected' : '') + '>' + c + '</option>').join('') + '</select></div><div class="field"><label>' + t('address') + '</label><input id="f_addr" autocomplete="street-address" value="' + esc(S.user.addr || '') + '" placeholder="Chilonzor 5, 12-uy"></div>' : '') +
       '<div class="field"><label>' + t('comment') + '</label><textarea id="f_com" rows="2"></textarea></div>' +
-      '<div class="field"><label>' + t('pay') + '</label><div class="note">💵 ' + t('payNote') + '</div></div>' +
-      '<div class="sum total"><span>' + t('total') + '</span><span>' + money(total) + '</span></div><div style="height:70px"></div></div>' +
-      '<div class="action"><div class="in"><button class="btn" data-place="1"' + (busy ? ' disabled' : '') + '>' + t('place') + '</button></div></div>' + tabbar('cart');
+      '<div class="field"><label>' + t('pay') + '</label><div class="note">💵 ' + t(cards ? 'payNoteCard' : 'payNote') + '</div></div>' +
+      '<div class="sum"><span>' + t('goods') + '</span><span>' + money(goods) + '</span></div>' +
+      (way === 'pickup' && !bad ? '' : ds.map((x) => '<div class="sum"><span>' + (way === 'pickup' ? '🏪 ' : '🚚 ') + (ds.length > 1 || way === 'pickup' ? esc(x.sh.name || '') : t('delivery')) + '</span><span class="' + (x.v === -1 ? 'bad' : x.v === null ? 'muted' : '') + '">' + (needCity && (x.sh.delivery || []).length ? t('cityPick') : dtext(x.v)) + '</span></div>').join('')) +
+      '<div class="sum total"><span>' + t('total') + '</span><span>' + money(total) + '</span></div>' + (ask && !needCity ? '<div class="small muted" style="text-align:right">' + t('plusDel') + '</div>' : '') + '<div style="height:70px"></div></div>' +
+      '<div class="action"><div class="in"><button class="btn" data-place="1"' + (busy || bad ? ' disabled' : '') + '>' + t('place') + '</button></div></div>' + tabbar('cart');
   };
   const msgBtns = (list) => (list || []).map((o) => { const m = sellerMsg(o); return m ? '<a class="btn ' + (m.kind === 'wa' ? 'wa' : '') + '" style="display:block;margin:8px auto;max-width:320px;padding:12px" data-msg="' + o.no + '" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + (m.kind === 'wa' ? '🟢 ' + t('msgWa') : '✈️ ' + t('msgTg')) + ' · №' + o.no + '</a>' : ''; }).join('');
   V.ok = () => header({ title: t('orders') }) + '<div class="ok-screen"><div>🎉</div><h2>' + t('okTitle') + '</h2><p class="muted">' + (tg ? t('okText') : t('okGuest')) + '</p>' + msgBtns(V._okOrders) + (V._okNos ? '<p><b>' + esc(V._okNos) + '</b></p>' : '') + '<br><button class="btn" style="padding:12px 22px" data-go="#orders">' + t('myOrders') + '</button></div>' + tabbar('orders');
@@ -323,16 +396,21 @@
     let who;
     if (mode === 'buyer') who = esc(sh.emoji || '🏪') + ' ' + esc(sh.name || '') + (sh.contact && o.status !== 'cancel' ? ' · <a data-contact-seller="' + esc(sh.contact) + '">💬 ' + t('writeSeller') + '</a>' : '');
     else if (mode === 'admin') who = '🏪 ' + esc(sh.name || '') + ' · 👤 ' + esc(o.name);
-    else who = (o.source === 'web' ? '<span class="st new">🌐 ' + t('webOrder') + '</span> ' : '') + '👤 ' + esc(o.name) + (o.phone ? ' · <a href="tel:' + esc(o.phone.replace(/[^\d+]/g, '')) + '">' + esc(o.phone) + '</a>' : '') + '<br>' + (o.way === 'pickup' ? '🏪 ' + t('pickup') : '📍 ' + esc(o.addr)) + (o.comment ? '<br>💬 ' + esc(o.comment) : '');
+    else who = (o.source === 'web' ? '<span class="st new">🌐 ' + t('webOrder') + '</span> ' : '') + '👤 ' + esc(o.name) + (o.phone ? ' · <a href="tel:' + esc(o.phone.replace(/[^\d+]/g, '')) + '">' + esc(o.phone) + '</a>' : '') + '<br>' + (o.way === 'pickup' ? '🏪 ' + t('pickup') : '📍 ' + esc((o.city ? o.city + ', ' : '') + o.addr)) + (o.comment ? '<br>💬 ' + esc(o.comment) : '');
     const date = new Date(o.created_at).toLocaleString(S.lang === 'uz' ? 'uz-UZ' : 'ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
     return '<div class="ocard"><div class="oh"><b>№' + o.no + ' <span class="small muted" style="font-weight:500">' + date + '</span></b><span class="st ' + o.status + '">' + t('st')[o.status] + '</span></div>' +
-      '<div class="oi">' + who + '<br>' + (o.items || []).map((i) => esc(i.emoji || '') + ' ' + esc(S.lang === 'uz' ? i.title_uz : i.title_ru) + (i.v ? ' (' + esc(i.v) + ')' : '') + ' × ' + i.q).join('<br>') + '<br><b>' + money(o.total) + '</b></div>' + steps +
+      '<div class="oi">' + who + '<br>' + (o.items || []).map((i) => esc(i.emoji || '') + ' ' + esc(S.lang === 'uz' ? i.title_uz : i.title_ru) + (i.v ? ' (' + esc(i.v) + ')' : '') + ' × ' + i.q).join('<br>') + '<br>' + delRow(o) + '<b>' + t('total') + ': ' + money(o.total) + '</b></div>' + steps + (mode === 'buyer' ? payBlock(o, 'id:' + o.id) : mode === 'seller' ? paySeller(o) : '') +
       (btns ? '<div class="obtns">' + btns + '</div>' : '') + '</div>';
+  }
+  function guestCard(o) {
+    const x = Object.assign({}, o, D.gst[o.key] || {}), step = FLOW.indexOf(x.status);
+    return '<div class="ocard"><div class="oh"><b>№' + o.no + ' <span class="small muted" style="font-weight:500">' + new Date(o.at).toLocaleDateString('ru-RU') + '</span></b>' + (x.status ? '<span class="st ' + x.status + '">' + t('st')[x.status] + '</span>' : '') + '</div><div class="oi">🏪 ' + esc(o.shop) + '<br>' + (o.items || []).map((i) => esc(S.lang === 'uz' ? i.tu || i.t : i.t) + (i.v ? ' (' + esc(i.v) + ')' : '') + ' × ' + i.q).join('<br>') + '<br>' + delRow(x) + '<b>' + t('total') + ': ' + money(x.total) + '</b></div>' +
+      (step >= 0 ? '<div class="steps">' + FLOW.map((f, i) => '<i class="' + (i <= step ? 'on' : '') + '"></i>').join('') + '</div>' : '') + (x.status ? payBlock(x, 'key:' + o.key) : '') + msgBtns([o]) + '</div>';
   }
   V.orders = () => {
     if (!tg) {
       const g = S.gorders || [];
-      return header({ title: t('myOrders') }) + '<div class="sec">' + (g.length ? '<div class="note">ℹ️ ' + t('guestNote') + '</div><div class="olist">' + g.map((o) => '<div class="ocard"><div class="oh"><b>№' + o.no + ' <span class="small muted" style="font-weight:500">' + new Date(o.at).toLocaleDateString('ru-RU') + '</span></b></div><div class="oi">🏪 ' + esc(o.shop) + '<br>' + (o.items || []).map((i) => esc(S.lang === 'uz' ? i.tu || i.t : i.t) + (i.v ? ' (' + esc(i.v) + ')' : '') + ' × ' + i.q).join('<br>') + '<br><b>' + money(o.total) + '</b></div>' + msgBtns([o]) + '</div>').join('') + '</div>' : '<div class="empty"><div>📦</div>' + t('noOrders') + '</div>') + needTg() + '</div>' + tabbar('orders');
+      return header({ title: t('myOrders') }) + '<div class="sec">' + (g.length ? '<div class="note">ℹ️ ' + t('guestNote') + '</div><div class="olist">' + g.map(guestCard).join('') + '</div>' : '<div class="empty"><div>📦</div>' + t('noOrders') + '</div>') + needTg() + '</div>' + tabbar('orders');
     }
     if (!D.myOrders) { api('myOrders').then((d) => { D.myOrders = d.orders || []; render(); }).catch(fail); return header({ title: t('myOrders') }) + loading() + tabbar('orders'); }
     return header({ title: t('myOrders') }) + '<div class="sec">' + (D.myOrders.length ? '<div class="olist">' + D.myOrders.map((o) => orderCard(o, 'buyer')).join('') + '</div>' : '<div class="empty"><div>📦</div>' + t('noOrders') + '</div>') + '</div>' + tabbar('orders');
@@ -345,7 +423,8 @@
       (!tg ? '<div class="note">📱 ' + t('openTg') + ' — <a href="https://t.me/' + BOT + '?startapp=home">@' + BOT + '</a></div>' : '') +
       '<div class="menu">' + (shop ? '<button data-go="#seller"><i>🏪</i>' + t('myShop') + '<span>' + t('st')[shop.status] + ' ›</span></button>' : '<button data-go="#seller"><i>🏪</i>' + t('becomeSeller') + '<span>›</span></button>') +
       '<button data-go="#orders"><i>📦</i>' + t('myOrders') + '<span>›</span></button>' +
-      (D.me && D.me.admin ? '<button data-go="#admin"><i>🛡️</i>' + t('admin') + '<span>›</span></button>' : '') + '</div>' +
+      (D.me && D.me.admin ? '<button data-go="#admin"><i>🛡️</i>' + t('admin') + '<span>' + (D.me.queue ? '<em class="cnt">' + D.me.queue + '</em> ' : '') + '›</span></button>' : '') +
+      '<button data-go="#help"><i>📘</i>' + t('help') + '<span>›</span></button></div>' +
       '<div class="small muted" style="margin-top:14px;line-height:1.5">ℹ️ ' + t('rules') + '</div>' +
       (favs.length ? '<div class="h2" style="margin-top:18px">❤️ ' + t('fav') + '</div>' + grid(favs) : '') + '</div>' + tabbar('profile');
   };
@@ -354,8 +433,11 @@
   const setVideo = (p) => { vjob++; vstat = ''; video = (p && p.video) || ''; };
   const SEMO = ['🏪', '👗', '👜', '💄', '💐', '🧁', '🍯', '🛠️', '💎', '🌿', '🎀', '🧸', '📱', '🛋️', '🪡', '👟'];
   const PEMO = ['📦', '👗', '👟', '👜', '🧴', '💍', '🎧', '📱', '🧸', '🍰', '🛋️', '🪴', '🧶', '🎁', '⌚', '🍯'];
+  let dl = null; // строки «город — цена» в форме магазина
+  const readDl = () => { if (dl) dl.forEach((d, i) => { const c = document.getElementById('sd_c' + i), p = document.getElementById('sd_p' + i); if (c) { d.c = c.value; d.p = p.value; } }); };
   function shopForm(sh) {
     sh = sh || {};
+    if (!dl) dl = (sh.delivery || []).map((d) => ({ c: d.c, p: String(d.p) }));
     if (!shopEmoji) shopEmoji = sh.emoji || '🏪';
     if (!colorPick) colorPick = sh.color || COLORS[0];
     return '<div class="field"><label>' + t('shopName') + '</label><input id="s_name" maxlength="60" value="' + esc(sh.name || '') + '" placeholder="Nafis Butik"></div>' +
@@ -364,21 +446,30 @@
       '<div class="field"><label>' + t('about') + '</label><textarea id="s_about" rows="2" maxlength="500">' + esc(sh.about || '') + '</textarea></div>' +
       '<div class="field"><label>' + t('contact') + '</label><input id="s_contact" maxlength="64" value="' + esc(sh.contact || (tgUser && tgUser.username ? '@' + tgUser.username : '')) + '"></div>' +
       '<div class="field"><label>' + t('logo') + '</label><div class="emojis">' + SEMO.map((e) => '<button data-semo="' + e + '" class="' + (shopEmoji === e ? 'on' : '') + '">' + e + '</button>').join('') + '</div>' +
-      '<div class="emojis" style="margin-top:8px">' + COLORS.map((c) => '<button data-color="' + c + '" class="' + (colorPick === c ? 'on' : '') + '" style="background:' + c + '"></button>').join('') + '</div></div>';
+      '<div class="emojis" style="margin-top:8px">' + COLORS.map((c) => '<button data-color="' + c + '" class="' + (colorPick === c ? 'on' : '') + '" style="background:' + c + '"></button>').join('') + '</div></div>' +
+      '<div class="h2" style="margin-top:20px">🚚 ' + t('dSec') + '</div><div class="small muted fh">' + t('dHint') + '</div>' +
+      dl.map((d, i) => '<div class="field drow"><select id="sd_c' + i + '">' + DC.concat('*').map((c) => '<option value="' + esc(c) + '"' + (c === d.c ? ' selected' : '') + '>' + esc(dcName(c)) + '</option>').join('') + '</select><input id="sd_p' + i + '" type="number" inputmode="numeric" min="0" placeholder="' + t('dPrice') + '" value="' + esc(d.p) + '"><button data-ddel="' + i + '" aria-label="✕">✕</button></div>').join('') +
+      (dl.length <= DC.length ? '<button class="btn ghost" style="width:100%;margin-bottom:12px;padding:11px" data-dadd="1">' + t('dAdd') + '</button>' : '') +
+      (dl.length ? '<div class="field"><label>' + t('dFree') + '</label><input id="s_free" type="number" inputmode="numeric" min="0" value="' + (+sh.free_from || '') + '"></div><label class="row small chk"><input type="checkbox" id="s_pickup"' + (sh.pickup === false ? '' : ' checked') + '> ' + t('dPick') + '</label>' : '') +
+      '<div class="h2" style="margin-top:20px">💳 ' + t('cardSec') + '</div><div class="small muted fh">' + t('cardHint') + '</div>' +
+      '<div class="field"><label>' + t('cardNum') + '</label><input id="s_card" inputmode="numeric" autocomplete="off" maxlength="23" placeholder="0000 0000 0000 0000" value="' + card4(esc(sh.card || '')) + '"></div>' +
+      '<div class="field"><label>' + t('cardName') + '</label><input id="s_cname" autocomplete="off" maxlength="60" value="' + esc(sh.card_name || '') + '"></div>';
   }
   V.seller = (sub) => {
     if (!tg) return header({ back: true, title: t('myShop') }) + needTg() + tabbar('profile');
     if (!D.me) return header({ back: true, title: t('myShop') }) + loading() + tabbar('profile');
     const sh = D.me.shop;
     if (!sh || sub === 'edit') {
-      return header({ back: true, title: sh ? t('shopEdit') : t('sellerForm') }) + '<div class="sec">' + (sh ? '' : '<div class="note">🏪 ' + t('banner2s') + '<br>' + t('rules') + '</div>') + shopForm(sh) +
+      return header({ back: true, title: sh ? t('shopEdit') : t('sellerForm') }) + '<div class="sec">' + (sh ? '' : '<div class="note">🏪 ' + t('banner2s') + '<br>' + t('rules') + '<br><button class="link" style="margin-top:6px" data-go="#help">📘 ' + t('help') + ' ›</button></div>') + shopForm(sh) +
         (sh ? '' : '<label class="row small" style="margin:6px 0 14px;align-items:flex-start"><input type="checkbox" id="s_offer" style="width:auto;margin-top:2px"> ' + t('offer') + '</label>') + '<div style="height:60px"></div></div>' +
         '<div class="action"><div class="in"><button class="btn" data-saveshop="1"' + (busy ? ' disabled' : '') + '>' + (sh ? t('save') : t('send')) + '</button></div></div>' + tabbar('profile');
     }
     if (sub === 'add' || sub === 'edit-p') {
       const p = sub === 'edit-p' ? D.myProducts.find((x) => x.id === editId) : null;
       if (!prodEmoji) prodEmoji = (p && p.e) || '📦';
+      const trusted = D.me.admin || D.myProducts.filter((x) => x.status === 'ok').length >= 10;
       return header({ back: true, title: p ? t('editProduct') : t('addProduct') }) + '<div class="sec">' +
+        (p && p.status === 'ok' && !trusted ? '<div class="note">🔁 ' + t('reHint') + '</div>' : '') +
         (p ? '' : '<div class="field"><label>' + t('pasteLbl') + '</label><textarea id="n_paste" rows="3" placeholder="📱 iPhone 13 128GB&#10;💰 6 500 000 so‘m"></textarea><button class="btn ghost" style="margin-top:6px" data-parse="1">' + t('pasteBtn') + '</button></div>') +
         '<div class="field"><label>' + t('photos') + '</label><div class="phs">' + photos.map((u, i) => '<div class="ph"><img src="' + esc(u) + '" alt=""><button data-rmph="' + i + '">✕</button></div>').join('') +
         (photos.length < 6 ? '<label class="ph add">' + t('addPhoto') + '<input id="n_file" type="file" accept="image/*" multiple hidden></label>' : '') + '</div></div>' +
@@ -396,7 +487,7 @@
     }
     if (!D.shopOrders) { api('shopOrders').then((d) => { D.shopOrders = d.orders || []; render(); }).catch(fail); }
     const prods = D.myProducts, inc = D.shopOrders || [];
-    const rev = inc.filter((o) => o.status === 'done').reduce((a, o) => a + +o.total, 0);
+    const rev = inc.filter((o) => o.status === 'done').reduce((a, o) => a + +o.total - (+o.delivery || 0), 0);
     const views = prods.reduce((a, p) => a + (p.views || 0), 0);
     const link = shopLink(sh.id);
     return header({ back: true, title: t('myShop') }) + '<div class="sec">' +
@@ -404,6 +495,7 @@
       (sh.status === 'pending' ? '<div class="note">⏳ ' + t('pendingShop') + '</div>' : '') + (sh.status === 'rejected' && sh.reject_reason ? '<div class="note">⚠️ ' + esc(sh.reject_reason) + '</div>' : '') +
       '<div class="stats"><div class="stat"><b>' + views + '</b><span>' + t('views') + '</span></div><div class="stat"><b>' + inc.length + '</b><span>' + t('orders') + '</span></div><div class="stat"><b>' + (rev >= 1e6 ? (rev / 1e6).toFixed(1) + 'M' : rev ? Math.round(rev / 1000) + 'k' : '0') + '</b><span>' + t('revenue') + '</span></div></div>' +
       (sh.status === 'ok' ? '<div class="field"><label>' + t('shopLink') + '</label><div class="linkbox"><code>' + link + '</code><button class="chip on" data-copy="' + link + '">' + t('copy') + '</button></div></div><div class="row" style="gap:8px;margin-bottom:14px"><button class="btn ghost" data-share="' + sh.id + '">🔗 ' + t('share') + '</button><button class="btn ghost" data-go="#shop/' + sh.id + '">👀 ' + t('openShop') + '</button></div>' : '') +
+      '<button class="row helpl" data-go="#help">📘 ' + t('help') + '<span>›</span></button>' +
       '<div class="h2">' + t('incoming') + '</div>' + (D.shopOrders ? (inc.length ? '<div class="olist">' + inc.map((o) => orderCard(o, 'seller')).join('') + '</div>' : '<div class="muted small">' + t('noOrders') + '</div>') : loading()) +
       '<div class="h2" style="margin-top:18px">' + t('myProducts') + ' (' + prods.length + ')</div>' +
       (prods.length ? prods.map((p) => '<button class="prow" data-editp="' + p.id + '"><div class="mini" style="background:' + color(sh) + '">' + pic(p, 'im') + '</div><div class="cn"><b>' + esc(L(p)) + '</b><div class="small muted">' + money(p.price) + ' · ' + p.stock + ' ' + t('pcs') + ' · 👁 ' + (p.views || 0) + '</div>' + (p.status === 'rejected' && p.reason ? '<div class="small" style="color:var(--danger)">' + esc(p.reason) + '</div>' : '') + '</div><span class="st ' + p.status + '">' + t('st')[p.status] + '</span></button>').join('') : '<div class="muted small">' + t('addFirst') + '</div>') +
@@ -414,7 +506,7 @@
     if (!D.admin) { api('adminData').then((d) => { D.admin = d; render(); }).catch(fail); return header({ back: true, title: t('admin') }) + loading() + tabbar('profile'); }
     const a = D.admin;
     const shopQ = (a.shops || []).map((s) => '<div class="ocard"><div class="oh"><b>' + esc(s.emoji) + ' ' + esc(s.name) + '</b><span class="st pending">' + t('st').pending + '</span></div><div class="oi">📍 ' + esc(s.city) + ' · ' + esc(L(catById(s.cat))) + '<br>' + esc(s.about) + '<br>💬 ' + esc(s.contact) + '</div><div class="obtns"><button class="btn" data-mod="shop:' + s.id + ':ok">' + t('approve') + '</button><button class="btn danger" data-mod="shop:' + s.id + ':rejected">' + t('reject') + '</button></div></div>').join('');
-    const prodQ = (a.products || []).map((p0) => { const p = pmap(p0); return '<div class="ocard"><div class="row" style="align-items:flex-start"><div class="mini" style="width:64px;height:64px;border-radius:10px;overflow:hidden;font-size:30px;display:flex;align-items:center;justify-content:center;background:#F3F4F6;flex:0 0 auto">' + pic(p, 'im') + '</div><div class="oi" style="flex:1"><b>' + esc(p.ru) + '</b> / ' + esc(p.uz) + '<br>' + money(p.price) + ' · ' + p.stock + ' ' + t('pcs') + '<br>🏪 ' + esc((p0.bz_shops || {}).name || '') + (p.descr ? '<br><span class="small muted">' + esc(p.descr.slice(0, 160)) + '</span>' : '') + '</div></div>' + (p.video ? '<div class="avid">' + vtag(p) + '</div>' : '') + (p.vlink ? '<div style="margin-top:8px">' + vbtn(p) + '</div>' : '') + (p.photos.length > 1 ? '<div class="phs" style="margin-top:8px">' + p.photos.slice(1).map((u) => '<div class="ph"><img src="' + esc(u) + '" alt=""></div>').join('') + '</div>' : '') + '<div class="obtns"><button class="btn" data-mod="product:' + p.id + ':ok">' + t('approve') + '</button><button class="btn danger" data-mod="product:' + p.id + ':rejected">' + t('reject') + '</button></div></div>'; }).join('');
+    const prodQ = (a.products || []).map((p0) => { const p = pmap(p0); return '<div class="ocard"><div class="row" style="align-items:flex-start"><div class="mini" style="width:64px;height:64px;border-radius:10px;overflow:hidden;font-size:30px;display:flex;align-items:center;justify-content:center;background:#F3F4F6;flex:0 0 auto">' + pic(p, 'im') + '</div><div class="oi" style="flex:1"><b>' + esc(p.ru) + '</b> / ' + esc(p.uz) + '<br>' + money(p.price) + ' · ' + p.stock + ' ' + t('pcs') + '<br>🏪 ' + esc((p0.bz_shops || {}).name || '') + (p.status === 'ok' ? '<br><span class="st accepted">' + t('reBadge') + '</span>' : '') + (p.descr ? '<br><span class="small muted">' + esc(p.descr.slice(0, 160)) + '</span>' : '') + '</div></div>' + (p.video ? '<div class="avid">' + vtag(p) + '</div>' : '') + (p.vlink ? '<div style="margin-top:8px">' + vbtn(p) + '</div>' : '') + (p.photos.length > 1 ? '<div class="phs" style="margin-top:8px">' + p.photos.slice(1).map((u) => '<div class="ph"><img src="' + esc(u) + '" alt=""></div>').join('') + '</div>' : '') + '<div class="obtns"><button class="btn" data-mod="product:' + p.id + ':ok">' + t('approve') + '</button><button class="btn danger" data-mod="product:' + p.id + ':rejected">' + t('reject') + '</button></div></div>'; }).join('');
     return header({ back: true, title: t('admin') }) + '<div class="sec">' +
       '<div class="stats"><div class="stat"><b>' + a.stats.shops + '</b><span>' + t('shops') + '</span></div><div class="stat"><b>' + a.stats.products + '</b><span>' + t('products') + '</span></div><div class="stat"><b>' + a.stats.orders + '</b><span>' + t('orders') + '</span></div></div>' +
       '<div class="h2">' + t('queueShops') + ' (' + (a.shops || []).length + ')</div>' + (shopQ || '<div class="muted small">' + t('queueEmpty') + '</div>') +
@@ -423,13 +515,20 @@
       '</div>' + tabbar('profile');
   };
 
+  // ---------- инструкция для продавцов ----------
+  const HH = { uz: [616, 687, 781, 349, 228, 610], ru: [598, 704, 815, 370, 228, 610] }; // высота картинок шагов при ширине 390
+  V.help = () => header({ back: true, title: t('help') }) + '<div class="sec"><div class="muted" style="margin-bottom:14px">' + t('helpLead') + '</div>' +
+    t('helpS').map((x, i) => '<div class="hstep"><div class="hn">' + (i + 1) + '</div><div><b>' + x[0] + '</b><p>' + x[1] + '</p><img loading="lazy" width="390" height="' + HH[S.lang][i] + '" src="help/' + (i + 1) + '-' + S.lang + '.webp" alt="' + esc(x[0]) + '"></div></div>').join('') +
+    '<div class="h2">' + t('helpRules') + '</div><ul class="hrules">' + t('helpR').map((x) => '<li>' + x + '</li>').join('') + '<li>' + t('rules') + '</li></ul>' +
+    '<div class="row" style="gap:8px;margin-top:14px"><button class="btn" data-go="#seller">' + (D.me && D.me.shop ? t('myShop') : t('becomeSeller')) + '</button><button class="btn sec2" data-shareh="1" aria-label="' + t('helpShare') + '">🔗</button></div></div>' + tabbar('profile');
+
   // ---------- роутер ----------
   let focusQ = false;
   const route = () => { const h = location.hash.replace(/^#/, ''); return !h || h.indexOf('tgWebApp') >= 0 ? 'home' : h; };
   function render() {
     const [r, a] = route().split('/');
     const html = r === 'catalog' ? V.catalog(a) : r === 'p' ? V.p(a) : r === 'shop' ? V.shop(a) : r === 'cart' ? V.cart() : r === 'checkout' ? V.checkout() : r === 'ok' ? V.ok() :
-      r === 'orders' ? V.orders() : r === 'profile' ? V.profile() : r === 'seller' ? V.seller(a) : r === 'admin' ? V.admin() : V.home();
+      r === 'orders' ? V.orders() : r === 'profile' ? V.profile() : r === 'seller' ? V.seller(a) : r === 'admin' ? V.admin() : r === 'help' ? V.help() : V.home();
     const pv = document.querySelector('#app .pv'), playing = pv && !pv.paused;
     $app.innerHTML = html;
     // экран перерисован, пока ролик играл — возвращаем тот же плеер, чтобы просмотр не сбросился
@@ -441,14 +540,16 @@
   // при каждом входе в заказы/кабинет/модерацию — тихо подтягиваем свежие данные
   const FRESH = { orders: ['myOrders', (d) => { D.myOrders = d.orders || []; }], seller: ['shopOrders', (d) => { D.shopOrders = d.orders || []; }], admin: ['adminData', (d) => { D.admin = d; }] };
   function refresh() {
-    const r = route(), f = FRESH[r]; if (!f || !tg) return;
-    api(f[0]).then((d) => { f[1](d); if (route() === r) render(); }).catch(() => {});
-    if (r === 'seller') api('me').then((d) => { D.me = d; D.myProducts = (d.products || []).map(pmap); if (route() === r) render(); }).catch(() => {});
+    const r = route(), f = FRESH[r];
+    if (r === 'orders' && !tg) { loadGuest().then(() => { if (route() === r) render(); }).catch(() => {}); return; }
+    if (!f || !tg) return;
+    api(f[0]).then((d) => { f[1](d); if (route() === r) rerender(); }).catch(() => {});
+    if (r === 'seller') api('me').then((d) => { D.me = d; D.myProducts = (d.products || []).map(pmap); if (route() === r) rerender(); }).catch(() => {});
   }
-  window.addEventListener('hashchange', () => { window.scrollTo(0, 0); render(); refresh(); });
+  window.addEventListener('hashchange', () => { window.scrollTo(0, 0); dl = null; render(); refresh(); });
 
   let formCache = {};
-  function keepForm() { formCache = {}; document.querySelectorAll('#app input,#app textarea,#app select').forEach((i) => { if (i.id && i.type !== 'file') formCache[i.id] = i.type === 'checkbox' ? i.checked : i.value; }); }
+  function keepForm() { formCache = {}; readDl(); document.querySelectorAll('#app input,#app textarea,#app select').forEach((i) => { if (i.id && i.type !== 'file' && !i.id.startsWith('sd_')) formCache[i.id] = i.type === 'checkbox' ? i.checked : i.value; }); }
   function restoreForm() { Object.keys(formCache).forEach((id) => { const i = document.getElementById(id); if (i) { if (i.type === 'checkbox') i.checked = formCache[id]; else i.value = formCache[id]; } }); }
   const rerender = () => { keepForm(); render(); restoreForm(); };
   const val = (id) => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
@@ -456,7 +557,7 @@
   function sellerMsg(o) {
     const c = String(o.contact || '').trim(); if (!c) return null;
     const lines = (o.items || []).map((i) => '• ' + (S.lang === 'uz' ? i.tu || i.t : i.t) + (i.v ? ' (' + i.v + ')' : '') + ' × ' + i.q + ' — ' + money(i.p * i.q));
-    const txt = t('hello') + ' №' + o.no + '\n' + lines.join('\n') + '\n' + t('total') + ': ' + money(o.total) + '\n' + t('fromSite') + ': ' + (S.user.name || '') + ', ' + (S.user.phone || '') + (way === 'courier' && S.user.addr ? '\n📍 ' + S.user.addr : '');
+    const txt = t('hello') + ' №' + o.no + '\n' + lines.join('\n') + (+o.delivery ? '\n🚚 ' + t('delivery') + ': ' + money(o.delivery) : '') + '\n' + t('total') + ': ' + money(o.total) + '\n' + t('fromSite') + ': ' + (S.user.name || '') + ', ' + (S.user.phone || '') + ((o.way || way) === 'courier' && S.user.addr ? '\n📍 ' + (S.user.city ? S.user.city + ', ' : '') + S.user.addr : '');
     const digits = c.replace(/\D/g, '');
     if (!c.startsWith('@') && digits.length >= 9) { const num = digits.length === 9 ? '998' + digits : digits; return { kind: 'wa', url: 'https://wa.me/' + num + '?text=' + encodeURIComponent(txt), txt: txt }; }
     const u = c.replace(/^@/, '').replace(/^https?:\/\/t\.me\//, '');
@@ -473,7 +574,7 @@
 
   // ---------- действия ----------
   document.addEventListener('click', async (e) => {
-    const el = e.target.closest('[data-act],[data-go],[data-lang],[data-add],[data-fav],[data-var],[data-buy],[data-q],[data-way],[data-place],[data-contact],[data-sort],[data-semo],[data-pemo],[data-color],[data-saveshop],[data-saveprod],[data-newp],[data-editp],[data-hidep],[data-delp],[data-rmph],[data-copy],[data-share],[data-os],[data-mod],[data-contact-seller],[data-report],[data-sharep],[data-post],[data-parse],[data-dupp],[data-city],[data-rate],[data-msg],[data-vlink],[data-rmvid]');
+    const el = e.target.closest('[data-act],[data-go],[data-lang],[data-add],[data-fav],[data-var],[data-buy],[data-q],[data-way],[data-place],[data-contact],[data-sort],[data-semo],[data-pemo],[data-color],[data-saveshop],[data-saveprod],[data-newp],[data-editp],[data-hidep],[data-delp],[data-rmph],[data-copy],[data-share],[data-os],[data-mod],[data-contact-seller],[data-report],[data-sharep],[data-post],[data-parse],[data-dupp],[data-city],[data-rate],[data-msg],[data-vlink],[data-rmvid],[data-dadd],[data-ddel],[data-paychk],[data-shareh]');
     if (!el) return;
     const d = el.dataset;
     if (d.fav) { e.stopPropagation(); const i = S.favs.indexOf(d.fav); i >= 0 ? S.favs.splice(i, 1) : S.favs.push(d.fav); save(); haptic(); render(); return; }
@@ -484,7 +585,7 @@
     if (d.var) { sel[route().split('/')[1]] = d.var; render(); return; }
     if (d.buy) { const p = prodById(d.buy); if (p.vars.length && !sel[p.id]) { toast(t('variant'), '👆'); return; } addToCart(p.id, sel[p.id] || ''); return; }
     if (d.q) { const [i, k] = d.q.split(':').map(Number); const c = S.cart[i]; if (!c) return; const p = prodById(c.pid); c.q += k; if (p && c.q > p.stock) c.q = p.stock; if (c.q <= 0) S.cart.splice(i, 1); save(); render(); return; }
-    if (d.way) { way = d.way; rerender(); return; }
+    if (d.way) { if (val('f_addr')) S.user.addr = val('f_addr'); way = d.way; rerender(); return; }
     if (d.contact) {
       try { tg.requestContact((ok, res) => { const ph = res && res.responseUnsafe && res.responseUnsafe.contact && res.responseUnsafe.contact.phone_number; if (ph) { const f = document.getElementById('f_phone'); if (f) f.value = '+' + String(ph).replace(/^\+/, ''); } }); } catch (x) {}
       return;
@@ -500,10 +601,19 @@
     if (d.saveprod !== undefined) { saveProduct(d.saveprod || null, false); return; }
     if (d.hidep) { const p = D.myProducts.find((x) => x.id === d.hidep); saveProduct(d.hidep, p && p.status !== 'hidden'); return; }
     if (d.delp) { if (!confirm(t('confirmDel'))) return; try { await api('deleteProduct', { id: d.delp }); D.myProducts = D.myProducts.filter((p) => p.id !== d.delp); D.products = D.products.filter((p) => p.id !== d.delp); toast(t('saved')); location.hash = '#seller'; } catch (x) { fail(x); } return; }
+    if (d.dadd) { readDl(); const used = dl.map((x) => x.c), home = val('s_city'); dl.push({ c: [home].concat('*', DC).find((c) => (c === '*' || DC.includes(c)) && !used.includes(c)), p: '' }); rerender(); const f = document.getElementById('sd_p' + (dl.length - 1)); if (f) f.focus(); return; }
+    if (d.ddel) { readDl(); const keep = dl.filter((x, i) => i !== +d.ddel); dl = null; keepForm(); dl = keep; render(); restoreForm(); return; }
+    if (d.shareh) { const url = 'https://t.me/share/url?url=' + encodeURIComponent('https://t.me/' + BOT + '?startapp=help') + '&text=' + encodeURIComponent('📘 TG-Bozor: ' + t('help')); if (tg) tg.openTelegramLink(url); else window.open(url, '_blank'); return; }
+    if (d.paychk) {
+      const [id, ok] = d.paychk.split(':'); if (ok === '0' && !confirm(t('rcNoQ'))) return;
+      el.disabled = true;
+      try { await api('payCheck', { id: id, ok: ok === '1' }); haptic('medium'); D.shopOrders = (await api('shopOrders')).orders || []; render(); } catch (x) { fail(x); el.disabled = false; }
+      return;
+    }
     if (d.vlink) { if (tg && d.vlink.startsWith('https://t.me/')) tg.openTelegramLink(d.vlink); else if (tg) tg.openLink(d.vlink); else window.open(d.vlink, '_blank', 'noopener'); return; }
     if (d.rmvid) { setVideo(null); rerender(); return; }
     if (d.rmph) { photos.splice(+d.rmph, 1); rerender(); return; }
-    if (d.copy) { (navigator.clipboard ? navigator.clipboard.writeText(d.copy) : Promise.reject()).then(() => toast(t('copied')), () => toast(d.copy, '🔗')); return; }
+    if (d.copy) { (navigator.clipboard ? navigator.clipboard.writeText(d.copy) : Promise.reject()).then(() => toast(t(d.cp || 'copied')), () => toast(d.copy, '🔗')); return; }
     if (d.share) { const sh = shopById(d.share) || {}; const url = 'https://t.me/share/url?url=' + encodeURIComponent(shopLink(d.share)) + '&text=' + encodeURIComponent('🛍️ ' + (sh.name || 'TG-Bozor')); if (tg) tg.openTelegramLink(url); else window.open(url, '_blank'); return; }
     if (d.msg) { e.preventDefault(); const url = el.getAttribute('href'); if (tg && url.startsWith('https://t.me/')) tg.openTelegramLink(url); else if (tg) tg.openLink(url); else window.open(url, '_blank'); if (url.startsWith('https://t.me/') && navigator.clipboard) { const o = (V._okOrders || []).concat(S.gorders || []).find((x) => String(x.no) === d.msg); const m = o && sellerMsg(o); if (m) navigator.clipboard.writeText(m.txt).then(() => toast(t('copied')), () => {}); } return; }
     if (d.rate) {
@@ -535,7 +645,7 @@
       let reason = '';
       if (st !== 'ok') { reason = prompt(t('reason')); if (reason === null) return; }
       el.disabled = true;
-      try { await api('moderate', { type: type, id: id, status: st, reason: reason }); D.admin = null; render(); loadCatalog(); } catch (x) { fail(x); el.disabled = false; }
+      try { await api('moderate', { type: type, id: id, status: st, reason: reason }); D.admin = null; if (D.me.queue) D.me.queue--; render(); loadCatalog(); } catch (x) { fail(x); el.disabled = false; }
       return;
     }
     if (d.go) { location.hash = d.go; return; }
@@ -548,6 +658,8 @@
     }
   });
   document.addEventListener('change', async (e) => {
+    if (e.target.dataset.rc) { sendReceipt(e.target); return; }
+    if (e.target.id === 'f_city') { S.user.city = e.target.value; save(); rerender(); return; }
     if (e.target.id === 'n_vid') { addVideo((e.target.files || [])[0]); return; }
     if (e.target.id !== 'n_file') return;
     const files = Array.from(e.target.files || []).slice(0, 6 - photos.length);
@@ -654,20 +766,21 @@
 
   async function placeOrder() {
     if (busy) return;
-    const name = val('f_name'), phone = val('f_phone'), addr = val('f_addr'), comment = val('f_com');
+    const name = val('f_name'), phone = val('f_phone'), addr = val('f_addr'), comment = val('f_com'), city = way === 'courier' ? val('f_city') : '';
     if (!name || phone.replace(/\D/g, '').length < 9 || (way === 'courier' && !addr)) { fail({ message: 'fill' }); return; }
-    S.user = { name: name, phone: phone, addr: addr || S.user.addr || '' }; save();
+    if (way === 'courier' && !city) { toast(t('cityPick'), '📍'); return; }
+    S.user = { name: name, phone: phone, addr: addr || S.user.addr || '', city: city || S.user.city || '' }; save();
     busy = true; keepForm(); render(); restoreForm();
     try {
-      const r = await api(tg ? 'placeOrder' : 'guestOrder', { items: S.cart, name: name, phone: phone, way: way, addr: addr, comment: comment });
+      const r = await api(tg ? 'placeOrder' : 'guestOrder', { items: S.cart, name: name, phone: phone, way: way, city: city, addr: addr, comment: comment });
       V._okOrders = r.orders || [];
-      if (!tg) { S.gorders = V._okOrders.map((o) => ({ no: o.no, shop: o.shop, total: o.total, at: Date.now(), contact: o.contact, items: o.items })).concat(S.gorders || []).slice(0, 30); }
+      if (!tg) { S.gorders = V._okOrders.map((o) => ({ no: o.no, key: o.key, way: o.way, delivery: o.delivery, shop: o.shop, total: o.total, at: Date.now(), contact: o.contact, items: o.items })).concat(S.gorders || []).slice(0, 30); }
       S.cart = []; save(); D.myOrders = null;
       V._okNos = (r.orders || []).map((o) => '№' + o.no + ' — ' + o.shop).join(', ');
       try { tg.HapticFeedback.notificationOccurred('success'); } catch (x) {}
       location.hash = '#ok'; loadCatalog();
     } catch (x) {
-      if (x.code === 409) { toast(t('gone'), '⚠️'); await loadCatalog(); location.hash = '#cart'; } else fail(x);
+      if (x.message === 'nodeliv' || x.message === 'nopickup') { fail(x); loadCatalog(); } else if (x.code === 409) { toast(t('gone'), '⚠️'); await loadCatalog(); location.hash = '#cart'; } else fail(x);
     } finally { busy = false; if (route() === 'checkout') rerender(); }
   }
   async function saveShop() {
@@ -675,9 +788,14 @@
     const isNew = !(D.me && D.me.shop);
     if (val('s_name').length < 2) { toast(t('shopName'), '⚠️'); return; }
     if (isNew && !(document.getElementById('s_offer') || {}).checked) { toast(t('offer'), '⚠️'); return; }
+    readDl(); if (dl && dl.some((x) => String(x.p).trim() === '')) { toast(t('dNoPrice'), '🚚'); return; }
+    const card = val('s_card').replace(/\D/g, ''), pk = document.getElementById('s_pickup');
+    if (card && card.length !== 16) { fail({ message: 'card' }); return; }
+    if (card && val('s_cname').length < 3) { fail({ message: 'cardname' }); return; }
+    const extra = { delivery: (dl || []).map((x) => ({ c: x.c, p: +x.p })), free_from: +val('s_free') || 0, pickup: pk ? pk.checked : true, card: card, card_name: val('s_cname') };
     busy = true; rerender();
     try {
-      const r = await api('saveShop', { name: val('s_name'), city: val('s_city'), cat: val('s_cat'), about: val('s_about'), contact: val('s_contact'), emoji: shopEmoji, color: colorPick });
+      const r = await api('saveShop', Object.assign(extra, { name: val('s_name'), city: val('s_city'), cat: val('s_cat'), about: val('s_about'), contact: val('s_contact'), emoji: shopEmoji, color: colorPick }));
       D.me.shop = r.shop; toast(isNew && r.shop.status === 'pending' ? t('newShopSent') : t('saved')); location.hash = '#seller'; loadCatalog();
     } catch (x) { fail(x); } finally { busy = false; if (route().startsWith('seller')) rerender(); }
   }
@@ -693,8 +811,8 @@
     busy = true; rerender();
     try {
       const r = await api('saveProduct', body);
-      const np = pmap(r.product); const i = D.myProducts.findIndex((x) => x.id === np.id); if (i >= 0) D.myProducts[i] = np; else D.myProducts.unshift(np);
-      toast(np.status === 'pending' ? t('st').pending : t('saved')); photos = []; setVideo(null); location.hash = '#seller'; loadCatalog();
+      const was = id && D.myProducts.find((x) => x.id === id), np = pmap(r.product); const i = D.myProducts.findIndex((x) => x.id === np.id); if (i >= 0) D.myProducts[i] = np; else D.myProducts.unshift(np);
+      toast(np.status === 'pending' ? (was && was.status === 'ok' ? t('rePend') : t('st').pending) : t('saved')); photos = []; setVideo(null); location.hash = '#seller'; loadCatalog();
     } catch (x) { fail(x); } finally { busy = false; if (route().startsWith('seller')) rerender(); }
   }
 
@@ -705,7 +823,8 @@
   const go = new URLSearchParams(location.search).get('go') || '';
   if (sp.startsWith('s_')) location.hash = '#shop/' + sp.slice(2);
   else if (sp.startsWith('p_')) location.hash = '#p/' + sp.slice(2);
-  else if (/^(seller|orders|admin|catalog|cart)$/.test(go)) location.hash = '#' + go;
+  else if (sp === 'help') location.hash = '#help';
+  else if (/^(seller|orders|admin|catalog|cart|help)$/.test(go)) location.hash = '#' + go;
   else if (location.hash.indexOf('tgWebApp') >= 0) history.replaceState(null, '', location.pathname + location.search + '#home');
-  render(); loadCatalog(); loadMe();
+  render(); loadCatalog(); loadMe(); if (!tg) refresh();
 })();
