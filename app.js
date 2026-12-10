@@ -36,7 +36,7 @@
       copied: 'Havola nusxalandi', msgSeller: 'Sotuvchiga yozish', msgWa: 'WhatsApp’da yozish', msgTg: 'Telegram’da yozish', okGuest: 'Buyurtma sotuvchiga yuborildi. Tezroq javob olish uchun sotuvchiga yozing:', guestNote: 'Holatni sotuvchidan so‘rang. Telegram’da ochsangiz, holat avtomatik ko‘rinadi.', rate: 'Baholang', thanks: 'Rahmat! Baho qabul qilindi', reviewQ: 'Izoh (ixtiyoriy):', reviewsT: 'Sharhlar', noReviews: 'Hali sharh yo‘q', webOrder: 'saytdan', hello: 'Assalomu alaykum! TG-Bozor orqali buyurtma', fromSite: 'Ism', postBtn: '📋 Guruhlar uchun matn', postCopied: 'E’lon matni nusxalandi — guruhga joylang', pasteLbl: 'Telegramdagi e’loningizni joylang — maydonlar o‘zi to‘ladi', pasteBtn: '✨ To‘ldirish', pasted: 'To‘ldirildi, tekshiring', dupBtn: '📄 Nusxa', allCities: 'Barcha shaharlar', similar: 'O‘xshash mahsulotlar', order: 'Buyurtma', added: 'Savatga qo‘shildi', welcome: 'Salom', guest: 'Mehmon', youPhone: 'Telefoningizni faqat sotuvchi, buyurtmani qabul qilgach ko‘radi.',
       openShop: 'Do‘konni ko‘rish', addFirst: 'Hali mahsulot yo‘q — birinchisini qo‘shing', empty: 'Hozircha mahsulotlar yo‘q', emptyS: 'Birinchi sotuvchi bo‘ling — do‘kon ochish bepul!',
       openTg: 'Bu amal uchun ilovani Telegramda oching', openTgBtn: 'Telegramda ochish', loading: 'Yuklanmoqda…', err: 'Xatolik. Qayta urinib ko‘ring.', saved: 'Saqlandi',
-      gone: 'Ba’zi mahsulotlar sotuvdan chiqdi yoki tugadi — savat yangilandi', uploading: 'Rasm yuklanmoqda…', buyer: 'Xaridor', newShopSent: 'Do‘kon tekshiruvga yuborildi', report: 'Shikoyat qilish', reported: 'Shikoyat yuborildi', reasonQ: 'Nima noto‘g‘ri?',
+      gone: 'Ba’zi mahsulotlar sotuvdan chiqdi yoki tugadi — savat yangilandi', uploading: 'Rasm yuklanmoqda…', videoL: 'Video (30 soniyagacha)', addVideo: '+ Video', vLinkL: 'Yoki videoga havola (Instagram, YouTube, Telegram, TikTok)', vPrep: 'Tayyorlanmoqda', vUp: 'Yuklanmoqda', vWait: 'Video hali yuklanmoqda, biroz kuting', vOk: 'Video qo‘shildi', vCut: 'Video qo‘shildi: birinchi 30 soniyasi olindi', vBad: 'Bu video ochilmadi. Boshqa video tanlang yoki havola qo‘ying', vBig: 'Video juda katta. Qisqaroq video tanlang yoki havola qo‘ying', vFull: 'Video uchun joy tugadi. Havola qo‘ying', badLink: 'Havola Instagram, YouTube, Telegram yoki TikTok’dan bo‘lsin', vKeep: 'Video tayyor bo‘lguncha ekranni yopmang', watch: 'Videoni ko‘rish', buyer: 'Xaridor', newShopSent: 'Do‘kon tekshiruvga yuborildi', report: 'Shikoyat qilish', reported: 'Shikoyat yuborildi', reasonQ: 'Nima noto‘g‘ri?',
       catOther: 'Boshqa', rules: 'Taqiqlangan: qurol, dori-darmon (retsept bo‘yicha), alkogol va tamaki, qalbaki mahsulotlar, kattalar uchun mahsulotlar.'
     },
     ru: {
@@ -65,7 +65,7 @@
       copied: 'Ссылка скопирована', msgSeller: 'Написать продавцу', msgWa: 'Написать в WhatsApp', msgTg: 'Написать в Telegram', okGuest: 'Заказ отправлен продавцу. Чтобы ответили быстрее, напишите продавцу:', guestNote: 'Статус уточняйте у продавца. В Telegram статус виден автоматически.', rate: 'Оцените', thanks: 'Спасибо! Оценка принята', reviewQ: 'Отзыв (необязательно):', reviewsT: 'Отзывы', noReviews: 'Отзывов пока нет', webOrder: 'с сайта', hello: 'Здравствуйте! Заказ через TG-Bozor', fromSite: 'Имя', postBtn: '📋 Текст для групп', postCopied: 'Текст объявления скопирован — вставьте в группу', pasteLbl: 'Вставьте ваше объявление из Telegram — поля заполнятся сами', pasteBtn: '✨ Заполнить', pasted: 'Заполнено, проверьте', dupBtn: '📄 Копия', allCities: 'Все города', similar: 'Похожие товары', order: 'Заказ', added: 'Добавлено в корзину', welcome: 'Привет', guest: 'Гость', youPhone: 'Телефон увидит только продавец и только после принятия заказа.',
       openShop: 'Посмотреть магазин', addFirst: 'Товаров пока нет — добавьте первый', empty: 'Товаров пока нет', emptyS: 'Станьте первым продавцом — открыть магазин бесплатно!',
       openTg: 'Для этого откройте приложение в Telegram', openTgBtn: 'Открыть в Telegram', loading: 'Загрузка…', err: 'Ошибка. Попробуйте ещё раз.', saved: 'Сохранено',
-      gone: 'Часть товаров закончилась или снята с продажи — корзина обновлена', uploading: 'Загружаю фото…', buyer: 'Покупатель', newShopSent: 'Магазин отправлен на проверку', report: 'Пожаловаться', reported: 'Жалоба отправлена', reasonQ: 'Что не так?',
+      gone: 'Часть товаров закончилась или снята с продажи — корзина обновлена', uploading: 'Загружаю фото…', videoL: 'Видео (до 30 секунд)', addVideo: '+ Видео', vLinkL: 'Или ссылка на видео (Instagram, YouTube, Telegram, TikTok)', vPrep: 'Готовлю', vUp: 'Загружаю', vWait: 'Видео ещё загружается, подождите немного', vOk: 'Видео добавлено', vCut: 'Видео добавлено: взяты первые 30 секунд', vBad: 'Это видео не открылось. Выберите другое или вставьте ссылку', vBig: 'Видео слишком большое. Выберите короче или вставьте ссылку', vFull: 'Место для видео закончилось. Вставьте ссылку', badLink: 'Нужна ссылка из Instagram, YouTube, Telegram или TikTok', vKeep: 'Не закрывайте экран, пока видео готовится', watch: 'Смотреть видео', buyer: 'Покупатель', newShopSent: 'Магазин отправлен на проверку', report: 'Пожаловаться', reported: 'Жалоба отправлена', reasonQ: 'Что не так?',
       catOther: 'Другое', rules: 'Запрещено: оружие, лекарства по рецепту, алкоголь и табак, подделки, товары для взрослых.'
     }
   };
@@ -91,7 +91,7 @@
   const L = (o) => (o && (o[S.lang] || o.ru)) || '';
   const D = { shops: [], products: [], loaded: false, me: null, myProducts: [], shopOrders: null, myOrders: null, admin: null };
 
-  const pmap = (p) => ({ id: p.id, shop: p.shop, cat: p.cat, uz: p.title_uz, ru: p.title_ru, descr: p.descr || '', price: +p.price, old: +p.old_price || 0, e: p.emoji || '📦', vars: p.vars || [], stock: p.stock, sold: p.sold || 0, views: p.views || 0, photos: p.photos || [], status: p.status || 'ok', reason: p.reject_reason, created: Date.parse(p.created_at) || 0 });
+  const pmap = (p) => ({ id: p.id, shop: p.shop, cat: p.cat, uz: p.title_uz, ru: p.title_ru, descr: p.descr || '', price: +p.price, old: +p.old_price || 0, e: p.emoji || '📦', vars: p.vars || [], stock: p.stock, sold: p.sold || 0, views: p.views || 0, photos: p.photos || [], video: p.video || '', vlink: p.video_link || '', status: p.status || 'ok', reason: p.reject_reason, created: Date.parse(p.created_at) || 0 });
   const shopById = (id) => D.shops.find((s) => s.id === id) || (D.me && D.me.shop && D.me.shop.id === id ? D.me.shop : null);
   const prodById = (id) => D.products.find((p) => p.id === id) || D.myProducts.find((p) => p.id === id);
   const catById = (id) => CATS.find((c) => c.id === id) || CATS[CATS.length - 1];
@@ -167,7 +167,7 @@
     el.innerHTML = '<i>' + (icon || '✅') + '</i><div>' + esc(text) + '</div>';
     el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
   }
-  const fail = (e) => { toast(e && e.message === 'fill' ? t('fill') : t('err'), '⚠️'); try { tg && tg.HapticFeedback.notificationOccurred('error'); } catch (x) {} };
+  const fail = (e) => { toast(t({ fill: 'fill', link: 'badLink', video: 'vBad', 'too big': 'vBig', 'storage full': 'vFull' }[e && e.message] || 'err'), '⚠️'); try { tg && tg.HapticFeedback.notificationOccurred('error'); } catch (x) {} };
 
   // ---------- общие куски ----------
   function header(o) {
@@ -183,11 +183,15 @@
     return '<nav class="tabbar"><div class="in">' + tabs.map((x) => '<button class="tab ' + (active === x[0] ? 'on' : '') + '" data-go="#' + x[0] + '"><i>' + x[1] + '</i>' + x[2] + (x[0] === 'cart' && cartCount() ? '<em>' + cartCount() + '</em>' : '') + '</button>').join('') + '</div></nav>';
   }
   const pic = (p, cls) => p.photos && p.photos[0] ? '<img class="' + (cls || 'im') + '" loading="lazy" src="' + esc(p.photos[0]) + '" alt="">' : p.e;
+  // ролик не качается, пока покупатель не нажал ▶ (бережём трафик)
+  const vtag = (p) => '<video class="pv" src="' + esc(p.video) + '"' + (p.photos[0] ? ' poster="' + esc(p.photos[0]) + '" preload="none"' : ' preload="metadata"') + ' controls playsinline></video>';
+  const VHOST = [['youtu', 'YouTube'], ['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['t.me', 'Telegram']];
+  const vbtn = (p) => p.vlink ? '<button class="chip" data-vlink="' + esc(p.vlink) + '">▶️ ' + t('watch') + ' · ' + (VHOST.find((h) => p.vlink.indexOf(h[0]) > 0) || ['', ''])[1] + '</button>' : '';
   function card(p) {
     const sh = shopById(p.shop) || {};
     const inCart = S.cart.some((c) => c.pid === p.id);
     const sale = p.old ? '<span class="badge">−' + Math.round((1 - p.price / p.old) * 100) + '%</span>' : '';
-    return '<div class="card" data-go="#p/' + p.id + '"><div class="pic" style="background:' + color(sh) + '">' + pic(p) + sale + '<span class="fav" data-fav="' + p.id + '">' + (S.favs.includes(p.id) ? '❤️' : '🤍') + '</span></div><div class="ci">' +
+    return '<div class="card" data-go="#p/' + p.id + '"><div class="pic" style="background:' + color(sh) + '">' + pic(p) + sale + (p.video || p.vlink ? '<span class="vb">▶</span>' : '') + '<span class="fav" data-fav="' + p.id + '">' + (S.favs.includes(p.id) ? '❤️' : '🤍') + '</span></div><div class="ci">' +
       '<div class="price">' + money(p.price) + '</div>' + (p.old ? '<div class="old">' + money(p.old) + '</div>' : '') +
       '<div class="pname">' + esc(L(p)) + '</div><div class="pshop">' + esc(sh.name || '') + (sh.city ? ' · ' + esc(sh.city) : '') + '</div>' +
       (p.stock > 0 ? '<button class="addbtn ' + (inCart ? 'in' : '') + '" data-add="' + p.id + '">' + (inCart ? t('inCart') : t('add')) + '</button>' : '<div class="small muted">—</div>') + '</div></div>';
@@ -239,13 +243,13 @@
     if (!p) return header({ back: true, title: '' }) + (D.loaded ? '<div class="empty"><div>🔎</div>' + t('nothing') + '</div>' : loading()) + tabbar('catalog');
     const sh = shopById(p.shop) || {};
     if (!viewed[id]) { viewed[id] = 1; api('view', { pid: id }).catch(() => {}); }
-    const gallery = p.photos.length ? '<div class="gallery">' + p.photos.map((u) => '<img src="' + esc(u) + '" alt="">').join('') + '</div>' + (p.photos.length > 1 ? '<div class="small muted" style="text-align:center;margin-top:4px">' + p.photos.length + ' 📷 ⇆</div>' : '') : '<div class="ppic" style="background:' + color(sh) + '">' + p.e + '</div>';
+    const gallery = p.photos.length || p.video ? '<div class="gallery">' + (p.video ? vtag(p) : '') + p.photos.map((u) => '<img src="' + esc(u) + '" alt="">').join('') + '</div>' + (p.photos.length + (p.video ? 1 : 0) > 1 ? '<div class="small muted" style="text-align:center;margin-top:4px">' + (p.video ? '🎬 + ' : '') + p.photos.length + ' 📷 ⇆</div>' : '') : '<div class="ppic" style="background:' + color(sh) + '">' + p.e + '</div>';
     const vars = p.vars.length ? '<div class="small muted" style="font-weight:700">' + t('variant') + '</div><div class="vars">' + p.vars.map((v) => '<button class="var ' + (sel[id] === v ? 'on' : '') + '" data-var="' + esc(v) + '">' + esc(v) + '</button>').join('') + '</div>' : '';
     const more = D.products.filter((x) => x.shop === p.shop && x.id !== p.id).slice(0, 4);
     const simil = D.products.filter((x) => x.cat === p.cat && x.shop !== p.shop).sort((a, b) => Math.abs(a.price - p.price) - Math.abs(b.price - p.price)).slice(0, 4);
     return header({ back: true, title: L(catById(p.cat)) }) + gallery + '<div class="pp">' +
       '<div class="row"><div class="price">' + money(p.price) + '</div>' + (p.old ? '<span class="old">' + money(p.old) + '</span>' : '') + '<span style="margin-left:auto;font-size:22px" data-fav="' + p.id + '">' + (S.favs.includes(p.id) ? '❤️' : '🤍') + '</span></div>' +
-      '<h1>' + esc(L(p)) + '</h1><div class="small muted">' + t('stock') + ': ' + p.stock + ' ' + t('pcs') + (p.sold ? ' · ' + p.sold + ' ' + t('sold') : '') + '</div><div style="height:10px"></div>' + vars +
+      '<h1>' + esc(L(p)) + '</h1><div class="small muted">' + t('stock') + ': ' + p.stock + ' ' + t('pcs') + (p.sold ? ' · ' + p.sold + ' ' + t('sold') : '') + '</div><div style="height:10px"></div>' + (p.vlink ? '<div style="margin-bottom:12px">' + vbtn(p) + '</div>' : '') + vars +
       '<button class="shopbox" data-go="#shop/' + sh.id + '"><div class="slogo" style="background:' + color(sh) + '">' + esc(sh.emoji || '🏪') + '</div><div style="flex:1"><b>' + esc(sh.name || '') + '</b><div class="small muted">' + esc(sh.city || '') + (sh.reviews ? ' · ⭐ ' + (+sh.rating).toFixed(1) + ' (' + sh.reviews + ')' : '') + '</div></div>›</button>' +
       '<div class="h2">' + t('desc') + '</div><div class="desc">' + (p.descr ? esc(p.descr).replace(/\n/g, '<br>') : t('noDesc')) + '</div>' +
       '<div class="row" style="gap:8px;margin-top:14px"><button class="chip" data-sharep="' + p.id + '">🔗 ' + t('share') + '</button>' + (D.me && D.me.shop && D.me.shop.id === p.shop ? '<button class="chip" data-post="' + p.id + '">' + t('postBtn') + '</button>' : '') + '<button class="link small" style="margin-left:auto" data-report="' + p.id + '">⚑ ' + t('report') + '</button></div>' +
@@ -346,6 +350,8 @@
       (favs.length ? '<div class="h2" style="margin-top:18px">❤️ ' + t('fav') + '</div>' + grid(favs) : '') + '</div>' + tabbar('profile');
   };
   let shopEmoji = '', prodEmoji = '', photos = [], editId = null, colorPick = '';
+  let video = '', vstat = '', vjob = 0; // ролик в форме, ход загрузки, номер загрузки (чтобы не попал в другой товар)
+  const setVideo = (p) => { vjob++; vstat = ''; video = (p && p.video) || ''; };
   const SEMO = ['🏪', '👗', '👜', '💄', '💐', '🧁', '🍯', '🛠️', '💎', '🌿', '🎀', '🧸', '📱', '🛋️', '🪡', '👟'];
   const PEMO = ['📦', '👗', '👟', '👜', '🧴', '💍', '🎧', '📱', '🧸', '🍰', '🛋️', '🪴', '🧶', '🎁', '⌚', '🍯'];
   function shopForm(sh) {
@@ -376,6 +382,8 @@
         (p ? '' : '<div class="field"><label>' + t('pasteLbl') + '</label><textarea id="n_paste" rows="3" placeholder="📱 iPhone 13 128GB&#10;💰 6 500 000 so‘m"></textarea><button class="btn ghost" style="margin-top:6px" data-parse="1">' + t('pasteBtn') + '</button></div>') +
         '<div class="field"><label>' + t('photos') + '</label><div class="phs">' + photos.map((u, i) => '<div class="ph"><img src="' + esc(u) + '" alt=""><button data-rmph="' + i + '">✕</button></div>').join('') +
         (photos.length < 6 ? '<label class="ph add">' + t('addPhoto') + '<input id="n_file" type="file" accept="image/*" multiple hidden></label>' : '') + '</div></div>' +
+        '<div class="field"><label>' + t('videoL') + '</label><div class="phs">' + (video ? '<div class="ph"><video src="' + esc(video) + '#t=0.1" preload="metadata" muted playsinline></video><button data-rmvid="1">✕</button></div>' : vstat ? '<div class="ph add"><span id="n_vst">' + esc(vstat) + '</span><button data-rmvid="1">✕</button></div>' : '<label class="ph add">' + t('addVideo') + '<input id="n_vid" type="file" accept="video/*" hidden></label>') + '</div></div>' +
+        '<div class="field"><label>' + t('vLinkL') + '</label><input id="n_vlink" type="url" inputmode="url" maxlength="300" value="' + esc(p ? p.vlink : '') + '" placeholder="https://"></div>' +
         (photos.length ? '' : '<div class="field"><label>' + t('icon') + '</label><div class="emojis">' + PEMO.map((e) => '<button data-pemo="' + e + '" class="' + (prodEmoji === e ? 'on' : '') + '">' + e + '</button>').join('') + '</div></div>') +
         '<div class="field"><label>' + t('pTitleUz') + '</label><input id="n_uz" maxlength="120" value="' + esc(p ? p.uz : '') + '"></div><div class="field"><label>' + t('pTitleRu') + '</label><input id="n_ru" maxlength="120" value="' + esc(p ? p.ru : '') + '"></div>' +
         '<div class="row"><div class="field" style="flex:1"><label>' + t('price') + '</label><input id="n_price" type="number" inputmode="numeric" value="' + (p ? p.price : '') + '"></div><div class="field" style="flex:1"><label>' + t('oldPrice') + '</label><input id="n_old" type="number" inputmode="numeric" value="' + (p && p.old ? p.old : '') + '"></div></div>' +
@@ -406,7 +414,7 @@
     if (!D.admin) { api('adminData').then((d) => { D.admin = d; render(); }).catch(fail); return header({ back: true, title: t('admin') }) + loading() + tabbar('profile'); }
     const a = D.admin;
     const shopQ = (a.shops || []).map((s) => '<div class="ocard"><div class="oh"><b>' + esc(s.emoji) + ' ' + esc(s.name) + '</b><span class="st pending">' + t('st').pending + '</span></div><div class="oi">📍 ' + esc(s.city) + ' · ' + esc(L(catById(s.cat))) + '<br>' + esc(s.about) + '<br>💬 ' + esc(s.contact) + '</div><div class="obtns"><button class="btn" data-mod="shop:' + s.id + ':ok">' + t('approve') + '</button><button class="btn danger" data-mod="shop:' + s.id + ':rejected">' + t('reject') + '</button></div></div>').join('');
-    const prodQ = (a.products || []).map((p0) => { const p = pmap(p0); return '<div class="ocard"><div class="row" style="align-items:flex-start"><div class="mini" style="width:64px;height:64px;border-radius:10px;overflow:hidden;font-size:30px;display:flex;align-items:center;justify-content:center;background:#F3F4F6;flex:0 0 auto">' + pic(p, 'im') + '</div><div class="oi" style="flex:1"><b>' + esc(p.ru) + '</b> / ' + esc(p.uz) + '<br>' + money(p.price) + ' · ' + p.stock + ' ' + t('pcs') + '<br>🏪 ' + esc((p0.bz_shops || {}).name || '') + (p.descr ? '<br><span class="small muted">' + esc(p.descr.slice(0, 160)) + '</span>' : '') + '</div></div>' + (p.photos.length > 1 ? '<div class="phs" style="margin-top:8px">' + p.photos.slice(1).map((u) => '<div class="ph"><img src="' + esc(u) + '" alt=""></div>').join('') + '</div>' : '') + '<div class="obtns"><button class="btn" data-mod="product:' + p.id + ':ok">' + t('approve') + '</button><button class="btn danger" data-mod="product:' + p.id + ':rejected">' + t('reject') + '</button></div></div>'; }).join('');
+    const prodQ = (a.products || []).map((p0) => { const p = pmap(p0); return '<div class="ocard"><div class="row" style="align-items:flex-start"><div class="mini" style="width:64px;height:64px;border-radius:10px;overflow:hidden;font-size:30px;display:flex;align-items:center;justify-content:center;background:#F3F4F6;flex:0 0 auto">' + pic(p, 'im') + '</div><div class="oi" style="flex:1"><b>' + esc(p.ru) + '</b> / ' + esc(p.uz) + '<br>' + money(p.price) + ' · ' + p.stock + ' ' + t('pcs') + '<br>🏪 ' + esc((p0.bz_shops || {}).name || '') + (p.descr ? '<br><span class="small muted">' + esc(p.descr.slice(0, 160)) + '</span>' : '') + '</div></div>' + (p.video ? '<div class="avid">' + vtag(p) + '</div>' : '') + (p.vlink ? '<div style="margin-top:8px">' + vbtn(p) + '</div>' : '') + (p.photos.length > 1 ? '<div class="phs" style="margin-top:8px">' + p.photos.slice(1).map((u) => '<div class="ph"><img src="' + esc(u) + '" alt=""></div>').join('') + '</div>' : '') + '<div class="obtns"><button class="btn" data-mod="product:' + p.id + ':ok">' + t('approve') + '</button><button class="btn danger" data-mod="product:' + p.id + ':rejected">' + t('reject') + '</button></div></div>'; }).join('');
     return header({ back: true, title: t('admin') }) + '<div class="sec">' +
       '<div class="stats"><div class="stat"><b>' + a.stats.shops + '</b><span>' + t('shops') + '</span></div><div class="stat"><b>' + a.stats.products + '</b><span>' + t('products') + '</span></div><div class="stat"><b>' + a.stats.orders + '</b><span>' + t('orders') + '</span></div></div>' +
       '<div class="h2">' + t('queueShops') + ' (' + (a.shops || []).length + ')</div>' + (shopQ || '<div class="muted small">' + t('queueEmpty') + '</div>') +
@@ -422,7 +430,10 @@
     const [r, a] = route().split('/');
     const html = r === 'catalog' ? V.catalog(a) : r === 'p' ? V.p(a) : r === 'shop' ? V.shop(a) : r === 'cart' ? V.cart() : r === 'checkout' ? V.checkout() : r === 'ok' ? V.ok() :
       r === 'orders' ? V.orders() : r === 'profile' ? V.profile() : r === 'seller' ? V.seller(a) : r === 'admin' ? V.admin() : V.home();
+    const pv = document.querySelector('#app .pv'), playing = pv && !pv.paused;
     $app.innerHTML = html;
+    // экран перерисован, пока ролик играл — возвращаем тот же плеер, чтобы просмотр не сбросился
+    if (pv && (playing || pv.currentTime > 0)) { const nv = [...document.querySelectorAll('#app .pv')].find((x) => x.src === pv.src); if (nv) { nv.replaceWith(pv); if (playing) pv.play().catch(() => {}); } }
     document.documentElement.lang = S.lang;
     if (tg) { if (r === 'home') tg.BackButton.hide(); else tg.BackButton.show(); }
     if (focusQ) { focusQ = false; const q = document.getElementById('q'); if (q) { q.focus(); const n = q.value.length; try { q.setSelectionRange(n, n); } catch (x) {} } }
@@ -462,7 +473,7 @@
 
   // ---------- действия ----------
   document.addEventListener('click', async (e) => {
-    const el = e.target.closest('[data-act],[data-go],[data-lang],[data-add],[data-fav],[data-var],[data-buy],[data-q],[data-way],[data-place],[data-contact],[data-sort],[data-semo],[data-pemo],[data-color],[data-saveshop],[data-saveprod],[data-newp],[data-editp],[data-hidep],[data-delp],[data-rmph],[data-copy],[data-share],[data-os],[data-mod],[data-contact-seller],[data-report],[data-sharep],[data-post],[data-parse],[data-dupp],[data-city],[data-rate],[data-msg]');
+    const el = e.target.closest('[data-act],[data-go],[data-lang],[data-add],[data-fav],[data-var],[data-buy],[data-q],[data-way],[data-place],[data-contact],[data-sort],[data-semo],[data-pemo],[data-color],[data-saveshop],[data-saveprod],[data-newp],[data-editp],[data-hidep],[data-delp],[data-rmph],[data-copy],[data-share],[data-os],[data-mod],[data-contact-seller],[data-report],[data-sharep],[data-post],[data-parse],[data-dupp],[data-city],[data-rate],[data-msg],[data-vlink],[data-rmvid]');
     if (!el) return;
     const d = el.dataset;
     if (d.fav) { e.stopPropagation(); const i = S.favs.indexOf(d.fav); i >= 0 ? S.favs.splice(i, 1) : S.favs.push(d.fav); save(); haptic(); render(); return; }
@@ -484,11 +495,13 @@
     if (d.color) { colorPick = d.color; rerender(); return; }
     if (d.pemo) { prodEmoji = d.pemo; rerender(); return; }
     if (d.saveshop !== undefined) { saveShop(); return; }
-    if (d.newp) { editId = null; photos = []; prodEmoji = ''; location.hash = '#seller/add'; return; }
-    if (d.editp) { const p = D.myProducts.find((x) => x.id === d.editp); editId = d.editp; photos = p ? p.photos.slice() : []; prodEmoji = p ? p.e : ''; location.hash = '#seller/edit-p'; return; }
+    if (d.newp) { editId = null; photos = []; setVideo(null); prodEmoji = ''; location.hash = '#seller/add'; return; }
+    if (d.editp) { const p = D.myProducts.find((x) => x.id === d.editp); editId = d.editp; photos = p ? p.photos.slice() : []; setVideo(p); prodEmoji = p ? p.e : ''; location.hash = '#seller/edit-p'; return; }
     if (d.saveprod !== undefined) { saveProduct(d.saveprod || null, false); return; }
     if (d.hidep) { const p = D.myProducts.find((x) => x.id === d.hidep); saveProduct(d.hidep, p && p.status !== 'hidden'); return; }
     if (d.delp) { if (!confirm(t('confirmDel'))) return; try { await api('deleteProduct', { id: d.delp }); D.myProducts = D.myProducts.filter((p) => p.id !== d.delp); D.products = D.products.filter((p) => p.id !== d.delp); toast(t('saved')); location.hash = '#seller'; } catch (x) { fail(x); } return; }
+    if (d.vlink) { if (tg && d.vlink.startsWith('https://t.me/')) tg.openTelegramLink(d.vlink); else if (tg) tg.openLink(d.vlink); else window.open(d.vlink, '_blank', 'noopener'); return; }
+    if (d.rmvid) { setVideo(null); rerender(); return; }
     if (d.rmph) { photos.splice(+d.rmph, 1); rerender(); return; }
     if (d.copy) { (navigator.clipboard ? navigator.clipboard.writeText(d.copy) : Promise.reject()).then(() => toast(t('copied')), () => toast(d.copy, '🔗')); return; }
     if (d.share) { const sh = shopById(d.share) || {}; const url = 'https://t.me/share/url?url=' + encodeURIComponent(shopLink(d.share)) + '&text=' + encodeURIComponent('🛍️ ' + (sh.name || 'TG-Bozor')); if (tg) tg.openTelegramLink(url); else window.open(url, '_blank'); return; }
@@ -508,7 +521,7 @@
       setv(cyr ? 'n_ru' : 'n_uz', a.title); setv('n_price', a.price || ''); setv('n_old', a.old || ''); setv('n_vars', a.vars); setv('n_descr', a.descr);
       toast(t('pasted'), '✨'); return;
     }
-    if (d.dupp) { const p = D.myProducts.find((x) => x.id === d.dupp); if (!p) return; keepForm(); editId = null; photos = p.photos.slice(); prodEmoji = p.e; location.hash = '#seller/add'; setTimeout(() => { restoreForm(); }, 60); return; }
+    if (d.dupp) { const p = D.myProducts.find((x) => x.id === d.dupp); if (!p) return; keepForm(); editId = null; photos = p.photos.slice(); setVideo(p); prodEmoji = p.e; location.hash = '#seller/add'; setTimeout(() => { restoreForm(); }, 60); return; }
     if (d.report) { const r = prompt(t('reasonQ')); if (r === null) return; if (!tg) { toast(t('openTg'), '📱'); return; } api('report', { pid: d.report, reason: r }).then(() => toast(t('reported')), fail); return; }
     if (d.os) {
       const [id, st] = d.os.split(':');
@@ -535,6 +548,7 @@
     }
   });
   document.addEventListener('change', async (e) => {
+    if (e.target.id === 'n_vid') { addVideo((e.target.files || [])[0]); return; }
     if (e.target.id !== 'n_file') return;
     const files = Array.from(e.target.files || []).slice(0, 6 - photos.length);
     if (!files.length) return;
@@ -543,6 +557,87 @@
       try { const data = await compress(f); const r = await api('upload', { data: data }); photos.push(r.url); render(); restoreForm(); } catch (x) { fail(x); }
     }
   });
+  // ---------- видео товара: сжимаем прямо в телефоне (до 960 px, 30 секунд), потом грузим в хранилище ----------
+  const VSEC = 30, VRAW = 5e6, VMAX = 10e6;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const within = (pr, ms) => Promise.race([pr, wait(ms).then(() => { throw new Error('video'); })]);
+  const on = (el, ev) => new Promise((res, rej) => { el.addEventListener(ev, res, { once: true }); el.addEventListener('error', () => rej(new Error('video')), { once: true }); });
+  // H.265 с части телефонов не открывается у других — такие ролики всегда пересохраняем
+  async function isHevc(f) { const k = 1 << 20; for (const p of [f.slice(0, k), f.slice(Math.max(0, f.size - k))]) if (/hvc1|hev1|dvh1|dvhe/.test(new TextDecoder('latin1').decode(await p.arrayBuffer()))) return true; return false; }
+  async function openVideo(file) {
+    const v = document.createElement('video'); v.playsInline = true; v.muted = true; v.preload = 'auto';
+    v.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none'; v.src = URL.createObjectURL(file); document.body.appendChild(v);
+    try { await within(on(v, 'loadedmetadata'), 20000); if (!v.videoWidth) throw new Error('video'); } catch (x) { closeVideo(v); throw x; }
+    return v;
+  }
+  function closeVideo(v) { try { v.pause(); URL.revokeObjectURL(v.src); v.remove(); } catch (x) {} }
+  function canvasOf(v, max) { const k = Math.min(1, max / Math.max(v.videoWidth, v.videoHeight)); const c = document.createElement('canvas'); c.width = Math.round(v.videoWidth * k / 2) * 2; c.height = Math.round(v.videoHeight * k / 2) * 2; return c; }
+  async function frameOf(v) { // кадр для карточки, если продавец не добавил фото
+    if (v.readyState < 2) await within(on(v, 'loadeddata'), 5000);
+    const s = within(on(v, 'seeked'), 5000); v.currentTime = Math.min(1, (isFinite(v.duration) ? v.duration : 2) / 2); await s;
+    const c = canvasOf(v, 1280); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+    const d = c.toDataURL('image/webp', 0.82); return d.startsWith('data:image/webp') ? d : c.toDataURL('image/jpeg', 0.85);
+  }
+  async function shrink(v, onp, alive) {
+    if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) throw new Error('too big');
+    const c = canvasOf(v, 960), g = c.getContext('2d'), stream = c.captureStream(30);
+    let ac = null, sound = false;
+    try { ac = new (window.AudioContext || window.webkitAudioContext)(); await Promise.race([ac.resume(), wait(700)]); if (ac.state === 'running') { const dst = ac.createMediaStreamDestination(); ac.createMediaElementSource(v).connect(dst); stream.addTrack(dst.stream.getAudioTracks()[0]); sound = true; } } catch (x) {}
+    const H = 'video/mp4;codecs=avc1.42E01F';
+    const type = (sound ? [H + ',mp4a.40.2', H + ',opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'] : [H, 'video/webm;codecs=vp8', 'video/webm', 'video/mp4']).find((x) => MediaRecorder.isTypeSupported(x));
+    if (!type) throw new Error('too big');
+    try {
+      v.currentTime = 0; v.muted = !sound;
+      try { await within(v.play(), 8000); } catch (x) { v.muted = true; await within(v.play(), 8000); }
+      const rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 1100000, audioBitsPerSecond: 64000 }), parts = [];
+      rec.ondataavailable = (e) => { if (e.data.size) parts.push(e.data); };
+      const end = isFinite(v.duration) ? Math.min(VSEC, v.duration) : VSEC;
+      await new Promise((res, rej) => {
+        let last = -1, lastAt = Date.now();
+        const tick = setInterval(() => {
+          g.drawImage(v, 0, 0, c.width, c.height); onp(Math.min(99, Math.round(v.currentTime / end * 100)));
+          if (v.currentTime !== last) { last = v.currentTime; lastAt = Date.now(); } else if (v.paused && !v.ended) v.play().catch(() => {});
+          const bad = !alive() ? 'stop' : Date.now() - lastAt > 15000 && !v.ended ? 'video' : '';
+          if (bad || v.ended || v.currentTime >= VSEC) { clearInterval(tick); if (bad) { try { rec.stop(); } catch (x) {} rej(new Error(bad)); } else rec.stop(); }
+        }, 33);
+        rec.onstop = res; rec.onerror = () => { clearInterval(tick); rej(new Error('video')); };
+        rec.start(1000);
+      });
+      return new Blob(parts, { type: type.split(';')[0] });
+    } finally { stream.getTracks().forEach((x) => x.stop()); if (ac) ac.close().catch(() => {}); }
+  }
+  function putFile(url, blob, onp) {
+    return new Promise((res, rej) => {
+      const x = new XMLHttpRequest(); x.open('PUT', url); x.setRequestHeader('content-type', blob.type); x.setRequestHeader('cache-control', 'max-age=31536000');
+      x.upload.onprogress = (e) => { if (e.lengthComputable) onp(Math.round(e.loaded / e.total * 100)); };
+      x.onload = () => (x.status < 300 ? res() : rej(new Error('upload ' + x.status))); x.onerror = () => rej(new Error('network')); x.send(blob);
+    });
+  }
+  async function addVideo(file) {
+    if (!file) return;
+    const job = ++vjob, alive = () => job === vjob;
+    const show = (k, n) => { if (!alive()) return; vstat = t(k) + ' ' + n + '%'; const el = document.getElementById('n_vst'); if (el) el.textContent = vstat; };
+    vstat = t('vPrep') + ' 0%'; rerender(); toast(t('vKeep'), '🎬');
+    let v = null;
+    try {
+      v = await openVideo(file);
+      const long = !isFinite(v.duration) || v.duration > VSEC + 1, hevc = await isHevc(file);
+      const raw = () => file.slice(0, file.size, /webm/.test(file.type) ? 'video/webm' : 'video/mp4');
+      let frame = ''; if (!photos.length) { try { frame = await frameOf(v); } catch (x) {} }
+      let blob;
+      if (file.size <= VRAW && !long && !hevc) blob = raw();
+      else { try { blob = await shrink(v, (n) => show('vPrep', n), alive); if (!blob.size) throw new Error('video'); } catch (x) { if (!alive()) return; if (file.size <= VMAX && !long && !hevc) blob = raw(); else throw new Error(file.size > VMAX || long ? 'too big' : 'video'); } }
+      if (!alive()) return;
+      if (blob.size > VMAX) throw new Error('too big');
+      show('vUp', 0);
+      const r = await api('videoUpload', { type: blob.type, size: blob.size });
+      await putFile(r.put, blob, (n) => show('vUp', n));
+      if (!alive()) return;
+      if (frame && !photos.length) { try { const f = await api('upload', { data: frame }); if (alive() && !photos.length) photos.push(f.url); } catch (x) {} }
+      if (!alive()) return;
+      video = r.url; toast(t(long ? 'vCut' : 'vOk'), '🎬');
+    } catch (x) { if (alive()) fail(x); } finally { if (v) closeVideo(v); if (alive()) { vstat = ''; if (/^seller\/(add|edit-p)$/.test(route())) rerender(); } }
+  }
   function compress(file) {
     return new Promise((res, rej) => {
       const img = new Image(); const url = URL.createObjectURL(file);
@@ -590,15 +685,16 @@
     if (busy) return;
     let body;
     if (route() === 'seller/add' || route() === 'seller/edit-p') {
-      body = { title_uz: val('n_uz'), title_ru: val('n_ru'), price: val('n_price').replace(/\s/g, ''), old_price: val('n_old').replace(/\s/g, ''), stock: val('n_qty'), cat: val('n_cat'), vars: val('n_vars').split(',').map((s) => s.trim()).filter(Boolean), descr: val('n_descr'), photos: photos, emoji: prodEmoji || '📦' };
+      body = { title_uz: val('n_uz'), title_ru: val('n_ru'), price: val('n_price').replace(/\s/g, ''), old_price: val('n_old').replace(/\s/g, ''), stock: val('n_qty'), cat: val('n_cat'), vars: val('n_vars').split(',').map((s) => s.trim()).filter(Boolean), descr: val('n_descr'), photos: photos, video: video, video_link: val('n_vlink'), emoji: prodEmoji || '📦' };
+      if (vstat) { toast(t('vWait'), '⏳'); return; }
       if ((!body.title_uz && !body.title_ru) || !(+body.price > 0)) { toast(t('pTitleRu') + ' / ' + t('price'), '⚠️'); return; }
-    } else { const p = D.myProducts.find((x) => x.id === id); body = { title_uz: p.uz, title_ru: p.ru, price: p.price, old_price: p.old, stock: p.stock, cat: p.cat, vars: p.vars, descr: p.descr, photos: p.photos, emoji: p.e }; }
+    } else { const p = D.myProducts.find((x) => x.id === id); body = { title_uz: p.uz, title_ru: p.ru, price: p.price, old_price: p.old, stock: p.stock, cat: p.cat, vars: p.vars, descr: p.descr, photos: p.photos, video: p.video, video_link: p.vlink, emoji: p.e }; }
     if (id) { body.id = id; body.hidden = !!hidden; }
     busy = true; rerender();
     try {
       const r = await api('saveProduct', body);
       const np = pmap(r.product); const i = D.myProducts.findIndex((x) => x.id === np.id); if (i >= 0) D.myProducts[i] = np; else D.myProducts.unshift(np);
-      toast(np.status === 'pending' ? t('st').pending : t('saved')); photos = []; location.hash = '#seller'; loadCatalog();
+      toast(np.status === 'pending' ? t('st').pending : t('saved')); photos = []; setVideo(null); location.hash = '#seller'; loadCatalog();
     } catch (x) { fail(x); } finally { busy = false; if (route().startsWith('seller')) rerender(); }
   }
 
