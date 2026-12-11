@@ -46,7 +46,7 @@
       banner1: 'Telegramdan chiqmasdan xarid qiling', banner1s: 'Do‘konlar va mahsulotlar bir joyda', banner2: 'Do‘koningizni 5 daqiqada oching', banner2s: 'Bepul. Komissiyasiz.', banner3: 'Sotuvchilar uchun', banner3s: 'O‘z havolangiz — Instagram va kanal uchun',
       copied: 'Havola nusxalandi', copiedMsg: 'Xabar nusxalandi. Yozishmada matn bo‘lmasa, joylashtiring', msgSeller: 'Sotuvchiga yozish', msgWa: 'WhatsApp’da yozish', msgTg: 'Telegram’da yozish', okGuest: 'Buyurtma sotuvchiga yuborildi. Tezroq javob olish uchun sotuvchiga yozing:', guestNote: 'Buyurtma holati shu yerda ko‘rinadi. Ro‘yxat faqat shu brauzerda saqlanadi.', rate: 'Baholang', thanks: 'Rahmat! Baho qabul qilindi', reviewQ: 'Izoh (ixtiyoriy):', reviewsT: 'Sharhlar', noReviews: 'Hali sharh yo‘q', webOrder: 'saytdan', hello: 'Assalomu alaykum! TG-Bozor orqali buyurtma', fromSite: 'Ism', postBtn: '📋 Guruhlar uchun matn', postCopied: 'E’lon matni nusxalandi — guruhga joylang', pasteLbl: 'Telegramdagi e’loningizni joylang — maydonlar o‘zi to‘ladi', pasteBtn: '✨ To‘ldirish', pasted: 'To‘ldirildi, tekshiring', dupBtn: '📄 Nusxa', allCities: 'Barcha shaharlar', similar: 'O‘xshash mahsulotlar', order: 'Buyurtma', added: 'Savatga qo‘shildi', welcome: 'Salom', guest: 'Mehmon', youPhone: 'Telefoningizni faqat sotuvchi, buyurtmani qabul qilgach ko‘radi.',
       openShop: 'Do‘konni ko‘rish', addFirst: 'Hali mahsulot yo‘q — birinchisini qo‘shing', empty: 'Hozircha mahsulotlar yo‘q', emptyS: 'Birinchi sotuvchi bo‘ling — do‘kon ochish bepul!',
-      openTg: 'Bu amal uchun ilovani Telegramda oching', openTgBtn: 'Telegramda ochish', loading: 'Yuklanmoqda…', err: 'Xatolik. Qayta urinib ko‘ring.', saved: 'Saqlandi',
+      openTg: 'Bu amal uchun ilovani Telegramda oching', openTgBtn: 'Telegramda ochish', loading: 'Yuklanmoqda…', loadFail: 'Yuklab bo‘lmadi', loadFailS: 'Internetni tekshirib, qayta urinib ko‘ring', retry: 'Qayta urinish', staleNote: 'Saqlangan ma’lumotlar ko‘rsatilmoqda', noStock: 'hozir mavjud emas', rmItem: 'Olib tashlash', allShops: 'Barcha do‘konlar', shopsN: 'Do‘konlar: {n}', err: 'Xatolik. Qayta urinib ko‘ring.', saved: 'Saqlandi',
       gone: 'Ba’zi mahsulotlar sotuvdan chiqdi yoki tugadi — savat yangilandi', uploading: 'Rasm yuklanmoqda…', videoL: 'Video (30 soniyagacha)', addVideo: '+ Video', vLinkL: 'Yoki videoga havola (Instagram, YouTube, Telegram, TikTok)', vPrep: 'Tayyorlanmoqda', vUp: 'Yuklanmoqda', vWait: 'Video hali yuklanmoqda, biroz kuting', vOk: 'Video qo‘shildi', vCut: 'Video qo‘shildi: birinchi 30 soniyasi olindi', vBad: 'Bu video ochilmadi. Boshqa video tanlang yoki havola qo‘ying', vBig: 'Video juda katta. Qisqaroq video tanlang yoki havola qo‘ying', vFull: 'Video uchun joy tugadi. Havola qo‘ying', badLink: 'Havola Instagram, YouTube, Telegram yoki TikTok’dan bo‘lsin', vKeep: 'Video tayyor bo‘lguncha ekranni yopmang', watch: 'Videoni ko‘rish', buyer: 'Xaridor', newShopSent: 'Do‘kon tekshiruvga yuborildi', report: 'Shikoyat qilish', reported: 'Shikoyat yuborildi', reasonQ: 'Nima noto‘g‘ri?',
       youPhoneG: 'Telefoningizni faqat sotuvchi ko‘radi.',
       dSec: 'Yetkazib berish narxi', dHint: 'Shahar va narxni yozing (0 — bepul). Qo‘shmasangiz, xaridorga «sotuvchi bilan kelishiladi» deb ko‘rinadi.', dAdd: '＋ Shahar qo‘shish', dOther: 'Boshqa shaharlar', dPrice: 'Narx, so‘m', dFree: 'Shu summadan boshlab yetkazish bepul (ixtiyoriy)', dPick: 'Olib ketish mumkin', dNoPrice: 'Yetkazib berish narxini yozing (0 — bepul)',
@@ -97,7 +97,7 @@
       banner1: 'Покупки, не выходя из Telegram', banner1s: 'Магазины и товары в одном месте', banner2: 'Откройте магазин за 5 минут', banner2s: 'Бесплатно. Без комиссии.', banner3: 'Для продавцов', banner3s: 'Своя ссылка-витрина для Instagram и канала',
       copied: 'Ссылка скопирована', copiedMsg: 'Сообщение скопировано. Если в чате пусто, вставьте его', msgSeller: 'Написать продавцу', msgWa: 'Написать в WhatsApp', msgTg: 'Написать в Telegram', okGuest: 'Заказ отправлен продавцу. Чтобы ответили быстрее, напишите продавцу:', guestNote: 'Статус заказа виден здесь. Список хранится только в этом браузере.', rate: 'Оцените', thanks: 'Спасибо! Оценка принята', reviewQ: 'Отзыв (необязательно):', reviewsT: 'Отзывы', noReviews: 'Отзывов пока нет', webOrder: 'с сайта', hello: 'Здравствуйте! Заказ через TG-Bozor', fromSite: 'Имя', postBtn: '📋 Текст для групп', postCopied: 'Текст объявления скопирован — вставьте в группу', pasteLbl: 'Вставьте ваше объявление из Telegram — поля заполнятся сами', pasteBtn: '✨ Заполнить', pasted: 'Заполнено, проверьте', dupBtn: '📄 Копия', allCities: 'Все города', similar: 'Похожие товары', order: 'Заказ', added: 'Добавлено в корзину', welcome: 'Привет', guest: 'Гость', youPhone: 'Телефон увидит только продавец и только после принятия заказа.',
       openShop: 'Посмотреть магазин', addFirst: 'Товаров пока нет — добавьте первый', empty: 'Товаров пока нет', emptyS: 'Станьте первым продавцом — открыть магазин бесплатно!',
-      openTg: 'Для этого откройте приложение в Telegram', openTgBtn: 'Открыть в Telegram', loading: 'Загрузка…', err: 'Ошибка. Попробуйте ещё раз.', saved: 'Сохранено',
+      openTg: 'Для этого откройте приложение в Telegram', openTgBtn: 'Открыть в Telegram', loading: 'Загрузка…', loadFail: 'Не удалось загрузить', loadFailS: 'Проверьте интернет и попробуйте ещё раз', retry: 'Повторить', staleNote: 'Показаны сохранённые данные', noStock: 'нет в наличии', rmItem: 'Убрать', allShops: 'Все магазины', shopsN: 'Магазинов: {n}', err: 'Ошибка. Попробуйте ещё раз.', saved: 'Сохранено',
       gone: 'Часть товаров закончилась или снята с продажи — корзина обновлена', uploading: 'Загружаю фото…', videoL: 'Видео (до 30 секунд)', addVideo: '+ Видео', vLinkL: 'Или ссылка на видео (Instagram, YouTube, Telegram, TikTok)', vPrep: 'Готовлю', vUp: 'Загружаю', vWait: 'Видео ещё загружается, подождите немного', vOk: 'Видео добавлено', vCut: 'Видео добавлено: взяты первые 30 секунд', vBad: 'Это видео не открылось. Выберите другое или вставьте ссылку', vBig: 'Видео слишком большое. Выберите короче или вставьте ссылку', vFull: 'Место для видео закончилось. Вставьте ссылку', badLink: 'Нужна ссылка из Instagram, YouTube, Telegram или TikTok', vKeep: 'Не закрывайте экран, пока видео готовится', watch: 'Смотреть видео', buyer: 'Покупатель', newShopSent: 'Магазин отправлен на проверку', report: 'Пожаловаться', reported: 'Жалоба отправлена', reasonQ: 'Что не так?',
       youPhoneG: 'Телефон увидит только продавец.',
       dSec: 'Цена доставки', dHint: 'Укажите город и цену (0 — бесплатно). Если ничего не добавить, покупатель увидит «по договорённости с продавцом».', dAdd: '＋ Добавить город', dOther: 'Другие города', dPrice: 'Цена, сум', dFree: 'Бесплатная доставка от суммы (необязательно)', dPick: 'Есть самовывоз', dNoPrice: 'Укажите цену доставки (0 — бесплатно)',
@@ -135,14 +135,22 @@
   const tgUser = (W && W.initDataUnsafe && W.initDataUnsafe.user) || null;
   if (!S.lang) S.lang = tgUser && tgUser.language_code === 'uz' ? 'uz' : (navigator.language || '').startsWith('uz') ? 'uz' : 'ru';
   if (!S.user.name && tgUser) S.user.name = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ');
-  const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+  const KEYC = 'tgbozor_cat_v1';
+  const save = () => { const v = JSON.stringify(S); try { localStorage.setItem(KEY, v); } catch (e) { try { localStorage.removeItem(KEYC); localStorage.setItem(KEY, v); } catch (x) {} } };
   const t = (k) => T[S.lang][k] || T.ru[k] || k;
   const L = (o) => (o && (o[S.lang] || o.ru)) || '';
   const D = { shops: [], products: [], loaded: false, me: null, myProducts: [], shopOrders: null, myOrders: null, admin: null, gst: {} };
 
   const pmap = (p) => ({ id: p.id, shop: p.shop, cat: p.cat, uz: p.title_uz, ru: p.title_ru, descr: p.descr || '', price: +p.price, old: +p.old_price || 0, e: p.emoji || '📦', vars: p.vars || [], stock: p.stock, sold: p.sold || 0, views: p.views || 0, photos: p.photos || [], video: p.video || '', vlink: p.video_link || '', status: p.status || 'ok', recheck: !!p.recheck, reason: p.reject_reason, created: Date.parse(p.created_at) || 0 });
-  const shopById = (id) => D.shops.find((s) => s.id === id) || (D.me && D.me.shop && D.me.shop.id === id ? D.me.shop : null);
-  const prodById = (id) => D.products.find((p) => p.id === id) || D.myProducts.find((p) => p.id === id);
+  // индексы каталога: id→магазин/товар, число карточек у магазина, магазины с карточками, города; строятся один раз после загрузки
+  const NOCITY = CITIES[CITIES.length - 1];
+  const IX = { s: new Map(), p: new Map(), cnt: new Map(), shops: [], cities: [], home: null };
+  const cityOf = (sh) => (sh && sh.city) || NOCITY; // магазин без города = вся страна
+  const shopById = (id) => IX.s.get(id) || (D.me && D.me.shop && D.me.shop.id === id ? D.me.shop : null);
+  const prodById = (id) => IX.p.get(id) || D.myProducts.find((p) => p.id === id);
+  // товар в корзине, которого нет в каталоге (или сервер ответил gone), не заказывается, но и не удаляется молча
+  const GONE = new Set();
+  const avail = (c) => !GONE.has(c.pid) && !!prodById(c.pid);
   const catById = (id) => CATS.find((c) => c.id === id) || CATS[CATS.length - 1];
   const money = (n) => Number(n).toLocaleString('ru-RU').replace(/[ ,]/g, ' ') + ' ' + t('sum');
   const SVC = 'xizmat', JOB = 'ish', NOC = [SVC, JOB];
@@ -189,25 +197,64 @@
 
   // поиск: латиница/кириллица, o‘/g‘/ö/ş/ç
   const CYR = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'j', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'x', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'sh', ъ: '', ы: 'i', ь: '', э: 'e', ю: 'yu', я: 'ya', ў: 'o', қ: 'q', ғ: 'g', ҳ: 'h' };
-  const norm = (s) => String(s).toLowerCase().replace(/[‘’ʻʼ'`]/g, '').replace(/ö/g, 'o').replace(/ğ/g, 'g').replace(/ş/g, 'sh').replace(/ç/g, 'ch').split('').map((c) => (CYR[c] !== undefined ? CYR[c] : c)).join('');
-  const match = (p, q) => { const n = norm(q).trim(); if (!n) return true; const sh = shopById(p.shop) || {}; return norm(p.uz + ' ' + p.ru + ' ' + p.descr + ' ' + sh.name + ' ' + L(catById(p.cat))).includes(n); };
+  const norm = (s) => String(s).toLowerCase().replace(/[‘’ʻʼ'`]/g, '').replace(/ö/g, 'o').replace(/ğ/g, 'g').replace(/ş/g, 'sh').replace(/ç/g, 'ch').replace(/[а-яёўқғҳ]/g, (c) => CYR[c]);
+  const sText = (p) => { if (p._n === undefined) { const sh = shopById(p.shop) || {}, c = catById(p.cat); p._n = norm(p.uz + ' ' + p.ru + ' ' + p.descr + ' ' + (sh.name || '') + ' ' + c.uz + ' ' + c.ru); } return p._n; };
+  let mq = [null, ''];
+  const match = (p, q) => { const n = mq[0] === q ? mq[1] : (mq = [q, norm(q).trim()])[1]; return !n || sText(p).includes(n); };
+  const idle = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 800 }) : setTimeout(f, 40));
+  // строки поиска досчитываем в простое порциями по ~8 мс, чтобы первый ввод в поиск не тормозил
+  function warmSearch() { const l = D.products; let i = 0; const run = () => { const end = Date.now() + 8; while (i < l.length && Date.now() < end) sText(l[i++]); if (i < l.length && l === D.products) idle(run); }; idle(run); }
 
   // ---------- API ----------
-  async function api(action, body) {
-    const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', 'x-init-data': tg ? tg.initData : '' }, body: JSON.stringify(Object.assign({ action: action }, body || {})) });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) { const e = new Error(j.error || 'http ' + r.status); e.code = r.status; throw e; }
-    return j;
-  }
-  async function loadCatalog() {
+  async function api(action, body, ms) {
+    const ac = ms && window.AbortController ? new AbortController() : null, tm = ac ? setTimeout(() => ac.abort(), ms) : 0;
     try {
-      const d = await api('catalog');
-      D.shops = d.shops || []; D.products = (d.products || []).map(pmap); D.loaded = true; animNext = !D.firstShown; D.firstShown = true;
-      const live = new Set(D.products.map((p) => p.id));
-      const before = S.cart.length; S.cart = S.cart.filter((c) => live.has(c.pid)); if (before !== S.cart.length) save();
-    } catch (e) { D.loaded = true; D.loadErr = true; animNext = true; }
+      const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', 'x-init-data': tg ? tg.initData : '' }, body: JSON.stringify(Object.assign({ action: action }, body || {})), signal: ac ? ac.signal : undefined });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) { const e = new Error(j.error || 'http ' + r.status); e.code = r.status; throw e; }
+      return j;
+    } finally { clearTimeout(tm); }
+  }
+  function reindex() {
+    const sm = new Map(), pm = new Map(), cnt = new Map();
+    D.shops.forEach((x) => sm.set(x.id, x)); D.products.forEach((p) => { pm.set(p.id, p); cnt.set(p.shop, (cnt.get(p.shop) || 0) + 1); });
+    IX.s = sm; IX.p = pm; IX.cnt = cnt; IX.home = null;
+    IX.shops = D.shops.filter((x) => cnt.get(x.id) > 0).sort((a, b) => cnt.get(b.id) - cnt.get(a.id)); // магазины без карточек не показываем
+    const cs = new Set(IX.shops.map(cityOf)), hasN = cs.delete(NOCITY); IX.cities = [...cs].sort().concat(hasN ? [NOCITY] : []);
+    warmSearch();
+  }
+  // ответ catalog: products/shops обязаны быть массивами (products:null = ошибка); дубли по id убираем
+  function applyCat(d) {
+    if (!d || !Array.isArray(d.products) || !Array.isArray(d.shops)) throw new Error('bad catalog');
+    const sm = new Map(), pm = new Map();
+    d.shops.forEach((x) => { if (x && x.id != null && !sm.has(x.id)) sm.set(x.id, x); });
+    d.products.forEach((p) => { if (p && p.id != null && !pm.has(p.id)) pm.set(p.id, pmap(p)); });
+    D.shops = [...sm.values()]; D.products = [...pm.values()]; reindex();
+  }
+  // последний удачный каталог — в localStorage; не помещается — пропускаем молча
+  function saveCat(d) {
+    idle(() => { try { const v = JSON.stringify({ at: Date.now(), shops: d.shops, products: d.products }); if (v.length > 3e6) throw new Error('big'); localStorage.setItem(KEYC, v); } catch (e) { try { localStorage.removeItem(KEYC); } catch (x) {} } });
+  }
+  function loadCached() {
+    try { const c = JSON.parse(localStorage.getItem(KEYC) || 'null'); if (c && Array.isArray(c.products) && c.products.length) { applyCat(c); D.loaded = true; D.firstShown = true; } } catch (e) {}
+  }
+  let catSeq = 0;
+  async function loadCatalog() {
+    const my = ++catSeq; // устаревший ответ не затирает свежий
+    try {
+      const d = await api('catalog', null, 60000);
+      if (my !== catSeq) return;
+      applyCat(d); D.loaded = true; D.loadErr = false; D.stale = false; animNext = !D.firstShown; D.firstShown = true;
+      saveCat(d);
+    } catch (e) {
+      if (my !== catSeq) return;
+      D.loaded = true; if (D.products.length) D.stale = true; else D.loadErr = true; animNext = true;
+    }
     rerender();
   }
+  const noData = () => D.loadErr && !D.products.length;
+  const errBlock = () => '<div class="empty"><div>📡</div><b>' + t('loadFail') + '</b><br>' + t('loadFailS') + '<br><br><button class="btn" style="padding:12px 22px" data-retry="1">' + t('retry') + '</button></div>';
+  const staleBar = () => (D.stale ? '<div class="stale" role="status"><span>' + t('staleNote') + '</span><button class="link small" data-retry="1">' + t('retry') + '</button></div>' : '');
   let claimCode = '';
   async function loadMe() {
     if (!tg) return;
@@ -237,7 +284,7 @@
     const title = o.title ? '<div class="title">' + esc(o.title) + '</div>' : '<div class="logo">🛍️ <span>TG-<b>Bozor</b></span></div>';
     const lang = '<div class="lang"><button data-lang="uz" class="' + (S.lang === 'uz' ? 'on' : '') + '">UZ</button><button data-lang="ru" class="' + (S.lang === 'ru' ? 'on' : '') + '">RU</button></div>';
     const search = o.search ? '<div class="search"><span>🔍</span><input id="q" type="search" enterkeyhint="search" placeholder="' + t('search') + '" value="' + esc(o.q || '') + '"></div>' : '';
-    return '<div class="top"><div class="toprow">' + back + title + lang + '</div>' + search + '</div>';
+    return '<div class="top"><div class="toprow">' + back + title + lang + '</div>' + search + '</div>' + staleBar();
   }
   function tabbar(active) {
     const tabs = [['home', '🏠', t('home')], ['catalog', '🔍', t('catalog')], ['cart', '🛒', t('cart')], ['orders', '📦', t('orders')], ['profile', '👤', t('profile')]];
@@ -263,23 +310,24 @@
   }
   const grid = (list) => list.length ? '<div class="grid">' + list.map(card).join('') + '</div>' : '<div class="empty"><div>🔎</div>' + t('nothing') + '</div>';
   // постепенная отрисовка длинного списка: первые PGN карточек, остальные порциями при прокрутке
-  const PGN = 40, PG = { k: '', n: 0, list: [] };
+  const PGN = 40, PGMAX = 120, PG = { k: '', n: 0, list: [], fn: null };
   const pgMoreTxt = () => t('more') + ' (' + (PG.list.length - PG.n) + ')';
   const pgMoreBtn = () => '<div class="pgm" id="pgm"><button class="btn ghost" data-more="1">' + pgMoreTxt() + '</button></div>';
-  function pgrid(list) {
+  function pgrid(list, fn, cls) {
     if (!list.length) return grid(list);
+    PG.fn = fn || card;
     // ключ = экран + поиск + сортировка + фильтры; сменился — снова первые PGN
     const k = route() + '|' + (V._q || '') + '|' + sortMode + '|' + cityF + '|' + (F.sale ? 1 : 0) + '' + (F.video ? 1 : 0) + '|' + F.lo + '-' + F.hi;
     if (PG.k !== k) { PG.k = k; PG.n = PGN; }
     PG.list = list; PG.n = Math.min(Math.max(PG.n, PGN), list.length);
-    return '<div class="grid" id="pg">' + list.slice(0, PG.n).map(card).join('') + '</div><span class="vh" id="pgs" role="status" aria-live="polite"></span>' + (PG.n < list.length ? pgMoreBtn() : '');
+    return '<div class="' + (cls || 'grid') + '" id="pg">' + list.slice(0, PG.n).map(PG.fn).join('') + '</div><span class="vh" id="pgs" role="status" aria-live="polite"></span>' + (PG.n < list.length ? pgMoreBtn() : '');
   }
   function pgMore() {
     const g = document.getElementById('pg'), m = document.getElementById('pgm');
     if (!g || !m) return;
     const next = PG.list.slice(PG.n, PG.n + PGN);
     const first = g.children.length;
-    g.insertAdjacentHTML('beforeend', next.map(card).join(''));
+    g.insertAdjacentHTML('beforeend', next.map(PG.fn || card).join(''));
     PG.n += next.length;
     const st = document.getElementById('pgs'); if (st) st.textContent = t('shown').replace('{n}', PG.n).replace('{m}', PG.list.length);
     if (PG.n >= PG.list.length) {
@@ -309,7 +357,7 @@
     if (isS(p)) { location.hash = '#p/' + pid; return; }
     if (p.vars.length && !v) { location.hash = '#p/' + pid; return; }
     const ex = S.cart.find((c) => c.pid === pid && c.v === (v || ''));
-    if (ex) { if (ex.q < p.stock) ex.q++; } else S.cart.push({ pid: pid, v: v || '', q: 1 });
+    if (ex) { if (ex.q < p.stock) ex.q++; } else S.cart.push({ pid: pid, v: v || '', q: 1, nm: [p.uz, p.ru] });
     save(); haptic('medium'); toast(t('added')); render(); cartFx(pid);
   }
 
@@ -375,19 +423,30 @@
   V.home = () => {
     const banners = homeBanners(), cats = homeCats();
     if (!D.loaded) return header({ search: true }) + banners + cats + '<div class="sec" aria-busy="true"><div class="h2">' + t('newest') + '</div>' + skelGrid(4) + '</div>' + rulesFoot() + tabbar('home');
-    const list = D.products.filter((p) => !isS(p)), svc = D.products.filter(isS).sort((a, b) => b.created - a.created);
-    const jobs = svc.filter(isJ), srv = svc.filter((p) => !isJ(p));
+    if (noData()) return header({ search: true }) + banners + cats + errBlock() + rulesFoot() + tabbar('home');
+    // списки главной считаем один раз на каталог, а не на каждую перерисовку
+    const H = IX.home || (IX.home = (() => {
+      const list = D.products.filter((p) => !isS(p)), svc = D.products.filter(isS).sort((a, b) => b.created - a.created);
+      return { list: list, jobs: svc.filter(isJ), srv: svc.filter((p) => !isJ(p)), newest: list.slice().sort((a, b) => b.created - a.created).slice(0, 10), pop: list.slice().sort((a, b) => b.sold - a.sold).slice(0, 10) };
+    })());
+    const list = H.list, jobs = H.jobs, srv = H.srv;
     const sb = (id, ico) => '<button class="svcb" data-go="#catalog/' + id + '"><i>' + ico + '</i><div><b>' + K(id, 'T') + '</b><small>' + K(id, 'Lead') + '</small></div></button>';
     const svcBlock = '<div class="sec" style="padding-top:0"><div class="svcrow">' + sb(SVC, '🛠️') + sb(JOB, '💼') + '</div>' +
       (srv.length ? '<div class="h2">' + t('svcT') + '<a href="#catalog/' + SVC + '">' + t('seeAll') + ' ›</a></div>' + grid(srv.slice(0, 4)) : '') +
       (jobs.length ? '<div class="h2" style="margin-top:14px">' + t('jobT') + '<a href="#catalog/' + JOB + '">' + t('seeAll') + ' ›</a></div>' + grid(jobs.slice(0, 4)) : '') + '</div>';
-    const newest = list.slice().sort((a, b) => b.created - a.created).slice(0, 10);
-    const pop = list.slice().sort((a, b) => b.sold - a.sold).slice(0, 10);
+    const newest = H.newest, pop = H.pop;
     if (!list.length) return header({ search: true }) + banners + cats + svcBlock + '<div class="empty"><div>🏪</div><b>' + t('empty') + '</b><br>' + t('emptyS') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + t('becomeSeller') + '</button></div>' + rulesFoot() + tabbar('home');
     return header({ search: true }) + banners + cats + svcBlock +
       '<div class="sec"><div class="h2">' + t('newest') + '<a href="#catalog">' + t('seeAll') + ' ›</a></div>' + grid(newest.slice(0, 6)) + '</div>' +
-      (D.shops.length ? '<div class="sec"><div class="h2">' + t('shops') + '</div><div class="chips" style="padding:0">' + D.shops.map((s) => '<button class="chip" data-go="#shop/' + s.id + '">' + esc(s.emoji || '🏪') + ' ' + esc(s.name) + '</button>').join('') + '</div></div>' : '') +
+      (IX.shops.length ? '<div class="sec"><div class="h2">' + t('shops') + '</div><div class="chips" style="padding:0">' + IX.shops.slice(0, 20).map((s) => '<button class="chip" data-go="#shop/' + esc(s.id) + '">' + esc(s.emoji || '🏪') + ' ' + esc(s.name) + '</button>').join('') + (IX.shops.length > 20 ? '<button class="chip on" data-go="#shops">' + t('allShops') + ' ›</button>' : '') + '</div></div>' : '') +
       (list.length > 6 ? '<div class="sec"><div class="h2">' + t('popular') + '</div>' + grid(pop) + '</div>' : '') + rulesFoot() + tabbar('home');
+  };
+  const shopRow = (s) => '<button class="srow" data-go="#shop/' + esc(s.id) + '"><span class="se" style="background:' + color(s) + '">' + esc(s.emoji || '🏪') + '</span><span class="sn"><b>' + esc(s.name) + '</b><small>' + esc(cityOf(s)) + ' · ' + plural(IX.cnt.get(s.id) || 0) + '</small></span><i aria-hidden="true">›</i></button>';
+  V.shops = () => {
+    const h = header({ back: true, title: t('allShops') });
+    if (!D.loaded) return h + loading() + tabbar('home');
+    if (noData()) return h + errBlock() + tabbar('home');
+    return h + '<div class="sec"><div class="muted small" style="margin-bottom:8px">' + t('shopsN').replace('{n}', IX.shops.length) + '</div>' + pgrid(IX.shops, shopRow, 'slist') + '</div>' + tabbar('home');
   };
   let sortMode = 'new', cityF = '';
   // фильтры каталога: скидка, видео, цена
@@ -405,7 +464,7 @@
   const pricePanel = () => !F.open ? '' : '<div class="fprice"><div class="row"><input id="f_lo" inputmode="numeric" maxlength="13" aria-label="' + t('fPrice') + ' ' + t('fFrom') + '" placeholder="' + t('fFrom') + '" value="' + (F.lo ? n3(F.lo) : '') + '"><span>—</span><input id="f_hi" inputmode="numeric" maxlength="13" aria-label="' + t('fPrice') + ' ' + t('fTo') + '" placeholder="' + t('fTo') + '" value="' + (F.hi ? n3(F.hi) : '') + '"></div><div class="asks">' + PR.map((x, i) => '<button class="chip ' + (F.lo === x[0] && F.hi === x[1] ? 'on' : '') + '" data-fpr="' + i + '">' + t('fP')[i] + '</button>').join('') + '</div></div>';
   function catList(cat) {
     const q = (V._q || '').trim();
-    const list = D.products.filter((p) => (cat ? p.cat === cat : q || !isS(p)) && (!cityF || (shopById(p.shop) || {}).city === cityF) && fits(p) && match(p, V._q || ''));
+    const list = D.products.filter((p) => (cat ? p.cat === cat : q || !isS(p)) && (!cityF || cityOf(shopById(p.shop)) === cityF) && fits(p) && match(p, V._q || ''));
     list.sort(sortMode === 'cheap' ? (a, b) => a.price - b.price : sortMode === 'exp' ? (a, b) => b.price - a.price : sortMode === 'pop' ? (a, b) => b.sold - a.sold : (a, b) => b.created - a.created);
     if (!list.length && fOn()) return '<div class="empty"><div>🔎</div>' + t('fEmpty') + '<br><br><button class="btn ghost" style="padding:12px 22px" data-flt="reset">' + t('fReset') + '</button></div>';
     if (!list.length && NOC.includes(cat) && !q) return '<div class="empty"><div>' + (cat === JOB ? '💼' : '🛠️') + '</div>' + K(cat, 'Empty') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + K(cat, 'Add') + '</button></div>';
@@ -413,8 +472,9 @@
   }
   V.catalog = (cat) => {
     if (!D.loaded) return header({ search: true, q: V._q || '' }) + skelCatalog() + tabbar('catalog');
+    if (noData()) return header({ search: true, q: V._q || '' }) + errBlock() + tabbar('catalog');
     const q = V._q || '';
-    const cities = [...new Set(D.shops.map((s) => s.city).filter(Boolean))].sort();
+    const cities = IX.cities;
     if (cityF && !cities.includes(cityF)) cityF = '';
     const chips = '<div class="chips" style="padding-top:12px"><button class="chip ' + (!cat ? 'on' : '') + '" data-go="#catalog">' + t('all') + '</button>' + CATS.filter((c) => NOC.includes(c.id)).concat(CATS.filter((c) => !NOC.includes(c.id))).map((c) => '<button class="chip ' + (cat === c.id ? 'on' : '') + '" data-go="#catalog/' + c.id + '">' + c.e + ' ' + esc(L(c)) + '</button>').join('') + '</div>';
     const sorts = '<div class="chips">' + [['new', t('sNew')], ['pop', t('sPop')], ['cheap', t('sCheap')], ['exp', t('sExp')]].map((x) => '<button class="chip ' + (sortMode === x[0] ? 'on' : '') + '" data-sort="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
@@ -424,7 +484,7 @@
   const sel = {}; const viewed = {};
   V.p = (id) => {
     const p = prodById(id);
-    if (!p) return header({ back: true, title: '' }) + (D.loaded ? '<div class="empty"><div>🔎</div>' + t('nothing') + '</div>' : loading()) + tabbar('catalog');
+    if (!p) return header({ back: true, title: '' }) + (!D.loaded ? loading() : noData() ? errBlock() : '<div class="empty"><div>🔎</div>' + t('nothing') + '</div>') + tabbar('catalog');
     const sh = shopById(p.shop) || {};
     if (!viewed[id]) { viewed[id] = 1; api('view', { pid: id }).catch(() => {}); }
     const gallery = p.photos.length || p.video ? '<div class="gallery">' + (p.video ? vtag(p) : '') + p.photos.map((u) => '<img class="fd' + (LD.has(u) ? ' ld' : '') + '" src="' + esc(u) + '" alt="">').join('') + '</div>' + (p.photos.length + (p.video ? 1 : 0) > 1 ? '<div class="small muted" style="text-align:center;margin-top:4px">' + (p.video ? '🎬 + ' : '') + p.photos.length + ' 📷 ⇆</div>' : '') : '<div class="ppic" style="background:' + color(sh) + '">' + p.e + '</div>';
@@ -451,15 +511,24 @@
   }
   V.shop = (id) => {
     const sh = shopById(id);
-    if (!sh) return header({ back: true, title: '' }) + (D.loaded ? '<div class="empty"><div>🏪</div>' + t('nothing') + '</div>' : loading()) + tabbar('catalog');
+    if (!sh) return header({ back: true, title: '' }) + (!D.loaded ? loading() : noData() ? errBlock() : '<div class="empty"><div>🏪</div>' + t('nothing') + '</div>') + tabbar('catalog');
     const list = D.products.filter((p) => p.shop === id);
     return header({ back: true, title: sh.name }) +
-      '<div class="shead"><div class="slogo" style="background:' + color(sh) + '">' + esc(sh.emoji || '🏪') + '</div><div style="flex:1"><h1>' + esc(sh.name) + '</h1><div class="small muted">📍 ' + esc(sh.city) + (sh.reviews ? ' · ⭐ ' + (+sh.rating).toFixed(1) + ' (' + sh.reviews + ')' : '') + '</div>' + (sh.about ? '<div class="small" style="margin-top:4px">' + esc(sh.about) + '</div>' : '') + '</div></div>' +
+      '<div class="shead"><div class="slogo" style="background:' + color(sh) + '">' + esc(sh.emoji || '🏪') + '</div><div style="flex:1"><h1>' + esc(sh.name) + '</h1><div class="small muted">📍 ' + esc(cityOf(sh)) + (sh.reviews ? ' · ⭐ ' + (+sh.rating).toFixed(1) + ' (' + sh.reviews + ')' : '') + '</div>' + (sh.about ? '<div class="small" style="margin-top:4px">' + esc(sh.about) + '</div>' : '') + '</div></div>' +
       '<div class="sec" style="padding-top:0"><div class="row" style="margin-bottom:10px"><div class="muted small">' + plural(list.length) + '</div>' + (sh.contact ? '<button class="chip" style="margin-left:auto" data-contact-seller="' + esc(sh.contact) + '">💬 ' + t('writeSeller') + '</button>' : '') + '<button class="chip" data-share="' + sh.id + '">🔗 ' + t('share') + '</button></div>' + pgrid(list) + terms(sh) + reviewsBlock(sh) + '</div>' + tabbar('catalog');
   };
+  const cName = (c) => (c.nm ? (S.lang === 'uz' ? c.nm[0] || c.nm[1] : c.nm[1] || c.nm[0]) : '') || '—';
+  const offRow = (c) => '<div class="citem off"><div class="mini" aria-hidden="true">📦</div><div class="cn"><div class="nm">' + esc(cName(c)) + '</div>' + (c.v ? '<div class="small muted">' + esc(c.v) + '</div>' : '') + '<div class="na">' + t('noStock') + '</div></div><button class="chip rm" data-rm="' + c.i + '">' + t('rmItem') + '</button></div>';
+  const offBlock = () => { const l = S.cart.map((c, i) => Object.assign({ i: i }, c)).filter((c) => !avail(c)); return l.length ? '<div class="cgroup">' + l.map(offRow).join('') + '</div>' : ''; };
+  // корзину без каталога не показываем «пустой» и не помечаем всё недоступным
+  const cartWait = (title) => (S.cart.length && !D.loaded ? header({ title: title }) + loading() + tabbar('cart') : S.cart.length && noData() ? header({ title: title }) + errBlock() + tabbar('cart') : '');
   V.cart = () => {
-    const items = S.cart.map((c) => Object.assign({ p: prodById(c.pid) }, c)).filter((c) => c.p);
-    if (!items.length) return header({ title: t('cart') }) + '<div class="empty"><div>🛒</div>' + t('emptyCart') + '<br><br><button class="btn" style="padding:12px 20px" data-go="#catalog">' + t('toCatalog') + '</button></div>' + tabbar('cart');
+    const w = cartWait(t('cart')); if (w) return w;
+    let fix = false;
+    const items = S.cart.filter(avail).map((c) => { const p = prodById(c.pid); if (!c.nm) { c.nm = [p.uz, p.ru]; fix = true; } return Object.assign({ p: p }, c); });
+    if (fix) save();
+    const off = offBlock();
+    if (!items.length) return header({ title: t('cart') }) + (off ? '<div class="sec">' + off + '</div>' : '') + '<div class="empty"' + (off ? ' style="padding-top:20px"' : '') + '><div>🛒</div>' + t('emptyCart') + '<br><br><button class="btn" style="padding:12px 20px" data-go="#catalog">' + t('toCatalog') + '</button></div>' + tabbar('cart');
     const by = {}; items.forEach((c) => { (by[c.p.shop] = by[c.p.shop] || []).push(c); });
     const total = items.reduce((a, c) => a + c.p.price * c.q, 0);
     return header({ title: t('cart') }) + '<div class="sec">' + Object.keys(by).map((sid) => {
@@ -469,20 +538,20 @@
         return '<div class="citem"><div class="mini" style="background:' + color(sh) + '">' + pic(c.p, 'im') + '</div><div class="cn"><div>' + esc(L(c.p)) + '</div>' + (c.v ? '<div class="small muted">' + esc(c.v) + '</div>' : '') + '<b>' + money(c.p.price * c.q) + '</b></div>' +
           '<div class="qty"><button data-q="' + i + ':-1">−</button><span>' + c.q + '</span><button data-q="' + i + ':1">+</button></div></div>';
       }).join('') + '</div>';
-    }).join('') +
-      '<div class="sum"><span>' + t('goods') + ' (' + cartCount() + ')</span><span>' + money(total) + '</span></div><div class="sum"><span>' + t('delivery') + '</span><span class="muted">' + t(Object.keys(by).some((id) => ((shopById(id) || {}).delivery || []).length) ? 'dAtCheckout' : 'byShop') + '</span></div>' +
+    }).join('') + off +
+      '<div class="sum"><span>' + t('goods') + ' (' + items.reduce((a, c) => a + c.q, 0) + ')</span><span>' + money(total) + '</span></div><div class="sum"><span>' + t('delivery') + '</span><span class="muted">' + t(Object.keys(by).some((id) => ((shopById(id) || {}).delivery || []).length) ? 'dAtCheckout' : 'byShop') + '</span></div>' +
       '<div class="sum total"><span>' + t('total') + '</span><span>' + money(total) + '</span></div><div style="height:70px"></div></div>' +
       '<div class="action"><div class="in"><button class="btn" data-go="#checkout">' + t('checkout') + ' · ' + money(total) + '</button></div></div>' + tabbar('cart');
   };
   let way = 'courier', busy = false;
   V.checkout = () => {
-    if (!S.cart.length) return V.cart();
-    const by = {}; S.cart.forEach((c) => { const p = prodById(c.pid); if (p) by[p.shop] = (by[p.shop] || 0) + p.price * c.q; });
+    if (!S.cart.length || !D.loaded || noData() || !S.cart.some(avail)) return V.cart();
+    const by = {}; S.cart.filter(avail).forEach((c) => { const p = prodById(c.pid); by[p.shop] = (by[p.shop] || 0) + p.price * c.q; });
     const ds = Object.keys(by).map((id) => { const sh = shopById(id) || {}; return { sh: sh, v: dprice(sh, by[id]) }; });
     const goods = Object.values(by).reduce((a, b) => a + b, 0), total = goods + ds.reduce((a, x) => a + Math.max(0, x.v || 0), 0);
     const bad = ds.some((x) => x.v === -1), ask = way === 'courier' && ds.some((x) => x.v === null), cards = ds.some((x) => x.sh.pay_card);
     const needCity = way === 'courier' && !S.user.city && ds.some((x) => (x.sh.delivery || []).length);
-    return header({ back: true, title: t('checkout') }) + '<div class="sec">' +
+    return header({ back: true, title: t('checkout') }) + '<div class="sec">' + offBlock() +
       '<div class="field"><label>' + t('name') + '</label><input id="f_name" autocomplete="name" value="' + esc(S.user.name) + '"></div>' +
       '<div class="field"><label>' + t('phone') + '</label><input id="f_phone" type="tel" autocomplete="tel" placeholder="+998 __ ___ __ __" value="' + esc(S.user.phone) + '"></div>' +
       (tg ? '<button class="btn ghost" style="width:100%;margin:-4px 0 6px" data-contact="1">📱 ' + t('shareContact') + '</button>' : '') +
@@ -687,11 +756,11 @@
   }
 
   // ---------- роутер ----------
-  let focusQ = false;
+  let focusQ = false, qTimer = 0;
   const route = () => { const h = location.hash.replace(/^#/, ''); return !h || h.indexOf('tgWebApp') >= 0 ? 'home' : h; };
   function render() {
     const [r, a] = route().split('/');
-    const html = r === 'catalog' ? V.catalog(a) : r === 'p' ? V.p(a) : r === 'shop' ? V.shop(a) : r === 'cart' ? V.cart() : r === 'checkout' ? V.checkout() : r === 'ok' ? V.ok() :
+    const html = r === 'catalog' ? V.catalog(a) : r === 'p' ? V.p(a) : r === 'shop' ? V.shop(a) : r === 'shops' ? V.shops() : r === 'cart' ? V.cart() : r === 'checkout' ? V.checkout() : r === 'ok' ? V.ok() :
       r === 'orders' ? V.orders() : r === 'profile' ? V.profile() : r === 'seller' ? V.seller(a) : r === 'admin' ? V.admin() : r === 'help' ? V.help() : r === 'rules' ? V.rules() : V.home();
     const pv = document.querySelector('#app .pv'), playing = pv && !pv.paused;
     const cs = render.r === r ? [...document.querySelectorAll('#app .chips')].map((x) => x.scrollLeft) : []; render.r = r;
@@ -729,10 +798,19 @@
   window.addEventListener('hashchange', () => {
     if (navId) NAV[navId] = { y: window.scrollY, k: PG.k, n: PG.n };
     const old = navEnter();
-    if (old) { PG.k = old.k; PG.n = old.n; } else { PG.k = ''; PG.n = 0; }
+    if (old) { PG.k = old.k; PG.n = Math.min(old.n, PGMAX); } else { PG.k = ''; PG.n = 0; }
     window.scrollTo(0, 0); dl = null; render(); refresh();
-    if (old && old.y && PG.k === old.k) window.scrollTo({ top: old.y, behavior: 'instant' });
+    if (old && old.y && PG.k === old.k) pgFill(old.n, old.y);
   });
+  function pgFill(target, y) {
+    const k = PG.k;
+    const step = () => {
+      if (PG.k !== k) return;
+      if (document.documentElement.scrollHeight < y + innerHeight + 600 && PG.n < Math.min(target, PG.list.length) && document.getElementById('pgm')) { pgMore(); requestAnimationFrame(step); return; }
+      window.scrollTo({ top: y, behavior: 'instant' });
+    };
+    step();
+  }
 
   let formCache = {};
   function keepForm() { formCache = {}; readDl(); document.querySelectorAll('#app input,#app textarea,#app select').forEach((i) => { if (i.id && i.type !== 'file' && !i.id.startsWith('sd_')) formCache[i.id] = i.type === 'checkbox' ? i.checked : i.value; }); }
@@ -794,13 +872,15 @@
 
   // ---------- действия ----------
   document.addEventListener('click', async (e) => {
-    const el = e.target.closest('[data-more],[data-act],[data-go],[data-lang],[data-add],[data-fav],[data-var],[data-buy],[data-q],[data-way],[data-place],[data-contact],[data-sort],[data-semo],[data-pemo],[data-color],[data-saveshop],[data-saveprod],[data-newp],[data-editp],[data-hidep],[data-delp],[data-rmph],[data-copy],[data-share],[data-os],[data-mod],[data-contact-seller],[data-report],[data-sharep],[data-post],[data-parse],[data-dupp],[data-city],[data-rate],[data-msg],[data-vlink],[data-rmvid],[data-dadd],[data-ddel],[data-paychk],[data-shareh],[data-ask],[data-flt],[data-fpr],[data-svc]');
+    const el = e.target.closest('[data-more],[data-act],[data-go],[data-lang],[data-add],[data-fav],[data-var],[data-buy],[data-q],[data-way],[data-place],[data-contact],[data-sort],[data-semo],[data-pemo],[data-color],[data-saveshop],[data-saveprod],[data-newp],[data-editp],[data-hidep],[data-delp],[data-rmph],[data-copy],[data-share],[data-os],[data-mod],[data-contact-seller],[data-report],[data-sharep],[data-post],[data-parse],[data-dupp],[data-city],[data-rate],[data-msg],[data-vlink],[data-rmvid],[data-dadd],[data-ddel],[data-paychk],[data-shareh],[data-ask],[data-flt],[data-fpr],[data-svc],[data-retry],[data-rm]');
     if (!el) return;
     const d = el.dataset;
     if (d.fav) { e.stopPropagation(); const i = S.favs.indexOf(d.fav); i >= 0 ? S.favs.splice(i, 1) : S.favs.push(d.fav); save(); haptic(); render(); if (i < 0) bump(byData('fav', d.fav), 'pop'); return; }
     if (d.add) { e.stopPropagation(); addToCart(d.add, ''); return; }
     if (d.contactSeller) { e.stopPropagation(); openContact(d.contactSeller); return; }
     if (d.more) { pgMore(); return; }
+    if (d.retry) { D.loadErr = false; D.stale = false; if (!D.products.length) D.loaded = false; render(); loadCatalog(); return; }
+    if (d.rm !== undefined) { S.cart.splice(+d.rm, 1); save(); render(); return; }
     if (d.act === 'back') { history.length > 1 ? history.back() : (location.hash = '#home'); return; }
     if (d.lang) { S.lang = d.lang; save(); rerender(); return; }
     if (d.var) { sel[route().split('/')[1]] = d.var; render(); return; }
@@ -821,7 +901,7 @@
     if (d.editp) { const p = D.myProducts.find((x) => x.id === d.editp); editId = d.editp; photos = p ? p.photos.slice() : []; setVideo(p); prodEmoji = p ? p.e : ''; location.hash = '#seller/edit-p'; return; }
     if (d.saveprod !== undefined) { saveProduct(d.saveprod || null, false); return; }
     if (d.hidep) { const p = D.myProducts.find((x) => x.id === d.hidep); saveProduct(d.hidep, p && p.status !== 'hidden'); return; }
-    if (d.delp) { if (!confirm(t('confirmDel'))) return; try { await api('deleteProduct', { id: d.delp }); D.myProducts = D.myProducts.filter((p) => p.id !== d.delp); D.products = D.products.filter((p) => p.id !== d.delp); toast(t('saved')); location.hash = '#seller'; } catch (x) { fail(x); } return; }
+    if (d.delp) { if (!confirm(t('confirmDel'))) return; try { await api('deleteProduct', { id: d.delp }); D.myProducts = D.myProducts.filter((p) => p.id !== d.delp); D.products = D.products.filter((p) => p.id !== d.delp); reindex(); toast(t('saved')); location.hash = '#seller'; } catch (x) { fail(x); } return; }
     if (d.dadd) { readDl(); const used = dl.map((x) => x.c), home = val('s_city'); dl.push({ c: [home].concat('*', DC).find((c) => (c === '*' || DC.includes(c)) && !used.includes(c)), p: '' }); rerender(); const f = document.getElementById('sd_p' + (dl.length - 1)); if (f) f.focus(); return; }
     if (d.ddel) { readDl(); const keep = dl.filter((x, i) => i !== +d.ddel); dl = null; keepForm(); dl = keep; render(); restoreForm(); return; }
     if (d.shareh) { const url = 'https://t.me/share/url?url=' + encodeURIComponent('https://t.me/' + BOT + '?startapp=help') + '&text=' + encodeURIComponent('📘 TG-Bozor: ' + t('help')); if (tg) tg.openTelegramLink(url); else window.open(url, '_blank'); return; }
@@ -886,7 +966,15 @@
     if (e.target.id === 'q') {
       V._q = e.target.value;
       if (!route().startsWith('catalog')) { focusQ = true; location.hash = '#catalog'; }
-      else { const pos = e.target.selectionStart; render(); const q = document.getElementById('q'); q.focus(); try { q.setSelectionRange(pos, pos); } catch (x) {} }
+      else {
+        clearTimeout(qTimer);
+        qTimer = setTimeout(() => {
+          const res = document.getElementById('res');
+          if (!route().startsWith('catalog')) return;
+          if (!res) { render(); return; }
+          $app.classList.remove('enter'); res.innerHTML = catList(route().split('/')[1]); pgWire();
+        }, 150);
+      }
     }
   });
   document.addEventListener('change', async (e) => {
@@ -1003,17 +1091,18 @@
     if (!name || phone.replace(/\D/g, '').length < 9 || (way === 'courier' && !addr)) { fail({ message: 'fill' }); return; }
     if (way === 'courier' && !city) { toast(t('cityPick'), '📍'); return; }
     S.user = { name: name, phone: phone, addr: addr || S.user.addr || '', city: city || S.user.city || '' }; save();
+    const sendL = S.cart.filter(avail); if (!sendL.length) { location.hash = '#cart'; return; }
     busy = true; keepForm(); render(); restoreForm();
     try {
-      const r = await api(tg ? 'placeOrder' : 'guestOrder', { items: S.cart, name: name, phone: phone, way: way, city: city, addr: addr, comment: comment });
+      const r = await api(tg ? 'placeOrder' : 'guestOrder', { items: sendL.map((c) => ({ pid: c.pid, v: c.v, q: c.q })), name: name, phone: phone, way: way, city: city, addr: addr, comment: comment });
       V._okOrders = r.orders || [];
       if (!tg) { S.gorders = V._okOrders.map((o) => ({ no: o.no, key: o.key, way: o.way, delivery: o.delivery, shop: o.shop, total: o.total, at: Date.now(), contact: o.contact, items: o.items })).concat(S.gorders || []).slice(0, 30); }
-      S.cart = []; save(); D.myOrders = null;
+      S.cart = S.cart.filter((c) => !sendL.includes(c)); save(); D.myOrders = null;
       V._okNos = (r.orders || []).map((o) => '№' + o.no + ' — ' + o.shop).join(', ');
       try { tg.HapticFeedback.notificationOccurred('success'); } catch (x) {}
       location.hash = '#ok'; loadCatalog();
     } catch (x) {
-      if (x.message === 'nodeliv' || x.message === 'nopickup') { fail(x); loadCatalog(); } else if (x.code === 409) { toast(t('gone'), '⚠️'); await loadCatalog(); location.hash = '#cart'; } else fail(x);
+      if (x.message === 'nodeliv' || x.message === 'nopickup') { fail(x); loadCatalog(); } else if (x.code === 409) { const g = /^gone:(.+)$/.exec(x.message || ''); if (g) GONE.add(g[1]); toast(t('gone'), '⚠️'); await loadCatalog(); location.hash = '#cart'; } else fail(x);
     } finally { busy = false; if (route() === 'checkout') rerender(); }
   }
   async function saveShop() {
@@ -1060,5 +1149,5 @@
   else if (sp === 'help') location.hash = '#help';
   else if (/^(seller|orders|admin|catalog|cart|help)$/.test(go)) location.hash = '#' + go;
   else if (location.hash.indexOf('tgWebApp') >= 0) history.replaceState(null, '', location.pathname + location.search + '#home');
-  navEnter(); render(); loadCatalog(); loadMe(); if (!tg) refresh();
+  navEnter(); loadCached(); render(); loadCatalog(); loadMe(); if (!tg) refresh();
 })();
