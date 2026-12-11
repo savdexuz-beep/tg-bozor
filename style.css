@@ -35,7 +35,7 @@ a{color:var(--accent2);text-decoration:none}
 .small{font-size:12px}
 
 /* banners */
-.banners{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 14px 0}
+.banners{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:14px;padding:14px 14px 0}
 .banners::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
 .banner{flex:0 0 86%;scroll-snap-align:start;border-radius:var(--r);padding:16px;color:#fff;min-height:110px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
 .banner .be{position:absolute;right:10px;bottom:-6px;font-size:64px;opacity:.9}
@@ -43,8 +43,8 @@ a{color:var(--accent2);text-decoration:none}
 .banner small{opacity:.9;max-width:70%}
 
 /* categories */
-.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.cat{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;font-weight:600;text-align:center;line-height:1.2}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;text-align:center;line-height:1.2;min-width:0;margin:0 -3px;overflow-wrap:anywhere;letter-spacing:-.1px}
 .cat i{font-style:normal;font-size:26px;width:56px;height:56px;border-radius:16px;background:var(--bg2);display:flex;align-items:center;justify-content:center}
 
 /* chips */
@@ -201,7 +201,7 @@ a{color:var(--accent2);text-decoration:none}
 .ava{overflow:hidden}.ava img{width:100%;height:100%;object-fit:cover}
 .emojis button[data-color]{width:34px;height:34px;border-radius:50%}
 button.prow{width:100%;text-align:left}
-.mini{overflow:hidden}
+.mini{overflow:hidden;position:relative}
 .oi a{color:var(--accent2);font-weight:700;cursor:pointer}
 .btn[disabled]{opacity:.55;pointer-events:none}
 
@@ -244,3 +244,58 @@ a.btn { text-decoration: none; text-align: center; }
 .hstep img{width:100%;height:auto;border:1px solid var(--line);border-radius:14px;display:block}
 .hn{flex:0 0 30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
 .hrules{margin:0;padding-left:20px;font-size:14px;line-height:1.5}.hrules li{margin-bottom:8px}
+
+/* --- «живой сайт»: только transform и opacity, 120–320 мс --- */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* дополнение к категориям: широкая плитка закрывает неполный последний ряд */
+.cat.wide{flex-direction:row;justify-content:center;gap:10px;background:var(--accent-soft);color:var(--accent2);border-radius:16px;font-size:13.5px;font-weight:800;padding:6px 8px}
+.cat.wide i{width:40px;height:40px;font-size:22px;background:var(--bg);border-radius:12px;flex:0 0 auto}
+/* точки баннеров */
+.dots{display:flex;justify-content:center;gap:6px;padding:8px 0 0}
+.dots i{width:6px;height:6px;border-radius:50%;background:#D1D5DB;transition:background-color .2s,transform .2s}
+.dots i.on{background:var(--accent);transform:scale(1.4)}
+/* скелетон и перелив */
+.sk{pointer-events:none;position:relative;overflow:hidden}
+.sk .pic{background:#EEF0F2;font-size:0}
+.sk .ci{gap:8px;padding:12px 10px;min-height:124px}
+.sk .b{display:block;height:11px;border-radius:6px;background:#EEF0F2}
+.sk .w1{width:55%;height:14px}.sk .w2{width:92%}.sk .w3{width:68%}.sk .w4{width:100%;height:32px;border-radius:10px;margin-top:auto}
+.sk::after,.shm::after{content:"";position:absolute;top:0;bottom:0;left:0;width:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:translateX(-100%);animation:shim 1.3s ease-in-out infinite}
+@keyframes shim{to{transform:translateX(100%)}}
+.sk-chips{overflow:hidden}
+.sk-chips i{flex:0 0 auto;width:84px;height:32px;border-radius:20px;background:#EEF0F2}
+.shm{position:absolute;inset:0;overflow:hidden;background:rgba(0,0,0,.04)}
+/* картинка проявляется после загрузки */
+.fd{opacity:0;transition:opacity .28s ease}
+.fd.ld{opacity:1}
+/* появление экрана и карточек лесенкой (только при смене экрана / первом показе данных) */
+@keyframes scr{from{opacity:0;transform:translateY(7px)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+#app.enter>:not(.top):not(.tabbar):not(.action){animation:scr .22s ease-out backwards}
+#app.enter .grid>.card{animation:rise .3s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*40ms)}
+#app.enter .grid>.card:nth-child(2){--i:1}#app.enter .grid>.card:nth-child(3){--i:2}#app.enter .grid>.card:nth-child(4){--i:3}
+#app.enter .grid>.card:nth-child(5){--i:4}#app.enter .grid>.card:nth-child(6){--i:5}#app.enter .grid>.card:nth-child(7){--i:6}
+#app.enter .grid>.card:nth-child(n+8){--i:7}
+/* отклик на нажатие */
+.btn,.chip,.cat,.addbtn,.tab,.card,.banner,.svcb,.var,.menu button,.shopbox,.fav,.qty button,.link,.helpl,.seg button{transition:transform .14s ease,background-color .2s,color .2s,opacity .2s}
+.card:active,.banner:active,.shopbox:active{transform:scale(.98)}
+.btn:active,.chip:active,.cat:active,.addbtn:active,.tab:active,.svcb:active,.var:active,.menu button:active,.qty button:active,.helpl:active,.seg button:active{transform:scale(.96)}
+.fav:active,[data-fav]:active{transform:scale(.88)}
+.btn.okfx{background:var(--accent2)}
+/* сердечко, корзина */
+@keyframes pop{40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes hop{35%{transform:translateY(-7px)}100%{transform:none}}
+@keyframes pulse{40%{transform:scale(1.05)}100%{transform:none}}
+.pop{animation:pop .3s ease-out}
+.tab i.bump{animation:hop .32s ease-out}
+.addbtn.bump{animation:pulse .28s ease-out}
+/* правила */
+.rules{margin:0;padding-left:24px;font-size:14.5px;line-height:1.55}
+.rules li{margin-bottom:12px;padding-left:2px}
+.rcont{font-weight:800;margin:6px 0 0}
+.rfoot{text-align:center;padding:4px 14px 18px}
+.rfoot .link{padding:10px 14px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .fd{opacity:1}
+}
