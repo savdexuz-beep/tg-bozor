@@ -59,6 +59,28 @@
       helpR: ['Do‘kon ochish bepul, komissiya yo‘q. Pul to‘g‘ridan-to‘g‘ri sizga tushadi.', 'Yangi mahsulot, yangi rasm yoki video avval tekshiriladi, keyin xaridorlarga ko‘rinadi.', 'PIN va SMS kodni hech kimga aytmang. TG-Bozor ularni hech qachon so‘ramaydi.'],
       allCats: 'Barcha kategoriyalar', rulesMenu: 'Platforma qoidalari', rulesLink: 'Platforma qoidalari', rulesT: 'Qoidalar va e’lonlarni o‘chirish',
       rulesL: ['TG-Bozor bepul. Tovar uchun pulni biz qabul qilmaymiz: sotuvchiga to‘g‘ridan-to‘g‘ri to‘laysiz (kartaga o‘tkazma yoki olganda).', 'Ba’zi do‘konlarni ochiq Telegram guruhlaridagi ommaviy e’lonlar asosida o‘zimiz yaratganmiz. Unda «Telegram guruhidan olingan» deb yozilgan.', 'E’lon muallifi bunday do‘konni o‘ziga olishi yoki olib tashlashni so‘rashi mumkin: @savdex_admin ga yozing.', 'Murojaatdan keyin 24 soat ichida kartochka va aloqa raqamini o‘chiramiz va qayta joylamaymiz.', 'Biz sotuvchi emasmiz va tovarni kafolatlamaymiz. Tovar va tavsif uchun sotuvchi javob beradi. Tovarni olishda tekshiring.', 'Taqiqlangan: qurol va o‘q-dorilar, giyohvand moddalar, alkogol, tamaki va vayplar, dori-darmonlar, yovvoyi va Qizil kitobdagi hayvonlar, soxta tovarlar, hujjatlar, o‘g‘irlangan buyumlar.', 'Shikoyat: «Shikoyat qilish» tugmasi yoki @savdex_admin. 24 soat ichida javob beramiz.', 'Faqat muallif e’londa o‘zi ko‘rsatgan ma’lumotni joylaymiz, raqamdan reklama yuborish uchun foydalanmaymiz.', 'Aloqa: @savdex_admin'],
+      chatWrite: '💬 Sotuvchiga yozish', chatExtTg: 'Telegram’da yozish ↗', chatExtWa: 'WhatsApp’da yozish ↗', chatExtNote: 'Sotuvchi hali TG-Bozorga ulanmagan — savol uning Telegram yoki WhatsApp’ida ochiladi',
+      askHIn: 'Savolni bosing — u maydonga tushadi, «Yuborish»ni bosing', chats: 'Xabarlar', chatsBuy: 'Xarid qilaman', chatsSell: 'Sotaman',
+      chatRoleB: 'Xaridor', chatRoleS: 'Do‘kon', chatIn: 'Xabar yozing…', chatSend: 'Yuborish',
+      chatEmpty: 'Sotuvchiga savol bering — javob kelganda bot xabar beradi', chatEmptyNoBot: 'Sotuvchiga savol bering. U TG-Bozorni ochganda ko‘radi', chatNoBotHint: 'Bildirishnoma kelmaydi. Javobni shu yerda ko‘ring: Profil → Xabarlar', chatNoBotHintS: 'Xaridor javobni TG-Bozorni ochganda ko‘radi — bildirishnoma kelmaydi', chatQ1: 'Assalomu alaykum! Bu hali bormi?',
+      chatQ2: 'Narxi oxirgimi?', chatQ3: 'Yetkazib berasizmi?', chatNoneB: 'Hali yozishmalar yo‘q. Mahsulot sahifasida 💬 tugmasini bosing', chatNoneS: 'Xaridorlar yozganda xabarlar shu yerda chiqadi',
+      chatSending: 'Yuborilmoqda…', chatFailed: 'Yuborilmadi', chatRetry: 'Qayta yuborish', chatRead: 'O‘qildi',
+      chatNew: 'Yangi xabarlar', chatEarlier: 'Avvalgilarini ko‘rsatish', chatLoadErr: 'Aloqa yo‘q', chatTry: 'Qayta urinish',
+      chatNotFound: 'Yozishma topilmadi', chatToList: 'Xabarlarga', chatOffline: 'Internet yo‘q — aloqa tiklanganda xabar yuboriladi', chatBlock: 'Bloklash',
+      chatUnblock: 'Blokdan chiqarish', chatYouBlocked: 'Siz bu suhbatdoshni blokladingiz', chatBlocked: 'Yozishma mavjud emas', chatShopClosed: 'Do‘kon yopilgan — yozishma faqat o‘qish uchun',
+      chatSilent: 'Sotuvchi hali javob bermadi. Unga to‘g‘ridan-to‘g‘ri yozishingiz mumkin', chatSilentNo: 'Sotuvchi hali javob bermadi', chatSaved: 'Xabar saqlandi. Tez javob kerak bo‘lsa — to‘g‘ridan-to‘g‘ri yozing', chatReport: 'Shikoyat qilish', chatReported: 'Shikoyat yuborildi', chatReportWhy: 'Nima bo‘lganini qisqa yozing',
+      chatHide: 'O‘zimda o‘chirish', chatGone: 'Mahsulot endi sotilmayapti', chatWarnPay: '⚠️ TG-Bozor pul qabul qilmaydi va qaytarmaydi. Faqat qabul qilingan buyurtma bo‘yicha («Buyurtmalar») yoki olganda to‘lang', chatWarnLink: '⚠️ Xabarda havola bor. Notanish saytlarda karta ma’lumoti va SMS-kodni kiritmang',
+      chatOff: 'Chat vaqtincha o‘chirilgan', chatSelf: 'Bu sizning do‘koningiz', chatLimit: 'Juda tez. Birozdan keyin yozing', chatBanned: 'Sizga yozish cheklangan. @savdex_admin ga yozing',
+      chatReopen: 'Ilovani qayta oching', chatTooLong: 'Xabar 1000 belgidan oshmasin', chatWriteN: 'Sotuvchiga yozish, {n} ta yangi', chatsBuyN: 'Xarid qilaman: {n} · Sotaman: {m}',
+      chatOrder: 'Buyurtma №{n} · {st}', chatOrderNo: 'Buyurtma №{n}', chatFull: 'Chat vaqtincha yangi xabar qabul qilmayapti. Sotuvchiga to‘g‘ridan-to‘g‘ri yozing', chatCancel: 'Bekor qilish',
+      chatMenu: 'Menyu', chatBack: 'Orqaga', badName: 'Do‘kon nomida havola, @nom va «Admin», «Support» kabi so‘zlar bo‘lmasin', chatGeo: 'Joylashuvni yuborish',
+      geoMine: 'Hozirgi joylashuvim', geoPaste: 'Havola yoki koordinatalarni qo‘yish', geoPasteHint: 'Xaritada nuqtani bosib turing va koordinatalarni nusxalang, masalan «41.31108, 69.27974». Yandex yoki Google Xaritaning to‘liq havolasi ham bo‘ladi', geoNext: 'Davom etish',
+      geoWait: 'Joylashuv aniqlanmoqda…', geoConfirm: 'Bu nuqtani suhbatdoshga yuborasizmi?', geoLabel: 'Izoh: mo‘ljal, kirish (ixtiyoriy)', geoApprox: 'Taxminan (~100 m)',
+      geoCheck: 'Xaritada tekshirish ↗', geoTitle: 'Joylashuv', geoOpen: 'Xaritada ochish ↗', geoGoogle: 'Google Maps ↗',
+      geoShow: '📍 Xaritada ko‘rsatish', geoDenied: 'Joylashuvga ruxsat berilmagan. Sozlamalarda yoqing yoki havolani qo‘ying', geoSettings: 'Sozlamalarni ochish', geoNoDev: 'Joylashuvni aniqlab bo‘lmadi — havola yoki koordinatalarni qo‘ying',
+      geoLowAcc: 'Aniqlik past (~{m} m) — nuqtani xaritada tekshiring', geoBad: 'Koordinatalarni tanib bo‘lmadi', geoShort: 'Qisqa havola to‘g‘ri kelmaydi. Xaritada nuqtani bosib turing, koordinatalarni nusxalab, shu yerga qo‘ying', geoOut: 'Nuqta O‘zbekistondan tashqarida',
+      geoSwap: 'Kenglik va uzunlik almashib qolganga o‘xshaydi — tuzatdik, tekshiring', geoShopT: '📍 Do‘kon joylashuvi (ixtiyoriy)', geoHere: 'Shu yerda aniqlash', geoHereHint: 'Do‘konda turganingizda bosing',
+      geoAddr: 'Manzil yoki mo‘ljal', geoClear: 'Nuqtani olib tashlash', geoShopNote: 'Nuqtani barcha xaridorlar ko‘radi. Uy manzilini ko‘rsatmoqchi bo‘lmasangiz, qo‘ymang', geoAddrBad: 'Manzilda havola bo‘lmasin, 120 belgigacha',
       catOther: 'Boshqa', rules: 'Taqiqlangan: qurol, dori-darmon (retsept bo‘yicha), alkogol va tamaki, qalbaki mahsulotlar, kattalar uchun mahsulotlar.'
     },
     ru: {
@@ -110,6 +132,28 @@
       helpR: ['Открыть магазин бесплатно, комиссии нет. Деньги приходят сразу вам.', 'Новый товар, новое фото или видео сначала проверяются, потом их видят покупатели.', 'Никому не сообщайте PIN и код из СМС. TG-Bozor никогда их не спрашивает.'],
       allCats: 'Все категории', rulesMenu: 'Правила площадки', rulesLink: 'Правила площадки', rulesT: 'Правила и удаление объявлений',
       rulesL: ['TG-Bozor бесплатна. За товар мы деньги не принимаем: платите продавцу напрямую (переводом на карту или при получении).', 'Часть магазинов создана нами по публичным объявлениям из открытых Telegram-групп. Там написано: «Взято из Telegram-группы».', 'Автор может забрать такой магазин или попросить убрать его: напишите @savdex_admin.', 'Мы удалим карточку и контакт в течение 24 часов после обращения и не опубликуем их повторно.', 'Мы не продавец и не гарантируем товар. За описание и товар отвечает продавец. Проверяйте товар при получении.', 'Запрещены: оружие и боеприпасы, наркотики, алкоголь, табак и вейпы, лекарства, дикие и краснокнижные животные, подделки, документы, краденое.', 'Пожаловаться: кнопка «Пожаловаться» или @savdex_admin. Ответим в течение 24 часов.', 'Мы публикуем только то, что автор сам указал в объявлении, и не используем телефон для рассылок.', 'Связь: @savdex_admin'],
+      chatWrite: '💬 Написать продавцу', chatExtTg: 'Написать в Telegram ↗', chatExtWa: 'Написать в WhatsApp ↗', chatExtNote: 'Продавец ещё не подключён к TG-Bozor — вопрос откроется в его Telegram или WhatsApp',
+      askHIn: 'Нажмите на вопрос — он появится в поле, нажмите «Отправить»', chats: 'Сообщения', chatsBuy: 'Покупаю', chatsSell: 'Продаю',
+      chatRoleB: 'Покупатель', chatRoleS: 'Магазин', chatIn: 'Напишите сообщение…', chatSend: 'Отправить',
+      chatEmpty: 'Задайте вопрос продавцу — когда он ответит, бот пришлёт уведомление', chatEmptyNoBot: 'Задайте вопрос продавцу. Он увидит его, когда откроет TG-Bozor', chatNoBotHint: 'Уведомления не придут. Ответ смотрите здесь: Профиль → Сообщения', chatNoBotHintS: 'Покупатель увидит ответ, когда откроет TG-Bozor — уведомление не придёт', chatQ1: 'Здравствуйте! Ещё в наличии?',
+      chatQ2: 'Цена окончательная?', chatQ3: 'Есть доставка?', chatNoneB: 'Переписок пока нет. Нажмите 💬 на странице товара', chatNoneS: 'Здесь появятся сообщения покупателей',
+      chatSending: 'Отправляется…', chatFailed: 'Не отправлено', chatRetry: 'Повторить', chatRead: 'Прочитано',
+      chatNew: 'Новые сообщения', chatEarlier: 'Показать раньше', chatLoadErr: 'Нет связи', chatTry: 'Повторить',
+      chatNotFound: 'Переписка не найдена', chatToList: 'К сообщениям', chatOffline: 'Нет интернета — сообщение уйдёт, когда появится связь', chatBlock: 'Заблокировать',
+      chatUnblock: 'Разблокировать', chatYouBlocked: 'Вы заблокировали собеседника', chatBlocked: 'Переписка недоступна', chatShopClosed: 'Магазин закрыт — переписка только для чтения',
+      chatSilent: 'Продавец пока не ответил. Можно написать ему напрямую', chatSilentNo: 'Продавец пока не ответил', chatSaved: 'Сообщение сохранено. Нужен быстрый ответ — напишите напрямую', chatReport: 'Пожаловаться', chatReported: 'Жалоба отправлена', chatReportWhy: 'Напишите коротко, что случилось',
+      chatHide: 'Удалить у себя', chatGone: 'Товар больше не продаётся', chatWarnPay: '⚠️ TG-Bozor не принимает деньги и не возвращает их. Платите только по принятому заказу («Заказы») или при получении', chatWarnLink: '⚠️ В сообщении ссылка. Не вводите данные карты и коды из SMS на незнакомых сайтах',
+      chatOff: 'Чат временно отключён', chatSelf: 'Это ваш магазин', chatLimit: 'Слишком часто. Попробуйте чуть позже', chatBanned: 'Вам ограничена переписка. Напишите @savdex_admin',
+      chatReopen: 'Откройте приложение заново', chatTooLong: 'Сообщение не длиннее 1000 символов', chatWriteN: 'Написать продавцу, {n} новых', chatsBuyN: 'Покупаю: {n} · Продаю: {m}',
+      chatOrder: 'Заказ №{n} · {st}', chatOrderNo: 'Заказ №{n}', chatFull: 'Чат временно не принимает новые сообщения. Напишите продавцу напрямую', chatCancel: 'Отмена',
+      chatMenu: 'Меню', chatBack: 'Назад', badName: 'В названии магазина не должно быть ссылок, @имён и слов вроде «Admin», «Support»', chatGeo: 'Отправить геопозицию',
+      geoMine: 'Моё текущее местоположение', geoPaste: 'Вставить ссылку или координаты', geoPasteHint: 'Нажмите и удерживайте точку на карте и скопируйте координаты, например «41.31108, 69.27974». Подойдёт и полная ссылка из Яндекс или Google Карт', geoNext: 'Далее',
+      geoWait: 'Определяем местоположение…', geoConfirm: 'Отправить эту точку собеседнику?', geoLabel: 'Подпись: ориентир, подъезд (необязательно)', geoApprox: 'Примерно (~100 м)',
+      geoCheck: 'Проверить на карте ↗', geoTitle: 'Геопозиция', geoOpen: 'Открыть на карте ↗', geoGoogle: 'Google Maps ↗',
+      geoShow: '📍 Показать на карте', geoDenied: 'Доступ к геопозиции не разрешён. Включите в настройках или вставьте ссылку', geoSettings: 'Открыть настройки', geoNoDev: 'Не удалось определить местоположение — вставьте ссылку или координаты',
+      geoLowAcc: 'Точность низкая (~{m} м) — проверьте точку на карте', geoBad: 'Не удалось распознать координаты', geoShort: 'Короткая ссылка не подходит. Нажмите и удерживайте точку на карте, скопируйте координаты и вставьте сюда', geoOut: 'Точка за пределами Узбекистана',
+      geoSwap: 'Похоже, широта и долгота перепутаны — исправили, проверьте', geoShopT: '📍 Местоположение магазина (необязательно)', geoHere: 'Определить здесь', geoHereHint: 'Нажимайте, находясь в магазине',
+      geoAddr: 'Адрес или ориентир', geoClear: 'Убрать точку', geoShopNote: 'Точку увидят все покупатели. Не ставьте домашний адрес, если не хотите его показывать', geoAddrBad: 'Адрес без ссылок, до 120 символов',
       catOther: 'Другое', rules: 'Запрещено: оружие, лекарства по рецепту, алкоголь и табак, подделки, товары для взрослых.'
     }
   };
@@ -260,10 +304,10 @@
     if (!tg) return;
     let ce = null;
     if (claimCode) { try { await api('claim', { code: claimCode }); D.joined = true; } catch (e) { ce = e; } claimCode = ''; } // личная ссылка продавца: магазин становится его
-    try { const d = await api('me'); D.me = d; D.myProducts = (d.products || []).map(pmap); if (d.joined) D.joined = true; } catch (e) { D.me = { error: true }; }
+    try { const d = await api('me'); meIn(d); D.myProducts = (d.products || []).map(pmap); if (d.joined) D.joined = true; } catch (e) { D.me = { error: true }; }
     if (ce && !D.joined) fail(ce);
     if (D.joined) D.shopOrders = null; // заказы, пришедшие до входа продавца
-    rerender();
+    rerender(); chatMe();
   }
   const needTg = () => '<div class="empty"><div>📱</div>' + t('openTg') + '<br><br><a class="btn" style="display:inline-block;padding:12px 22px" href="https://t.me/' + BOT + '?startapp=home">' + t('openTgBtn') + '</a></div>';
 
@@ -275,7 +319,7 @@
     el.innerHTML = '<i>' + (icon || '✅') + '</i><div>' + esc(text) + '</div>';
     el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
   }
-  const fail = (e) => { toast(t({ fill: 'fill', link: 'badLink', video: 'vBad', 'too big': 'vBig', 'storage full': 'vFull', card: 'badCard', cardname: 'badCardName', nodeliv: 'noDelivT', nopickup: 'noPickT', state: 'stateErr', image: 'badImg', claim: 'eClaim', hasshop: 'eHas', claimadmin: 'eAdm' }[e && e.message] || 'err'), '⚠️'); try { tg && tg.HapticFeedback.notificationOccurred('error'); } catch (x) {} };
+  const fail = (e) => { toast(t({ fill: 'fill', link: 'badLink', video: 'vBad', 'too big': 'vBig', 'storage full': 'vFull', card: 'badCard', cardname: 'badCardName', nodeliv: 'noDelivT', nopickup: 'noPickT', state: 'stateErr', image: 'badImg', claim: 'eClaim', hasshop: 'eHas', claimadmin: 'eAdm', limit: 'chatLimit', text: 'chatTooLong', geo: 'geoBad', addr: 'geoAddrBad', chatoff: 'chatOff', name: 'badName' }[e && e.message] || 'err'), '⚠️'); try { tg && tg.HapticFeedback.notificationOccurred('error'); } catch (x) {} };
 
   // ---------- общие куски ----------
   function header(o) {
@@ -288,7 +332,7 @@
   }
   function tabbar(active) {
     const tabs = [['home', '🏠', t('home')], ['catalog', '🔍', t('catalog')], ['cart', '🛒', t('cart')], ['orders', '📦', t('orders')], ['profile', '👤', t('profile')]];
-    return '<nav class="tabbar"><div class="in">' + tabs.map((x) => '<button class="tab ' + (active === x[0] ? 'on' : '') + '" data-go="#' + x[0] + '"><i>' + x[1] + '</i>' + x[2] + (x[0] === 'cart' && cartCount() ? '<em>' + cartCount() + '</em>' : '') + '</button>').join('') + '</div></nav>';
+    return '<nav class="tabbar"><div class="in">' + tabs.map((x) => '<button class="tab ' + (active === x[0] ? 'on' : '') + '" data-go="#' + x[0] + '"><i>' + x[1] + '</i>' + x[2] + (x[0] === 'cart' && cartCount() ? '<em>' + cartCount() + '</em>' : x[0] === 'profile' ? profTab() : '') + '</button>').join('') + '</div></nav>';
   }
   // картинка проявляется после загрузки; пока грузится — перелив (.shm). Уже загруженные адреса не мигают при повторном render()
   const LD = new Set();
@@ -494,12 +538,12 @@
     return header({ back: true, title: L(catById(p.cat)) }) + gallery + '<div class="pp">' +
       '<div class="row"><div class="price">' + pr(p) + '</div>' + (p.old ? '<span class="old">' + money(p.old) + '</span>' : '') + '<span style="margin-left:auto;font-size:22px" data-fav="' + p.id + '">' + (S.favs.includes(p.id) ? '❤️' : '🤍') + '</span></div>' +
       '<h1>' + esc(L(p)) + '</h1>' + (isS(p) ? '' : '<div class="small muted">' + t('stock') + ': ' + p.stock + ' ' + t('pcs') + (p.sold ? ' · ' + p.sold + ' ' + t('sold') : '') + '</div>') + '<div style="height:10px"></div>' + (p.vlink ? '<div style="margin-bottom:12px">' + vbtn(p) + '</div>' : '') + vars +
-      '<button class="shopbox" data-go="#shop/' + sh.id + '"><div class="slogo" style="background:' + color(sh) + '">' + esc(sh.emoji || '🏪') + '</div><div style="flex:1"><b>' + esc(sh.name || '') + '</b><div class="small muted">' + esc(sh.city || '') + (sh.reviews ? ' · ⭐ ' + (+sh.rating).toFixed(1) + ' (' + sh.reviews + ')' : '') + '</div></div>›</button>' +
-      askBlock(p, sh) + '<div class="h2">' + t('desc') + '</div><div class="desc">' + (p.descr ? esc(p.descr).replace(/\n/g, '<br>') : isS(p) ? '' : t('noDesc')) + '</div>' + (isS(p) ? '' : terms(sh)) +
+      '<button class="shopbox" data-go="#shop/' + sh.id + '"><div class="slogo" style="background:' + color(sh) + '">' + esc(sh.emoji || '🏪') + '</div><div style="flex:1"><b>' + esc(sh.name || '') + '</b><div class="small muted">' + esc(sh.city || '') + (sh.reviews ? ' · ⭐ ' + (+sh.rating).toFixed(1) + ' (' + sh.reviews + ')' : '') + '</div></div>›</button>' + shopGeo(sh) +
+      askBlock(p, sh) + extNote(sh) + '<div class="h2">' + t('desc') + '</div><div class="desc">' + (p.descr ? esc(p.descr).replace(/\n/g, '<br>') : isS(p) ? '' : t('noDesc')) + '</div>' + (isS(p) ? '' : terms(sh)) +
       '<div class="row" style="gap:8px;margin-top:14px"><button class="chip" data-sharep="' + p.id + '">🔗 ' + t('share') + '</button>' + (D.me && D.me.shop && D.me.shop.id === p.shop ? '<button class="chip" data-post="' + p.id + '">' + t('postBtn') + '</button>' : '') + '<button class="link small" style="margin-left:auto" data-report="' + p.id + '">⚑ ' + t('report') + '</button></div>' +
       (more.length ? '<div class="h2" style="margin-top:18px">' + esc(sh.name || '') + '</div>' + grid(more) : '') +
       (simil.length ? '<div class="h2" style="margin-top:18px">' + t('similar') + '</div>' + grid(simil) : '') + '<div style="height:70px"></div></div>' +
-      '<div class="action"><div class="in">' + (sh.contact ? '<button class="btn sec2" data-contact-seller="' + esc(sh.contact) + '" aria-label="' + t('writeSeller') + '">💬</button>' : '') +
+      '<div class="action"><div class="in">' + prodIcon(sh, p) +
       (isS(p) && p.status === 'ok' ? '<button class="btn" data-svc="' + p.id + '">' + K(p, 'Order') + '</button>' : p.stock > 0 && p.status === 'ok' ? '<button class="btn" data-buy="' + p.id + '">' + t('buyNow') + '</button>' : '<button class="btn" disabled>' + (p.status !== 'ok' ? t('st')[p.status] || '' : '—') + '</button>') + '</div></div>' + tabbar('catalog');
   };
   const REV = {};
@@ -515,7 +559,7 @@
     const list = D.products.filter((p) => p.shop === id);
     return header({ back: true, title: sh.name }) +
       '<div class="shead"><div class="slogo" style="background:' + color(sh) + '">' + esc(sh.emoji || '🏪') + '</div><div style="flex:1"><h1>' + esc(sh.name) + '</h1><div class="small muted">📍 ' + esc(cityOf(sh)) + (sh.reviews ? ' · ⭐ ' + (+sh.rating).toFixed(1) + ' (' + sh.reviews + ')' : '') + '</div>' + (sh.about ? '<div class="small" style="margin-top:4px">' + esc(sh.about) + '</div>' : '') + '</div></div>' +
-      '<div class="sec" style="padding-top:0"><div class="row" style="margin-bottom:10px"><div class="muted small">' + plural(list.length) + '</div>' + (sh.contact ? '<button class="chip" style="margin-left:auto" data-contact-seller="' + esc(sh.contact) + '">💬 ' + t('writeSeller') + '</button>' : '') + '<button class="chip" data-share="' + sh.id + '">🔗 ' + t('share') + '</button></div>' + pgrid(list) + terms(sh) + reviewsBlock(sh) + '</div>' + tabbar('catalog');
+      '<div class="sec" style="padding-top:0">' + shopGeo(sh) + '<div class="row shrow"><div class="muted small">' + plural(list.length) + '</div>' + shopContact(sh) + '<button class="chip" data-share="' + sh.id + '">🔗 ' + t('share') + '</button></div>' + extNote(sh) + pgrid(list) + terms(sh) + reviewsBlock(sh) + '</div>' + tabbar('catalog');
   };
   const cName = (c) => (c.nm ? (S.lang === 'uz' ? c.nm[0] || c.nm[1] : c.nm[1] || c.nm[0]) : '') || '—';
   const offRow = (c) => '<div class="citem off"><div class="mini" aria-hidden="true">📦</div><div class="cn"><div class="nm">' + esc(cName(c)) + '</div>' + (c.v ? '<div class="small muted">' + esc(c.v) + '</div>' : '') + '<div class="na">' + t('noStock') + '</div></div><button class="chip rm" data-rm="' + c.i + '">' + t('rmItem') + '</button></div>';
@@ -580,12 +624,12 @@
     else if (o.status === 'done' && !o.rated) btns = '<div class="rate"><span class="small muted">' + t('rate') + ':</span>' + [1, 2, 3, 4, 5].map((n) => '<button data-rate="' + o.id + ':' + n + '">⭐</button>').join('') + '</div>';
     const sh = o.bz_shops || {};
     let who;
-    if (mode === 'buyer') who = esc(sh.emoji || '🏪') + ' ' + esc(sh.name || '') + (sh.contact && o.status !== 'cancel' ? ' · <a data-contact-seller="' + esc(sh.contact) + '">💬 ' + t('writeSeller') + '</a>' : '');
+    if (mode === 'buyer') who = esc(sh.emoji || '🏪') + ' ' + esc(sh.name || '') + orderContact(o, sh);
     else if (mode === 'admin') who = '🏪 ' + esc(sh.name || '') + ' · 👤 ' + esc(o.name) + (sh.managed ? (o.phone ? ' · <a href="tel:' + esc(o.phone.replace(/[^\d+]/g, '')) + '">' + esc(o.phone) + '</a>' : '') + '<br>' + (o.way === 'pickup' ? '🏪 ' + t('pickup') : '📍 ' + esc((o.city ? o.city + ', ' : '') + o.addr)) + (o.comment ? '<br>💬 ' + esc(o.comment) : '') + (sh.contact ? '<br>🤝 <a data-contact-seller="' + esc(sh.contact) + '">' + t('writeSeller') + ': ' + esc(sh.contact) + '</a>' : '') : '');
     else who = (o.source === 'web' ? '<span class="st new">🌐 ' + t('webOrder') + '</span> ' : '') + '👤 ' + esc(o.name) + (o.phone ? ' · <a href="tel:' + esc(o.phone.replace(/[^\d+]/g, '')) + '">' + esc(o.phone) + '</a>' : '') + '<br>' + (o.way === 'pickup' ? '🏪 ' + t('pickup') : '📍 ' + esc((o.city ? o.city + ', ' : '') + o.addr)) + (o.comment ? '<br>💬 ' + esc(o.comment) : '');
     const date = new Date(o.created_at).toLocaleString(S.lang === 'uz' ? 'uz-UZ' : 'ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
     return '<div class="ocard"><div class="oh"><b>№' + o.no + ' <span class="small muted" style="font-weight:500">' + date + '</span></b><span class="st ' + o.status + '">' + t('st')[o.status] + '</span></div>' +
-      '<div class="oi">' + who + '<br>' + (o.items || []).map((i) => esc(i.emoji || '') + ' ' + esc(S.lang === 'uz' ? i.title_uz : i.title_ru) + (i.v ? ' (' + esc(i.v) + ')' : '') + ' × ' + i.q).join('<br>') + '<br>' + delRow(o) + '<b>' + t('total') + ': ' + money(o.total) + '</b></div>' + steps + (mode === 'buyer' ? payBlock(o, 'id:' + o.id) : mode === 'seller' ? paySeller(o) : '') +
+      '<div class="oi">' + who + (mode === 'buyer' ? '' : '<br>') + (o.items || []).map((i) => esc(i.emoji || '') + ' ' + esc(S.lang === 'uz' ? i.title_uz : i.title_ru) + (i.v ? ' (' + esc(i.v) + ')' : '') + ' × ' + i.q).join('<br>') + '<br>' + delRow(o) + '<b>' + t('total') + ': ' + money(o.total) + '</b></div>' + steps + (mode === 'buyer' ? payBlock(o, 'id:' + o.id) : mode === 'seller' ? paySeller(o) : '') +
       (btns ? '<div class="obtns">' + btns + '</div>' : '') + '</div>';
   }
   function guestCard(o) {
@@ -609,6 +653,7 @@
       (!tg ? '<div class="note">📱 ' + t('openTg') + ' — <a href="https://t.me/' + BOT + '?startapp=home">@' + BOT + '</a></div>' : '') +
       '<div class="menu">' + (shop ? '<button data-go="#seller"><i>🏪</i>' + t('myShop') + '<span>' + t('st')[shop.status] + ' ›</span></button>' : '<button data-go="#seller"><i>🏪</i>' + t('becomeSeller') + '<span>›</span></button>') +
       '<button data-go="#orders"><i>📦</i>' + t('myOrders') + '<span>›</span></button>' +
+      (chatSys() ? '<button data-go="#chats"><i>💬</i><div>' + t('chats') + '<small class="muted" id="chusb">' + chuSub() + '</small></div><span id="chu">' + cntHtml(unreadAll()) + '</span></button>' : '') +
       (D.me && D.me.admin ? '<button data-go="#admin"><i>🛡️</i>' + t('admin') + '<span>' + (D.me.queue ? '<em class="cnt">' + D.me.queue + '</em> ' : '') + '›</span></button>' : '') +
       '<button data-go="#help"><i>📘</i>' + t('help') + '<span>›</span></button>' +
       '<button data-go="#rules"><i>📜</i>' + t('rulesMenu') + '<span>›</span></button></div>' +
@@ -634,7 +679,7 @@
       '<div class="field"><label>' + t('contact') + '</label><input id="s_contact" maxlength="64" value="' + esc(sh.contact || (tgUser && tgUser.username ? '@' + tgUser.username : '')) + '"></div>' +
       '<div class="field"><label>' + t('logo') + '</label><div class="emojis">' + SEMO.map((e) => '<button data-semo="' + e + '" class="' + (shopEmoji === e ? 'on' : '') + '">' + e + '</button>').join('') + '</div>' +
       '<div class="emojis" style="margin-top:8px">' + COLORS.map((c) => '<button data-color="' + c + '" class="' + (colorPick === c ? 'on' : '') + '" style="background:' + c + '"></button>').join('') + '</div></div>' +
-      '<div class="h2" style="margin-top:20px">🚚 ' + t('dSec') + '</div><div class="small muted fh">' + t('dHint') + '</div>' +
+      geoForm(sh) + '<div class="h2" style="margin-top:20px">🚚 ' + t('dSec') + '</div><div class="small muted fh">' + t('dHint') + '</div>' +
       dl.map((d, i) => '<div class="field drow"><select id="sd_c' + i + '">' + DC.concat('*').map((c) => '<option value="' + esc(c) + '"' + (c === d.c ? ' selected' : '') + '>' + esc(dcName(c)) + '</option>').join('') + '</select><input id="sd_p' + i + '" type="number" inputmode="numeric" min="0" placeholder="' + t('dPrice') + '" value="' + esc(d.p) + '"><button data-ddel="' + i + '" aria-label="✕">✕</button></div>').join('') +
       (dl.length <= DC.length ? '<button class="btn ghost" style="width:100%;margin-bottom:12px;padding:11px" data-dadd="1">' + t('dAdd') + '</button>' : '') +
       (dl.length ? '<div class="field"><label>' + t('dFree') + '</label><input id="s_free" type="number" inputmode="numeric" min="0" value="' + (+sh.free_from || '') + '"></div><label class="row small chk"><input type="checkbox" id="s_pickup"' + (sh.pickup === false ? '' : ' checked') + '> ' + t('dPick') + '</label>' : '') +
@@ -685,6 +730,7 @@
       (sh.status === 'pending' ? '<div class="note">⏳ ' + t('pendingShop') + '</div>' : '') + (sh.status === 'rejected' && sh.reject_reason ? '<div class="note">⚠️ ' + esc(sh.reject_reason) + '</div>' : '') +
       '<div class="stats"><div class="stat"><b>' + views + '</b><span>' + t('views') + '</span></div><div class="stat"><b>' + inc.length + '</b><span>' + t('orders') + '</span></div><div class="stat"><b>' + (rev >= 1e6 ? (rev / 1e6).toFixed(1) + 'M' : rev ? Math.round(rev / 1000) + 'k' : '0') + '</b><span>' + t('revenue') + '</span></div></div>' +
       (sh.status === 'ok' ? '<div class="field"><label>' + t('shopLink') + '</label><div class="linkbox"><code>' + link + '</code><button class="chip on" data-copy="' + link + '">' + t('copy') + '</button></div></div><div class="row" style="gap:8px;margin-bottom:14px"><button class="btn ghost" data-share="' + sh.id + '">🔗 ' + t('share') + '</button><button class="btn ghost" data-go="#shop/' + sh.id + '">👀 ' + t('openShop') + '</button></div>' : '') +
+      (chatSys() ? '<button class="row helpl" data-go="#chats/s">💬 ' + t('chats') + '<span id="chus">' + cntHtml(CH.unread.s) + '</span></button>' : '') +
       '<button class="row helpl" data-go="#help">📘 ' + t('help') + '<span>›</span></button>' +
       '<div class="h2">' + t('incoming') + '</div>' + (D.shopOrders ? (inc.length ? '<div class="olist">' + inc.map((o) => orderCard(o, 'seller')).join('') + '</div>' : '<div class="muted small">' + t('noOrders') + '</div>') : loading()) +
       '<div class="h2" style="margin-top:18px">' + t('myProducts') + ' (' + prods.length + ')</div>' +
@@ -759,8 +805,10 @@
   let focusQ = false, qTimer = 0;
   const route = () => { const h = location.hash.replace(/^#/, ''); return !h || h.indexOf('tgWebApp') >= 0 ? 'home' : h; };
   function render() {
-    const [r, a] = route().split('/');
-    const html = r === 'catalog' ? V.catalog(a) : r === 'p' ? V.p(a) : r === 'shop' ? V.shop(a) : r === 'shops' ? V.shops() : r === 'cart' ? V.cart() : r === 'checkout' ? V.checkout() : r === 'ok' ? V.ok() :
+    let [r, a, b, b2] = route().split('/');
+    if (r === 'chat' && !(a === 'new' ? UUID.test(b) && (!b2 || UUID.test(b2)) : UUID.test(a))) r = 'home'; // чужой формат id — на главную
+    if (r === 'chat' && chatKeep(a, b)) return;
+    const html = r === 'chat' ? V.chat(a, b, b2) : r === 'chats' ? V.chats() : r === 'catalog' ? V.catalog(a) : r === 'p' ? V.p(a) : r === 'shop' ? V.shop(a) : r === 'shops' ? V.shops() : r === 'cart' ? V.cart() : r === 'checkout' ? V.checkout() : r === 'ok' ? V.ok() :
       r === 'orders' ? V.orders() : r === 'profile' ? V.profile() : r === 'seller' ? V.seller(a) : r === 'admin' ? V.admin() : r === 'help' ? V.help() : r === 'rules' ? V.rules() : V.home();
     const pv = document.querySelector('#app .pv'), playing = pv && !pv.paused;
     const cs = render.r === r ? [...document.querySelectorAll('#app .chips')].map((x) => x.scrollLeft) : []; render.r = r;
@@ -775,7 +823,7 @@
     // экран перерисован, пока ролик играл — возвращаем тот же плеер, чтобы просмотр не сбросился
     if (pv && (playing || pv.currentTime > 0)) { const nv = [...document.querySelectorAll('#app .pv')].find((x) => x.src === pv.src); if (nv) { nv.replaceWith(pv); if (playing) pv.play().catch(() => {}); } }
     document.documentElement.lang = S.lang;
-    pgWire();
+    pgWire(); chatHook(r);
     if (tg) { if (r === 'home') tg.BackButton.hide(); else tg.BackButton.show(); }
     if (focusQ) { focusQ = false; const q = document.getElementById('q'); if (q) { q.focus(); const n = q.value.length; try { q.setSelectionRange(n, n); } catch (x) {} } }
   }
@@ -786,7 +834,7 @@
     if (r === 'orders' && !tg) { loadGuest().then(() => { if (route() === r) render(); }).catch(() => {}); return; }
     if (!f || !tg) return;
     api(f[0]).then((d) => { f[1](d); if (route() === r) rerender(); }).catch(() => {});
-    if (r === 'seller') api('me').then((d) => { D.me = d; D.myProducts = (d.products || []).map(pmap); if (route() === r) rerender(); }).catch(() => {});
+    if (r === 'seller') api('me').then((d) => { meIn(d); D.myProducts = (d.products || []).map(pmap); if (route() === r) rerender(); }).catch(() => {});
   }
   // у каждой записи истории свой номер: при «назад» возвращаем прокрутку и число показанных карточек
   const NAV = {}; let navId = 0, navSeq = Date.now();
@@ -799,7 +847,7 @@
     if (navId) NAV[navId] = { y: window.scrollY, k: PG.k, n: PG.n };
     const old = navEnter();
     if (old) { PG.k = old.k; PG.n = Math.min(old.n, PGMAX); } else { PG.k = ''; PG.n = 0; }
-    window.scrollTo(0, 0); dl = null; render(); refresh();
+    window.scrollTo(0, 0); dl = null; geoF = null; sheetClose(); render(); refresh();
     if (old && old.y && PG.k === old.k) pgFill(old.n, old.y);
   });
   function pgFill(target, y) {
@@ -846,29 +894,600 @@
     return l;
   }
   function askBlock(p, sh) {
-    if ((D.me && D.me.shop && D.me.shop.id === p.shop) || !chatLink(sh.contact, '')) return '';
-    return '<div class="h2">' + t('askT') + '</div><div class="asks">' + askList(p).map((x) => '<button class="chip" data-ask="' + x[0] + '">' + esc(x[1]) + '</button>').join('') + '</div><div class="small muted" style="margin:8px 0 16px">' + t('askH') + '</div>';
+    const inn = chatOn(sh); if ((D.me && D.me.shop && D.me.shop.id === p.shop) || (!inn && !chatLink(sh.contact, ''))) return '';
+    return '<div class="h2">' + t('askT') + '</div><div class="asks">' + askList(p).map((x) => '<button class="chip" data-ask="' + x[0] + '">' + esc(x[1]) + '</button>').join('') + '</div><div class="small muted" style="margin:8px 0 16px">' + t(inn ? 'askHIn' : 'askH') + '</div>';
   }
   function askSeller(id, k) {
     const p = prodById(id), q = p && askList(p).find((x) => x[0] === k); if (!q) return;
+    if (chatOn(shopById(p.shop))) { chatGo(p.shop, p.id, q[1] + (sel[id] ? ' (' + sel[id] + ')' : '')); return; }
     const m = chatLink((shopById(p.shop) || {}).contact, t(isJ(p) ? 'askHiJ' : isS(p) ? 'askHiS' : 'askHi') + '\n«' + L(p) + '»' + (sel[id] ? ' (' + sel[id] + ')' : '') + ' — ' + pr(p) + '\n' + prodLink(id) + '\n\n' + q[1]);
     if (m) { haptic(); openChat(m, 'askOk'); }
   }
   // услугу не кладут в корзину: клиент пишет мастеру с готовым текстом
   function orderService(id) {
     const p = prodById(id); if (!p) return;
+    if (chatOn(shopById(p.shop))) { chatGo(p.shop, p.id, K(p, 'Hi') + (sel[id] ? ' (' + sel[id] + ')' : '')); return; }
     const c = (shopById(p.shop) || {}).contact;
     const m = chatLink(c, K(p, 'Hi') + '\n«' + L(p) + '»' + (sel[id] ? ' (' + sel[id] + ')' : '') + ' — ' + pr(p) + '\n' + prodLink(id));
     haptic('medium');
     if (m) openChat(m, 'copiedMsg'); else if (c) openContact(c); else toast(t('noContact'), '💬');
   }
-  function openContact(c) {
+  function openContact(c, wa) { // wa — на кнопке написано «WhatsApp», значит открываем его, а не звонок
     c = String(c).trim();
+    const m = wa && chatLink(c, ''); if (m && m.kind === 'wa' && tg) { tg.openLink(m.url.split('?')[0]); return; }
     const digits = c.replace(/[^\d+]/g, '');
     const url = c.startsWith('@') || /^[a-z][\w]{3,}$/i.test(c) ? 'https://t.me/' + c.replace(/^@/, '') : digits.length >= 9 ? 'tel:' + digits : '';
     if (!url) { toast(c, '💬'); return; }
     if (url.startsWith('https://t.me/') && tg) tg.openTelegramLink(url); else window.location.href = url;
   }
+
+  // ---------- чат покупатель ↔ продавец и геопозиция (CHAT-SPEC v3 §8, §14) ----------
+  // Чат виден, только если сервер прислал me.chat = 1; на старом сервере остаётся прежний внешний контакт.
+  const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16)));
+  const $id = (i) => document.getElementById(i);
+  const chatSys = () => !!(tg && D.me && D.me.chat === 1);
+  const ownShop = (id) => !!(D.me && D.me.shop && D.me.shop.id === id);
+  const chatOn = (sh) => chatSys() && !!sh && sh.chat === true && UUID.test(sh.id) && !ownShop(sh.id);
+  const CH = { unread: { b: 0, s: 0 }, has: false, pingAt: 0, by: {}, order: {}, tone: {}, list: { b: null, s: null }, more: {}, lerr: false, lback: 0, lk: '', lt: 0, pre: null, maxH: 0, w: 0, atB: true };
+  const CHS = new Map(); // открытые за сеанс диалоги — только в памяти: в localStorage переписку не пишем
+  let C = null;
+  const pollMult = () => Math.max(1, +(D.me && D.me.poll_mult) || 1);
+  const n99 = (n) => (n > 99 ? '99+' : String(n));
+  const cpLen = (s) => Array.from(s).length;
+
+  // --- счётчики непрочитанного: правим на месте, без render() ---
+  const unreadAll = () => CH.unread.b + CH.unread.s;
+  const cntHtml = (n) => (n ? '<em class="cnt">' + n99(n) + '</em> ' : '') + '›';
+  const chuSub = () => (unreadAll() ? t('chatsBuyN').replace('{n}', CH.unread.b).replace('{m}', CH.unread.s) : '');
+  function setUnread(u, has) {
+    if (u) { CH.unread = { b: Math.max(0, +u.b || 0), s: Math.max(0, +u.s || 0) }; CH.pingAt = Date.now(); }
+    if (has !== undefined) CH.has = !!has;
+    if (unreadAll()) CH.has = true;
+    document.querySelectorAll('#app .tab[data-go="#profile"]').forEach((x) => { let em = x.querySelector('em'); if (!unreadAll()) { if (em) em.remove(); return; } if (!em) { em = document.createElement('em'); x.appendChild(em); } em.textContent = n99(unreadAll()); });
+    const a = $id('chu'), b = $id('chus'), s = $id('chusb');
+    if (a) a.innerHTML = cntHtml(unreadAll()); if (b) b.innerHTML = cntHtml(CH.unread.s); if (s) s.textContent = chuSub();
+  }
+  function meIn(d) { D.me = d; if (d && d.chat === 1) setUnread(d.unread, d.has_chats); }
+  const profTab = () => (chatSys() && unreadAll() ? '<em>' + n99(unreadAll()) + '</em>' : '');
+
+  // --- кнопки входа в чат и внешний контакт ---
+  const noEmo = (s) => s.replace(/^💬\s*/, '');
+  const unreadBy = (sid) => (CH.by[sid] && CH.by[sid].unread) || 0;
+  const chatAria = (sid) => (unreadBy(sid) ? t('chatWriteN').replace('{n}', unreadBy(sid)) : noEmo(t('chatWrite')));
+  const chatBtn = (sh, cls, txt, pid, pre) => '<button class="' + cls + '" data-ch="open" data-s="' + esc(sh.id) + '"' + (pid ? ' data-p="' + esc(pid) + '"' : '') + (pre ? ' data-t="' + esc(pre) + '"' : '') + ' aria-label="' + esc(chatAria(sh.id)) + '">' + txt + (unreadBy(sh.id) ? ' <em class="cnt">' + n99(unreadBy(sh.id)) + '</em>' : '') + '</button>';
+  const extLabel = (contact) => { const m = chatLink(contact, ''); return !m ? t('writeSeller') : t(m.kind === 'wa' ? 'chatExtWa' : 'chatExtTg'); };
+  const extBtn = (contact, cls) => '<button class="' + (cls || 'chip') + '" data-ch="ext" data-v="' + esc(contact) + '">' + esc(extLabel(contact)) + '</button>';
+  // пояснение «почему внешний мессенджер» — только когда чат вообще включён, иначе оно было бы неправдой
+  const extNote = (sh) => (chatSys() && sh && sh.id && sh.contact && !chatOn(sh) && !ownShop(sh.id) ? '<div class="small muted extn">ℹ️ ' + t('chatExtNote') + '</div>' : '');
+  const extAttr = (contact, named) => ' data-contact-seller="' + esc(contact) + '"' + (named ? ' data-wa="1"' : '');
+  function prodIcon(sh, p) {
+    if (chatOn(sh)) return isS(p) ? '' : chatBtn(sh, 'btn sec2 chb', '💬', p.id);
+    return sh.contact ? '<button class="btn sec2"' + extAttr(sh.contact, chatSys() && !ownShop(sh.id)) + ' aria-label="' + esc(chatSys() && !ownShop(sh.id) ? extLabel(sh.contact) : t('writeSeller')) + '">💬</button>' : '';
+  }
+  function shopContact(sh) {
+    if (chatOn(sh)) return chatBtn(sh, 'chip', t('chatWrite'));
+    if (!sh.contact) return '';
+    return '<button class="chip"' + extAttr(sh.contact, chatSys() && !ownShop(sh.id)) + '>💬 ' + (chatSys() && !ownShop(sh.id) ? extLabel(sh.contact) : t('writeSeller')) + '</button>';
+  }
+  function orderContact(o, sh) { // чип под названием магазина, одинаковый для чата и внешнего мессенджера
+    const s = shopById(o.shop), ext = chatSys() && !!s; let b = '';
+    if (chatOn(s)) b = chatBtn(s, 'chip', t('chatWrite'), '', t('chatOrderNo').replace('{n}', o.no));
+    else if (sh.contact && o.status !== 'cancel') b = '<button class="chip"' + extAttr(sh.contact, ext) + '>💬 ' + (ext ? extLabel(sh.contact) : t('writeSeller')) + '</button>' + extNote(s);
+    return b ? '<div class="ocon">' + b + '</div>' : '<br>';
+  }
+  // вопрос и «заказать услугу» открывают диалог с готовым текстом в поле; сам текст не отправляется
+  function chatGo(sid, pid, txt) {
+    const ex = CH.by[sid];
+    CH.pre = { key: ex ? ex.id : 'new_' + sid, pid: pid || '', txt: txt || '' }; haptic();
+    location.hash = ex ? '#chat/' + ex.id : '#chat/new/' + sid + (pid ? '/' + pid : '');
+  }
+
+  // --- карты: в адрес уходят только числа ---
+  const GEO_BOX = { a1: 36.5, a2: 46.5, o1: 55, o2: 74 }; // та же рамка, что на сервере и в базе
+  const inBox = (a, o) => a >= GEO_BOX.a1 && a <= GEO_BOX.a2 && o >= GEO_BOX.o1 && o <= GEO_BOX.o2;
+  const geoOk = (g) => !!g && g.lat != null && g.lon != null && inBox(+g.lat, +g.lon);
+  const r5 = (x) => Math.round(x * 1e5) / 1e5;
+  const mapBtn = (g, cls, txt, go) => '<button class="' + cls + '" data-ch="map" data-v="' + (+g.lat).toFixed(5) + ',' + (+g.lon).toFixed(5) + (go ? ',g' : '') + '">' + txt + '</button>';
+  function openMap(v) {
+    const [a, o, g] = String(v).split(','), lat = Number(a), lon = Number(o);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+    const url = g ? 'https://maps.google.com/?q=' + lat.toFixed(5) + ',' + lon.toFixed(5) : 'https://yandex.uz/maps/?pt=' + lon.toFixed(5) + ',' + lat.toFixed(5) + '&z=16&l=map';
+    if (tg && tg.openLink) tg.openLink(url); else window.open(url, '_blank', 'noopener');
+  }
+  // точка магазина для покупателя: Яндекс, Google и адрес/ориентир
+  const shopGeo = (sh) => (!geoOk(sh && sh.geo) ? '' : '<div class="georow">' + mapBtn(sh.geo, 'chip', t('geoShow')) + mapBtn(sh.geo, 'link small', t('geoGoogle'), 1) + (sh.geo.addr ? '<div class="small muted gadr">' + esc(sh.geo.addr) + '</div>' : '') + '</div>');
+  // градусы, минуты, секунды: 41°18'39.9"N 69°16'47.0"E, 41°18′39,9″ с. ш. …, 41.31° N, 69.28° E → [широта, долгота]
+  function parseDms(s) {
+    s = String(s || '').replace(/с\.?\s*ш\.?/gi, 'N').replace(/ю\.?\s*ш\.?/gi, 'S').replace(/в\.?\s*д\.?/gi, 'E').replace(/з\.?\s*д\.?/gi, 'W').trim();
+    const n = '(\\d{1,3}(?:[.,]\\d+)?)\\s*', one = n + '[°º]\\s*(?:' + n + "['′’‘]\\s*(?:" + n + "(?:[\"″”“]|['′’‘]{2})\\s*)?)?([NSEW])?";
+    const m = s.match(new RegExp('^' + one + '[\\s,;]*' + one + '$', 'i')); if (!m) return null;
+    const f = (x) => +String(x || 0).replace(',', '.'), v = (i) => (f(m[i + 1]) < 60 && f(m[i + 2]) < 60 ? f(m[i]) + f(m[i + 1]) / 60 + f(m[i + 2]) / 3600 : NaN) * (/[SW]/i.test(m[i + 3] || '') ? -1 : 1);
+    const a = (m[4] || 'N').toUpperCase(), b = (m[8] || (m[4] && /[EW]/i.test(m[4]) ? 'N' : 'E')).toUpperCase(), la = /[NS]/.test(a), x = v(1), y = v(5);
+    return la === /[NS]/.test(b) || Number.isNaN(x) || Number.isNaN(y) ? null : la ? [x, y] : [y, x];
+  }
+  // ссылка на точку (Яндекс/Google) или «широта, долгота» → {lat, lon, swap} либо {err: bad|short|out}
+  function parseMapInput(s) {
+    s = String(s == null ? '' : s).trim(); if (!s || s.length > 2000) return { err: 'bad' };
+    if (/(maps\.app\.goo\.gl|goo\.gl\/maps|yandex\.[a-z.]+\/maps\/-\/)/i.test(s)) return { err: 'short' };
+    s = s.replace(/^[([]([^]*)[)\]]$/, '$1').trim();
+    const N = '(-?\\d{1,3}(?:\\.\\d+)?)', sep = '\\s*,\\s*', end = '(?![\\d.])'; let lat, lon;
+    const dms = (x) => { const p = parseDms(x); if (p) [lat, lon] = p; return !!p; };
+    if (/:\/\/|^www\.|yandex\.|google\./i.test(s)) {
+      let u = s.replace(/\+/g, ' '); try { u = decodeURIComponent(u); } catch (x) {}
+      const two = (re, lonFirst) => { const k = u.match(new RegExp(re)); if (!k) return false; lat = +(lonFirst ? k[2] : k[1]); lon = +(lonFirst ? k[1] : k[2]); return true; };
+      const pair = N + sep + N + end;
+      const ok = /yandex\./i.test(u) // у Яндекса порядок «долгота, широта»; ll — лишь центр карты, поэтому последним
+        ? two('whatshere\\[point\\]=' + pair, 1) || two('[?&]pt=' + pair, 1) || two('[?&]ll=' + pair, 1)
+        : two('!3d' + N + '!4d' + N) || two('[?&](?:q|query|ll|destination)=(?:loc:)?\\s*' + pair) || two('/(?:place|search)/' + pair) || dms((u.match(/\/(?:place|search)\/([^/@?]+)/) || [])[1]) || two('@' + pair);
+      if (!ok) return { err: 'bad' };
+    } else if (!dms(s)) {
+      const m = s.match(new RegExp('^' + N + '(?:\\s*[,;]\\s*|\\s+)' + N + '$')) || s.match(/^(-?\d{1,3}(?:,\d+)?)(?:\s*;\s*|\s+)(-?\d{1,3}(?:,\d+)?)$/);
+      if (!m) return { err: 'bad' };
+      lat = +m[1].replace(',', '.'); lon = +m[2].replace(',', '.');
+    }
+    if (!Number.isFinite(lat) || !Number.isFinite(lon) || (!lat && !lon)) return { err: 'bad' };
+    if (inBox(lat, lon)) return { lat: r5(lat), lon: r5(lon) };
+    // меняем местами, только если первое число похоже на долготу Узбекистана (≥56), а не на широту Москвы 55,75
+    return lat >= 56 && inBox(lon, lat) ? { lat: r5(lon), lon: r5(lat), swap: true } : { err: 'out' };
+  }
+  // координаты устройства — только после нажатия: LocationManager (Bot API 8.0) → navigator.geolocation → ручной ввод
+  function getPoint() {
+    return new Promise((done) => {
+      let over = false; const res = (v) => { if (!over) { over = true; clearTimeout(tm); done(v); } };
+      const tm = setTimeout(() => res({ err: 'nodev' }), 25000);
+      const web = () => {
+        if (!navigator.geolocation) { res({ err: 'nodev' }); return; }
+        navigator.geolocation.getCurrentPosition((p) => res({ lat: r5(p.coords.latitude), lon: r5(p.coords.longitude), acc: p.coords.accuracy }), () => res({ err: 'nodev' }), { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+      };
+      const LM = tg && tg.LocationManager; let v8 = false;
+      try { v8 = !!LM && !!tg.isVersionAtLeast && tg.isVersionAtLeast('8.0'); } catch (x) {}
+      if (!v8) { web(); return; }
+      const ask = () => {
+        if (!LM.isLocationAvailable) { web(); return; }
+        try { LM.getLocation((d) => { if (d && d.latitude != null && Number.isFinite(+d.latitude) && Number.isFinite(+d.longitude)) res({ lat: r5(+d.latitude), lon: r5(+d.longitude), acc: d.horizontal_accuracy }); else res({ err: LM.isAccessRequested && !LM.isAccessGranted ? 'denied' : 'nodev' }); }); } catch (x) { web(); }
+      };
+      try { if (LM.isInited) ask(); else LM.init(ask); } catch (x) { web(); }
+    });
+  }
+
+  // --- нижний лист геопозиции: для сообщения (mode chat) и для магазина (mode shop) ---
+  let G = null, gSeq = 0;
+  function sheetClose() {
+    const s = $id('sheet'); gSeq++; if (!s) return false;
+    const b = G && G.back; s.remove(); G = null; $app.inert = false;
+    if (b && b.isConnected) try { b.focus({ preventScroll: true }); } catch (x) {}
+    return true;
+  }
+  function sheetDraw() {
+    let s = $id('sheet'); if (!s) { s = document.createElement('div'); s.id = 'sheet'; document.body.appendChild(s); }
+    const g = G, cancel = '<button class="btn ghost" data-ch="gclose">' + t('chatCancel') + '</button>', LM = tg && tg.LocationManager; let h;
+    $app.inert = true;
+    if (g.step === 'menu') h = '<button class="shi" data-ch="gmine"><i>📍</i>' + t('geoMine') + '</button><button class="shi" data-ch="gpaste"><i>🔗</i>' + t('geoPaste') + '</button><div class="shb">' + cancel + '</div>';
+    else if (g.step === 'wait') h = '<div class="empty shw" role="status"><div class="spin"></div>' + t('geoWait') + '</div><div class="shb">' + cancel + '</div>';
+    else if (g.step === 'paste') h = (g.err ? '<div class="note" role="alert">' + t(g.err) + '</div>' : '') + (g.err === 'geoDenied' && LM && LM.openSettings ? '<button class="btn ghost shs" data-ch="gset">' + t('geoSettings') + '</button>' : '') +
+      '<div class="field"><label for="g_in">' + t('geoPaste') + '</label><input id="g_in" autocomplete="off" maxlength="2000" value="' + esc(g.raw || '') + '"><div class="small muted shn">' + t('geoPasteHint') + '</div></div><div class="shb">' + cancel + '<button class="btn" data-ch="gnext">' + t('geoNext') + '</button></div>';
+    else {
+      const p = g.ap ? { lat: Math.round(g.pt.lat * 1e3) / 1e3, lon: Math.round(g.pt.lon * 1e3) / 1e3 } : g.pt, out = !inBox(p.lat, p.lon); g.use = p;
+      h = '<b class="sht">' + t('geoConfirm') + '</b><div class="gpt">📍 ' + p.lat.toFixed(5) + ', ' + p.lon.toFixed(5) + '</div>' + mapBtn(p, 'link small gck', t('geoCheck')) +
+        (g.swap ? '<div class="note">' + t('geoSwap') + '</div>' : '') + (out ? '<div class="note" role="alert">⚠️ ' + t('geoOut') + '</div>' : '') + (g.acc > 500 ? '<div class="note">⚠️ ' + t('geoLowAcc').replace('{m}', Math.round(g.acc)) + '</div>' : '') +
+        '<label class="shc"><input type="checkbox" id="g_ap"' + (g.ap ? ' checked' : '') + '> ' + t('geoApprox') + '</label><div class="field"><label for="g_lab">' + t('geoLabel') + '</label><input id="g_lab" maxlength="120" value="' + esc(g.lab || '') + '"></div>' +
+        '<div class="shb">' + cancel + '<button class="btn" data-ch="gsend"' + (out ? ' disabled' : '') + '>' + t('chatSend') + '</button></div>';
+    }
+    s.innerHTML = '<div class="shbg" data-ch="gclose"></div><div class="shp" role="dialog" aria-modal="true" aria-label="' + t(g.mode === 'shop' ? 'geoShopT' : 'chatGeo') + '">' + h + '</div>';
+    const f = s.querySelector(g.step === 'paste' ? '#g_in' : g.step === 'ok' ? '[data-ch=gsend]:not([disabled])' : 'button'); if (f) try { f.focus({ preventScroll: true }); } catch (x) {}
+  }
+  async function geoMine() {
+    const g = G, my = ++gSeq; g.step = 'wait'; sheetDraw();
+    const p = await getPoint();
+    if (G !== g || my !== gSeq) return; // лист закрыли — точку выбрасываем
+    if (p.err) { g.step = 'paste'; g.err = p.err === 'denied' ? 'geoDenied' : 'geoNoDev'; sheetDraw(); return; }
+    geoGot(p);
+  }
+  function geoNext() {
+    const f = $id('g_in'); if (!f || !G) return; G.raw = f.value; const p = parseMapInput(f.value);
+    if (p.err) { G.err = { short: 'geoShort', out: 'geoOut' }[p.err] || 'geoBad'; sheetDraw(); return; }
+    geoGot(p);
+  }
+  function geoGot(p) {
+    if (G.mode === 'chat') { G.pt = { lat: p.lat, lon: p.lon }; G.acc = p.acc || 0; G.swap = !!p.swap; G.err = ''; G.step = 'ok'; sheetDraw(); return; }
+    if (!inBox(p.lat, p.lon)) { G.step = 'paste'; G.err = 'geoOut'; sheetDraw(); return; }
+    geoF = { lat: p.lat, lon: p.lon, addr0: (geoF && geoF.addr0) || '', dirty: true }; sheetClose(); rerender();
+    if (p.swap) toast(t('geoSwap'), '🔁'); else if (p.acc > 500) toast(t('geoLowAcc').replace('{m}', Math.round(p.acc)), '⚠️');
+    const b = document.querySelector('#geosh [data-ch=map]'); if (b) b.focus({ preventScroll: true });
+  }
+  // --- «Местоположение магазина» в форме продавца; поле geo уходит, только если продавец что-то менял ---
+  let geoF = null;
+  function geoForm(sh) {
+    if (!D.me || D.me.chat === undefined) return ''; // старый сервер точку не сохранит — не обещаем
+    if (!geoF) geoF = geoOk(sh) ? { lat: +sh.lat, lon: +sh.lon, addr0: sh.addr || '' } : { lat: null, lon: null, addr0: '' };
+    const has = geoF.lat != null;
+    return '<div id="geosh"><div class="h2" style="margin-top:20px">' + t('geoShopT') + '</div><div class="small muted fh">' + t('geoShopNote') + '</div>' +
+      (has ? '<div class="gset"><b>' + geoF.lat.toFixed(5) + ', ' + geoF.lon.toFixed(5) + '</b>' + mapBtn(geoF, 'link small', t('geoCheck')) + '<button class="link small" data-ch="gclear">' + t('geoClear') + '</button></div><div class="field"><label for="s_addr">' + t('geoAddr') + '</label><input id="s_addr" maxlength="120" value="' + esc(geoF.addr0) + '"></div>' : '') +
+      '<div class="gbtns"><button class="btn ghost" data-ch="shere">📍 ' + t('geoHere') + '</button><button class="btn ghost" data-ch="spaste">🔗 ' + t('geoPaste') + '</button></div><div class="small muted fh">' + t('geoHereHint') + '</div></div>';
+  }
+  function geoPatch() {
+    if (!geoF) return {};
+    if (geoF.lat == null) return geoF.dirty ? { geo: null } : {};
+    const a = val('s_addr'); return geoF.dirty || a !== geoF.addr0 ? { geo: { lat: geoF.lat, lon: geoF.lon, addr: a } } : {};
+  }
+
+  // --- экран диалога ---
+  const draftK = (c) => 'bzd_' + c.key;
+  const draftGet = (c) => { if (c.draft === undefined) { try { c.draft = sessionStorage.getItem(draftK(c)) || ''; } catch (x) { c.draft = ''; } } return c.draft; };
+  const draftSet = (c, v) => { c.draft = v; try { if (v) sessionStorage.setItem(draftK(c), v); else sessionStorage.removeItem(draftK(c)); } catch (x) {} };
+  const enterSends = () => !!window.matchMedia && matchMedia('(pointer: fine)').matches; // на телефоне Enter — новая строка
+  const atChat = () => route().startsWith('chat/');
+  const onChat = (c) => !!C && C === (c || C) && atChat() && !!$id('cv');
+  const dist = () => document.documentElement.scrollHeight - innerHeight - window.scrollY;
+  const toBottom = () => { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }); CH.atB = true; };
+  const p2 = (x) => String(x).padStart(2, '0');
+  const hhmm = (at) => { const d = new Date(at); return p2(d.getHours()) + ':' + p2(d.getMinutes()); };
+  const dkey = (at) => new Date(at).toDateString();
+  const dlabel = (at) => { const d = new Date(at); return p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + d.getFullYear(); };
+  const chatState = (key, o) => Object.assign({ key: key, id: '', shopId: '', pid: '', side: 'b', shop: null, buyer: null, product: null, notify: true, msgs: [], ids: new Set(), pend: [], last: 0, more: false, ro: 0, upto: 0, blocked: { me: false, other: false }, readonly: false, silent: 0, st: 'load', bar: '', act: Date.now(), back: 0, products: {}, wid: {}, day: '', lp: '', limit: false, fresh: false, timer: 0, busy: false, hold: 0, loading: false }, o);
+  V.chat = (a, b, c) => {
+    const key = a === 'new' ? 'new_' + b : a, H = header({ back: true, title: t('chats') });
+    if (!tg) return H + needTg() + tabbar('profile');
+    if (!D.me) return H + loading() + tabbar('profile');
+    if (D.me.error) return H + '<div class="empty"><div>📡</div>' + t('chatLoadErr') + '<br><br><button class="btn cbtn" data-ch="reme">' + t('chatTry') + '</button></div>' + tabbar('profile');
+    if (!chatSys()) return H + '<div class="empty"><div>💬</div>' + t('chatOff') + '</div>' + tabbar('profile');
+    if (!C || C.key !== key) { C = CHS.get(key) || chatState(key, a === 'new' ? { shopId: b, pid: c || '' } : { id: a }); CHS.set(key, C); C.enter = true; }
+    if (CH.pre && CH.pre.key === key) {
+      const x = CH.pre, d = draftGet(C); CH.pre = null; C.enter = true;
+      if (x.pid) { C.pid = x.pid; C.pidSent = false; C.product = null; }
+      if (x.txt && !d.includes(x.txt)) draftSet(C, d.trim() ? d + '\n' + x.txt : x.txt);
+    }
+    return chatHtml(C);
+  };
+  const contactOf = (c) => { const s = shopById(c.shopId); return (s && !ownShop(c.shopId) && s.contact) || ''; };
+  const fromRaw = (p) => (p ? { id: p.id, ttl: L({ uz: p.title_uz, ru: p.title_ru }) || p.title_uz || '', price: p.price, e: p.emoji || '📦', photo: p.photo, ok: !p.status || p.status === 'ok' } : null);
+  const fromCat = (id) => { const p = prodById(id); return p ? { id: id, ttl: L(p), p: p, e: p.e, photo: p.photos[0], ok: p.status === 'ok' } : null; };
+  const cProd = (id, c) => fromCat(id) || fromRaw(c.products[id]);
+  function headProd(c) {
+    if (c.pid) { const p = fromCat(c.pid) || fromRaw(c.product); if (p) return p; }
+    for (let i = c.msgs.length - 1; i >= 0; i--) if (c.msgs[i].product) return cProd(c.msgs[i].product, c);
+    return null;
+  }
+  const prCard = (p) => (!p ? '' : '<button class="cpc" data-go="#p/' + esc(p.id) + '"' + (p.ok ? '' : ' disabled') + '><span class="cpi">' + (p.photo ? '<img src="' + esc(p.photo) + '" alt="" width="48" height="48">' : esc(p.e)) + '</span><span class="cpt"><b>' + esc(p.ttl) + '</b><small>' + (!p.ok ? t('chatGone') : p.p ? pr(p.p) : +p.price > 0 ? money(p.price) : t('negot')) + '</small></span>' + (p.ok ? '<span class="cpg" aria-hidden="true">›</span>' : '') + '</button>');
+  const geoBody = (m) => '<div class="gt">📍 ' + esc(m.text || t('geoTitle')) + '</div>' + (m.lat == null || m.lon == null ? '' : '<div class="gx">' + (+m.lat).toFixed(5) + ', ' + (+m.lon).toFixed(5) + '</div><div class="gb">' + mapBtn(m, 'gbtn', t('geoOpen')) + mapBtn(m, 'link small', t('geoGoogle'), 1) + '</div>');
+  const stSent = (c, m) => (m.read || m.id <= c.ro ? '<span class="bs rd" role="img" aria-label="' + t('chatRead') + '">✓✓</span>' : '<span class="bs" aria-hidden="true">✓</span>');
+  // один пузырь; весь текст пользователя — только через esc(). c.day/c.lp/c.wid — что уже показано выше
+  function bub(c, m) {
+    const pend = !m.id; let h = '', ico = '', full = '';
+    if (dkey(m.at) !== c.day) { c.day = dkey(m.at); h += '<div class="bd"><span>' + dlabel(m.at) + '</span></div>'; }
+    if (m.product && m.product !== c.lp) { // мини-карточка — только когда разговор перешёл на другой товар
+      const p = c.lp || (headProd(c) || {}).id !== m.product ? cProd(m.product, c) : null; c.lp = m.product;
+      if (p) h += '<div class="bp ' + (m.me ? 'me' : 'ot') + '">' + prCard(p) + '</div>';
+    }
+    if (!m.me && m.warn) [[6, 'chatWarnPay'], [1, 'chatWarnLink']].forEach((x) => { // полная плашка один раз на диалог, дальше значок
+      if (!(m.warn & x[0])) return;
+      if (c.wid[x[1]] === undefined || c.wid[x[1]] === m.id) { c.wid[x[1]] = m.id; full += '<div class="note bwarn">' + t(x[1]) + '</div>'; } else ico += '<span class="bwi" role="img" aria-label="' + esc(t(x[1])) + '">⚠️</span>';
+    });
+    const st = !m.me ? '' : !pend ? stSent(c, m) : m.st === 'wait' ? '<span class="bs" role="img" aria-label="' + t('chatSending') + '">⏳</span>' : '';
+    return h + '<div class="bw ' + (m.me ? 'me' : 'ot') + (pend ? ' pend' : '') + (m.st === 'fail' ? ' bad' : '') + '" ' + (pend ? 'data-cid="' + esc(m.cid) + '"' : 'data-mid="' + (+m.id) + '"') + '><div class="bb">' +
+      (m.kind === 'geo' ? geoBody(m) : '<div class="bt">' + esc(m.text).replace(/\n/g, '<br>') + '</div>') + '<div class="bm">' + ico + '<time>' + hhmm(m.at) + '</time>' + st + '</div></div>' +
+      (m.st === 'fail' ? '<div class="bf">⚠️ ' + t('chatFailed') + (m.final ? '' : ' · <button class="link" data-ch="retry" data-v="' + esc(m.cid) + '">' + t('chatRetry') + '</button>') + '</div>' : '') + full + '</div>';
+  }
+  function feedHtml(c) { c.day = ''; c.lp = ''; c.wid = {}; return c.msgs.map((m) => bub(c, m)).join('') + c.pend.map((m) => bub(c, m)).join(''); }
+  function quick(c) {
+    const p = c.pid && prodById(c.pid);
+    c.qs = p ? askList(p).map((x) => x[1]) : [t('chatQ1'), t('chatQ2'), t('chatQ3')];
+    return '<div class="asks cq">' + c.qs.map((x, i) => '<button class="chip" data-ch="q" data-v="' + i + '">' + esc(x) + '</button>').join('') + '</div>';
+  }
+  const emptyMsg = (ico, k, btn) => '<div class="empty"><div>' + ico + '</div>' + t(k) + (btn ? '<br><br>' + btn : '') + '</div>';
+  function feedBox(c) {
+    if (c.st === 'load') return ['ot', 'me', 'ot'].map((x) => '<div class="bw sk ' + x + '" aria-hidden="true"><i></i></div>').join('') + '<span class="vh" role="status">' + t('loading') + '</span>';
+    if (c.st === 'err') return emptyMsg('📡', 'chatLoadErr', '<button class="btn cbtn" data-ch="reload">' + t('chatTry') + '</button>');
+    if (c.st === 'nf') return emptyMsg('💬', 'chatNotFound', '<button class="btn cbtn" data-go="#chats">' + t('chatToList') + '</button>');
+    const f = feedHtml(c);
+    if (f) return (c.more ? '<button class="chip cer" data-ch="earlier">' + t('chatEarlier') + '</button>' : '') + f;
+    return c.side === 's' || barOf(c) ? '' : '<div class="cem"><i aria-hidden="true">💬</i>' + t(c.notify ? 'chatEmpty' : 'chatEmptyNoBot') + '</div>' + quick(c);
+  }
+  // постоянное состояние — плашка на месте поля ввода, а не тост
+  const barOf = (c) => (c.bar === 'auth' || c.bar === 'self' || c.bar === 'banned' ? c.bar : c.blocked.me ? 'me' : c.blocked.other || c.bar === 'blocked' ? 'other' : c.readonly || c.bar === 'shop' ? 'shop' : c.bar || (D.me && D.me.chat_full ? 'chatfull' : ''));
+  function barHtml(c, k) {
+    const ext = c.side === 'b' && contactOf(c) ? extBtn(contactOf(c), 'chip on') : '';
+    const tx = { auth: 'chatReopen', self: 'chatSelf', banned: 'chatBanned', me: 'chatYouBlocked', other: 'chatBlocked', shop: 'chatShopClosed', nochat: 'chatExtNote', chatfull: 'chatFull' }[k] || 'chatBlocked';
+    return '<div class="cbar" role="status"><span>' + t(tx) + '</span>' + (k === 'me' ? '<button class="chip on" data-ch="block">' + t('chatUnblock') + '</button>' : k === 'nochat' || k === 'chatfull' ? ext : '') + '</div>';
+  }
+  function silentHtml(c) {
+    if (c.side !== 'b' || barOf(c)) return '';
+    const ct = contactOf(c), late = c.silent >= 2 || c.limit; // сразу после отправки продавца не упрекаем — только предлагаем быстрый путь
+    if (!late && !(ct && !c.notify && c.fresh)) return '';
+    return '<div class="csil"><span>' + t(!late ? 'chatSaved' : ct ? 'chatSilent' : 'chatSilentNo') + '</span>' + (ct ? extBtn(ct) : '') + '</div>';
+  }
+  const ordTxt = (o) => esc(t('chatOrder').replace('{n}', o.no).replace('{st}', t('st')[o.status] || ''));
+  const avaS = (id, nm) => '<span class="cav" style="background:' + COLORS[(CH.tone[id] || 0) % COLORS.length] + '" aria-hidden="true">' + esc(Array.from(nm || '🙂')[0]) + '</span>';
+  const avaB = (sh) => '<span class="cav" style="background:' + esc(color(sh)) + '" aria-hidden="true">' + esc(sh.emoji || '🏪') + '</span>';
+  function chatHtml(c) {
+    const sh = c.shop || shopById(c.shopId) || {}, sell = c.side === 's', nm = sell ? c.buyer && c.buyer.name : sh.name, wait = c.st === 'load', off = c.st !== 'ok', bk = off ? '' : barOf(c), ord = sell && CH.order[c.id], ta = draftGet(c);
+    const title = '<b>' + (nm ? t(sell ? 'chatRoleB' : 'chatRoleS') + ': ' + esc(nm) : t(sell ? 'chatRoleB' : 'chats')) + '</b>';
+    const menu = c.id && !off, ext = !sell && contactOf(c) && (!c.notify || c.limit);
+    return '<div class="cv" id="cv" data-k="' + esc(c.key) + '" data-l="' + S.lang + '"><div class="top cvh"><div class="toprow"><button class="back cbk" data-act="back" aria-label="' + t('chatBack') + '">‹</button>' + (sell ? avaS(c.id, nm) : avaB(sh)) +
+      '<div class="cht">' + (sell || !sh.id ? title : '<button data-go="#shop/' + esc(sh.id) + '">' + title + '</button>') + (ord ? '<button class="small muted cord" data-go="#seller">' + ordTxt(ord) + '</button>' : '') + '</div>' + (menu ? '<button class="cmb" data-ch="menu" aria-label="' + t('chatMenu') + '" aria-expanded="false" aria-controls="cmn">⋯</button>' : '') + '</div>' +
+      (menu ? '<div class="cmn" id="cmn" hidden>' + (ext ? extBtn(contactOf(c), 'cmx') : '') + '<button data-ch="report">⚑ ' + t('chatReport') + '</button><button data-ch="block">🚫 ' + t(c.blocked.me ? 'chatUnblock' : 'chatBlock') + '</button><button data-ch="hide">🗑 ' + t('chatHide') + '</button></div>' : '') + (off ? '' : prCard(headProd(c))) + '</div>' +
+      '<div class="msgs" id="msgs" role="log" aria-live="polite" aria-relevant="additions" aria-busy="' + wait + '">' + feedBox(c) + '</div>' +
+      '<div class="cft"><button class="chip on cnew" id="cnew" data-ch="down" hidden>↓ ' + t('chatNew') + '</button><div class="coff" id="coff" role="status"' + (navigator.onLine === false ? '' : ' hidden') + '>' + t('chatOffline') + '</div>' + (off ? '' : silentHtml(c)) +
+      (bk ? barHtml(c, bk) : off && !wait ? '' : '<div class="cin"><button class="cib" data-ch="geo" aria-label="' + t('chatGeo') + '"' + (wait ? ' disabled' : '') + '>📍</button><div class="cta"><textarea id="chat_in" rows="1" maxlength="1000" enterkeyhint="' + (enterSends() ? 'send' : 'enter') + '" placeholder="' + t('chatIn') + '" aria-label="' + t('chatIn') + '"' + (wait ? ' disabled' : '') + '>' + '\n' + esc(ta) + '</textarea><span class="ccn" id="ccn" hidden></span></div><button class="cib snd" data-ch="send" aria-label="' + t('chatSend') + '"' + (wait || !ta.trim() ? ' disabled' : '') + '>➤</button></div>' +
+      (!c.notify && !off && !bk ? '<div class="small muted chn">' + t(sell ? 'chatNoBotHintS' : 'chatNoBotHint') + '</div>' : '')) + '</div></div>';
+  }
+  // экран диалога уже открыт — render() его не трогает (ввод и лента целы); меняем только через chatPaint
+  const chatKeep = (a, b) => { const cv = $id('cv'); return !!cv && !!C && !C.force && chatSys() && cv.dataset.k === (a === 'new' ? 'new_' + b : a) && cv.dataset.k === C.key && cv.dataset.l === S.lang; };
+  function chatPaint(c, bottom) {
+    if (c !== C || !atChat()) return;
+    const ta = $id('chat_in'), f = !!ta && document.activeElement === ta, s = f ? ta.selectionStart : 0, b = bottom || CH.atB;
+    c.force = true; render(); c.force = false; grow();
+    const n = $id('chat_in'); if (n && f) { n.focus({ preventScroll: true }); try { n.setSelectionRange(s, s); } catch (x) {} }
+    if (b) toBottom();
+  }
+  function grow() {
+    const ta = $id('chat_in'); if (!ta) return;
+    ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 2 + 'px';
+    const n = cpLen(ta.value), k = $id('ccn'); k.hidden = n < 900; k.textContent = n + '/1000';
+    const b = document.querySelector('#cv .snd'); if (b) b.disabled = ta.disabled || !ta.value.trim();
+  }
+  const pendEl = (cid) => [...document.querySelectorAll('#msgs .pend')].find((x) => x.dataset.cid === cid);
+  const dropEmpty = () => document.querySelectorAll('#msgs .cem,#msgs .cq').forEach((x) => x.remove());
+  function tailAdd(h) { dropEmpty(); $id('msgs').insertAdjacentHTML('beforeend', h); }
+  function feedFull(c) { const m = $id('msgs'); m.setAttribute('aria-busy', 'true'); m.innerHTML = feedBox(c); m.setAttribute('aria-busy', 'false'); }
+  // общие поля ответов сервера; true — изменилась плашка или подсказка под лентой
+  function learn(c, r) {
+    const look = () => barOf(c) + silentHtml(c) + c.side, was = look();
+    if (r.side) c.side = r.side === 's' ? 's' : 'b';
+    if (r.blocked) { c.blocked = { me: !!r.blocked.me, other: !!r.blocked.other }; if (!c.blocked.other && c.bar === 'blocked') c.bar = ''; }
+    if (r.readonly !== undefined) { c.readonly = !!r.readonly; if (!c.readonly && c.bar === 'shop') c.bar = ''; }
+    if (r.silent_h !== undefined) c.silent = +r.silent_h || 0;
+    if (r.products) Object.assign(c.products, r.products);
+    if (r.read_other) c.ro = Math.max(c.ro, +r.read_other || 0);
+    return was !== look();
+  }
+  function addMsgs(c, list) { // без дублей, порядок — по id сервера; возвращает новые
+    const add = (Array.isArray(list) ? list : []).filter((m) => m && +m.id > 0 && !c.ids.has(+m.id)); add.low = false;
+    add.forEach((m) => { m.id = +m.id; if (c.msgs.length && m.id < c.msgs[c.msgs.length - 1].id) add.low = true; c.ids.add(m.id); c.msgs.push(m); });
+    if (add.low) c.msgs.sort((a, b) => a.id - b.id);
+    return add;
+  }
+  const maxId = (l) => (Array.isArray(l) ? l.reduce((a, m) => Math.max(a, +m.id || 0), 0) : 0);
+  const marks = (c) => document.querySelectorAll('#msgs .bw.me[data-mid] .bs:not(.rd)').forEach((x) => { const id = +x.closest('[data-mid]').dataset.mid; if (id <= c.ro) x.outerHTML = stSent(c, { id: id, read: true }); });
+  const chatEvery = (c) => { const i = Date.now() - c.act; return (i < 60000 ? 4000 : i < 300000 ? 10000 : 30000) * pollMult(); };
+  function chatNext(c, ms) { clearTimeout(c.timer); if (c !== C || document.hidden || !c.id || c.st !== 'ok' || c.bar === 'auth' || !atChat()) return; c.timer = setTimeout(() => chatPoll(c), ms === undefined ? chatEvery(c) : ms); }
+  const isOff = (e) => e.message === 'chatoff' || (e.code === 404 && e.message === 'action');
+  // чат выключили или сервер старый: прячем чат, возвращаем внешний контакт
+  function chatGoOff(c) {
+    D.me.chat = 0; CHS.forEach((x) => { clearTimeout(x.timer); clearTimeout(x.hold); }); CHS.clear(); C = null; clearTimeout(CH.lt); toast(t('chatOff'), '💬');
+    if (route().startsWith('chat')) location.replace(c && c.shopId && c.side === 'b' ? '#shop/' + c.shopId : '#profile'); else rerender();
+  }
+  function chatErr(c, e) { // постоянная ошибка → состояние экрана; true — обработана
+    const m = e.message, k = e.code;
+    if (isOff(e)) { chatGoOff(c); return true; }
+    if (k === 401) c.bar = 'auth'; else if (k === 403 && m === 'banned') c.bar = 'banned'; else if (k === 409 && ['nochat', 'self', 'shop', 'blocked', 'chatfull'].includes(m)) c.bar = m; else if (k === 404) c.st = 'nf'; else return false;
+    return true;
+  }
+  async function chatLoad(c) {
+    if (c.loading) return; c.loading = true; c.bar = '';
+    if (c.st !== 'ok' && c.st !== 'load') { c.st = 'load'; chatPaint(c); }
+    try {
+      const o = await api('chatOpen', Object.assign(c.id ? { chat: c.id } : { shop: c.shopId }, c.pid ? { product: c.pid } : {}), 20000);
+      c.shop = o.shop || c.shop; if (o.shop && o.shop.id) c.shopId = o.shop.id; c.buyer = o.buyer || c.buyer; c.notify = o.notify !== false; if (o.product) c.product = o.product;
+      if (o.chat) {
+        if (!c.id) chatRekey(c, o.chat.id); learn(c, o.chat); c.upto = +o.chat.unread > 0 ? c.upto : Math.max(c.upto, +o.chat.last_msg || 0);
+        const r = await api('chatMessages', { chat: c.id }, 20000), had = c.msgs.length; addMsgs(c, r.msgs); learn(c, r); setUnread(r.unread); if (!had) c.more = !!r.more; c.last = Math.max(c.last, maxId(r.msgs));
+        c.act = Math.max(Date.now() - 50000, c.msgs.length ? Date.parse(c.msgs[c.msgs.length - 1].at) || 0 : 0);
+      }
+      c.st = 'ok';
+    } catch (e) { if (!chatErr(c, e)) c.st = 'err'; else if (c.st === 'load') c.st = 'ok'; }
+    c.loading = false; if (!C) return; chatPaint(c, true); markRead(); chatNext(c); pump(c);
+  }
+  // черновик стал диалогом: тот же экран, в адресе — настоящий id
+  function chatRekey(c, id) {
+    const was = c.key, d = draftGet(c), cv = $id('cv'); CHS.delete(was); draftSet(c, ''); c.id = id; c.key = id; CHS.set(id, c); draftSet(c, d);
+    if (!CH.by[c.shopId]) CH.by[c.shopId] = { id: id, unread: 0 }; CH.has = true;
+    if (C === c && route().startsWith('chat/new/')) { history.replaceState(history.state, '', '#chat/' + id); render.k = route(); if (cv && cv.dataset.k === was) cv.dataset.k = id; }
+  }
+  async function chatPoll(c) {
+    if (c !== C || document.hidden || c.polling) return; c.polling = true; let again;
+    try {
+      const r = await api('chatMessages', c.last ? { chat: c.id, after: c.last } : { chat: c.id }, 20000);
+      c.back = 0; if (r.more && c.last && maxId(r.msgs) > c.last) again = 0; chatTake(c, r);
+    } catch (e) { if (chatErr(c, e)) chatPaint(c); else { c.back = Math.min(30, c.back ? c.back * 2 : 4); again = c.back * 1000 * (0.8 + Math.random() * 0.4); } }
+    c.polling = false; chatNext(c, again);
+  }
+  function chatTake(c, r) {
+    const near = CH.atB, a = addMsgs(c, r.msgs), inc = a.some((m) => !m.me); if (inc) { c.limit = false; c.fresh = false; }
+    const paint = learn(c, r) || (inc && !!document.querySelector('#cv .csil')); setUnread(r.unread); c.last = Math.max(c.last, maxId(r.msgs)); if (a.length) c.act = Date.now();
+    if (!onChat(c)) return;
+    // есть неотправленные — лента целиком: они остаются внизу, а разделитель дня и карточка товара встают на место
+    if (paint) chatPaint(c, near); else if (a.low || (a.length && c.pend.length)) feedFull(c); else if (a.length) tailAdd(a.map((m) => bub(c, m)).join(''));
+    marks(c);
+    if (a.length) { if (near) toBottom(); else if (inc) $id('cnew').hidden = false; }
+    markRead();
+  }
+  function markRead() {
+    const c = C; if (!c || !c.id || document.hidden || !onChat(c) || !CH.atB) return;
+    let id = 0; for (let i = c.msgs.length - 1; i >= 0 && !id; i--) if (!c.msgs[i].me) id = c.msgs[i].id;
+    if (id <= c.upto) return;
+    const prev = c.upto; c.upto = id; if (c.side === 'b' && CH.by[c.shopId]) CH.by[c.shopId].unread = 0;
+    api('chatRead', { chat: c.id, upto: id }, 20000).then((r) => setUnread(r.unread), () => { if (c.upto === id) c.upto = prev; });
+  }
+  async function chatEarlier(btn) {
+    const c = C, first = c && c.msgs[0]; if (!first) return; btn.disabled = true;
+    try {
+      const r = await api('chatMessages', { chat: c.id, before: first.id, limit: 30 }, 20000); addMsgs(c, r.msgs); learn(c, { products: r.products }); c.more = !!r.more; if (!onChat(c)) return;
+      const h = document.documentElement.scrollHeight, y = window.scrollY; feedFull(c); window.scrollTo({ top: y + document.documentElement.scrollHeight - h, behavior: 'instant' });
+    } catch (e) { btn.disabled = false; if (chatErr(c, e)) chatPaint(c); else toast(t('chatLoadErr'), '📡'); }
+  }
+
+  // --- отправка: пузырь сразу, строго по очереди, повтор с тем же client_id (сервер не задвоит) ---
+  function enqueue(c, m) {
+    c.pend = c.pend.filter((x) => { if (!x.ret) return true; const e = pendEl(x.cid); if (e) e.remove(); return false; });
+    Object.assign(m, { cid: uuid(), me: true, st: 'wait', tries: 0, at: new Date().toISOString() }); c.pend.push(m); c.act = Date.now();
+    if (onChat(c)) { dropEmpty(); $id('msgs').insertAdjacentHTML('beforeend', bub(c, m)); toBottom(); }
+    pump(c);
+  }
+  function sendText() {
+    const ta = $id('chat_in'), c = C; if (!ta || !c || c.st !== 'ok') return;
+    const tx = ta.value.trim(); if (!tx) return; if (cpLen(tx) > 1000) { toast(t('chatTooLong'), '⚠️'); return; }
+    ta.value = ''; draftSet(c, ''); grow(); haptic(); enqueue(c, { kind: 'text', text: tx }); ta.focus({ preventScroll: true });
+  }
+  async function pump(c) {
+    if (c.busy || c.hold || c.st !== 'ok') return; const m = c.pend.find((x) => x.st === 'wait'); if (!m || navigator.onLine === false) return;
+    c.busy = true; let r = null, er = null; const b = Object.assign({ client_id: m.cid, kind: m.kind, text: m.text }, c.id ? { chat: c.id } : { shop: c.shopId }, c.pid && !c.pidSent ? { product: c.pid } : {}, m.kind === 'geo' ? { lat: m.lat, lon: m.lon } : {});
+    try { r = await api('chatSend', b, 20000); if (!r.msg || !(+r.msg.id > 0) || !r.chat) throw new Error('bad'); } catch (e) { er = e; }
+    c.busy = false; if (er) sendErr(c, m, er); else sendOk(c, m, r, !!b.product); pump(c);
+  }
+  const redraw = (c, m, h) => { const e = onChat(c) && pendEl(m.cid); if (e) e.outerHTML = h; };
+  function sendOk(c, m, r, withP) {
+    const first = !c.id, b = CH.atB; if (withP) c.pidSent = true; c.act = Date.now(); if (first) { c.fresh = true; chatRekey(c, r.chat); }
+    c.pend = c.pend.filter((x) => x !== m); const a = addMsgs(c, [r.msg]);
+    if (onChat(c)) {
+      if (first) chatPaint(c, true); else if (a.length && a.low) feedFull(c); else redraw(c, m, a.length ? bub(c, a[0]) : '');
+      if (b) toBottom();
+    }
+    chatNext(c); try { tg.HapticFeedback.notificationOccurred('success'); } catch (x) {}
+    // бот сможет сообщить об ответе только с разрешения; спрашиваем один раз, после первой отправки
+    if (first && c.notify && !S.wa) try { if (tg.requestWriteAccess && tg.isVersionAtLeast('6.9')) { S.wa = 1; save(); tg.requestWriteAccess((ok) => { if (ok) api('chatNotify', { on: true }).catch(() => {}); }); } } catch (x) {}
+  }
+  function sendErr(c, m, e) {
+    const k = e.code || 0;
+    if (!k || k >= 500 || k === 408) { // временная: ждём связь или повторяем через 2, 5, 10 с
+      if (navigator.onLine === false) return;
+      if (m.tries < 3) { c.hold = setTimeout(() => { c.hold = 0; pump(c); }, [2000, 5000, 10000][m.tries++]); return; }
+      m.st = 'fail'; redraw(c, m, bub(c, m)); if (CH.atB && onChat(c)) toBottom(); return;
+    }
+    m.st = 'fail';
+    if (k === 429) { c.limit = true; c.pend.forEach((x) => { if (x.st === 'wait') x.st = 'fail'; }); toast(t('chatLimit'), '⏳'); chatPaint(c); return; }
+    m.final = true; // окончательная: текст возвращаем в поле, состояние показываем плашкой
+    if (m.kind === 'text') { if (!draftGet(c).trim()) { draftSet(c, m.text); m.ret = true; } else m.final = false; } else m.ret = true;
+    if (chatErr(c, e)) { if (!C) return; c.pend.forEach((x) => { if (x.st === 'wait') x.st = 'fail'; }); chatPaint(c); return; }
+    fail(e); chatPaint(c);
+  }
+  function retry(cid) { const c = C, m = c && c.pend.find((x) => x.cid === cid); if (!m) return; m.st = 'wait'; m.final = false; m.tries = 0; redraw(c, m, bub(c, m)); clearTimeout(c.hold); c.hold = 0; pump(c); }
+
+  // --- список диалогов ---
+  const listRole = () => { const [r, a] = route().split('/'); return r !== 'chats' ? '' : a === 's' && D.me && D.me.shop ? 's' : 'b'; };
+  V.chats = () => {
+    const r = listRole(), H = header({ back: true, title: t('chats') });
+    if (!tg) return H + needTg() + tabbar('profile');
+    if (!D.me) return H + loading() + tabbar('profile');
+    if (D.me.error) return H + emptyMsg('📡', 'chatLoadErr', '<button class="btn cbtn" data-ch="reme">' + t('chatTry') + '</button>') + tabbar('profile');
+    if (!chatSys()) return H + emptyMsg('💬', 'chatOff') + tabbar('profile');
+    const l = CH.list[r], tab = (k, x) => '<button data-go="#chats' + (k === 's' ? '/s' : '') + '" class="' + (r === k ? 'on' : '') + '"' + (r === k ? ' aria-current="page"' : '') + '>' + t(x) + (CH.unread[k] ? ' <em class="cnt">' + n99(CH.unread[k]) + '</em>' : '') + '</button>';
+    const body = l && l.length ? '<div class="cls">' + l.map((x) => chatRow(x, r)).join('') + '</div>' + (CH.more[r] ? '<button class="btn ghost clm" data-ch="lmore">' + t('more') + '</button>' : '') :
+      l ? (r === 's' ? emptyMsg('💬', 'chatNoneS') : emptyMsg('💬', 'chatNoneB', '<button class="btn cbtn" data-go="#catalog">' + t('toCatalog') + '</button>')) :
+      CH.lerr ? emptyMsg('📡', 'chatLoadErr', '<button class="btn cbtn" data-ch="lretry">' + t('chatTry') + '</button>') :
+      '<div class="cls" aria-hidden="true">' + '<div class="crow sk"><span class="cav"></span><i></i></div>'.repeat(5) + '</div><span class="vh" role="status">' + t('loading') + '</span>';
+    return H + '<div class="sec">' + (D.me.shop ? '<div class="seg cseg">' + tab('b', 'chatsBuy') + tab('s', 'chatsSell') + '</div>' : '') + body + '</div>' + tabbar('profile');
+  };
+  function chatRow(x, r) {
+    const sh = x.shop || {}, s = r === 's', nm = s ? x.buyer && x.buyer.name : sh.name, p = x.product, tm = !x.last_at ? '' : dkey(x.last_at) === dkey(Date.now()) ? hhmm(x.last_at) : dlabel(x.last_at).slice(0, 5);
+    const lt = String(x.last_text || '').trim(), last = lt === '📍' ? '📍 ' + t('geoTitle') : lt;
+    return '<div class="crow' + (x.blocked || x.readonly ? ' off' : '') + (x.unread ? ' new' : '') + '"><button class="crm" data-go="#chat/' + esc(x.id) + '">' + (s ? avaS(x.id, nm) : avaB(sh)) +
+      '<span class="crt"><span class="cr1"><b>' + t(s ? 'chatRoleB' : 'chatRoleS') + (nm ? ': ' + esc(nm) : '') + '</b><time>' + tm + '</time></span>' + (p ? '<small class="crp">' + esc(p.emoji || '📦') + ' ' + esc(L({ uz: p.title_uz, ru: p.title_ru })) + '</small>' : '') +
+      '<span class="cr1"><small class="crl">' + (x.last_from === r ? '✓ ' : '') + esc(last) + '</small>' + (x.unread ? '<em class="cnt">' + n99(+x.unread) + '</em>' : '') + '</span></span></button>' + (s && x.order ? '<button class="link small cro" data-go="#seller">📦 ' + ordTxt(x.order) + '</button>' : '') + '</div>';
+  }
+  function listTake(r, d, add) {
+    const l = Array.isArray(d.chats) ? d.chats.filter((x) => x && UUID.test(x.id)) : [];
+    if (r === 'b') { if (!add) CH.by = {}; l.forEach((x) => { if (x.shop && x.shop.id) CH.by[x.shop.id] = { id: x.id, unread: +x.unread || 0 }; }); } else l.forEach((x) => { CH.order[x.id] = x.order; CH.tone[x.id] = +x.tone || 0; });
+    return l;
+  }
+  async function loadList() {
+    const r = listRole(); clearTimeout(CH.lt); if (!r || !chatSys()) return;
+    try {
+      const d = await api('chatList', { role: r }, 20000), old = CH.list[r] || [], l = listTake(r, d), ids = new Set(l.map((x) => x.id)), end = l.length ? l[l.length - 1].last_at : '';
+      const rest = d.more && old.length > l.length ? old.filter((x) => !ids.has(x.id) && x.last_at < end) : [], nx = l.concat(rest); // догруженные страницы не теряем
+      const same = JSON.stringify(nx) === JSON.stringify(CH.list[r]) && !CH.lerr; CH.list[r] = nx; if (!rest.length) CH.more[r] = !!d.more; CH.lerr = false; CH.lback = 0; setUnread(d.unread, d.has_chats);
+      if (listRole() === r && !same) render();
+    } catch (e) {
+      if (isOff(e)) { chatGoOff(null); return; }
+      if (!CH.list[r] && !CH.lerr) { CH.lerr = true; if (listRole() === r) render(); }
+      if (e.code === 401) { toast(t('chatReopen'), '🔒'); return; }
+      CH.lback = Math.min(60, CH.lback ? CH.lback * 2 : 20);
+    }
+    clearTimeout(CH.lt); if (listRole() && !document.hidden) CH.lt = setTimeout(loadList, (CH.lback || 20) * 1000 * pollMult());
+  }
+  async function listMore(b) {
+    const r = listRole(), old = CH.list[r] || []; if (!old.length) return; b.disabled = true;
+    try { const d = await api('chatList', { role: r, before: old[old.length - 1].last_at }, 20000), ids = new Set(old.map((x) => x.id)); CH.list[r] = old.concat(listTake(r, d, true).filter((x) => !ids.has(x.id))); CH.more[r] = !!d.more; if (listRole() === r) render(); } catch (e) { b.disabled = false; if (isOff(e)) chatGoOff(null); else toast(t('chatLoadErr'), '📡'); }
+  }
+
+  // --- жизненный цикл: после render() запускаем загрузку, при уходе с экрана всё останавливаем ---
+  function chatHook(r) {
+    const inC = r === 'chat' && !!$id('cv'); $app.classList.toggle('nobar', inC);
+    if (!inC && C) { clearTimeout(C.timer); C.enter = true; } // вернёмся в этот же диалог — опрос и прокрутка начнутся заново
+    if (inC && C.enter) {
+      const c = C; c.enter = false; if (c.bar === 'chatfull' || c.bar === 'banned') { c.bar = ''; chatPaint(c); } // отказ мог закончиться; если нет — сервер скажет при отправке
+      if (D.me.chat_full) api('me').then((d) => { if (d.chat_full) return; D.me.chat_full = false; chatPaint(C); }).catch(() => {}); // место могло освободиться после запуска
+      grow(); toBottom(); vvFix();
+      if (c.st !== 'ok' || !c.shop || (c.pid && !c.product && !prodById(c.pid))) chatLoad(c); else { chatNext(c, 0); pump(c); }
+    }
+    const lk = r === 'chats' && chatSys() ? route() : ''; if (lk !== CH.lk) { CH.lk = lk; clearTimeout(CH.lt); if (lk) loadList(); }
+  }
+  function chatMe() { // после me: с какими магазинами диалог уже есть (кнопка откроет его же)
+    if (!chatSys() || !CH.has || listRole() === 'b') return;
+    api('chatList', { role: 'b' }, 20000).then((d) => {
+      CH.list.b = listTake('b', d); CH.more.b = !!d.more; setUnread(d.unread, d.has_chats);
+      const [r, a] = route().split('/'), sid = r === 'shop' ? a : r === 'p' ? (prodById(a) || {}).shop : ''; if (CH.by[sid]) rerender();
+    }).catch(() => {});
+  }
+  function ping() {
+    if (!chatSys() || !CH.has || document.hidden || /^chats?(\/|$)/.test(route())) return; CH.pingAt = Date.now();
+    api('chatPing', null, 20000).then((r) => setUnread(r.unread, r.has_chats), (e) => { if (isOff(e)) D.me.chat = 0; });
+  }
+  setInterval(() => { if (Date.now() - CH.pingAt >= 120000 * pollMult()) ping(); }, 15000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { if (C) clearTimeout(C.timer); clearTimeout(CH.lt); return; }
+    if (onChat()) { chatNext(C, 0); markRead(); } else if (listRole()) loadList(); else ping();
+  });
+  function netFix() {
+    const o = $id('coff'), off = navigator.onLine === false; if (o) o.hidden = !off; if (off) return;
+    CHS.forEach((c) => { clearTimeout(c.hold); c.hold = 0; pump(c); }); if (onChat()) { if (C.st === 'err') chatLoad(C); else chatNext(C, 0); }
+  }
+  window.addEventListener('online', netFix); window.addEventListener('offline', netFix);
+  window.addEventListener('scroll', () => { if (!onChat()) return; CH.atB = dist() < 120; if (CH.atB) { const n = $id('cnew'); if (n) n.hidden = true; markRead(); } }, { passive: true });
+  // клавиатура: поле диалога и лист геопозиции поднимаем над ней, карточку товара сворачиваем в строку
+  // --kb — сколько клавиатура накрыла снизу (iOS); --vh — высота окна в px (Android её уменьшает)
+  function vvFix() {
+    const vv = window.visualViewport; if (!vv) return; const cv = $id('cv'), b = CH.atB, h = vv.height * (vv.scale || 1), st = document.documentElement.style;
+    if (CH.w !== innerWidth) { CH.w = innerWidth; CH.maxH = 0; } CH.maxH = Math.max(CH.maxH, h);
+    st.setProperty('--kb', Math.max(0, Math.round(innerHeight - h - vv.offsetTop)) + 'px'); st.setProperty('--vh', innerHeight + 'px');
+    const a = document.activeElement; if (a && a.matches('#sheet input')) a.scrollIntoView({ block: 'nearest' });
+    if (cv) { cv.classList.toggle('kb', h < 0.75 * CH.maxH); if (b) toBottom(); }
+  }
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', vvFix);
+  if (tg && tg.onEvent) try { tg.onEvent('viewportChanged', vvFix); } catch (x) {}
+  document.addEventListener('input', (e) => { if (e.target.id !== 'chat_in' || !C) return; const b = CH.atB; draftSet(C, e.target.value); grow(); if (b) toBottom(); });
+  document.addEventListener('change', (e) => { if (e.target.id !== 'g_ap' || !G) return; G.ap = e.target.checked; G.lab = val('g_lab'); sheetDraw(); const x = $id('g_ap'); if (x) x.focus(); });
+  const menuHide = () => { const m = $id('cmn'), b = document.querySelector('#cv .cmb'); if (!m || m.hidden) return; m.hidden = true; b.setAttribute('aria-expanded', 'false'); };
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { if (!sheetClose()) menuHide(); return; }
+    if (e.key !== 'Enter' || e.isComposing) return;
+    if (e.target.id === 'g_in') { e.preventDefault(); geoNext(); } else if (e.target.id === 'chat_in' && !e.shiftKey && enterSends()) { e.preventDefault(); sendText(); }
+  });
+  const XA = { // действия кнопок data-ch
+    open: (d) => chatGo(d.s, d.p, d.t),
+    ext: (d) => { const x = chatLink(d.v, ''), u = x && x.url.split('?')[0]; haptic(); if (!x) openContact(d.v); else if (tg && x.kind === 'tg') tg.openTelegramLink(u); else if (tg) tg.openLink(u); else window.open(u, '_blank', 'noopener'); },
+    map: (d) => openMap(d.v), send: sendText, retry: (d) => retry(d.v), reload: () => C && chatLoad(C), reme: () => { D.me = null; render(); loadMe(); },
+    q: (d) => { const ta = $id('chat_in'), x = C && C.qs && C.qs[+d.v]; if (!ta || !x) return; if (!ta.value.includes(x)) ta.value = ta.value.trim() ? ta.value + '\n' + x : x; draftSet(C, ta.value); grow(); ta.focus(); },
+    earlier: (d, el) => chatEarlier(el), down: () => { toBottom(); $id('cnew').hidden = true; markRead(); }, lretry: () => { CH.lerr = false; render(); loadList(); }, lmore: (d, el) => listMore(el),
+    menu: (d, el) => { const m = $id('cmn'); m.hidden = !m.hidden; el.setAttribute('aria-expanded', String(!m.hidden)); if (!m.hidden) m.querySelector('button').focus({ preventScroll: true }); },
+    report: () => { const c = C, r = prompt(t('reasonQ')); if (r === null || !c) return; if (!r.trim()) { toast(t('chatReportWhy'), '✍️'); return; } api('chatReport', { chat: c.id, reason: r.trim().slice(0, 300) }).then(() => toast(t('chatReported')), fail); },
+    block: async (d, el) => { const c = C; if (!c || !c.id) return; el.disabled = true; try { learn(c, await api('chatBlock', { chat: c.id, on: !c.blocked.me })); chatPaint(c); chatNext(c, 0); } catch (x) { el.disabled = false; if (isOff(x)) chatGoOff(c); else fail(x); } },
+    hide: async () => {
+      const c = C; if (!c || !confirm(t('chatHide') + '?')) return;
+      try { const r = await api('chatHide', { chat: c.id }); clearTimeout(c.timer); setUnread(r.unread, r.has_chats); CHS.delete(c.key); draftSet(c, ''); CH.list[c.side] = null; if (CH.by[c.shopId]) CH.by[c.shopId].unread = 0; if (C === c) { C = null; location.replace('#chats' + (c.side === 's' ? '/s' : '')); } } catch (x) { fail(x); }
+    },
+    geo: (d, el) => { G = { mode: 'chat', step: 'menu', back: el }; sheetDraw(); }, gclose: sheetClose, gmine: geoMine, gpaste: () => { G.step = 'paste'; G.err = ''; sheetDraw(); }, gnext: geoNext,
+    gset: () => { try { tg.LocationManager.openSettings(); } catch (x) {} },
+    gsend: () => { const c = C, p = G && G.use, x = val('g_lab'); if (!c || !p) return; if (/(https?:\/\/|www\.|t\.me\/)/i.test(x)) { toast(t('geoAddrBad'), '⚠️'); return; } sheetClose(); enqueue(c, { kind: 'geo', text: x, lat: p.lat, lon: p.lon }); },
+    shere: (d, el) => { G = { mode: 'shop', step: 'wait', back: el }; geoMine(); }, spaste: (d, el) => { G = { mode: 'shop', step: 'paste', back: el }; sheetDraw(); },
+    gclear: () => { geoF = { lat: null, lon: null, addr0: '', dirty: true }; rerender(); }
+  };
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-ch]'), k = el && el.dataset.ch;
+    if (k !== 'menu') menuHide();
+    if (el && !el.disabled && XA[k]) XA[k](el.dataset, el);
+  });
 
   // ---------- действия ----------
   document.addEventListener('click', async (e) => {
@@ -877,7 +1496,7 @@
     const d = el.dataset;
     if (d.fav) { e.stopPropagation(); const i = S.favs.indexOf(d.fav); i >= 0 ? S.favs.splice(i, 1) : S.favs.push(d.fav); save(); haptic(); render(); if (i < 0) bump(byData('fav', d.fav), 'pop'); return; }
     if (d.add) { e.stopPropagation(); addToCart(d.add, ''); return; }
-    if (d.contactSeller) { e.stopPropagation(); openContact(d.contactSeller); return; }
+    if (d.contactSeller) { e.stopPropagation(); openContact(d.contactSeller, d.wa); return; }
     if (d.more) { pgMore(); return; }
     if (d.retry) { D.loadErr = false; D.stale = false; if (!D.products.length) D.loaded = false; render(); loadCatalog(); return; }
     if (d.rm !== undefined) { S.cart.splice(+d.rm, 1); save(); render(); return; }
@@ -1114,7 +1733,7 @@
     const card = val('s_card').replace(/\D/g, ''), pk = document.getElementById('s_pickup');
     if (card && card.length !== 16) { fail({ message: 'card' }); return; }
     if (card && val('s_cname').length < 3) { fail({ message: 'cardname' }); return; }
-    const extra = { delivery: (dl || []).map((x) => ({ c: x.c, p: +x.p })), free_from: +val('s_free') || 0, pickup: pk ? pk.checked : true, card: card, card_name: val('s_cname') };
+    const extra = Object.assign(geoPatch(), { delivery: (dl || []).map((x) => ({ c: x.c, p: +x.p })), free_from: +val('s_free') || 0, pickup: pk ? pk.checked : true, card: card, card_name: val('s_cname') });
     busy = true; rerender();
     try {
       const r = await api('saveShop', Object.assign(extra, { name: val('s_name'), city: val('s_city'), cat: val('s_cat'), about: val('s_about'), contact: val('s_contact'), emoji: shopEmoji, color: colorPick }));
@@ -1140,14 +1759,15 @@
 
   // ---------- запуск ----------
   if (W) { try { W.ready(); W.expand(); W.setHeaderColor('#ffffff'); W.setBackgroundColor('#ffffff'); } catch (x) {} }
-  if (tg) { document.body.classList.add('tg'); tg.BackButton.onClick(() => (history.length > 1 ? history.back() : (location.hash = '#home'))); try { tg.disableVerticalSwipes(); } catch (x) {} }
+  if (tg) { document.body.classList.add('tg'); tg.BackButton.onClick(() => (sheetClose() ? 0 : history.length > 1 ? history.back() : (location.hash = '#home'))); try { tg.disableVerticalSwipes(); } catch (x) {} }
   const sp = (tg && tg.initDataUnsafe.start_param) || new URLSearchParams(location.search).get('startapp') || '';
   const go = new URLSearchParams(location.search).get('go') || '';
   if (sp.startsWith('s_')) location.hash = '#shop/' + sp.slice(2);
   else if (sp.startsWith('p_')) location.hash = '#p/' + sp.slice(2);
   else if (sp.startsWith('c_')) { claimCode = sp.slice(2); location.hash = '#seller'; }
+  else if (sp.startsWith('m_')) location.hash = UUID.test(sp.slice(2)) ? '#chat/' + sp.slice(2) : '#home';
   else if (sp === 'help') location.hash = '#help';
-  else if (/^(seller|orders|admin|catalog|cart|help)$/.test(go)) location.hash = '#' + go;
+  else if (/^(seller|orders|admin|catalog|cart|help|chats|chats\/s)$/.test(go) || (go.startsWith('chat/') && UUID.test(go.slice(5)))) location.hash = '#' + go;
   else if (location.hash.indexOf('tgWebApp') >= 0) history.replaceState(null, '', location.pathname + location.search + '#home');
   navEnter(); loadCached(); render(); loadCatalog(); loadMe(); if (!tg) refresh();
 })();
