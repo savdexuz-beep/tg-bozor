@@ -42,7 +42,7 @@
       svcT: 'Xizmatlar', svcLead: 'Ustalar, ta’mirlash, tikuvchilik', svcAll: 'Hammasi', svcEmpty: 'Hozircha xizmatlar yo‘q. Birinchi bo‘lib o‘z xizmatingizni qo‘shing — bepul', svcAdd: 'Xizmat qo‘shish', svcFrom: 'dan', svcMore: 'Batafsil', svcOrder: 'Xizmatga buyurtma berish', svcHi: 'Assalomu alaykum! TG-Bozordagi xizmatingizga buyurtma bermoqchiman:', askHiS: 'Assalomu alaykum! TG-Bozordagi xizmatingiz bo‘yicha savolim bor:',
       svcHint: 'Bu xizmat: soni kerak emas, narx «…dan» deb ko‘rsatiladi, 0 yozsangiz — «Kelishiladi». Mijoz sizga to‘g‘ridan-to‘g‘ri yozadi, savat ishlatilmaydi.', svcVars: 'Xizmat turlari (vergul bilan)', svcPrice: 'Narx (…dan), so‘m',
       askS: { when: 'Qachon kela olasiz?', visit: 'Uyga kelib xizmat ko‘rsatasizmi?', cost: 'Mening ishim qanchaga tushadi?', guar: 'Ishingizga kafolat berasizmi?', works: 'Ishlaringizdan namuna ko‘rsata olasizmi?' },
-      sum: 'so‘m', nothing: 'Hech narsa topilmadi', sPop: 'Ommabop', sCheap: 'Arzonroq', sExp: 'Qimmatroq', sNew: 'Yangi', products: 'mahsulot', seeAll: 'Hammasi',
+      sum: 'so‘m', nothing: 'Hech narsa topilmadi', sPop: 'Ommabop', sCheap: 'Arzonroq', sExp: 'Qimmatroq', sNew: 'Yangi', products: 'mahsulot', seeAll: 'Hammasi', more: 'Yana ko‘rsatish', shown: '{n} / {m} ko‘rsatildi',
       banner1: 'Telegramdan chiqmasdan xarid qiling', banner1s: 'Do‘konlar va mahsulotlar bir joyda', banner2: 'Do‘koningizni 5 daqiqada oching', banner2s: 'Bepul. Komissiyasiz.', banner3: 'Sotuvchilar uchun', banner3s: 'O‘z havolangiz — Instagram va kanal uchun',
       copied: 'Havola nusxalandi', copiedMsg: 'Xabar nusxalandi. Yozishmada matn bo‘lmasa, joylashtiring', msgSeller: 'Sotuvchiga yozish', msgWa: 'WhatsApp’da yozish', msgTg: 'Telegram’da yozish', okGuest: 'Buyurtma sotuvchiga yuborildi. Tezroq javob olish uchun sotuvchiga yozing:', guestNote: 'Buyurtma holati shu yerda ko‘rinadi. Ro‘yxat faqat shu brauzerda saqlanadi.', rate: 'Baholang', thanks: 'Rahmat! Baho qabul qilindi', reviewQ: 'Izoh (ixtiyoriy):', reviewsT: 'Sharhlar', noReviews: 'Hali sharh yo‘q', webOrder: 'saytdan', hello: 'Assalomu alaykum! TG-Bozor orqali buyurtma', fromSite: 'Ism', postBtn: '📋 Guruhlar uchun matn', postCopied: 'E’lon matni nusxalandi — guruhga joylang', pasteLbl: 'Telegramdagi e’loningizni joylang — maydonlar o‘zi to‘ladi', pasteBtn: '✨ To‘ldirish', pasted: 'To‘ldirildi, tekshiring', dupBtn: '📄 Nusxa', allCities: 'Barcha shaharlar', similar: 'O‘xshash mahsulotlar', order: 'Buyurtma', added: 'Savatga qo‘shildi', welcome: 'Salom', guest: 'Mehmon', youPhone: 'Telefoningizni faqat sotuvchi, buyurtmani qabul qilgach ko‘radi.',
       openShop: 'Do‘konni ko‘rish', addFirst: 'Hali mahsulot yo‘q — birinchisini qo‘shing', empty: 'Hozircha mahsulotlar yo‘q', emptyS: 'Birinchi sotuvchi bo‘ling — do‘kon ochish bepul!',
@@ -93,7 +93,7 @@
       svcT: 'Услуги', svcLead: 'Мастера, ремонт, пошив', svcAll: 'Все', svcEmpty: 'Услуг пока нет. Добавьте свою первой — это бесплатно', svcAdd: 'Добавить услугу', svcFrom: 'от', svcMore: 'Подробнее', svcOrder: 'Заказать услугу', svcHi: 'Здравствуйте! Хочу заказать услугу на TG-Bozor:', askHiS: 'Здравствуйте! Вопрос по услуге на TG-Bozor:',
       svcHint: 'Это услуга: количество не нужно, цена показывается как «от», если поставить 0 — «Договорная». Клиент пишет вам напрямую, корзина не используется.', svcVars: 'Виды услуги (через запятую)', svcPrice: 'Цена от, сум',
       askS: { when: 'Когда сможете приехать?', visit: 'Выезжаете на дом?', cost: 'Сколько будет стоить моя работа?', guar: 'Даёте гарантию на работу?', works: 'Можно примеры ваших работ?' },
-      sum: 'сум', nothing: 'Ничего не найдено', sPop: 'Популярные', sCheap: 'Дешевле', sExp: 'Дороже', sNew: 'Новые', products: 'товаров', seeAll: 'Все',
+      sum: 'сум', nothing: 'Ничего не найдено', sPop: 'Популярные', sCheap: 'Дешевле', sExp: 'Дороже', sNew: 'Новые', products: 'товаров', seeAll: 'Все', more: 'Показать ещё', shown: 'Показано {n} из {m}',
       banner1: 'Покупки, не выходя из Telegram', banner1s: 'Магазины и товары в одном месте', banner2: 'Откройте магазин за 5 минут', banner2s: 'Бесплатно. Без комиссии.', banner3: 'Для продавцов', banner3s: 'Своя ссылка-витрина для Instagram и канала',
       copied: 'Ссылка скопирована', copiedMsg: 'Сообщение скопировано. Если в чате пусто, вставьте его', msgSeller: 'Написать продавцу', msgWa: 'Написать в WhatsApp', msgTg: 'Написать в Telegram', okGuest: 'Заказ отправлен продавцу. Чтобы ответили быстрее, напишите продавцу:', guestNote: 'Статус заказа виден здесь. Список хранится только в этом браузере.', rate: 'Оцените', thanks: 'Спасибо! Оценка принята', reviewQ: 'Отзыв (необязательно):', reviewsT: 'Отзывы', noReviews: 'Отзывов пока нет', webOrder: 'с сайта', hello: 'Здравствуйте! Заказ через TG-Bozor', fromSite: 'Имя', postBtn: '📋 Текст для групп', postCopied: 'Текст объявления скопирован — вставьте в группу', pasteLbl: 'Вставьте ваше объявление из Telegram — поля заполнятся сами', pasteBtn: '✨ Заполнить', pasted: 'Заполнено, проверьте', dupBtn: '📄 Копия', allCities: 'Все города', similar: 'Похожие товары', order: 'Заказ', added: 'Добавлено в корзину', welcome: 'Привет', guest: 'Гость', youPhone: 'Телефон увидит только продавец и только после принятия заказа.',
       openShop: 'Посмотреть магазин', addFirst: 'Товаров пока нет — добавьте первый', empty: 'Товаров пока нет', emptyS: 'Станьте первым продавцом — открыть магазин бесплатно!',
@@ -262,6 +262,43 @@
       (isS(p) ? '<button class="addbtn in" data-go="#p/' + p.id + '">' + t('svcMore') + '</button>' : p.stock > 0 ? '<button class="addbtn ' + (inCart ? 'in' : '') + '" data-add="' + p.id + '">' + (inCart ? t('inCart') : t('add')) + '</button>' : '<div class="small muted">—</div>') + '</div></div>';
   }
   const grid = (list) => list.length ? '<div class="grid">' + list.map(card).join('') + '</div>' : '<div class="empty"><div>🔎</div>' + t('nothing') + '</div>';
+  // постепенная отрисовка длинного списка: первые PGN карточек, остальные порциями при прокрутке
+  const PGN = 40, PG = { k: '', n: 0, list: [] };
+  const pgMoreTxt = () => t('more') + ' (' + (PG.list.length - PG.n) + ')';
+  const pgMoreBtn = () => '<div class="pgm" id="pgm"><button class="btn ghost" data-more="1">' + pgMoreTxt() + '</button></div>';
+  function pgrid(list) {
+    if (!list.length) return grid(list);
+    // ключ = экран + поиск + сортировка + фильтры; сменился — снова первые PGN
+    const k = route() + '|' + (V._q || '') + '|' + sortMode + '|' + cityF + '|' + (F.sale ? 1 : 0) + '' + (F.video ? 1 : 0) + '|' + F.lo + '-' + F.hi;
+    if (PG.k !== k) { PG.k = k; PG.n = PGN; }
+    PG.list = list; PG.n = Math.min(Math.max(PG.n, PGN), list.length);
+    return '<div class="grid" id="pg">' + list.slice(0, PG.n).map(card).join('') + '</div><span class="vh" id="pgs" role="status" aria-live="polite"></span>' + (PG.n < list.length ? pgMoreBtn() : '');
+  }
+  function pgMore() {
+    const g = document.getElementById('pg'), m = document.getElementById('pgm');
+    if (!g || !m) return;
+    const next = PG.list.slice(PG.n, PG.n + PGN);
+    const first = g.children.length;
+    g.insertAdjacentHTML('beforeend', next.map(card).join(''));
+    PG.n += next.length;
+    const st = document.getElementById('pgs'); if (st) st.textContent = t('shown').replace('{n}', PG.n).replace('{m}', PG.list.length);
+    if (PG.n >= PG.list.length) {
+      pgIO && pgIO.disconnect();
+      const fc = g.children[first];
+      if (fc && m.contains(document.activeElement)) { const f = fc.querySelector('button,a[href]') || (fc.setAttribute('tabindex', '-1'), fc); try { f.focus({ preventScroll: true }); } catch (x) {} }
+      m.remove(); return;
+    }
+    const mb = m.firstChild; if (mb) mb.textContent = pgMoreTxt();
+  }
+  // сторож внизу списка: виден (с запасом 600px) — дорисовываем; без IntersectionObserver остаётся кнопка
+  let pgIO = null;
+  function pgWire() {
+    const m = document.getElementById('pgm');
+    pgIO && pgIO.disconnect();
+    if (!m || !('IntersectionObserver' in window)) return;
+    if (!pgIO) pgIO = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) pgMore(); }, { rootMargin: '600px 0px' });
+    pgIO.observe(m);
+  }
   const loading = () => '<div class="empty"><div class="spin"></div>' + t('loading') + '</div>';
   // скелетон каталога: серые карточки с переливом, пока не пришёл ответ catalog
   const skelGrid = (n) => '<div class="grid" aria-hidden="true">' + '<div class="card sk"><div class="pic"></div><div class="ci"><i class="b w1"></i><i class="b w2"></i><i class="b w3"></i><i class="b w4"></i></div></div>'.repeat(n || 6) + '</div><span class="vh" role="status">' + t('loading') + '</span>';
@@ -372,7 +409,7 @@
     list.sort(sortMode === 'cheap' ? (a, b) => a.price - b.price : sortMode === 'exp' ? (a, b) => b.price - a.price : sortMode === 'pop' ? (a, b) => b.sold - a.sold : (a, b) => b.created - a.created);
     if (!list.length && fOn()) return '<div class="empty"><div>🔎</div>' + t('fEmpty') + '<br><br><button class="btn ghost" style="padding:12px 22px" data-flt="reset">' + t('fReset') + '</button></div>';
     if (!list.length && NOC.includes(cat) && !q) return '<div class="empty"><div>' + (cat === JOB ? '💼' : '🛠️') + '</div>' + K(cat, 'Empty') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + K(cat, 'Add') + '</button></div>';
-    return '<div class="muted small" style="margin-bottom:8px">' + (NOC.includes(cat) ? K(cat, 'T') + ': ' + list.length : plural(list.length)) + '</div>' + grid(list);
+    return '<div class="muted small" style="margin-bottom:8px">' + (NOC.includes(cat) ? K(cat, 'T') + ': ' + list.length : plural(list.length)) + '</div>' + pgrid(list);
   }
   V.catalog = (cat) => {
     if (!D.loaded) return header({ search: true, q: V._q || '' }) + skelCatalog() + tabbar('catalog');
@@ -418,7 +455,7 @@
     const list = D.products.filter((p) => p.shop === id);
     return header({ back: true, title: sh.name }) +
       '<div class="shead"><div class="slogo" style="background:' + color(sh) + '">' + esc(sh.emoji || '🏪') + '</div><div style="flex:1"><h1>' + esc(sh.name) + '</h1><div class="small muted">📍 ' + esc(sh.city) + (sh.reviews ? ' · ⭐ ' + (+sh.rating).toFixed(1) + ' (' + sh.reviews + ')' : '') + '</div>' + (sh.about ? '<div class="small" style="margin-top:4px">' + esc(sh.about) + '</div>' : '') + '</div></div>' +
-      '<div class="sec" style="padding-top:0"><div class="row" style="margin-bottom:10px"><div class="muted small">' + plural(list.length) + '</div>' + (sh.contact ? '<button class="chip" style="margin-left:auto" data-contact-seller="' + esc(sh.contact) + '">💬 ' + t('writeSeller') + '</button>' : '') + '<button class="chip" data-share="' + sh.id + '">🔗 ' + t('share') + '</button></div>' + grid(list) + terms(sh) + reviewsBlock(sh) + '</div>' + tabbar('catalog');
+      '<div class="sec" style="padding-top:0"><div class="row" style="margin-bottom:10px"><div class="muted small">' + plural(list.length) + '</div>' + (sh.contact ? '<button class="chip" style="margin-left:auto" data-contact-seller="' + esc(sh.contact) + '">💬 ' + t('writeSeller') + '</button>' : '') + '<button class="chip" data-share="' + sh.id + '">🔗 ' + t('share') + '</button></div>' + pgrid(list) + terms(sh) + reviewsBlock(sh) + '</div>' + tabbar('catalog');
   };
   V.cart = () => {
     const items = S.cart.map((c) => Object.assign({ p: prodById(c.pid) }, c)).filter((c) => c.p);
@@ -669,6 +706,7 @@
     // экран перерисован, пока ролик играл — возвращаем тот же плеер, чтобы просмотр не сбросился
     if (pv && (playing || pv.currentTime > 0)) { const nv = [...document.querySelectorAll('#app .pv')].find((x) => x.src === pv.src); if (nv) { nv.replaceWith(pv); if (playing) pv.play().catch(() => {}); } }
     document.documentElement.lang = S.lang;
+    pgWire();
     if (tg) { if (r === 'home') tg.BackButton.hide(); else tg.BackButton.show(); }
     if (focusQ) { focusQ = false; const q = document.getElementById('q'); if (q) { q.focus(); const n = q.value.length; try { q.setSelectionRange(n, n); } catch (x) {} } }
   }
@@ -681,7 +719,20 @@
     api(f[0]).then((d) => { f[1](d); if (route() === r) rerender(); }).catch(() => {});
     if (r === 'seller') api('me').then((d) => { D.me = d; D.myProducts = (d.products || []).map(pmap); if (route() === r) rerender(); }).catch(() => {});
   }
-  window.addEventListener('hashchange', () => { window.scrollTo(0, 0); dl = null; render(); refresh(); });
+  // у каждой записи истории свой номер: при «назад» возвращаем прокрутку и число показанных карточек
+  const NAV = {}; let navId = 0, navSeq = Date.now();
+  function navEnter() {
+    let st = history.state;
+    if (!st || !st.nav) { st = Object.assign({}, st || {}, { nav: ++navSeq }); try { history.replaceState(st, ''); } catch (x) {} }
+    navId = st.nav; return NAV[navId];
+  }
+  window.addEventListener('hashchange', () => {
+    if (navId) NAV[navId] = { y: window.scrollY, k: PG.k, n: PG.n };
+    const old = navEnter();
+    if (old) { PG.k = old.k; PG.n = old.n; } else { PG.k = ''; PG.n = 0; }
+    window.scrollTo(0, 0); dl = null; render(); refresh();
+    if (old && old.y && PG.k === old.k) window.scrollTo({ top: old.y, behavior: 'instant' });
+  });
 
   let formCache = {};
   function keepForm() { formCache = {}; readDl(); document.querySelectorAll('#app input,#app textarea,#app select').forEach((i) => { if (i.id && i.type !== 'file' && !i.id.startsWith('sd_')) formCache[i.id] = i.type === 'checkbox' ? i.checked : i.value; }); }
@@ -743,12 +794,13 @@
 
   // ---------- действия ----------
   document.addEventListener('click', async (e) => {
-    const el = e.target.closest('[data-act],[data-go],[data-lang],[data-add],[data-fav],[data-var],[data-buy],[data-q],[data-way],[data-place],[data-contact],[data-sort],[data-semo],[data-pemo],[data-color],[data-saveshop],[data-saveprod],[data-newp],[data-editp],[data-hidep],[data-delp],[data-rmph],[data-copy],[data-share],[data-os],[data-mod],[data-contact-seller],[data-report],[data-sharep],[data-post],[data-parse],[data-dupp],[data-city],[data-rate],[data-msg],[data-vlink],[data-rmvid],[data-dadd],[data-ddel],[data-paychk],[data-shareh],[data-ask],[data-flt],[data-fpr],[data-svc]');
+    const el = e.target.closest('[data-more],[data-act],[data-go],[data-lang],[data-add],[data-fav],[data-var],[data-buy],[data-q],[data-way],[data-place],[data-contact],[data-sort],[data-semo],[data-pemo],[data-color],[data-saveshop],[data-saveprod],[data-newp],[data-editp],[data-hidep],[data-delp],[data-rmph],[data-copy],[data-share],[data-os],[data-mod],[data-contact-seller],[data-report],[data-sharep],[data-post],[data-parse],[data-dupp],[data-city],[data-rate],[data-msg],[data-vlink],[data-rmvid],[data-dadd],[data-ddel],[data-paychk],[data-shareh],[data-ask],[data-flt],[data-fpr],[data-svc]');
     if (!el) return;
     const d = el.dataset;
     if (d.fav) { e.stopPropagation(); const i = S.favs.indexOf(d.fav); i >= 0 ? S.favs.splice(i, 1) : S.favs.push(d.fav); save(); haptic(); render(); if (i < 0) bump(byData('fav', d.fav), 'pop'); return; }
     if (d.add) { e.stopPropagation(); addToCart(d.add, ''); return; }
     if (d.contactSeller) { e.stopPropagation(); openContact(d.contactSeller); return; }
+    if (d.more) { pgMore(); return; }
     if (d.act === 'back') { history.length > 1 ? history.back() : (location.hash = '#home'); return; }
     if (d.lang) { S.lang = d.lang; save(); rerender(); return; }
     if (d.var) { sel[route().split('/')[1]] = d.var; render(); return; }
@@ -827,7 +879,7 @@
     if (e.target.id === 'f_lo' || e.target.id === 'f_hi') {
       const n = +e.target.value.replace(/\D/g, '').slice(0, 10) || 0;
       F[e.target.id === 'f_lo' ? 'lo' : 'hi'] = n; e.target.value = n ? n3(n) : '';
-      $app.classList.remove('enter'); document.getElementById('fbar').innerHTML = filterBar(); document.getElementById('res').innerHTML = catList(route().split('/')[1]);
+      $app.classList.remove('enter'); document.getElementById('fbar').innerHTML = filterBar(); document.getElementById('res').innerHTML = catList(route().split('/')[1]); pgWire();
       document.querySelectorAll('[data-fpr]').forEach((b) => { const x = PR[+b.dataset.fpr]; b.classList.toggle('on', F.lo === x[0] && F.hi === x[1]); });
       return;
     }
@@ -1008,5 +1060,5 @@
   else if (sp === 'help') location.hash = '#help';
   else if (/^(seller|orders|admin|catalog|cart|help)$/.test(go)) location.hash = '#' + go;
   else if (location.hash.indexOf('tgWebApp') >= 0) history.replaceState(null, '', location.pathname + location.search + '#home');
-  render(); loadCatalog(); loadMe(); if (!tg) refresh();
+  navEnter(); render(); loadCatalog(); loadMe(); if (!tg) refresh();
 })();

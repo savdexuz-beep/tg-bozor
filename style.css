@@ -299,3 +299,7 @@ a.btn { text-decoration: none; text-align: center; }
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .fd{opacity:1}
 }
+
+/* «Показать ещё» под длинным списком */
+.pgm{display:flex;justify-content:center;padding:14px 0 4px}
+.pgm .btn{flex:0 1 auto;min-height:44px;padding:12px 22px}
