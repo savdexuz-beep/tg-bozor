@@ -35,6 +35,13 @@
       fSale: 'Chegirmali', fVideo: 'Videoli', fPrice: 'Narx', fFrom: 'dan', fTo: 'gacha', fReset: 'Tozalash', fP: ['100 000 gacha', '100–300 ming', '300 ming – 1 mln', '1 mln dan'], fEmpty: 'Bunday mahsulot hozircha yo‘q',
       askT: 'Sotuvchidan so‘rang', askH: 'Savolni bosing: sotuvchi bilan yozishma ochiladi, matn tayyor. Yuborishni o‘zingiz bosasiz.', askHi: 'Assalomu alaykum! TG-Bozordagi mahsulot bo‘yicha savolim bor:', askOk: 'Savol nusxalandi. Yozishmada matn bo‘lmasa, joylashtiring',
       ask: { stock: 'Hozir bormi?', size: 'Qanday o‘lchamlari bor?', color: 'Qanday ranglari bor?', deliv: 'Yetkazib berasizmi?', delivC: '{c} — yetkazib berasizmi?', photo: 'Yana rasm yoki video yubora olasizmi?', last: 'Oxirgi narxi qancha?', warr: 'Kafolati bormi?', fresh: 'Yaroqlilik muddati qancha?' },
+      negot: 'Kelishiladi', noContact: 'Sotuvchi aloqa ma’lumotini ko‘rsatmagan',
+      jobT: 'Vakansiyalar', jobLead: 'Ish beruvchilardan bo‘sh o‘rinlar', jobEmpty: 'Hozircha vakansiyalar yo‘q. Xodim kerakmi? Vakansiyangizni qo‘shing — bepul', jobAdd: 'Vakansiya qo‘shish', jobOrder: 'Murojaat qilish', jobHi: 'Assalomu alaykum! TG-Bozordagi vakansiyangiz bo‘yicha murojaat qilyapman:', askHiJ: 'Assalomu alaykum! TG-Bozordagi vakansiyangiz bo‘yicha savolim bor:',
+      jobHint: 'Bu vakansiya: soni kerak emas. Maosh «…dan» deb ko‘rsatiladi, 0 yozsangiz — «Kelishiladi». Nomzod sizga to‘g‘ridan-to‘g‘ri yozadi.', jobPrice: 'Maosh (…dan), so‘m', jobVars: 'Ish turlari (vergul bilan)',
+      askJ: { sched: 'Ish grafigi qanday?', pay: 'Maoshi qancha?', exp: 'Tajriba kerakmi?', where: 'Ish joyi qayerda?', start: 'Qachondan ishga chiqsa bo‘ladi?' },
+      svcT: 'Xizmatlar', svcLead: 'Ustalar, ta’mirlash, tikuvchilik', svcAll: 'Hammasi', svcEmpty: 'Hozircha xizmatlar yo‘q. Birinchi bo‘lib o‘z xizmatingizni qo‘shing — bepul', svcAdd: 'Xizmat qo‘shish', svcFrom: 'dan', svcMore: 'Batafsil', svcOrder: 'Xizmatga buyurtma berish', svcHi: 'Assalomu alaykum! TG-Bozordagi xizmatingizga buyurtma bermoqchiman:', askHiS: 'Assalomu alaykum! TG-Bozordagi xizmatingiz bo‘yicha savolim bor:',
+      svcHint: 'Bu xizmat: soni kerak emas, narx «…dan» deb ko‘rsatiladi, 0 yozsangiz — «Kelishiladi». Mijoz sizga to‘g‘ridan-to‘g‘ri yozadi, savat ishlatilmaydi.', svcVars: 'Xizmat turlari (vergul bilan)', svcPrice: 'Narx (…dan), so‘m',
+      askS: { when: 'Qachon kela olasiz?', visit: 'Uyga kelib xizmat ko‘rsatasizmi?', cost: 'Mening ishim qanchaga tushadi?', guar: 'Ishingizga kafolat berasizmi?', works: 'Ishlaringizdan namuna ko‘rsata olasizmi?' },
       sum: 'so‘m', nothing: 'Hech narsa topilmadi', sPop: 'Ommabop', sCheap: 'Arzonroq', sExp: 'Qimmatroq', sNew: 'Yangi', products: 'mahsulot', seeAll: 'Hammasi',
       banner1: 'Telegramdan chiqmasdan xarid qiling', banner1s: 'Do‘konlar va mahsulotlar bir joyda', banner2: 'Do‘koningizni 5 daqiqada oching', banner2s: 'Bepul. Komissiyasiz.', banner3: 'Sotuvchilar uchun', banner3s: 'O‘z havolangiz — Instagram va kanal uchun',
       copied: 'Havola nusxalandi', copiedMsg: 'Xabar nusxalandi. Yozishmada matn bo‘lmasa, joylashtiring', msgSeller: 'Sotuvchiga yozish', msgWa: 'WhatsApp’da yozish', msgTg: 'Telegram’da yozish', okGuest: 'Buyurtma sotuvchiga yuborildi. Tezroq javob olish uchun sotuvchiga yozing:', guestNote: 'Buyurtma holati shu yerda ko‘rinadi. Ro‘yxat faqat shu brauzerda saqlanadi.', rate: 'Baholang', thanks: 'Rahmat! Baho qabul qilindi', reviewQ: 'Izoh (ixtiyoriy):', reviewsT: 'Sharhlar', noReviews: 'Hali sharh yo‘q', webOrder: 'saytdan', hello: 'Assalomu alaykum! TG-Bozor orqali buyurtma', fromSite: 'Ism', postBtn: '📋 Guruhlar uchun matn', postCopied: 'E’lon matni nusxalandi — guruhga joylang', pasteLbl: 'Telegramdagi e’loningizni joylang — maydonlar o‘zi to‘ladi', pasteBtn: '✨ To‘ldirish', pasted: 'To‘ldirildi, tekshiring', dupBtn: '📄 Nusxa', allCities: 'Barcha shaharlar', similar: 'O‘xshash mahsulotlar', order: 'Buyurtma', added: 'Savatga qo‘shildi', welcome: 'Salom', guest: 'Mehmon', youPhone: 'Telefoningizni faqat sotuvchi, buyurtmani qabul qilgach ko‘radi.',
@@ -77,6 +84,13 @@
       fSale: 'Со скидкой', fVideo: 'С видео', fPrice: 'Цена', fFrom: 'от', fTo: 'до', fReset: 'Сбросить', fP: ['до 100 000', '100–300 тыс.', '300 тыс. – 1 млн', 'от 1 млн'], fEmpty: 'Таких товаров пока нет',
       askT: 'Спросить продавца', askH: 'Нажмите на вопрос: откроется чат с продавцом, текст уже готов. Отправляете вы сами.', askHi: 'Здравствуйте! Вопрос по товару на TG-Bozor:', askOk: 'Вопрос скопирован. Если в чате пусто, вставьте его',
       ask: { stock: 'Есть в наличии?', size: 'Какие размеры есть?', color: 'Какие цвета есть?', deliv: 'Есть доставка?', delivC: 'Доставка есть? Мой город: {c}', photo: 'Можно ещё фото или видео?', last: 'Какая последняя цена?', warr: 'Есть гарантия?', fresh: 'Какой срок годности?' },
+      negot: 'Договорная', noContact: 'Продавец не указал контакт',
+      jobT: 'Вакансии', jobLead: 'Работа от работодателей', jobEmpty: 'Вакансий пока нет. Ищете сотрудника? Добавьте вакансию — это бесплатно', jobAdd: 'Добавить вакансию', jobOrder: 'Откликнуться', jobHi: 'Здравствуйте! Хочу откликнуться на вакансию на TG-Bozor:', askHiJ: 'Здравствуйте! Вопрос по вакансии на TG-Bozor:',
+      jobHint: 'Это вакансия: количество не нужно. Зарплата показывается как «от», если поставить 0 — «Договорная». Кандидат пишет вам напрямую.', jobPrice: 'Зарплата от, сум', jobVars: 'Виды работы (через запятую)',
+      askJ: { sched: 'Какой график работы?', pay: 'Какая зарплата?', exp: 'Нужен ли опыт?', where: 'Где находится работа?', start: 'Когда можно выйти?' },
+      svcT: 'Услуги', svcLead: 'Мастера, ремонт, пошив', svcAll: 'Все', svcEmpty: 'Услуг пока нет. Добавьте свою первой — это бесплатно', svcAdd: 'Добавить услугу', svcFrom: 'от', svcMore: 'Подробнее', svcOrder: 'Заказать услугу', svcHi: 'Здравствуйте! Хочу заказать услугу на TG-Bozor:', askHiS: 'Здравствуйте! Вопрос по услуге на TG-Bozor:',
+      svcHint: 'Это услуга: количество не нужно, цена показывается как «от», если поставить 0 — «Договорная». Клиент пишет вам напрямую, корзина не используется.', svcVars: 'Виды услуги (через запятую)', svcPrice: 'Цена от, сум',
+      askS: { when: 'Когда сможете приехать?', visit: 'Выезжаете на дом?', cost: 'Сколько будет стоить моя работа?', guar: 'Даёте гарантию на работу?', works: 'Можно примеры ваших работ?' },
       sum: 'сум', nothing: 'Ничего не найдено', sPop: 'Популярные', sCheap: 'Дешевле', sExp: 'Дороже', sNew: 'Новые', products: 'товаров', seeAll: 'Все',
       banner1: 'Покупки, не выходя из Telegram', banner1s: 'Магазины и товары в одном месте', banner2: 'Откройте магазин за 5 минут', banner2s: 'Бесплатно. Без комиссии.', banner3: 'Для продавцов', banner3s: 'Своя ссылка-витрина для Instagram и канала',
       copied: 'Ссылка скопирована', copiedMsg: 'Сообщение скопировано. Если в чате пусто, вставьте его', msgSeller: 'Написать продавцу', msgWa: 'Написать в WhatsApp', msgTg: 'Написать в Telegram', okGuest: 'Заказ отправлен продавцу. Чтобы ответили быстрее, напишите продавцу:', guestNote: 'Статус заказа виден здесь. Список хранится только в этом браузере.', rate: 'Оцените', thanks: 'Спасибо! Оценка принята', reviewQ: 'Отзыв (необязательно):', reviewsT: 'Отзывы', noReviews: 'Отзывов пока нет', webOrder: 'с сайта', hello: 'Здравствуйте! Заказ через TG-Bozor', fromSite: 'Имя', postBtn: '📋 Текст для групп', postCopied: 'Текст объявления скопирован — вставьте в группу', pasteLbl: 'Вставьте ваше объявление из Telegram — поля заполнятся сами', pasteBtn: '✨ Заполнить', pasted: 'Заполнено, проверьте', dupBtn: '📄 Копия', allCities: 'Все города', similar: 'Похожие товары', order: 'Заказ', added: 'Добавлено в корзину', welcome: 'Привет', guest: 'Гость', youPhone: 'Телефон увидит только продавец и только после принятия заказа.',
@@ -97,12 +111,17 @@
   };
 
   const CATS = [
-    { id: 'kiyim', e: '👗', uz: 'Kiyim-kechak', ru: 'Одежда и обувь' }, { id: 'gozal', e: '💄', uz: 'Go‘zallik', ru: 'Красота' },
-    { id: 'uy', e: '🏠', uz: 'Uy-ro‘zg‘or', ru: 'Для дома' }, { id: 'tech', e: '🎧', uz: 'Elektronika', ru: 'Электроника' },
-    { id: 'bola', e: '🧸', uz: 'Bolalar uchun', ru: 'Детям' }, { id: 'hunar', e: '🪡', uz: 'Qo‘l mehnati', ru: 'Ручная работа' },
-    { id: 'mebel', e: '🛋️', uz: 'Mebel', ru: 'Мебель' }, { id: 'ovqat', e: '🍯', uz: 'Oziq-ovqat', ru: 'Продукты' },
+    { id: 'kiyim', e: '👗', uz: 'Kiyim-kechak', ru: 'Одежда и обувь' }, { id: 'tech', e: '🎧', uz: 'Elektronika', ru: 'Электроника' },
+    { id: 'uy', e: '🏠', uz: 'Uy-ro‘zg‘or', ru: 'Для дома' }, { id: 'mebel', e: '🛋️', uz: 'Mebel', ru: 'Мебель' },
+    { id: 'bola', e: '🧸', uz: 'Bolalar uchun', ru: 'Детям' }, { id: 'gozal', e: '💄', uz: 'Go‘zallik', ru: 'Красота' },
+    { id: 'ovqat', e: '🍯', uz: 'Oziq-ovqat', ru: 'Продукты' }, { id: 'hunar', e: '🪡', uz: 'Qo‘l mehnati', ru: 'Ручная работа' },
+    { id: 'hayvon', e: '🐠', uz: 'Hayvonlar va o‘simliklar', ru: 'Животные и растения' }, { id: 'qurilish', e: '🧱', uz: 'Qurilish va ta’mir', ru: 'Стройка и ремонт' },
+    { id: 'avto', e: '🚗', uz: 'Avtotovarlar', ru: 'Автотовары' }, { id: 'sport', e: '⚽', uz: 'Sport va xobbi', ru: 'Спорт и хобби' },
+    { id: 'biznes', e: '🏭', uz: 'Biznes uchun uskunalar', ru: 'Оборудование для бизнеса' },
+    { id: 'xizmat', e: '🛠️', uz: 'Xizmatlar', ru: 'Услуги' }, { id: 'ish', e: '💼', uz: 'Vakansiyalar', ru: 'Вакансии' },
     { id: 'boshqa', e: '📦', uz: 'Boshqa', ru: 'Другое' }
   ];
+
   const CITIES = ['Toshkent', 'Toshkent viloyati', 'Samarqand', 'Buxoro', 'Namangan', 'Andijon', 'Farg‘ona', 'Nukus', 'Qarshi', 'Termiz', 'Jizzax', 'Guliston', 'Navoiy', 'Urganch', 'Butun O‘zbekiston'];
   const COLORS = ['#FDE2E4', '#FCE7F3', '#E0F2FE', '#E0E7FF', '#FEF3C7', '#FFEDD5', '#DCFCE7', '#FEF9C3', '#EDE9FE', '#CCFBF1'];
 
@@ -122,6 +141,12 @@
   const prodById = (id) => D.products.find((p) => p.id === id) || D.myProducts.find((p) => p.id === id);
   const catById = (id) => CATS.find((c) => c.id === id) || CATS[CATS.length - 1];
   const money = (n) => Number(n).toLocaleString('ru-RU').replace(/[ ,]/g, ' ') + ' ' + t('sum');
+  const SVC = 'xizmat', JOB = 'ish', NOC = [SVC, JOB];
+  const isS = (p) => !!p && NOC.includes(p.cat); // раздел без корзины: клиент пишет напрямую
+  const isJ = (p) => !!p && p.cat === JOB;
+  const K = (p, k) => t((isJ(p) || p === JOB ? 'job' : 'svc') + k); // ключ текста для услуги или вакансии
+  // у услуги цена «от»: 50 000 so‘mdan / от 50 000 сум
+  const pr = (p) => (!isS(p) ? money(p.price) : !(p.price > 0) ? t('negot') : S.lang === 'uz' ? money(p.price) + t('svcFrom') : t('svcFrom') + ' ' + money(p.price));
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const color = (s) => (s && s.color) || '#F3F4F6';
   const cartCount = () => S.cart.reduce((a, c) => a + c.q, 0);
@@ -134,7 +159,7 @@
   function postText(p) {
     const sh = shopById(p.shop) || (D.me && D.me.shop) || {};
     return (p.e || '📦') + ' ' + L(p) + '\n' + (p.descr ? p.descr.slice(0, 300) + '\n' : '') + (p.vars.length ? '📐 ' + p.vars.join(', ') + '\n' : '') +
-      '💰 ' + money(p.price) + (p.old ? ' (' + money(p.old) + ' ❌)' : '') + '\n' + (sh.city ? '📍 ' + sh.city + '\n' : '') +
+      '💰 ' + pr(p) + (p.old ? ' (' + money(p.old) + ' ❌)' : '') + '\n' + (sh.city ? '📍 ' + sh.city + '\n' : '') +
       '🛒 ' + t('order') + ': ' + prodLink(p.id) + (sh.contact ? '\n💬 ' + sh.contact : '');
   }
   // разбор вставленного объявления: название, цена, старая цена, варианты, описание
@@ -224,14 +249,15 @@
     const inCart = S.cart.some((c) => c.pid === p.id);
     const sale = p.old ? '<span class="badge">−' + Math.round((1 - p.price / p.old) * 100) + '%</span>' : '';
     return '<div class="card" data-go="#p/' + p.id + '"><div class="pic" style="background:' + color(sh) + '">' + pic(p) + sale + (p.video || p.vlink ? '<span class="vb">▶</span>' : '') + '<span class="fav" data-fav="' + p.id + '">' + (S.favs.includes(p.id) ? '❤️' : '🤍') + '</span></div><div class="ci">' +
-      '<div class="price">' + money(p.price) + '</div>' + (p.old ? '<div class="old">' + money(p.old) + '</div>' : '') +
+      '<div class="price">' + pr(p) + '</div>' + (p.old ? '<div class="old">' + money(p.old) + '</div>' : '') +
       '<div class="pname">' + esc(L(p)) + '</div><div class="pshop">' + esc(sh.name || '') + (sh.city ? ' · ' + esc(sh.city) : '') + '</div>' +
-      (p.stock > 0 ? '<button class="addbtn ' + (inCart ? 'in' : '') + '" data-add="' + p.id + '">' + (inCart ? t('inCart') : t('add')) + '</button>' : '<div class="small muted">—</div>') + '</div></div>';
+      (isS(p) ? '<button class="addbtn in" data-go="#p/' + p.id + '">' + t('svcMore') + '</button>' : p.stock > 0 ? '<button class="addbtn ' + (inCart ? 'in' : '') + '" data-add="' + p.id + '">' + (inCart ? t('inCart') : t('add')) + '</button>' : '<div class="small muted">—</div>') + '</div></div>';
   }
   const grid = (list) => list.length ? '<div class="grid">' + list.map(card).join('') + '</div>' : '<div class="empty"><div>🔎</div>' + t('nothing') + '</div>';
   const loading = () => '<div class="empty"><div class="spin"></div>' + t('loading') + '</div>';
   function addToCart(pid, v) {
     const p = prodById(pid); if (!p) return;
+    if (isS(p)) { location.hash = '#p/' + pid; return; }
     if (p.vars.length && !v) { location.hash = '#p/' + pid; return; }
     const ex = S.cart.find((c) => c.pid === pid && c.v === (v || ''));
     if (ex) { if (ex.q < p.stock) ex.q++; } else S.cart.push({ pid: pid, v: v || '', q: 1 });
@@ -291,16 +317,21 @@
   const V = {};
   V.home = () => {
     if (!D.loaded) return header({ search: true }) + loading() + tabbar('home');
-    const list = D.products;
+    const list = D.products.filter((p) => !isS(p)), svc = D.products.filter(isS).sort((a, b) => b.created - a.created);
+    const jobs = svc.filter(isJ), srv = svc.filter((p) => !isJ(p));
+    const sb = (id, ico) => '<button class="svcb" data-go="#catalog/' + id + '"><i>' + ico + '</i><div><b>' + K(id, 'T') + '</b><small>' + K(id, 'Lead') + '</small></div></button>';
+    const svcBlock = '<div class="sec" style="padding-top:0"><div class="svcrow">' + sb(SVC, '🛠️') + sb(JOB, '💼') + '</div>' +
+      (srv.length ? '<div class="h2">' + t('svcT') + '<a href="#catalog/' + SVC + '">' + t('seeAll') + ' ›</a></div>' + grid(srv.slice(0, 4)) : '') +
+      (jobs.length ? '<div class="h2" style="margin-top:14px">' + t('jobT') + '<a href="#catalog/' + JOB + '">' + t('seeAll') + ' ›</a></div>' + grid(jobs.slice(0, 4)) : '') + '</div>';
     const newest = list.slice().sort((a, b) => b.created - a.created).slice(0, 10);
     const pop = list.slice().sort((a, b) => b.sold - a.sold).slice(0, 10);
     const banners = '<div class="banners">' +
       '<div class="banner" style="background:linear-gradient(135deg,#0E9F6E,#057A55)" data-go="#catalog"><b>' + t('banner1') + '</b><small>' + t('banner1s') + '</small><span class="be">🛍️</span></div>' +
       '<div class="banner" style="background:linear-gradient(135deg,#7E3AF2,#5521B5)" data-go="#seller"><b>' + t('banner2') + '</b><small>' + t('banner2s') + '</small><span class="be">🏪</span></div>' +
       '<div class="banner" style="background:linear-gradient(135deg,#FF8A4C,#D03801)" data-go="#seller"><b>' + t('banner3') + '</b><small>' + t('banner3s') + '</small><span class="be">🔗</span></div></div>';
-    const cats = '<div class="sec"><div class="h2">' + t('cats') + '</div><div class="cats">' + CATS.slice(0, 8).map((c) => '<button class="cat" data-go="#catalog/' + c.id + '"><i>' + c.e + '</i>' + esc(L(c)) + '</button>').join('') + '</div></div>';
-    if (!list.length) return header({ search: true }) + banners + cats + '<div class="empty"><div>🏪</div><b>' + t('empty') + '</b><br>' + t('emptyS') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + t('becomeSeller') + '</button></div>' + tabbar('home');
-    return header({ search: true }) + banners + cats +
+    const cats = '<div class="sec"><div class="h2">' + t('cats') + '</div><div class="cats">' + CATS.filter((c) => !NOC.includes(c.id) && c.id !== 'boshqa').map((c) => '<button class="cat" data-go="#catalog/' + c.id + '"><i>' + c.e + '</i>' + esc(L(c)) + '</button>').join('') + '</div></div>';
+    if (!list.length) return header({ search: true }) + banners + cats + svcBlock + '<div class="empty"><div>🏪</div><b>' + t('empty') + '</b><br>' + t('emptyS') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + t('becomeSeller') + '</button></div>' + tabbar('home');
+    return header({ search: true }) + banners + cats + svcBlock +
       '<div class="sec"><div class="h2">' + t('newest') + '<a href="#catalog">' + t('seeAll') + ' ›</a></div>' + grid(newest.slice(0, 6)) + '</div>' +
       (D.shops.length ? '<div class="sec"><div class="h2">' + t('shops') + '</div><div class="chips" style="padding:0">' + D.shops.map((s) => '<button class="chip" data-go="#shop/' + s.id + '">' + esc(s.emoji || '🏪') + ' ' + esc(s.name) + '</button>').join('') + '</div></div>' : '') +
       (list.length > 6 ? '<div class="sec"><div class="h2">' + t('popular') + '</div>' + grid(pop) + '</div>' : '') + tabbar('home');
@@ -320,17 +351,19 @@
   }
   const pricePanel = () => !F.open ? '' : '<div class="fprice"><div class="row"><input id="f_lo" inputmode="numeric" maxlength="13" aria-label="' + t('fPrice') + ' ' + t('fFrom') + '" placeholder="' + t('fFrom') + '" value="' + (F.lo ? n3(F.lo) : '') + '"><span>—</span><input id="f_hi" inputmode="numeric" maxlength="13" aria-label="' + t('fPrice') + ' ' + t('fTo') + '" placeholder="' + t('fTo') + '" value="' + (F.hi ? n3(F.hi) : '') + '"></div><div class="asks">' + PR.map((x, i) => '<button class="chip ' + (F.lo === x[0] && F.hi === x[1] ? 'on' : '') + '" data-fpr="' + i + '">' + t('fP')[i] + '</button>').join('') + '</div></div>';
   function catList(cat) {
-    const list = D.products.filter((p) => (!cat || p.cat === cat) && (!cityF || (shopById(p.shop) || {}).city === cityF) && fits(p) && match(p, V._q || ''));
+    const q = (V._q || '').trim();
+    const list = D.products.filter((p) => (cat ? p.cat === cat : q || !isS(p)) && (!cityF || (shopById(p.shop) || {}).city === cityF) && fits(p) && match(p, V._q || ''));
     list.sort(sortMode === 'cheap' ? (a, b) => a.price - b.price : sortMode === 'exp' ? (a, b) => b.price - a.price : sortMode === 'pop' ? (a, b) => b.sold - a.sold : (a, b) => b.created - a.created);
     if (!list.length && fOn()) return '<div class="empty"><div>🔎</div>' + t('fEmpty') + '<br><br><button class="btn ghost" style="padding:12px 22px" data-flt="reset">' + t('fReset') + '</button></div>';
-    return '<div class="muted small" style="margin-bottom:8px">' + plural(list.length) + '</div>' + grid(list);
+    if (!list.length && NOC.includes(cat) && !q) return '<div class="empty"><div>' + (cat === JOB ? '💼' : '🛠️') + '</div>' + K(cat, 'Empty') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + K(cat, 'Add') + '</button></div>';
+    return '<div class="muted small" style="margin-bottom:8px">' + (NOC.includes(cat) ? K(cat, 'T') + ': ' + list.length : plural(list.length)) + '</div>' + grid(list);
   }
   V.catalog = (cat) => {
     if (!D.loaded) return header({ search: true }) + loading() + tabbar('catalog');
     const q = V._q || '';
     const cities = [...new Set(D.shops.map((s) => s.city).filter(Boolean))].sort();
     if (cityF && !cities.includes(cityF)) cityF = '';
-    const chips = '<div class="chips" style="padding-top:12px"><button class="chip ' + (!cat ? 'on' : '') + '" data-go="#catalog">' + t('all') + '</button>' + CATS.map((c) => '<button class="chip ' + (cat === c.id ? 'on' : '') + '" data-go="#catalog/' + c.id + '">' + c.e + ' ' + esc(L(c)) + '</button>').join('') + '</div>';
+    const chips = '<div class="chips" style="padding-top:12px"><button class="chip ' + (!cat ? 'on' : '') + '" data-go="#catalog">' + t('all') + '</button>' + CATS.filter((c) => NOC.includes(c.id)).concat(CATS.filter((c) => !NOC.includes(c.id))).map((c) => '<button class="chip ' + (cat === c.id ? 'on' : '') + '" data-go="#catalog/' + c.id + '">' + c.e + ' ' + esc(L(c)) + '</button>').join('') + '</div>';
     const sorts = '<div class="chips">' + [['new', t('sNew')], ['pop', t('sPop')], ['cheap', t('sCheap')], ['exp', t('sExp')]].map((x) => '<button class="chip ' + (sortMode === x[0] ? 'on' : '') + '" data-sort="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
     const cityRow = cities.length > 1 ? '<div class="chips"><button class="chip ' + (!cityF ? 'on' : '') + '" data-city="">📍 ' + t('allCities') + '</button>' + cities.map((c) => '<button class="chip ' + (cityF === c ? 'on' : '') + '" data-city="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>' : '';
     return header({ search: true, q: q }) + chips + sorts + '<div class="chips" id="fbar">' + filterBar() + '</div>' + pricePanel() + cityRow + '<div class="sec" id="res" style="padding-top:0">' + catList(cat) + '</div>' + tabbar('catalog');
@@ -346,15 +379,15 @@
     const more = D.products.filter((x) => x.shop === p.shop && x.id !== p.id).slice(0, 4);
     const simil = D.products.filter((x) => x.cat === p.cat && x.shop !== p.shop).sort((a, b) => Math.abs(a.price - p.price) - Math.abs(b.price - p.price)).slice(0, 4);
     return header({ back: true, title: L(catById(p.cat)) }) + gallery + '<div class="pp">' +
-      '<div class="row"><div class="price">' + money(p.price) + '</div>' + (p.old ? '<span class="old">' + money(p.old) + '</span>' : '') + '<span style="margin-left:auto;font-size:22px" data-fav="' + p.id + '">' + (S.favs.includes(p.id) ? '❤️' : '🤍') + '</span></div>' +
-      '<h1>' + esc(L(p)) + '</h1><div class="small muted">' + t('stock') + ': ' + p.stock + ' ' + t('pcs') + (p.sold ? ' · ' + p.sold + ' ' + t('sold') : '') + '</div><div style="height:10px"></div>' + (p.vlink ? '<div style="margin-bottom:12px">' + vbtn(p) + '</div>' : '') + vars +
+      '<div class="row"><div class="price">' + pr(p) + '</div>' + (p.old ? '<span class="old">' + money(p.old) + '</span>' : '') + '<span style="margin-left:auto;font-size:22px" data-fav="' + p.id + '">' + (S.favs.includes(p.id) ? '❤️' : '🤍') + '</span></div>' +
+      '<h1>' + esc(L(p)) + '</h1>' + (isS(p) ? '' : '<div class="small muted">' + t('stock') + ': ' + p.stock + ' ' + t('pcs') + (p.sold ? ' · ' + p.sold + ' ' + t('sold') : '') + '</div>') + '<div style="height:10px"></div>' + (p.vlink ? '<div style="margin-bottom:12px">' + vbtn(p) + '</div>' : '') + vars +
       '<button class="shopbox" data-go="#shop/' + sh.id + '"><div class="slogo" style="background:' + color(sh) + '">' + esc(sh.emoji || '🏪') + '</div><div style="flex:1"><b>' + esc(sh.name || '') + '</b><div class="small muted">' + esc(sh.city || '') + (sh.reviews ? ' · ⭐ ' + (+sh.rating).toFixed(1) + ' (' + sh.reviews + ')' : '') + '</div></div>›</button>' +
-      askBlock(p, sh) + '<div class="h2">' + t('desc') + '</div><div class="desc">' + (p.descr ? esc(p.descr).replace(/\n/g, '<br>') : t('noDesc')) + '</div>' + terms(sh) +
+      askBlock(p, sh) + '<div class="h2">' + t('desc') + '</div><div class="desc">' + (p.descr ? esc(p.descr).replace(/\n/g, '<br>') : isS(p) ? '' : t('noDesc')) + '</div>' + (isS(p) ? '' : terms(sh)) +
       '<div class="row" style="gap:8px;margin-top:14px"><button class="chip" data-sharep="' + p.id + '">🔗 ' + t('share') + '</button>' + (D.me && D.me.shop && D.me.shop.id === p.shop ? '<button class="chip" data-post="' + p.id + '">' + t('postBtn') + '</button>' : '') + '<button class="link small" style="margin-left:auto" data-report="' + p.id + '">⚑ ' + t('report') + '</button></div>' +
       (more.length ? '<div class="h2" style="margin-top:18px">' + esc(sh.name || '') + '</div>' + grid(more) : '') +
       (simil.length ? '<div class="h2" style="margin-top:18px">' + t('similar') + '</div>' + grid(simil) : '') + '<div style="height:70px"></div></div>' +
       '<div class="action"><div class="in">' + (sh.contact ? '<button class="btn sec2" data-contact-seller="' + esc(sh.contact) + '" aria-label="' + t('writeSeller') + '">💬</button>' : '') +
-      (p.stock > 0 && p.status === 'ok' ? '<button class="btn" data-buy="' + p.id + '">' + t('buyNow') + '</button>' : '<button class="btn" disabled>' + (p.status !== 'ok' ? t('st')[p.status] || '' : '—') + '</button>') + '</div></div>' + tabbar('catalog');
+      (isS(p) && p.status === 'ok' ? '<button class="btn" data-svc="' + p.id + '">' + K(p, 'Order') + '</button>' : p.stock > 0 && p.status === 'ok' ? '<button class="btn" data-buy="' + p.id + '">' + t('buyNow') + '</button>' : '<button class="btn" disabled>' + (p.status !== 'ok' ? t('st')[p.status] || '' : '—') + '</button>') + '</div></div>' + tabbar('catalog');
   };
   const REV = {};
   function reviewsBlock(sh) {
@@ -498,9 +531,11 @@
     if (sub === 'add' || sub === 'edit-p') {
       const p = sub === 'edit-p' ? D.myProducts.find((x) => x.id === editId) : null;
       if (!prodEmoji) prodEmoji = (p && p.e) || '📦';
+      const cur = document.getElementById('n_cat'), pc = cur ? cur.value : p ? p.cat : sh.cat, sv = NOC.includes(pc);
       const trusted = D.me.admin || D.myProducts.filter((x) => x.status === 'ok').length >= 10;
       return header({ back: true, title: p ? t('editProduct') : t('addProduct') }) + '<div class="sec">' +
         (p && p.status === 'ok' && !trusted ? '<div class="note">🔁 ' + t('reHint') + '</div>' : '') +
+        (sv ? '<div class="note">' + (pc === JOB ? '💼 ' : '🛠️ ') + K(pc, 'Hint') + '</div>' : '') +
         (p ? '' : '<div class="field"><label>' + t('pasteLbl') + '</label><textarea id="n_paste" rows="3" placeholder="📱 iPhone 13 128GB&#10;💰 6 500 000 so‘m"></textarea><button class="btn ghost" style="margin-top:6px" data-parse="1">' + t('pasteBtn') + '</button></div>') +
         '<div class="field"><label>' + t('photos') + '</label><div class="phs">' + photos.map((u, i) => '<div class="ph"><img src="' + esc(u) + '" alt=""><button data-rmph="' + i + '">✕</button></div>').join('') +
         (photos.length < 6 ? '<label class="ph add">' + t('addPhoto') + '<input id="n_file" type="file" accept="image/*" multiple hidden></label>' : '') + '</div></div>' +
@@ -508,9 +543,9 @@
         '<div class="field"><label>' + t('vLinkL') + '</label><input id="n_vlink" type="url" inputmode="url" maxlength="300" value="' + esc(p ? p.vlink : '') + '" placeholder="https://"></div>' +
         (photos.length ? '' : '<div class="field"><label>' + t('icon') + '</label><div class="emojis">' + PEMO.map((e) => '<button data-pemo="' + e + '" class="' + (prodEmoji === e ? 'on' : '') + '">' + e + '</button>').join('') + '</div></div>') +
         '<div class="field"><label>' + t('pTitleUz') + '</label><input id="n_uz" maxlength="120" value="' + esc(p ? p.uz : '') + '"></div><div class="field"><label>' + t('pTitleRu') + '</label><input id="n_ru" maxlength="120" value="' + esc(p ? p.ru : '') + '"></div>' +
-        '<div class="row"><div class="field" style="flex:1"><label>' + t('price') + '</label><input id="n_price" type="number" inputmode="numeric" value="' + (p ? p.price : '') + '"></div><div class="field" style="flex:1"><label>' + t('oldPrice') + '</label><input id="n_old" type="number" inputmode="numeric" value="' + (p && p.old ? p.old : '') + '"></div></div>' +
-        '<div class="row"><div class="field" style="flex:1"><label>' + t('qty') + '</label><input id="n_qty" type="number" inputmode="numeric" value="' + (p ? p.stock : 1) + '"></div><div class="field" style="flex:1"><label>' + t('shopCat') + '</label><select id="n_cat">' + CATS.map((c) => '<option value="' + c.id + '"' + (c.id === (p ? p.cat : sh.cat) ? ' selected' : '') + '>' + esc(L(c)) + '</option>').join('') + '</select></div></div>' +
-        '<div class="field"><label>' + t('variants') + '</label><input id="n_vars" value="' + esc(p ? p.vars.join(', ') : '') + '" placeholder="S, M, L"></div>' +
+        '<div class="row"><div class="field" style="flex:1"><label>' + (sv ? K(pc, 'Price') : t('price')) + '</label><input id="n_price" type="number" inputmode="numeric" value="' + (p ? p.price : '') + '"></div><div class="field" style="flex:1"><label>' + t('oldPrice') + '</label><input id="n_old" type="number" inputmode="numeric" value="' + (p && p.old ? p.old : '') + '"></div></div>' +
+        '<div class="row">' + (sv ? '<input id="n_qty" type="hidden" value="1">' : '<div class="field" style="flex:1"><label>' + t('qty') + '</label><input id="n_qty" type="number" inputmode="numeric" value="' + (p ? p.stock : 1) + '"></div>') + '<div class="field" style="flex:1"><label>' + t('shopCat') + '</label><select id="n_cat">' + CATS.map((c) => '<option value="' + c.id + '"' + (c.id === pc ? ' selected' : '') + '>' + esc(L(c)) + '</option>').join('') + '</select></div></div>' +
+        '<div class="field"><label>' + (sv ? K(pc, 'Vars') : t('variants')) + '</label><input id="n_vars" value="' + esc(p ? p.vars.join(', ') : '') + '" placeholder="' + (sv ? '' : 'S, M, L') + '"></div>' +
         '<div class="field"><label>' + t('descr') + '</label><textarea id="n_descr" rows="4" maxlength="2000">' + esc(p ? p.descr : '') + '</textarea></div>' +
         (p ? '<div class="row" style="gap:8px;margin-bottom:8px"><button class="btn ghost" data-post="' + p.id + '">' + t('postBtn') + '</button><button class="btn ghost" data-dupp="' + p.id + '">' + t('dupBtn') + '</button></div>' : '') +
         (p ? '<div class="row" style="gap:8px;margin-bottom:12px"><button class="btn ghost" data-hidep="' + p.id + '">' + (p.status === 'hidden' ? '👁 ' + t('show') : '🙈 ' + t('hide')) + '</button><button class="btn danger" data-delp="' + p.id + '">🗑 ' + t('del') + '</button></div>' : '') +
@@ -530,7 +565,7 @@
       '<button class="row helpl" data-go="#help">📘 ' + t('help') + '<span>›</span></button>' +
       '<div class="h2">' + t('incoming') + '</div>' + (D.shopOrders ? (inc.length ? '<div class="olist">' + inc.map((o) => orderCard(o, 'seller')).join('') + '</div>' : '<div class="muted small">' + t('noOrders') + '</div>') : loading()) +
       '<div class="h2" style="margin-top:18px">' + t('myProducts') + ' (' + prods.length + ')</div>' +
-      (prods.length ? prods.map((p) => '<button class="prow" data-editp="' + p.id + '"><div class="mini" style="background:' + color(sh) + '">' + pic(p, 'im') + '</div><div class="cn"><b>' + esc(L(p)) + '</b><div class="small muted">' + money(p.price) + ' · ' + p.stock + ' ' + t('pcs') + ' · 👁 ' + (p.views || 0) + '</div>' + (p.status === 'rejected' && p.reason ? '<div class="small" style="color:var(--danger)">' + esc(p.reason) + '</div>' : '') + '</div><span class="st ' + p.status + '">' + t('st')[p.status] + '</span></button>').join('') : '<div class="muted small">' + t('addFirst') + '</div>') +
+      (prods.length ? prods.map((p) => '<button class="prow" data-editp="' + p.id + '"><div class="mini" style="background:' + color(sh) + '">' + pic(p, 'im') + '</div><div class="cn"><b>' + esc(L(p)) + '</b><div class="small muted">' + pr(p) + (isS(p) ? '' : ' · ' + p.stock + ' ' + t('pcs')) + ' · 👁 ' + (p.views || 0) + '</div>' + (p.status === 'rejected' && p.reason ? '<div class="small" style="color:var(--danger)">' + esc(p.reason) + '</div>' : '') + '</div><span class="st ' + p.status + '">' + t('st')[p.status] + '</span></button>').join('') : '<div class="muted small">' + t('addFirst') + '</div>') +
       '<div style="height:70px"></div></div><div class="action"><div class="in"><button class="btn" data-newp="1">＋ ' + t('addProduct') + '</button></div></div>' + tabbar('profile');
   };
   V.admin = () => {
@@ -596,8 +631,8 @@
     return chatLink(c, txt);
   }
   function chatLink(contact, txt) {
-    const c = String(contact || '').trim(), digits = c.replace(/\D/g, '');
-    if (/^[\d\s()+-]+$/.test(c) && digits.length >= 9) { const num = digits.length === 9 ? '998' + digits : digits; return { kind: 'wa', url: 'https://wa.me/' + num + '?text=' + encodeURIComponent(txt), txt: txt }; }
+    const c = String(contact || '').trim(), ph = /^@|t\.me\//i.test(c) ? null : c.match(/\+?\d[\d\s().-]{7,}\d/), digits = ph ? ph[0].replace(/\D/g, '') : '';
+    if (digits.length >= 9) { const num = digits.length === 9 ? '998' + digits : digits; return { kind: 'wa', url: 'https://wa.me/' + num + '?text=' + encodeURIComponent(txt), txt: txt }; }
     const u = c.replace(/^@/, '').replace(/^(https?:\/\/)?t\.me\//, '');
     return /^[a-z][\w]{3,}$/i.test(u) ? { kind: 'tg', url: 'https://t.me/' + u + '?text=' + encodeURIComponent(txt), txt: txt } : null;
   }
@@ -608,6 +643,7 @@
   // готовые вопросы продавцу: лишние не показываем (размер уже в вариантах, город известен)
   function askList(p) {
     const a = t('ask'), city = S.user.city;
+    if (isS(p)) return Object.entries(t(isJ(p) ? 'askJ' : 'askS'));
     const l = [['stock', a.stock]];
     if (p.cat === 'ovqat' || p.cat === 'gozal') l.push(['fresh', a.fresh]);
     else if (p.cat === 'tech') l.push(['warr', a.warr], ['color', a.color]);
@@ -621,8 +657,16 @@
   }
   function askSeller(id, k) {
     const p = prodById(id), q = p && askList(p).find((x) => x[0] === k); if (!q) return;
-    const m = chatLink((shopById(p.shop) || {}).contact, t('askHi') + '\n«' + L(p) + '»' + (sel[id] ? ' (' + sel[id] + ')' : '') + ' — ' + money(p.price) + '\n' + prodLink(id) + '\n\n' + q[1]);
+    const m = chatLink((shopById(p.shop) || {}).contact, t(isJ(p) ? 'askHiJ' : isS(p) ? 'askHiS' : 'askHi') + '\n«' + L(p) + '»' + (sel[id] ? ' (' + sel[id] + ')' : '') + ' — ' + pr(p) + '\n' + prodLink(id) + '\n\n' + q[1]);
     if (m) { haptic(); openChat(m, 'askOk'); }
+  }
+  // услугу не кладут в корзину: клиент пишет мастеру с готовым текстом
+  function orderService(id) {
+    const p = prodById(id); if (!p) return;
+    const c = (shopById(p.shop) || {}).contact;
+    const m = chatLink(c, K(p, 'Hi') + '\n«' + L(p) + '»' + (sel[id] ? ' (' + sel[id] + ')' : '') + ' — ' + pr(p) + '\n' + prodLink(id));
+    haptic('medium');
+    if (m) openChat(m, 'copiedMsg'); else if (c) openContact(c); else toast(t('noContact'), '💬');
   }
   function openContact(c) {
     c = String(c).trim();
@@ -634,7 +678,7 @@
 
   // ---------- действия ----------
   document.addEventListener('click', async (e) => {
-    const el = e.target.closest('[data-act],[data-go],[data-lang],[data-add],[data-fav],[data-var],[data-buy],[data-q],[data-way],[data-place],[data-contact],[data-sort],[data-semo],[data-pemo],[data-color],[data-saveshop],[data-saveprod],[data-newp],[data-editp],[data-hidep],[data-delp],[data-rmph],[data-copy],[data-share],[data-os],[data-mod],[data-contact-seller],[data-report],[data-sharep],[data-post],[data-parse],[data-dupp],[data-city],[data-rate],[data-msg],[data-vlink],[data-rmvid],[data-dadd],[data-ddel],[data-paychk],[data-shareh],[data-ask],[data-flt],[data-fpr]');
+    const el = e.target.closest('[data-act],[data-go],[data-lang],[data-add],[data-fav],[data-var],[data-buy],[data-q],[data-way],[data-place],[data-contact],[data-sort],[data-semo],[data-pemo],[data-color],[data-saveshop],[data-saveprod],[data-newp],[data-editp],[data-hidep],[data-delp],[data-rmph],[data-copy],[data-share],[data-os],[data-mod],[data-contact-seller],[data-report],[data-sharep],[data-post],[data-parse],[data-dupp],[data-city],[data-rate],[data-msg],[data-vlink],[data-rmvid],[data-dadd],[data-ddel],[data-paychk],[data-shareh],[data-ask],[data-flt],[data-fpr],[data-svc]');
     if (!el) return;
     const d = el.dataset;
     if (d.fav) { e.stopPropagation(); const i = S.favs.indexOf(d.fav); i >= 0 ? S.favs.splice(i, 1) : S.favs.push(d.fav); save(); haptic(); render(); return; }
@@ -676,6 +720,7 @@
     if (d.copy) { (navigator.clipboard ? navigator.clipboard.writeText(d.copy) : Promise.reject()).then(() => toast(t(d.cp || 'copied')), () => toast(d.copy, '🔗')); return; }
     if (d.share) { const sh = shopById(d.share) || {}; const url = 'https://t.me/share/url?url=' + encodeURIComponent(shopLink(d.share)) + '&text=' + encodeURIComponent('🛍️ ' + (sh.name || 'TG-Bozor')); if (tg) tg.openTelegramLink(url); else window.open(url, '_blank'); return; }
     if (d.msg) { const o = (V._okOrders || []).concat(S.gorders || []).find((x) => String(x.no) === d.msg); const m = o && sellerMsg(o); if (m) { e.preventDefault(); openChat(m, 'copiedMsg'); } return; }
+    if (d.svc) { orderService(d.svc); return; }
     if (d.ask) { askSeller(route().split('/')[1], d.ask); return; }
     if (d.flt) { d.flt === 'reset' ? resetF() : d.flt === 'price' ? (F.open = !F.open) : (F[d.flt] = !F[d.flt]); haptic(); render(); return; }
     if (d.fpr) { const x = PR[+d.fpr], same = F.lo === x[0] && F.hi === x[1]; F.lo = same ? 0 : x[0]; F.hi = same ? 0 : x[1]; haptic(); render(); return; }
@@ -730,6 +775,7 @@
   document.addEventListener('change', async (e) => {
     if (e.target.dataset.rc) { sendReceipt(e.target); return; }
     if (e.target.id === 'f_city') { S.user.city = e.target.value; save(); rerender(); return; }
+    if (e.target.id === 'n_cat') { rerender(); return; }
     if (e.target.id === 'n_vid') { addVideo((e.target.files || [])[0]); return; }
     if (e.target.id !== 'n_file') return;
     const files = Array.from(e.target.files || []).slice(0, 6 - photos.length);
@@ -875,7 +921,7 @@
     if (route() === 'seller/add' || route() === 'seller/edit-p') {
       body = { title_uz: val('n_uz'), title_ru: val('n_ru'), price: val('n_price').replace(/\s/g, ''), old_price: val('n_old').replace(/\s/g, ''), stock: val('n_qty'), cat: val('n_cat'), vars: val('n_vars').split(',').map((s) => s.trim()).filter(Boolean), descr: val('n_descr'), photos: photos, video: video, video_link: val('n_vlink'), emoji: prodEmoji || '📦' };
       if (vstat) { toast(t('vWait'), '⏳'); return; }
-      if ((!body.title_uz && !body.title_ru) || !(+body.price > 0)) { toast(t('pTitleRu') + ' / ' + t('price'), '⚠️'); return; }
+      if ((!body.title_uz && !body.title_ru) || (!(+body.price > 0) && !NOC.includes(body.cat))) { toast(t('pTitleRu') + ' / ' + t('price'), '⚠️'); return; }
     } else { const p = D.myProducts.find((x) => x.id === id); body = { title_uz: p.uz, title_ru: p.ru, price: p.price, old_price: p.old, stock: p.stock, cat: p.cat, vars: p.vars, descr: p.descr, photos: p.photos, video: p.video, video_link: p.vlink, emoji: p.e }; }
     if (id) { body.id = id; body.hidden = !!hidden; }
     busy = true; rerender();

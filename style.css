@@ -51,6 +51,16 @@ a{color:var(--accent2);text-decoration:none}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:0 14px 10px}
 .chip{flex:0 0 auto;padding:7px 12px;border-radius:20px;background:var(--bg2);font-size:13px;font-weight:600;border:1px solid transparent}
 .chip.on{background:var(--accent-soft);color:var(--accent2);border-color:var(--accent)}
+.svcrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.svcrow .svcb{margin:0;padding:12px 10px;gap:8px}
+.svcrow .svcb b{font-size:14.5px}
+.svcrow .svcb small{font-size:11.5px;line-height:1.25;display:block}
+.svcb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;margin-bottom:12px;border-radius:var(--r);background:linear-gradient(135deg,#EFF6FF,#DEF7EC);border:1px solid var(--line)}
+.svcb i{font-style:normal;font-size:28px}
+.svcb div{flex:1}
+.svcb b{display:block;font-size:16px;font-weight:800}
+.svcb small{color:var(--muted);font-size:12.5px}
+.svcb span{font-size:20px;color:var(--muted)}
 .asks{display:flex;flex-wrap:wrap;gap:8px}
 .asks .chip{padding:9px 13px}
 .fprice{margin:0 14px 12px;padding:12px;border:1px solid var(--line);border-radius:var(--r)}
