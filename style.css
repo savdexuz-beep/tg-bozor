@@ -57,12 +57,13 @@ a{color:var(--accent2);text-decoration:none}
 .svcrow .svcb small{font-size:11.5px;line-height:1.25;display:block}
 .svcb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;margin-bottom:12px;border-radius:var(--r);background:linear-gradient(135deg,#EFF6FF,#DEF7EC);border:1px solid var(--line)}
 .svcb i{font-style:normal;font-size:28px}
+.svcb,.svcb div{min-width:0}.svcb{overflow-wrap:anywhere}
 .svcb div{flex:1}
 .svcb b{display:block;font-size:16px;font-weight:800}
 .svcb small{color:var(--muted);font-size:12.5px}
 .svcb span{font-size:20px;color:var(--muted)}
 .asks{display:flex;flex-wrap:wrap;gap:8px}
-.asks .chip{padding:9px 13px}
+.asks .chip{padding:9px 13px;flex:0 1 auto;max-width:100%;overflow-wrap:anywhere}
 .fprice{margin:0 14px 12px;padding:12px;border:1px solid var(--line);border-radius:var(--r)}
 .fprice .row{margin-bottom:10px}
 
@@ -428,3 +429,12 @@ em.cnt{font-style:normal}
 .gset{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin:2px 0 6px}
 .gbtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.gbtns .btn{flex:1 1 150px;padding:12px 10px;font-size:13.5px}
 .cv button:focus-visible,.crow button:focus-visible,#sheet button:focus-visible{outline:2px solid var(--accent2);outline-offset:-2px}
+
+/* догрузка фото и описания товара, переписка по жалобе в модерации */
+.gph{flex:0 0 100%;aspect-ratio:1/1;scroll-snap-align:center;position:relative;display:flex;align-items:center;justify-content:center;font-size:48px;background:var(--bg2)}
+.gph>span:not(.shm){opacity:.35}
+.fnote{margin:10px 0 0}.fnote .link{color:inherit;font-weight:700;min-height:44px;padding:0 6px}
+.arep{margin-bottom:10px}.arep .oi,.arep .oh b{overflow-wrap:anywhere}.arep .oh b{min-width:0}.arep .oh .st{flex:0 1 auto}.arep .obtns .btn{min-height:44px}
+.amsgs{max-height:50vh;overflow-y:auto;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:8px}
+.amsg{padding:7px 9px;border-radius:10px;font-size:13.5px;line-height:1.4;overflow-wrap:anywhere}.amsg+.amsg{margin-top:4px}
+.amsg.s{background:var(--bg2)}.amsg.hit{outline:2px solid var(--danger);outline-offset:-2px}

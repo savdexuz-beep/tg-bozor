@@ -81,6 +81,10 @@
       geoLowAcc: 'Aniqlik past (~{m} m) — nuqtani xaritada tekshiring', geoBad: 'Koordinatalarni tanib bo‘lmadi', geoShort: 'Qisqa havola to‘g‘ri kelmaydi. Xaritada nuqtani bosib turing, koordinatalarni nusxalab, shu yerga qo‘ying', geoOut: 'Nuqta O‘zbekistondan tashqarida',
       geoSwap: 'Kenglik va uzunlik almashib qolganga o‘xshaydi — tuzatdik, tekshiring', geoShopT: '📍 Do‘kon joylashuvi (ixtiyoriy)', geoHere: 'Shu yerda aniqlash', geoHereHint: 'Do‘konda turganingizda bosing',
       geoAddr: 'Manzil yoki mo‘ljal', geoClear: 'Nuqtani olib tashlash', geoShopNote: 'Nuqtani barcha xaridorlar ko‘radi. Uy manzilini ko‘rsatmoqchi bo‘lmasangiz, qo‘ymang', geoAddrBad: 'Manzilda havola bo‘lmasin, 120 belgigacha',
+      partNote: 'Katalog to‘liq yuklanmadi', fullErr: 'Tavsif va rasmlar to‘liq yuklanmadi',
+      admRep: 'Yozishmalarga shikoyatlar', admView: 'Yozishmani ko‘rish', admHide: 'Yozishmani yig‘ish', admDone: 'Shikoyatni yopish', admDoneOk: 'Shikoyat yopildi', admNoWhy: 'sabab yozilmagan', admEmpty: 'Xabarlar yo‘q', admLog: 'Yozishmaning har bir ochilishi jurnalga yoziladi.',
+      admBanB: 'Xaridorga chatni taqiqlash', admBanS: 'Do‘konga chatni taqiqlash', admUnbB: 'Xaridorga chatni qaytarish', admUnbS: 'Do‘konga chatni qaytarish', admBanQ: 'Chatni taqiqlaysizmi? Bu odam hech kimga yoza olmaydi.', admBanOk: 'Chat taqiqlandi', admUnbOk: 'Chat yana ochiq', admNoOwner: 'Do‘kon egasi hali kirmagan — taqiqlaydigan odam yo‘q',
+      admNames: 'Do‘konlarning yangi nomlari', admNamesH: 'Rad etsangiz, butun do‘kon katalogdan olinadi.', admRejQ: 'Do‘kon va uning barcha mahsulotlari katalogdan olinadi. Sotuvchi uchun sababini yozing:', admRejNo: 'Avval sababini yozing',
       catOther: 'Boshqa', rules: 'Taqiqlangan: qurol, dori-darmon (retsept bo‘yicha), alkogol va tamaki, qalbaki mahsulotlar, kattalar uchun mahsulotlar.'
     },
     ru: {
@@ -154,6 +158,10 @@
       geoLowAcc: 'Точность низкая (~{m} м) — проверьте точку на карте', geoBad: 'Не удалось распознать координаты', geoShort: 'Короткая ссылка не подходит. Нажмите и удерживайте точку на карте, скопируйте координаты и вставьте сюда', geoOut: 'Точка за пределами Узбекистана',
       geoSwap: 'Похоже, широта и долгота перепутаны — исправили, проверьте', geoShopT: '📍 Местоположение магазина (необязательно)', geoHere: 'Определить здесь', geoHereHint: 'Нажимайте, находясь в магазине',
       geoAddr: 'Адрес или ориентир', geoClear: 'Убрать точку', geoShopNote: 'Точку увидят все покупатели. Не ставьте домашний адрес, если не хотите его показывать', geoAddrBad: 'Адрес без ссылок, до 120 символов',
+      partNote: 'Каталог загрузился не полностью', fullErr: 'Описание и фото загрузились не полностью',
+      admRep: 'Жалобы на переписку', admView: 'Посмотреть переписку', admHide: 'Свернуть переписку', admDone: 'Закрыть жалобу', admDoneOk: 'Жалоба закрыта', admNoWhy: 'причина не указана', admEmpty: 'Сообщений нет', admLog: 'Каждое открытие переписки записывается в журнал.',
+      admBanB: 'Запретить чат покупателю', admBanS: 'Запретить чат магазину', admUnbB: 'Вернуть чат покупателю', admUnbS: 'Вернуть чат магазину', admBanQ: 'Запретить чат? Этот человек не сможет писать никому.', admBanOk: 'Чат запрещён', admUnbOk: 'Чат снова открыт', admNoOwner: 'Продавец ещё не заходил — запрещать некому',
+      admNames: 'Новые названия магазинов', admNamesH: 'Если отклонить, весь магазин пропадёт из каталога.', admRejQ: 'Магазин и все его товары пропадут из каталога. Напишите причину для продавца:', admRejNo: 'Сначала напишите причину',
       catOther: 'Другое', rules: 'Запрещено: оружие, лекарства по рецепту, алкоголь и табак, подделки, товары для взрослых.'
     }
   };
@@ -185,13 +193,20 @@
   const L = (o) => (o && (o[S.lang] || o.ru)) || '';
   const D = { shops: [], products: [], loaded: false, me: null, myProducts: [], shopOrders: null, myOrders: null, admin: null, gst: {} };
 
-  const pmap = (p) => ({ id: p.id, shop: p.shop, cat: p.cat, uz: p.title_uz, ru: p.title_ru, descr: p.descr || '', price: +p.price, old: +p.old_price || 0, e: p.emoji || '📦', vars: p.vars || [], stock: p.stock, sold: p.sold || 0, views: p.views || 0, photos: p.photos || [], video: p.video || '', vlink: p.video_link || '', status: p.status || 'ok', recheck: !!p.recheck, reason: p.reject_reason, created: Date.parse(p.created_at) || 0 });
+  const pmap = (p) => ({ id: p.id, shop: p.shop, cat: p.cat, uz: p.title_uz, ru: p.title_ru, descr: p.descr || '', price: +p.price, old: +p.old_price || 0, e: p.emoji || '📦', vars: p.vars || [], stock: p.stock, sold: p.sold || 0, views: p.views || 0, photos: p.photos || [], video: p.video || '', vlink: p.video_link || '', status: p.status || 'ok', recheck: !!p.recheck, reason: p.reject_reason, created: Date.parse(p.created_at) || 0, lite: !!p.lite, pn: p.lite ? +p.photos_n || 0 : (p.photos || []).length });
+  // каталог приходит кратким (lite: начало описания и первое фото); полные описание и фото товара догружает loadFull при открытии.
+  // FULL — полные ответы по id, FS — ход догрузки (load | ok | err | no — сервер полного не отдал | gone — не продаётся), XP/XS — открытые по ссылке товар и магазин, которых ещё нет в каталоге.
+  // Форма продавца, «скрыть» и копия берут данные только из D.myProducts (ответ me, он всегда полный).
+  const FULL = new Map(), XP = new Map(), XS = new Map(), FS = {};
+  const LDESC = 160, TOP = 60; // длина краткого описания на сервере; сколько новых товаров просим для первого показа
+  const fill = (p, x) => { p.descr = x.descr || ''; p.photos = x.photos || []; p.pn = p.photos.length; p.lite = false; p._n = undefined; };
+  const sameAs = (p, x) => (x.descr || '').startsWith(p.descr) && (x.photos || []).length === p.pn && (x.photos || [])[0] === p.photos[0]; // товар с тех пор не меняли
   // индексы каталога: id→магазин/товар, число карточек у магазина, магазины с карточками, города; строятся один раз после загрузки
   const NOCITY = CITIES[CITIES.length - 1];
   const IX = { s: new Map(), p: new Map(), cnt: new Map(), shops: [], cities: [], home: null };
   const cityOf = (sh) => (sh && sh.city) || NOCITY; // магазин без города = вся страна
-  const shopById = (id) => IX.s.get(id) || (D.me && D.me.shop && D.me.shop.id === id ? D.me.shop : null);
-  const prodById = (id) => IX.p.get(id) || D.myProducts.find((p) => p.id === id);
+  const shopById = (id) => IX.s.get(id) || XS.get(id) || (D.me && D.me.shop && D.me.shop.id === id ? D.me.shop : null);
+  const prodById = (id) => IX.p.get(id) || XP.get(id) || D.myProducts.find((p) => p.id === id);
   // товар в корзине, которого нет в каталоге (или сервер ответил gone), не заказывается, но и не удаляется молча
   const GONE = new Set();
   const avail = (c) => !GONE.has(c.pid) && !!prodById(c.pid);
@@ -257,7 +272,7 @@
       const j = await r.json().catch(() => ({}));
       if (!r.ok) { const e = new Error(j.error || 'http ' + r.status); e.code = r.status; throw e; }
       return j;
-    } finally { clearTimeout(tm); }
+    } catch (e) { if (e.name === 'AbortError') throw new Error('timeout'); throw e; } finally { clearTimeout(tm); } // у AbortError свой code = 20, его нельзя путать с ответом сервера
   }
   function reindex() {
     const sm = new Map(), pm = new Map(), cnt = new Map();
@@ -268,12 +283,14 @@
     warmSearch();
   }
   // ответ catalog: products/shops обязаны быть массивами (products:null = ошибка); дубли по id убираем
-  function applyCat(d) {
+  function applyCat(d, part) {
     if (!d || !Array.isArray(d.products) || !Array.isArray(d.shops)) throw new Error('bad catalog');
     const sm = new Map(), pm = new Map();
     d.shops.forEach((x) => { if (x && x.id != null && !sm.has(x.id)) sm.set(x.id, x); });
     d.products.forEach((p) => { if (p && p.id != null && !pm.has(p.id)) pm.set(p.id, pmap(p)); });
-    D.shops = [...sm.values()]; D.products = [...pm.values()]; reindex();
+    pm.forEach((p, id) => { const x = p.lite && FULL.get(id); if (!x) return; if (sameAs(p, x)) fill(p, x); else { FULL.delete(id); if (FS[id] !== 'load') delete FS[id]; } });
+    if (!part) { XP.forEach((x, id) => { if (!pm.has(id)) delete FS[id]; }); XP.clear(); XS.clear(); } // открыт по ссылке, а в каталоге его нет — спросим сервер ещё раз, а не скажем «не найдено»
+    D.part = !!part; D.shops = [...sm.values()]; D.products = [...pm.values()]; reindex();
   }
   // последний удачный каталог — в localStorage; не помещается — пропускаем молча
   function saveCat(d) {
@@ -283,22 +300,54 @@
     try { const c = JSON.parse(localStorage.getItem(KEYC) || 'null'); if (c && Array.isArray(c.products) && c.products.length) { applyCat(c); D.loaded = true; D.firstShown = true; } } catch (e) {}
   }
   let catSeq = 0;
+  // D.part — показана только первая порция, весь каталог ещё в пути; D.wait — запрос каталога идёт; D.loaded — каталог целиком (или сбой)
   async function loadCatalog() {
-    const my = ++catSeq; // устаревший ответ не затирает свежий
+    const my = ++catSeq; D.wait = true; // устаревший ответ не затирает свежий
     try {
-      const d = await api('catalog', null, 60000);
+      let d = null;
+      if (!D.products.length) { // показать нечего: сначала самые новые товары, потом весь каталог
+        try { d = await api('catalog', { top: TOP, lite: 1 }, 60000); } catch (e) { if (!e.code) throw e; }
+        if (my !== catSeq) return;
+        // нет top в ответе — старый сервер прислал всё сразу; товаров меньше, чем просили, — это и есть весь каталог
+        if (d && d.top && Array.isArray(d.products) && Array.isArray(d.shops) && d.products.length >= d.top) { applyCat(d, 1); animNext = !D.firstShown; D.firstShown = true; stay(rerender); d = null; }
+      }
+      // весь каталог — полностью (без lite): поиск идёт по всему описанию, а в кеше лежат те же данные, что у прежних версий
+      if (!d) d = await api('catalog', null, 60000);
       if (my !== catSeq) return;
       applyCat(d); D.loaded = true; D.loadErr = false; D.stale = false; animNext = !D.firstShown; D.firstShown = true;
       saveCat(d);
     } catch (e) {
       if (my !== catSeq) return;
-      D.loaded = true; if (D.products.length) D.stale = true; else D.loadErr = true; animNext = true;
+      D.loaded = true; animNext = !D.part; if (D.products.length && !D.part) D.stale = true; else D.loadErr = true;
     }
-    rerender();
+    D.wait = false; stay(rerender);
   }
-  const noData = () => D.loadErr && !D.products.length;
+  // полная карточка открытого товара; again — повтор, просмотр второй раз не считаем
+  async function loadFull(id, again) {
+    FS[id] = 'load';
+    try {
+      const r = await api('view', again ? { pid: id, full: 1, nocount: 1 } : { pid: id, full: 1 }, 30000), x = r.product, p = IX.p.get(id);
+      if (!r.ok) throw new Error('bad');
+      if (x && x.id === id && Array.isArray(x.photos)) {
+        FULL.set(id, x); FS[id] = 'ok';
+        if (p) fill(p, x); else { XP.set(id, pmap(x)); if (r.shop && r.shop.id) XS.set(r.shop.id, r.shop); }
+      } else FS[id] = 'no';
+    } catch (e) { FS[id] = e.code === 404 ? 'gone' : 'err'; }
+    fullDraw(id);
+  }
+  const fsClear = () => Object.keys(FS).forEach((k) => { if (FS[k] === 'err' || FS[k] === 'no') delete FS[k]; }); // новый вход на экран — новая попытка
+  // дорисовываем на месте: галерея и прокрутка не сбрасываются
+  function fullDraw(id) {
+    const [r, a] = route().split('/'); if (r !== 'p' || a !== id) return;
+    const p = prodById(id), ds = document.getElementById('pdesc'), g = document.querySelector('#app .gallery'), im = g && g.querySelector('img'), ph = g ? [...g.querySelectorAll('.gph')] : [];
+    const same = p && ds && (g ? !!im && im.getAttribute('src') === p.photos[0] && ph.length === p.pn - 1 : !p.pn);
+    if (!same) { stay(rerender); return; }
+    stay(() => { ds.innerHTML = descHtml(p); ph.forEach((x, i) => { x.outerHTML = p.lite ? gph(p) : gimg(p.photos[i + 1]); }); });
+  }
+  const noData = () => D.loadErr && (D.part || !D.products.length);
   const errBlock = () => '<div class="empty"><div>📡</div><b>' + t('loadFail') + '</b><br>' + t('loadFailS') + '<br><br><button class="btn" style="padding:12px 22px" data-retry="1">' + t('retry') + '</button></div>';
   const staleBar = () => (D.stale ? '<div class="stale" role="status"><span>' + t('staleNote') + '</span><button class="link small" data-retry="1">' + t('retry') + '</button></div>' : '');
+  const partBar = () => (D.part && D.loadErr ? '<div class="stale" role="status"><span>' + t('partNote') + '</span><button class="link small" data-retry="1">' + t('retry') + '</button></div>' : '');
   let claimCode = '';
   async function loadMe() {
     if (!tg) return;
@@ -319,7 +368,7 @@
     el.innerHTML = '<i>' + (icon || '✅') + '</i><div>' + esc(text) + '</div>';
     el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
   }
-  const fail = (e) => { toast(t({ fill: 'fill', link: 'badLink', video: 'vBad', 'too big': 'vBig', 'storage full': 'vFull', card: 'badCard', cardname: 'badCardName', nodeliv: 'noDelivT', nopickup: 'noPickT', state: 'stateErr', image: 'badImg', claim: 'eClaim', hasshop: 'eHas', claimadmin: 'eAdm', limit: 'chatLimit', text: 'chatTooLong', geo: 'geoBad', addr: 'geoAddrBad', chatoff: 'chatOff', name: 'badName' }[e && e.message] || 'err'), '⚠️'); try { tg && tg.HapticFeedback.notificationOccurred('error'); } catch (x) {} };
+  const fail = (e) => { toast(t({ fill: 'fill', link: 'badLink', video: 'vBad', 'too big': 'vBig', 'storage full': 'vFull', card: 'badCard', cardname: 'badCardName', nodeliv: 'noDelivT', nopickup: 'noPickT', state: 'stateErr', image: 'badImg', claim: 'eClaim', hasshop: 'eHas', claimadmin: 'eAdm', limit: 'chatLimit', text: 'chatTooLong', geo: 'geoBad', addr: 'geoAddrBad', chatoff: 'chatOff', name: 'badName', auth: 'chatReopen', user: 'admNoOwner' }[e && e.message] || 'err'), '⚠️'); try { tg && tg.HapticFeedback.notificationOccurred('error'); } catch (x) {} };
 
   // ---------- общие куски ----------
   function header(o) {
@@ -466,8 +515,8 @@
   const homeCats = () => { const l = CATS.filter((c) => !NOC.includes(c.id) && c.id !== 'boshqa'); return '<div class="sec"><div class="h2">' + t('cats') + '</div><div class="cats">' + l.map((c) => '<button class="cat" data-go="#catalog/' + c.id + '"><i>' + c.e + '</i>' + esc(L(c)) + '</button>').join('') + '<button class="cat wide" style="grid-column:span ' + (4 - l.length % 4) + '" data-go="#catalog"><i>🗂️</i>' + t('allCats') + ' ›</button></div></div>'; };
   V.home = () => {
     const banners = homeBanners(), cats = homeCats();
-    if (!D.loaded) return header({ search: true }) + banners + cats + '<div class="sec" aria-busy="true"><div class="h2">' + t('newest') + '</div>' + skelGrid(4) + '</div>' + rulesFoot() + tabbar('home');
-    if (noData()) return header({ search: true }) + banners + cats + errBlock() + rulesFoot() + tabbar('home');
+    if (!D.loaded && !D.part) return header({ search: true }) + banners + cats + '<div class="sec" aria-busy="true"><div class="h2">' + t('newest') + '</div>' + skelGrid(4) + '</div>' + rulesFoot() + tabbar('home');
+    if (noData() && !D.part) return header({ search: true }) + banners + cats + errBlock() + rulesFoot() + tabbar('home');
     // списки главной считаем один раз на каталог, а не на каждую перерисовку
     const H = IX.home || (IX.home = (() => {
       const list = D.products.filter((p) => !isS(p)), svc = D.products.filter(isS).sort((a, b) => b.created - a.created);
@@ -479,11 +528,13 @@
       (srv.length ? '<div class="h2">' + t('svcT') + '<a href="#catalog/' + SVC + '">' + t('seeAll') + ' ›</a></div>' + grid(srv.slice(0, 4)) : '') +
       (jobs.length ? '<div class="h2" style="margin-top:14px">' + t('jobT') + '<a href="#catalog/' + JOB + '">' + t('seeAll') + ' ›</a></div>' + grid(jobs.slice(0, 4)) : '') + '</div>';
     const newest = H.newest, pop = H.pop;
-    if (!list.length) return header({ search: true }) + banners + cats + svcBlock + '<div class="empty"><div>🏪</div><b>' + t('empty') + '</b><br>' + t('emptyS') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + t('becomeSeller') + '</button></div>' + rulesFoot() + tabbar('home');
-    return header({ search: true }) + banners + cats + svcBlock +
-      '<div class="sec"><div class="h2">' + t('newest') + '<a href="#catalog">' + t('seeAll') + ' ›</a></div>' + grid(newest.slice(0, 6)) + '</div>' +
-      (IX.shops.length ? '<div class="sec"><div class="h2">' + t('shops') + '</div><div class="chips" style="padding:0">' + IX.shops.slice(0, 20).map((s) => '<button class="chip" data-go="#shop/' + esc(s.id) + '">' + esc(s.emoji || '🏪') + ' ' + esc(s.name) + '</button>').join('') + (IX.shops.length > 20 ? '<button class="chip on" data-go="#shops">' + t('allShops') + ' ›</button>' : '') + '</div></div>' : '') +
-      (list.length > 6 ? '<div class="sec"><div class="h2">' + t('popular') + '</div>' + grid(pop) + '</div>' : '') + rulesFoot() + tabbar('home');
+    // магазины и «Популярное» по первой порции не считаем: список целиком другой
+    const soon = !D.part ? '' : D.loadErr ? '' : '<div class="sec" aria-busy="true"><div class="h2">' + t('popular') + '</div>' + skelGrid(4) + '</div>';
+    if (!list.length && !D.part) return header({ search: true }) + banners + cats + svcBlock + '<div class="empty"><div>🏪</div><b>' + t('empty') + '</b><br>' + t('emptyS') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + t('becomeSeller') + '</button></div>' + rulesFoot() + tabbar('home');
+    return header({ search: true }) + partBar() + banners + cats + svcBlock +
+      (!list.length ? '' : '<div class="sec"><div class="h2">' + t('newest') + '<a href="#catalog">' + t('seeAll') + ' ›</a></div>' + grid(newest.slice(0, 6)) + '</div>') + soon +
+      (IX.shops.length && !D.part ? '<div class="sec"><div class="h2">' + t('shops') + '</div><div class="chips" style="padding:0">' + IX.shops.slice(0, 20).map((s) => '<button class="chip" data-go="#shop/' + esc(s.id) + '">' + esc(s.emoji || '🏪') + ' ' + esc(s.name) + '</button>').join('') + (IX.shops.length > 20 ? '<button class="chip on" data-go="#shops">' + t('allShops') + ' ›</button>' : '') + '</div></div>' : '') +
+      (list.length > 6 && !D.part ? '<div class="sec"><div class="h2">' + t('popular') + '</div>' + grid(pop) + '</div>' : '') + rulesFoot() + tabbar('home');
   };
   const shopRow = (s) => '<button class="srow" data-go="#shop/' + esc(s.id) + '"><span class="se" style="background:' + color(s) + '">' + esc(s.emoji || '🏪') + '</span><span class="sn"><b>' + esc(s.name) + '</b><small>' + esc(cityOf(s)) + ' · ' + plural(IX.cnt.get(s.id) || 0) + '</small></span><i aria-hidden="true">›</i></button>';
   V.shops = () => {
@@ -510,6 +561,7 @@
     const q = (V._q || '').trim();
     const list = D.products.filter((p) => (cat ? p.cat === cat : q || !isS(p)) && (!cityF || cityOf(shopById(p.shop)) === cityF) && fits(p) && match(p, V._q || ''));
     list.sort(sortMode === 'cheap' ? (a, b) => a.price - b.price : sortMode === 'exp' ? (a, b) => b.price - a.price : sortMode === 'pop' ? (a, b) => b.sold - a.sold : (a, b) => b.created - a.created);
+    if (!list.length && D.wait) return loading(); // показан сохранённый каталог, свежий ещё в пути
     if (!list.length && fOn()) return '<div class="empty"><div>🔎</div>' + t('fEmpty') + '<br><br><button class="btn ghost" style="padding:12px 22px" data-flt="reset">' + t('fReset') + '</button></div>';
     if (!list.length && NOC.includes(cat) && !q) return '<div class="empty"><div>' + (cat === JOB ? '💼' : '🛠️') + '</div>' + K(cat, 'Empty') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + K(cat, 'Add') + '</button></div>';
     return '<div class="muted small" style="margin-bottom:8px">' + (NOC.includes(cat) ? K(cat, 'T') + ': ' + list.length : plural(list.length)) + '</div>' + pgrid(list);
@@ -526,12 +578,17 @@
     return header({ search: true, q: q }) + chips + sorts + '<div class="chips" id="fbar">' + filterBar() + '</div>' + pricePanel() + cityRow + '<div class="sec" id="res" style="padding-top:0">' + catList(cat) + '</div>' + tabbar('catalog');
   };
   const sel = {}; const viewed = {};
+  const gimg = (u) => '<img class="fd' + (LD.has(u) ? ' ld' : '') + '" src="' + esc(u) + '" alt="">';
+  const gph = (p) => '<div class="gph">' + (FS[p.id] === 'load' ? '<span class="shm"></span>' : '<span aria-hidden="true">📷</span>') + '</div>'; // место фото, которое ещё не догрузилось
+  const descHtml = (p) => (p.descr ? esc(p.descr).replace(/\n/g, '<br>') + (p.lite && Array.from(p.descr).length >= LDESC ? '…' : '') : isS(p) ? '' : t('noDesc')) + (!p.lite ? '' :
+    FS[p.id] === 'gone' ? '<div class="note fnote" role="status">' + t('chatGone') + '</div>' : FS[p.id] === 'err' || FS[p.id] === 'no' ? '<div class="note fnote" role="status">' + t('fullErr') + ' <button class="link" data-full="' + esc(p.id) + '">' + t('retry') + '</button></div>' : '<div class="small muted" role="status">' + t('loading') + '</div>');
   V.p = (id) => {
     const p = prodById(id);
-    if (!p) return header({ back: true, title: '' }) + (!D.loaded ? loading() : noData() ? errBlock() : '<div class="empty"><div>🔎</div>' + t('nothing') + '</div>') + tabbar('catalog');
+    if (!p || p.lite) { if (!FS[id]) loadFull(id, viewed[id]); viewed[id] = 1; }
+    if (!p) return header({ back: true, title: '' }) + (!D.loaded || D.wait || FS[id] === 'load' ? loading() : noData() || FS[id] === 'err' ? errBlock() : '<div class="empty"><div>🔎</div>' + t('nothing') + '</div>') + tabbar('catalog');
     const sh = shopById(p.shop) || {};
     if (!viewed[id]) { viewed[id] = 1; api('view', { pid: id }).catch(() => {}); }
-    const gallery = p.photos.length || p.video ? '<div class="gallery">' + (p.video ? vtag(p) : '') + p.photos.map((u) => '<img class="fd' + (LD.has(u) ? ' ld' : '') + '" src="' + esc(u) + '" alt="">').join('') + '</div>' + (p.photos.length + (p.video ? 1 : 0) > 1 ? '<div class="small muted" style="text-align:center;margin-top:4px">' + (p.video ? '🎬 + ' : '') + p.photos.length + ' 📷 ⇆</div>' : '') : '<div class="ppic" style="background:' + color(sh) + '">' + p.e + '</div>';
+    const gallery = p.photos.length || p.video ? '<div class="gallery">' + (p.video ? vtag(p) : '') + p.photos.map(gimg).join('') + gph(p).repeat(Math.max(0, p.pn - p.photos.length)) + '</div>' + (p.pn + (p.video ? 1 : 0) > 1 ? '<div class="small muted" style="text-align:center;margin-top:4px">' + (p.video ? '🎬 + ' : '') + p.pn + ' 📷 ⇆</div>' : '') : '<div class="ppic" style="background:' + color(sh) + '">' + p.e + '</div>';
     const vars = p.vars.length ? '<div class="small muted" style="font-weight:700">' + t('variant') + '</div><div class="vars">' + p.vars.map((v) => '<button class="var ' + (sel[id] === v ? 'on' : '') + '" data-var="' + esc(v) + '">' + esc(v) + '</button>').join('') + '</div>' : '';
     const more = D.products.filter((x) => x.shop === p.shop && x.id !== p.id).slice(0, 4);
     const simil = D.products.filter((x) => x.cat === p.cat && x.shop !== p.shop).sort((a, b) => Math.abs(a.price - p.price) - Math.abs(b.price - p.price)).slice(0, 4);
@@ -539,7 +596,7 @@
       '<div class="row"><div class="price">' + pr(p) + '</div>' + (p.old ? '<span class="old">' + money(p.old) + '</span>' : '') + '<span style="margin-left:auto;font-size:22px" data-fav="' + p.id + '">' + (S.favs.includes(p.id) ? '❤️' : '🤍') + '</span></div>' +
       '<h1>' + esc(L(p)) + '</h1>' + (isS(p) ? '' : '<div class="small muted">' + t('stock') + ': ' + p.stock + ' ' + t('pcs') + (p.sold ? ' · ' + p.sold + ' ' + t('sold') : '') + '</div>') + '<div style="height:10px"></div>' + (p.vlink ? '<div style="margin-bottom:12px">' + vbtn(p) + '</div>' : '') + vars +
       '<button class="shopbox" data-go="#shop/' + sh.id + '"><div class="slogo" style="background:' + color(sh) + '">' + esc(sh.emoji || '🏪') + '</div><div style="flex:1"><b>' + esc(sh.name || '') + '</b><div class="small muted">' + esc(sh.city || '') + (sh.reviews ? ' · ⭐ ' + (+sh.rating).toFixed(1) + ' (' + sh.reviews + ')' : '') + '</div></div>›</button>' + shopGeo(sh) +
-      askBlock(p, sh) + extNote(sh) + '<div class="h2">' + t('desc') + '</div><div class="desc">' + (p.descr ? esc(p.descr).replace(/\n/g, '<br>') : isS(p) ? '' : t('noDesc')) + '</div>' + (isS(p) ? '' : terms(sh)) +
+      askBlock(p, sh) + extNote(sh) + '<div class="h2">' + t('desc') + '</div><div class="desc" id="pdesc">' + descHtml(p) + '</div>' + (isS(p) ? '' : terms(sh)) +
       '<div class="row" style="gap:8px;margin-top:14px"><button class="chip" data-sharep="' + p.id + '">🔗 ' + t('share') + '</button>' + (D.me && D.me.shop && D.me.shop.id === p.shop ? '<button class="chip" data-post="' + p.id + '">' + t('postBtn') + '</button>' : '') + '<button class="link small" style="margin-left:auto" data-report="' + p.id + '">⚑ ' + t('report') + '</button></div>' +
       (more.length ? '<div class="h2" style="margin-top:18px">' + esc(sh.name || '') + '</div>' + grid(more) : '') +
       (simil.length ? '<div class="h2" style="margin-top:18px">' + t('similar') + '</div>' + grid(simil) : '') + '<div style="height:70px"></div></div>' +
@@ -555,17 +612,18 @@
   }
   V.shop = (id) => {
     const sh = shopById(id);
-    if (!sh) return header({ back: true, title: '' }) + (!D.loaded ? loading() : noData() ? errBlock() : '<div class="empty"><div>🏪</div>' + t('nothing') + '</div>') + tabbar('catalog');
-    const list = D.products.filter((p) => p.shop === id);
+    if (!sh) return header({ back: true, title: '' }) + (!D.loaded || D.wait ? loading() : noData() ? errBlock() : '<div class="empty"><div>🏪</div>' + t('nothing') + '</div>') + tabbar('catalog');
+    const list = D.products.concat([...XP.values()].filter((p) => !IX.p.has(p.id))).filter((p) => p.shop === id), part = !D.loaded || noData(); // part — известны не все товары магазина
     return header({ back: true, title: sh.name }) +
       '<div class="shead"><div class="slogo" style="background:' + color(sh) + '">' + esc(sh.emoji || '🏪') + '</div><div style="flex:1"><h1>' + esc(sh.name) + '</h1><div class="small muted">📍 ' + esc(cityOf(sh)) + (sh.reviews ? ' · ⭐ ' + (+sh.rating).toFixed(1) + ' (' + sh.reviews + ')' : '') + '</div>' + (sh.about ? '<div class="small" style="margin-top:4px">' + esc(sh.about) + '</div>' : '') + '</div></div>' +
-      '<div class="sec" style="padding-top:0">' + shopGeo(sh) + '<div class="row shrow"><div class="muted small">' + plural(list.length) + '</div>' + shopContact(sh) + '<button class="chip" data-share="' + sh.id + '">🔗 ' + t('share') + '</button></div>' + extNote(sh) + pgrid(list) + terms(sh) + reviewsBlock(sh) + '</div>' + tabbar('catalog');
+      '<div class="sec" style="padding-top:0">' + shopGeo(sh) + '<div class="row shrow"><div class="muted small">' + (part ? '' : plural(list.length)) + '</div>' + shopContact(sh) + '<button class="chip" data-share="' + sh.id + '">🔗 ' + t('share') + '</button></div>' + extNote(sh) + (part && !list.length ? '' : pgrid(list)) + (!part ? '' : D.loaded ? errBlock() : loading()) + terms(sh) + reviewsBlock(sh) + '</div>' + tabbar('catalog');
   };
   const cName = (c) => (c.nm ? (S.lang === 'uz' ? c.nm[0] || c.nm[1] : c.nm[1] || c.nm[0]) : '') || '—';
   const offRow = (c) => '<div class="citem off"><div class="mini" aria-hidden="true">📦</div><div class="cn"><div class="nm">' + esc(cName(c)) + '</div>' + (c.v ? '<div class="small muted">' + esc(c.v) + '</div>' : '') + '<div class="na">' + t('noStock') + '</div></div><button class="chip rm" data-rm="' + c.i + '">' + t('rmItem') + '</button></div>';
   const offBlock = () => { const l = S.cart.map((c, i) => Object.assign({ i: i }, c)).filter((c) => !avail(c)); return l.length ? '<div class="cgroup">' + l.map(offRow).join('') + '</div>' : ''; };
   // корзину без каталога не показываем «пустой» и не помечаем всё недоступным
-  const cartWait = (title) => (S.cart.length && !D.loaded ? header({ title: title }) + loading() + tabbar('cart') : S.cart.length && noData() ? header({ title: title }) + errBlock() + tabbar('cart') : '');
+  const cartHold = () => (!D.loaded || noData()) && !S.cart.every(avail);
+  const cartWait = (title) => (cartHold() ? header({ title: title }) + (D.loaded ? errBlock() : loading()) + tabbar('cart') : '');
   V.cart = () => {
     const w = cartWait(t('cart')); if (w) return w;
     let fix = false;
@@ -589,7 +647,7 @@
   };
   let way = 'courier', busy = false;
   V.checkout = () => {
-    if (!S.cart.length || !D.loaded || noData() || !S.cart.some(avail)) return V.cart();
+    if (!S.cart.length || cartHold() || !S.cart.some(avail)) return V.cart();
     const by = {}; S.cart.filter(avail).forEach((c) => { const p = prodById(c.pid); by[p.shop] = (by[p.shop] || 0) + p.price * c.q; });
     const ds = Object.keys(by).map((id) => { const sh = shopById(id) || {}; return { sh: sh, v: dprice(sh, by[id]) }; });
     const goods = Object.values(by).reduce((a, b) => a + b, 0), total = goods + ds.reduce((a, x) => a + Math.max(0, x.v || 0), 0);
@@ -648,7 +706,7 @@
   V.profile = () => {
     const name = S.user.name || (tgUser && tgUser.first_name) || t('guest');
     const shop = D.me && D.me.shop;
-    const favs = D.products.filter((p) => S.favs.includes(p.id));
+    const favs = D.products.filter((p) => S.favs.includes(p.id)), fw = (!D.loaded || noData()) && S.favs.some((id) => !IX.p.has(id)); // fw — часть избранного ещё не загружена
     return header({ title: t('profile') }) + '<div class="sec"><div class="hello"><div class="ava">' + (tgUser && tgUser.photo_url ? '<img src="' + esc(tgUser.photo_url) + '" alt="">' : '🙂') + '</div><div><b>' + t('welcome') + ', ' + esc(name) + '!</b><div class="small muted">' + (tgUser && tgUser.username ? '@' + esc(tgUser.username) : '') + '</div></div></div>' +
       (!tg ? '<div class="note">📱 ' + t('openTg') + ' — <a href="https://t.me/' + BOT + '?startapp=home">@' + BOT + '</a></div>' : '') +
       '<div class="menu">' + (shop ? '<button data-go="#seller"><i>🏪</i>' + t('myShop') + '<span>' + t('st')[shop.status] + ' ›</span></button>' : '<button data-go="#seller"><i>🏪</i>' + t('becomeSeller') + '<span>›</span></button>') +
@@ -658,7 +716,7 @@
       '<button data-go="#help"><i>📘</i>' + t('help') + '<span>›</span></button>' +
       '<button data-go="#rules"><i>📜</i>' + t('rulesMenu') + '<span>›</span></button></div>' +
       '<div class="small muted" style="margin-top:14px;line-height:1.5">ℹ️ ' + t('rules') + '</div>' +
-      (favs.length ? '<div class="h2" style="margin-top:18px">❤️ ' + t('fav') + '</div>' + grid(favs) : '') + '</div>' + tabbar('profile');
+      (favs.length || fw ? '<div class="h2" style="margin-top:18px">❤️ ' + t('fav') + '</div>' + (favs.length ? grid(favs) : '') + (!fw ? '' : D.loaded ? errBlock() : loading()) : '') + '</div>' + tabbar('profile');
   };
   let shopEmoji = '', prodEmoji = '', photos = [], editId = null, colorPick = '';
   let video = '', vstat = '', vjob = 0; // ролик в форме, ход загрузки, номер загрузки (чтобы не попал в другой товар)
@@ -737,15 +795,43 @@
       (prods.length ? prods.map((p) => '<button class="prow" data-editp="' + p.id + '"><div class="mini" style="background:' + color(sh) + '">' + pic(p, 'im') + '</div><div class="cn"><b>' + esc(L(p)) + '</b><div class="small muted">' + pr(p) + (isS(p) ? '' : ' · ' + p.stock + ' ' + t('pcs')) + ' · 👁 ' + (p.views || 0) + '</div>' + (p.status === 'rejected' && p.reason ? '<div class="small" style="color:var(--danger)">' + esc(p.reason) + '</div>' : '') + '</div><span class="st ' + p.status + '">' + t('st')[p.status] + '</span></button>').join('') : '<div class="muted small">' + t('addFirst') + '</div>') +
       '<div style="height:70px"></div></div><div class="action"><div class="in"><button class="btn" data-newp="1">＋ ' + t('addProduct') + '</button></div></div>' + tabbar('profile');
   };
+  // жалобы на переписку: AV — открытые переписки по id жалобы; повторно не запрашиваем, сервер пишет в журнал каждое открытие
+  const AV = {};
+  const admAt = (at) => dlabel(at).slice(0, 5) + ' ' + hhmm(at);
+  const admMsg = (m, hit) => '<div class="amsg' + (m.role === 's' ? ' s' : '') + (hit && +hit === +m.id ? ' hit' : '') + '"><b>' + t(m.role === 's' ? 'chatRoleS' : 'chatRoleB') + '</b> <time class="small muted">' + admAt(m.at) + '</time>' + (m.kind === 'geo' ? geoBody(m) : '<div>' + esc(m.text).replace(/\n/g, '<br>') + '</div>') + '</div>';
+  function reportCard(r) {
+    const x = AV[r.id] || { ban: {} }, sh = shopById(r.shop), id = esc(r.id), dis = x.busy ? ' disabled' : '';
+    const ban = (k) => '<button class="btn ' + (x.ban[k] ? 'ghost' : 'danger') + '" data-adm="ban:' + id + ':' + k.toLowerCase() + ':' + (x.ban[k] ? 0 : 1) + '"' + dis + '>' + t((x.ban[k] ? 'admUnb' : 'admBan') + k) + '</button>';
+    return '<div class="ocard arep"><div class="oh"><b>⚑ ' + esc(sh ? sh.name : t('chatRoleS')) + '</b><span class="small muted">' + admAt(r.created_at) + '</span></div><div class="oi">' + (r.reason ? esc(r.reason) : '<span class="muted">' + t('admNoWhy') + '</span>') + '</div>' +
+      (x.open ? '<div class="amsgs" tabindex="0" role="log" aria-label="' + t('admRep') + '">' + (x.msgs.length ? x.msgs.map((m) => admMsg(m, x.hit)).join('') : '<div class="muted small">' + t('admEmpty') + '</div>') + '</div><div class="obtns">' + ban('B') + ban('S') + '</div>' : '') +
+      '<div class="obtns"><button class="btn ghost" data-adm="view:' + id + '"' + dis + '>' + t(x.open ? 'admHide' : 'admView') + '</button><button class="btn" data-adm="done:' + id + '"' + dis + '>' + t('admDone') + '</button></div></div>';
+  }
+  async function adminAct(v) {
+    const [k, id, role, on] = v.split(':'), x = AV[id] || (AV[id] = { ban: {} }), draw = () => { if (route() === 'admin') stay(render); };
+    if (x.busy) return;
+    if (k === 'view' && x.msgs) { x.open = !x.open; draw(); return; }
+    if (k === 'ban' && on === '1' && !confirm(t('admBanQ'))) return;
+    x.busy = true; draw();
+    try {
+      if (k === 'view') { const r = await api('chatAdminView', { report: id }, 20000); x.msgs = (Array.isArray(r.msgs) ? r.msgs : []).filter(Boolean); x.hit = r.msg; x.open = true; }
+      else if (k === 'ban') { await api('adminChatBan', { report: id, role: role, on: on === '1' }, 20000); x.ban[role.toUpperCase()] = on === '1'; toast(t(on === '1' ? 'admBanOk' : 'admUnbOk')); }
+      else { await api('adminReportDone', { report: id }, 20000); delete AV[id]; if (D.admin) D.admin.chat_reports = (D.admin.chat_reports || []).filter((r) => r.id !== id); if (D.me.queue) D.me.queue--; toast(t('admDoneOk')); }
+    } catch (e) { fail(e); }
+    x.busy = false; draw();
+  }
   V.admin = () => {
     if (!tg || !(D.me && D.me.admin)) return header({ back: true, title: t('admin') }) + (D.me ? needTg() : loading()) + tabbar('profile');
     if (!D.admin) { api('adminData').then((d) => { D.admin = d; render(); }).catch(fail); return header({ back: true, title: t('admin') }) + loading() + tabbar('profile'); }
     const a = D.admin;
     const shopQ = (a.shops || []).map((s) => '<div class="ocard"><div class="oh"><b>' + esc(s.emoji) + ' ' + esc(s.name) + '</b><span class="st pending">' + t('st').pending + '</span></div><div class="oi">📍 ' + esc(s.city) + ' · ' + esc(L(catById(s.cat))) + '<br>' + esc(s.about) + '<br>💬 ' + esc(s.contact) + '</div><div class="obtns"><button class="btn" data-mod="shop:' + s.id + ':ok">' + t('approve') + '</button><button class="btn danger" data-mod="shop:' + s.id + ':rejected">' + t('reject') + '</button></div></div>').join('');
     const prodQ = (a.products || []).map((p0) => { const p = pmap(p0); return '<div class="ocard"><div class="row" style="align-items:flex-start"><div class="mini" style="width:64px;height:64px;border-radius:10px;overflow:hidden;font-size:30px;display:flex;align-items:center;justify-content:center;background:#F3F4F6;flex:0 0 auto">' + pic(p, 'im') + '</div><div class="oi" style="flex:1"><b>' + esc(p.ru) + '</b> / ' + esc(p.uz) + '<br>' + money(p.price) + ' · ' + p.stock + ' ' + t('pcs') + '<br>🏪 ' + esc((p0.bz_shops || {}).name || '') + (p.status === 'ok' ? '<br><span class="st accepted">' + t('reBadge') + '</span>' : '') + (p.descr ? '<br><span class="small muted">' + esc(p.descr.slice(0, 160)) + '</span>' : '') + '</div></div>' + (p.video ? '<div class="avid">' + vtag(p) + '</div>' : '') + (p.vlink ? '<div style="margin-top:8px">' + vbtn(p) + '</div>' : '') + (p.photos.length > 1 ? '<div class="phs" style="margin-top:8px">' + p.photos.slice(1).map((u) => '<div class="ph"><img src="' + esc(u) + '" alt=""></div>').join('') + '</div>' : '') + '<div class="obtns"><button class="btn" data-mod="product:' + p.id + ':ok">' + t('approve') + '</button><button class="btn danger" data-mod="product:' + p.id + ':rejected">' + t('reject') + '</button></div></div>'; }).join('');
+    const reps = a.chat_reports || [], names = a.recheck_shops || []; // старый сервер их не присылает
+    const nameQ = names.map((s) => '<div class="ocard arep"><div class="oh"><b>' + esc(s.emoji) + ' ' + esc(s.name) + '</b><span class="st accepted">' + t('reBadge') + '</span></div><div class="oi">📍 ' + esc(s.city) + ' · ' + esc(L(catById(s.cat))) + '<br>💬 ' + esc(s.contact) + '</div><div class="obtns"><button class="btn" data-mod="shop:' + esc(s.id) + ':ok">' + t('approve') + '</button><button class="btn danger" data-mod="shop:' + esc(s.id) + ':rejected:all">' + t('reject') + '</button></div></div>').join('');
     return header({ back: true, title: t('admin') }) + '<div class="sec">' +
       '<div class="stats"><div class="stat"><b>' + a.stats.shops + '</b><span>' + t('shops') + '</span></div><div class="stat"><b>' + a.stats.products + '</b><span>' + t('products') + '</span></div><div class="stat"><b>' + a.stats.orders + '</b><span>' + t('orders') + '</span></div></div>' +
-      '<div class="h2">' + t('queueShops') + ' (' + (a.shops || []).length + ')</div>' + (shopQ || '<div class="muted small">' + t('queueEmpty') + '</div>') +
+      (reps.length ? '<div class="h2">' + t('admRep') + ' (' + reps.length + ')</div><div class="small muted fh">' + t('admLog') + '</div>' + reps.map(reportCard).join('') : '') +
+      (names.length ? '<div class="h2" style="margin-top:16px">' + t('admNames') + ' (' + names.length + ')</div><div class="small muted fh">' + t('admNamesH') + '</div>' + nameQ : '') +
+      '<div class="h2" style="margin-top:16px">' + t('queueShops') + ' (' + (a.shops || []).length + ')</div>' + (shopQ || '<div class="muted small">' + t('queueEmpty') + '</div>') +
       '<div class="h2" style="margin-top:16px">' + t('queueProducts') + ' (' + (a.products || []).length + ')</div>' + (prodQ || '<div class="muted small">' + t('queueEmpty') + '</div>') +
       ((a.managed || []).length ? '<div class="h2" style="margin-top:16px">' + t('managedT') + ' (' + a.managed.length + ')</div><div class="note">' + t('managedHint') + '</div>' + a.managed.map((s) => '<div class="ocard"><div class="oh"><b>' + esc(s.emoji) + ' ' + esc(s.name) + '</b><span class="small muted">' + s.count + ' ' + t('pcs') + '</span></div><div class="oi">📍 ' + esc(s.city) + '<br>💬 <a data-contact-seller="' + esc(s.contact) + '">' + esc(s.contact) + '</a></div><div class="obtns"><button class="btn" data-copy="' + esc(inviteText(s)) + '">🔗 ' + t('invite') + '</button><button class="btn ghost" data-go="#shop/' + s.id + '">👀 ' + t('openShop') + '</button></div></div>').join('') : '') +
       '<div class="h2" style="margin-top:16px">' + t('allOrders') + '</div>' + ((a.orders || []).length ? '<div class="olist">' + a.orders.map((o) => orderCard(o, 'admin')).join('') + '</div>' : '<div class="muted small">' + t('noOrders') + '</div>') +
@@ -812,12 +898,12 @@
       r === 'orders' ? V.orders() : r === 'profile' ? V.profile() : r === 'seller' ? V.seller(a) : r === 'admin' ? V.admin() : r === 'help' ? V.help() : r === 'rules' ? V.rules() : V.home();
     const pv = document.querySelector('#app .pv'), playing = pv && !pv.paused;
     const cs = render.r === r ? [...document.querySelectorAll('#app .chips')].map((x) => x.scrollLeft) : []; render.r = r;
-    const bo = document.querySelector('#app .banners'), bl = bo && render.k === route() ? bo.scrollLeft : 0;
+    const bo = document.querySelector('#app .banners,#app .gallery'), bl = bo && render.k === route() ? bo.scrollLeft : 0;
     // плавное появление: при смене экрана и при первом показе данных, но не при вводе в поиск/фильтры
     const enter = render.k !== route() || animNext; render.k = route(); animNext = false;
     $app.classList.toggle('enter', enter);
     $app.innerHTML = html;
-    const nb = bl && document.querySelector('#app .banners'); if (nb) nb.scrollLeft = bl;
+    const nb = bl && document.querySelector('#app .banners,#app .gallery'); if (nb) nb.scrollLeft = bl;
     initBanners();
     if (cs.some(Boolean)) document.querySelectorAll('#app .chips').forEach((x, i) => { x.scrollLeft = cs[i] || 0; });
     // экран перерисован, пока ролик играл — возвращаем тот же плеер, чтобы просмотр не сбросился
@@ -845,7 +931,7 @@
   }
   window.addEventListener('hashchange', () => {
     if (navId) NAV[navId] = { y: window.scrollY, k: PG.k, n: PG.n };
-    const old = navEnter();
+    const old = navEnter(); fsClear();
     if (old) { PG.k = old.k; PG.n = Math.min(old.n, PGMAX); } else { PG.k = ''; PG.n = 0; }
     window.scrollTo(0, 0); dl = null; geoF = null; sheetClose(); render(); refresh();
     if (old && old.y && PG.k === old.k) pgFill(old.n, old.y);
@@ -863,7 +949,24 @@
   let formCache = {};
   function keepForm() { formCache = {}; readDl(); document.querySelectorAll('#app input,#app textarea,#app select').forEach((i) => { if (i.id && i.type !== 'file' && !i.id.startsWith('sd_')) formCache[i.id] = i.type === 'checkbox' ? i.checked : i.value; }); }
   function restoreForm() { Object.keys(formCache).forEach((id) => { const i = document.getElementById(id); if (i) { if (i.type === 'checkbox') i.checked = formCache[id]; else i.value = formCache[id]; } }); }
-  const rerender = () => { keepForm(); render(); restoreForm(); };
+  // данные могли прийти, пока человек печатает: поле ввода остаётся в фокусе
+  const rerender = () => {
+    const f = document.activeElement, id = f && f.id && $app.contains(f) && f.matches('input,textarea,select') ? f.id : '', s = id ? f.selectionStart : null;
+    keepForm(); render(); restoreForm();
+    const n = id && document.getElementById(id); if (n && n !== document.activeElement) { n.focus({ preventScroll: true }); if (s != null) try { n.setSelectionRange(s, s); } catch (x) {} }
+  };
+  // перерисовка без прыжка: первый видимый блок остаётся на том же месте экрана
+  function stay(fn) {
+    if (window.scrollY < 1) { fn(); return; }
+    const H = document.documentElement, all = () => [...document.querySelectorAll('#app .card[data-go],#app .srow,#app .pp>*,#app .sec>*')], key = (e) => e.dataset.go || e.className + '|' + e.textContent.slice(0, 40);
+    const hd = document.querySelector('#app .top'), y0 = hd ? hd.getBoundingClientRect().bottom : 0, seen = {};
+    const vis = all().map((e) => { const y = e.getBoundingClientRect().top, k = key(e); seen[k] = (seen[k] || 0) + 1; return { e: e, y: y, k: k, n: seen[k] }; }).filter((x) => x.y >= y0 && x.y < innerHeight);
+    H.style.overflowAnchor = 'none'; fn(); // собственная привязка браузера сдвинула бы второй раз
+    const now = all(); let dy = 0;
+    for (const v of vis) { let n = 0; const b = v.e.isConnected ? v.e : now.find((e) => key(e) === v.k && ++n === v.n); if (b) { dy = b.getBoundingClientRect().top - v.y; break; } }
+    if (Math.abs(dy) >= 1) window.scrollBy({ top: dy, behavior: 'instant' });
+    requestAnimationFrame(() => requestAnimationFrame(() => { H.style.overflowAnchor = ''; }));
+  }
   const val = (id) => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
   // ссылка «написать продавцу» с готовым текстом заказа: телефон → WhatsApp, @username → Telegram
   function sellerMsg(o) {
@@ -1035,7 +1138,7 @@
   function getPoint() {
     return new Promise((done) => {
       let over = false; const res = (v) => { if (!over) { over = true; clearTimeout(tm); done(v); } };
-      const tm = setTimeout(() => res({ err: 'nodev' }), 25000);
+      const tm = setTimeout(() => res({ err: 'nodev' }), 60000); // с запасом: человек читает окно разрешения
       const web = () => {
         if (!navigator.geolocation) { res({ err: 'nodev' }); return; }
         navigator.geolocation.getCurrentPosition((p) => res({ lat: r5(p.coords.latitude), lon: r5(p.coords.longitude), acc: p.coords.accuracy }), () => res({ err: 'nodev' }), { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
@@ -1341,7 +1444,8 @@
     const first = !c.id, b = CH.atB; if (withP) c.pidSent = true; c.act = Date.now(); if (first) { c.fresh = true; chatRekey(c, r.chat); }
     c.pend = c.pend.filter((x) => x !== m); const a = addMsgs(c, [r.msg]);
     if (onChat(c)) {
-      if (first) chatPaint(c, true); else if (a.length && a.low) feedFull(c); else redraw(c, m, a.length ? bub(c, a[0]) : '');
+      let nx = pendEl(m.cid); while (nx && (nx = nx.nextElementSibling) && !nx.dataset.mid); // после «Повторить»: ниже уже есть сообщения, ушедшие раньше
+      if (first) chatPaint(c, true); else if (nx || (a.length && a.low)) feedFull(c); else redraw(c, m, a.length ? bub(c, a[0]) : '');
       if (b) toBottom();
     }
     chatNext(c); try { tg.HapticFeedback.notificationOccurred('success'); } catch (x) {}
@@ -1491,14 +1595,16 @@
 
   // ---------- действия ----------
   document.addEventListener('click', async (e) => {
-    const el = e.target.closest('[data-more],[data-act],[data-go],[data-lang],[data-add],[data-fav],[data-var],[data-buy],[data-q],[data-way],[data-place],[data-contact],[data-sort],[data-semo],[data-pemo],[data-color],[data-saveshop],[data-saveprod],[data-newp],[data-editp],[data-hidep],[data-delp],[data-rmph],[data-copy],[data-share],[data-os],[data-mod],[data-contact-seller],[data-report],[data-sharep],[data-post],[data-parse],[data-dupp],[data-city],[data-rate],[data-msg],[data-vlink],[data-rmvid],[data-dadd],[data-ddel],[data-paychk],[data-shareh],[data-ask],[data-flt],[data-fpr],[data-svc],[data-retry],[data-rm]');
+    const el = e.target.closest('[data-more],[data-act],[data-go],[data-lang],[data-add],[data-fav],[data-var],[data-buy],[data-q],[data-way],[data-place],[data-contact],[data-sort],[data-semo],[data-pemo],[data-color],[data-saveshop],[data-saveprod],[data-newp],[data-editp],[data-hidep],[data-delp],[data-rmph],[data-copy],[data-share],[data-os],[data-mod],[data-contact-seller],[data-report],[data-sharep],[data-post],[data-parse],[data-dupp],[data-city],[data-rate],[data-msg],[data-vlink],[data-rmvid],[data-dadd],[data-ddel],[data-paychk],[data-shareh],[data-ask],[data-flt],[data-fpr],[data-svc],[data-retry],[data-rm],[data-full],[data-adm]');
     if (!el) return;
     const d = el.dataset;
     if (d.fav) { e.stopPropagation(); const i = S.favs.indexOf(d.fav); i >= 0 ? S.favs.splice(i, 1) : S.favs.push(d.fav); save(); haptic(); render(); if (i < 0) bump(byData('fav', d.fav), 'pop'); return; }
     if (d.add) { e.stopPropagation(); addToCart(d.add, ''); return; }
     if (d.contactSeller) { e.stopPropagation(); openContact(d.contactSeller, d.wa); return; }
     if (d.more) { pgMore(); return; }
-    if (d.retry) { D.loadErr = false; D.stale = false; if (!D.products.length) D.loaded = false; render(); loadCatalog(); return; }
+    if (d.retry) { D.loadErr = false; D.stale = false; if (!D.products.length || D.part) D.loaded = false; fsClear(); D.wait = true; render(); loadCatalog(); return; }
+    if (d.full) { if (FS[d.full] !== 'load') loadFull(d.full, true); fullDraw(d.full); return; }
+    if (d.adm) { adminAct(d.adm); return; }
     if (d.rm !== undefined) { S.cart.splice(+d.rm, 1); save(); render(); return; }
     if (d.act === 'back') { history.length > 1 ? history.back() : (location.hash = '#home'); return; }
     if (d.lang) { S.lang = d.lang; save(); rerender(); return; }
@@ -1548,7 +1654,8 @@
     }
     if (d.city !== undefined) { cityF = d.city; render(); return; }
     if (d.sharep) { const p = prodById(d.sharep) || {}; const url = 'https://t.me/share/url?url=' + encodeURIComponent(prodLink(d.sharep)) + '&text=' + encodeURIComponent((p.e || '🛍️') + ' ' + L(p) + ' — ' + money(p.price)); if (tg) tg.openTelegramLink(url); else window.open(url, '_blank'); return; }
-    if (d.post) { const p = prodById(d.post) || D.myProducts.find((x) => x.id === d.post); if (!p) return; const txt = postText(p); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast(t('postCopied'), '📋'), () => { prompt('', txt); }); return; }
+    if (d.post) { const p = D.myProducts.find((x) => x.id === d.post) || prodById(d.post); // мои товары полные, в каталоге описание может быть коротким
+      if (!p) return; const txt = postText(p); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast(t('postCopied'), '📋'), () => { prompt('', txt); }); return; }
     if (d.parse) {
       const a = parseAd(val('n_paste')); const setv = (id, v) => { const f = document.getElementById(id); if (f && v) f.value = v; };
       const cyr = /[а-яё]/i.test(a.title);
@@ -1565,9 +1672,9 @@
       return;
     }
     if (d.mod) {
-      const [type, id, st] = d.mod.split(':');
+      const [type, id, st, all] = d.mod.split(':'); // all — отклоняем название работающего магазина: скроются и все его товары, причина обязательна
       let reason = '';
-      if (st !== 'ok') { reason = prompt(t('reason')); if (reason === null) return; }
+      if (st !== 'ok') { reason = prompt(t(all ? 'admRejQ' : 'reason')); if (reason === null) return; if (all && !reason.trim()) { toast(t('admRejNo'), '⚠️'); return; } }
       el.disabled = true;
       try { await api('moderate', { type: type, id: id, status: st, reason: reason }); D.admin = null; if (D.me.queue) D.me.queue--; render(); loadCatalog(); } catch (x) { fail(x); el.disabled = false; }
       return;
@@ -1590,7 +1697,7 @@
         qTimer = setTimeout(() => {
           const res = document.getElementById('res');
           if (!route().startsWith('catalog')) return;
-          if (!res) { render(); return; }
+          if (!res) return; // каталог ещё грузится: текст уже в V._q, перерисовка сбила бы ввод
           $app.classList.remove('enter'); res.innerHTML = catList(route().split('/')[1]); pgWire();
         }, 150);
       }
@@ -1742,6 +1849,7 @@
   }
   async function saveProduct(id, hidden) {
     if (busy) return;
+    const src = id && D.myProducts.find((x) => x.id === id); if (src && src.lite) { fail({}); return; } // обрезанное описание и одно фото не сохраняем никогда
     let body;
     if (route() === 'seller/add' || route() === 'seller/edit-p') {
       body = { title_uz: val('n_uz'), title_ru: val('n_ru'), price: val('n_price').replace(/\s/g, ''), old_price: val('n_old').replace(/\s/g, ''), stock: val('n_qty'), cat: val('n_cat'), vars: val('n_vars').split(',').map((s) => s.trim()).filter(Boolean), descr: val('n_descr'), photos: photos, video: video, video_link: val('n_vlink'), emoji: prodEmoji || '📦' };
@@ -1753,6 +1861,7 @@
     try {
       const r = await api('saveProduct', body);
       const was = id && D.myProducts.find((x) => x.id === id), np = pmap(r.product); const i = D.myProducts.findIndex((x) => x.id === np.id); if (i >= 0) D.myProducts[i] = np; else D.myProducts.unshift(np);
+      FULL.delete(np.id); delete FS[np.id];
       toast(np.status === 'pending' ? (was && was.status === 'ok' ? t('rePend') : t('st').pending) : t('saved')); photos = []; setVideo(null); location.hash = '#seller'; loadCatalog();
     } catch (x) { fail(x); } finally { busy = false; if (route().startsWith('seller')) rerender(); }
   }
@@ -1769,5 +1878,5 @@
   else if (sp === 'help') location.hash = '#help';
   else if (/^(seller|orders|admin|catalog|cart|help|chats|chats\/s)$/.test(go) || (go.startsWith('chat/') && UUID.test(go.slice(5)))) location.hash = '#' + go;
   else if (location.hash.indexOf('tgWebApp') >= 0) history.replaceState(null, '', location.pathname + location.search + '#home');
-  navEnter(); loadCached(); render(); loadCatalog(); loadMe(); if (!tg) refresh();
+  navEnter(); loadCached(); D.wait = true; render(); loadCatalog(); loadMe(); if (!tg) refresh();
 })();
