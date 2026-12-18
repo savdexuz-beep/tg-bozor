@@ -390,7 +390,7 @@
   function header(o) {
     o = o || {};
     const back = o.back ? '<button class="back" data-act="back" aria-label="back">‹</button>' : '';
-    const title = o.title ? '<div class="title">' + esc(o.title) + '</div>' : '<div class="logo">🛍️ <span>TG-<b>Bozor</b></span></div>';
+    const title = o.title ? '<div class="title">' + esc(o.title) + '</div>' : '<div class="logo"><img src="logo.svg" alt="" width="43" height="33"><span>TG-<b>Bozor</b></span></div>';
     const lang = '<div class="lang"><button data-lang="uz" class="' + (S.lang === 'uz' ? 'on' : '') + '">UZ</button><button data-lang="ru" class="' + (S.lang === 'ru' ? 'on' : '') + '">RU</button></div>';
     const search = o.search ? '<div class="search"><span>🔍</span><input id="q" type="search" enterkeyhint="search" placeholder="' + t('search') + '" value="' + esc(o.q || '') + '"></div>' : '';
     return '<div class="top"><div class="toprow">' + back + title + lang + '</div>' + search + '</div>' + staleBar();

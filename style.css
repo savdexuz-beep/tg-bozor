@@ -17,6 +17,7 @@ a{color:var(--accent2);text-decoration:none}
 .toprow{display:flex;align-items:center;gap:10px}
 .logo{font-weight:800;font-size:20px;letter-spacing:-.3px;display:flex;align-items:center;gap:6px}
 .logo b{color:var(--accent)}
+.logo img{height:33px;width:auto;display:block}
 .demo-tag{font-size:10px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 5px}
 .lang{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
 .lang button{padding:5px 9px;font-size:12px;font-weight:700;color:var(--muted)}
