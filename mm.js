@@ -76,17 +76,19 @@ window.BOZOR_MM = function (E) {
   const unitOf = (f) => { const m = /,\s*([^,]{1,12})$/.exec(LL(f)); return m ? m[1] : ''; }; // «Qalinligi, mm» → «mm»
 
   // ---------- живые объявления TG-Bozor (read-through, D20). Пока сервер не знает market — отбор здесь, по тем же правилам ----------
-  const nrm = (s) => String(s || '').normalize('NFKC').toLowerCase().replace(/[‘’ʻʼ'`ʹ′]/g, '');
+  // <feed-match> — тот же алгоритм, что server/bozor-api/feed.ts (normFeed, hasWord, feedCat); паритет проверяет markets_sync_test.ts
+  const nrm = (s) => String(s == null ? '' : s).normalize('NFKC').toLowerCase().replace(/['`\u00b4\u02bb\u02bc\u02bd\u2018\u2019\u201b\u2032]/g, '').replace(/\s+/g, ' ').trim();
   const rxl = (l) => (l && l.length ? new RegExp('(?:^|[^\\p{L}\\p{N}])(?:' + l.map((k) => nrm(k).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'u') : null);
   const FEED = MK.feed ? { rules: MK.feed.rules.map((r) => ({ from: r.from, kw: rxl(r.kw), not: rxl(r.not), to: r.to })), hide: rxl(MK.feed.hide_kw) } : null;
   function feedCat(p) {
     if (!FEED || !p) return null;
-    const txt = nrm(p.title_uz + ' ' + p.title_ru);
+    const txt = nrm((p.title_uz == null ? '' : p.title_uz) + ' ' + (p.title_ru == null ? '' : p.title_ru));
     if (FEED.hide && FEED.hide.test(txt)) return null;
     const r = FEED.rules.find((x) => x.from.includes(p.cat) && (!x.kw || x.kw.test(txt)) && !(x.not && x.not.test(txt)));
     const c = r && CAT.get(r.to), k = tgKind(p.cat);
     return c && c.kinds.includes(k) ? { cat: c.id, kind: k } : null;
   }
+  // </feed-match>
   const mapTg = (p) => { const f = feedCat(p); if (!f) return false; p.kind = f.kind; p.cat = f.cat; p.src = 'tg'; p.attrs = {}; return true; };
 
   // ---------- готовность базара: нет токена бота / сервер ещё старый → «Tez orada» на действиях со входом ----------
