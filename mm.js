@@ -246,6 +246,7 @@ window.BOZOR_MM = function (E) {
 
   // ---------- экраны ----------
   const o = Object.assign({}, V);
+  const mainCard = () => '<div class="sec"><button class="svcb" data-tgl="https://t.me/tgbozor_uz_bot?startapp=home" style="width:100%"><i>🛍️</i><div><b>' + t('moreMain') + '</b><small>' + t('moreMainS') + '</small></div></button></div>';
   const toHome = () => { setTimeout(() => location.replace('#home'), 0); return V.home(); };
   const byKind = () => { const by = {}; D.products.forEach((p) => { (by[kind(p)] = by[kind(p)] || []).push(p); }); Object.keys(by).forEach((k) => by[k].sort((a, b) => b.created - a.created)); return by; };
   const homeCats = () => { const l = MK.categories.filter((c) => c.id !== 'boshqa' && c.kinds[0] !== 'vacancy'); return '<div class="sec"><div class="h2">' + t('cats') + '</div><div class="cats">' + l.map((c) => '<button class="cat" data-go="#catalog/' + esc(c.id) + '"><i>' + c.e + '</i>' + esc(L(c)) + '</button>').join('') + (l.length % 4 === 3 ? '<button class="cat" data-go="#catalog"><i>🗂️</i>' + t('allCats') + '</button>' : '<button class="cat wide" style="grid-column:span ' + (4 - l.length % 4) + '" data-go="#catalog"><i>🗂️</i>' + t('allCats') + ' ›</button>') + '</div></div>'; }; // одна свободная клетка — обычная плитка, а не узкая «широкая»
@@ -256,13 +257,13 @@ window.BOZOR_MM = function (E) {
     if (!D.loaded && !D.part) return hd + top + '<div class="sec" aria-busy="true"><div class="h2">' + t('newest') + '</div>' + E.skelGrid(4) + '</div>' + E.rulesFoot() + E.tabbar('home');
     if (E.noData() && !D.part) return hd + top + E.errBlock() + E.rulesFoot() + E.tabbar('home');
     const by = byKind(), main = by[MAIN] || [];
-    if (!D.products.length && !D.part) return hd + top + '<div class="empty"><div>' + esc(MK.emoji) + '</div>' + esc(LL(MK.texts.empty.home)) + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + t('becomeSeller') + '</button></div>' + E.rulesFoot() + E.tabbar('home');
+    if (!D.products.length && !D.part) return hd + top + '<div class="empty"><div>' + esc(MK.emoji) + '</div>' + esc(LL(MK.texts.empty.home)) + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + t('becomeSeller') + '</button></div>' + mainCard() + E.rulesFoot() + E.tabbar('home');
     const more = (k) => '<a href="#catalog" data-mmgo="' + k + '">' + t('seeAll') + ' ›</a>';
     const secs = KL.filter((k) => k !== MAIN && (by[k] || []).length).map((k) => '<div class="sec" style="padding-top:4px"><div class="h2">' + t('k' + k) + more(k) + '</div>' + E.grid(by[k].slice(0, 4)) + '</div>').join('');
     const pop = MAIN === 'product' && main.length > 6 && main.some((p) => p.sold > 0) && !D.part ? '<div class="sec"><div class="h2">' + t('popular') + '</div>' + E.grid(main.slice().sort((a, b) => b.sold - a.sold).slice(0, 10)) + '</div>' : '';
     const shops = E.IX.shops.filter((s) => !s.client);
     return hd + top + (main.length ? '<div class="sec"><div class="h2">' + t('newest') + more(MAIN) + '</div>' + E.grid(main.slice(0, 6)) + '</div>' : '') + secs +
-      (shops.length && !D.part ? '<div class="sec"><div class="h2">' + t('shops') + '</div><div class="chips" style="padding:0">' + shops.slice(0, 20).map((s) => '<button class="chip" data-go="#shop/' + esc(s.id) + '">' + esc(s.emoji || '🏪') + ' ' + esc(s.name) + '</button>').join('') + (shops.length > 20 ? '<button class="chip on" data-go="#shops">' + t('allShops') + ' ›</button>' : '') + '</div></div>' : '') + pop + E.rulesFoot() + E.tabbar('home');
+      (shops.length && !D.part ? '<div class="sec"><div class="h2">' + t('shops') + '</div><div class="chips" style="padding:0">' + shops.slice(0, 20).map((s) => '<button class="chip" data-go="#shop/' + esc(s.id) + '">' + esc(s.emoji || '🏪') + ' ' + esc(s.name) + '</button>').join('') + (shops.length > 20 ? '<button class="chip on" data-go="#shops">' + t('allShops') + ' ›</button>' : '') + '</div></div>' : '') + pop + (D.products.length < 20 && !D.part ? mainCard() : '') + E.rulesFoot() + E.tabbar('home');
   };
   V.catalog = (c) => {
     let h = o.catalog(c);

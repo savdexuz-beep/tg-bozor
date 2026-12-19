@@ -525,3 +525,6 @@ em.cnt{font-style:normal}
 .amsg.s{background:var(--bg2)}.amsg.hit{outline:2px solid var(--danger);outline-offset:-2px}
 
 @supports (color:color-mix(in srgb,red 50%,blue)){:root{--brand-glow:color-mix(in srgb,var(--accent) 24%,transparent);}.pic{background:linear-gradient(180deg,color-mix(in srgb,var(--shop,var(--pic-top)) 70%,var(--pic-top)),color-mix(in srgb,var(--shop,var(--pic-bot)) 30%,var(--pic-bot)))}.ppic{background:linear-gradient(180deg,color-mix(in srgb,var(--shop,var(--pic-top)) 70%,var(--pic-top)),color-mix(in srgb,var(--shop,var(--pic-bot)) 30%,var(--pic-bot)))}.citem .mini{background:linear-gradient(180deg,color-mix(in srgb,var(--shop,var(--pic-top)) 70%,var(--pic-top)),color-mix(in srgb,var(--shop,var(--pic-bot)) 30%,var(--pic-bot)))}}
+
+.bhint{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 16px 0;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.bhint .chip{flex:none;min-height:36px}

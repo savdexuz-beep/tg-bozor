@@ -29,7 +29,7 @@
       pendingShop: 'Do‘koningiz tekshiruvda (odatda 24 soatgacha). Hozirdan mahsulot qo‘shishingiz mumkin — tasdiqlangach ko‘rinadi.',
       addProduct: 'Mahsulot qo‘shish', editProduct: 'Mahsulotni tahrirlash', pTitleUz: 'Nomi (o‘zbekcha)', pTitleRu: 'Nomi (ruscha)', price: 'Narx, so‘m', oldPrice: 'Eski narx (chegirma)', qty: 'Soni', variants: 'Variantlar (vergul bilan: S, M, L)',
       photos: 'Rasmlar (6 tagacha)', addPhoto: '+ Rasm', descr: 'Tavsif', icon: 'Rasm bo‘lmasa — belgi',
-      myProducts: 'Mahsulotlarim', incoming: 'Kelgan buyurtmalar', views: 'ko‘rish', revenue: 'tushum', shopLink: 'Do‘kon havolasi (Instagram va kanal uchun)', copy: 'Nusxa', share: 'Ulashish',
+      myProducts: 'Mahsulotlarim', incoming: 'Kelgan buyurtmalar', views: 'ko‘rish', revenue: 'tushum', shopLink: 'Do‘kon havolasi (Instagram va kanal uchun)', copy: 'Nusxa', share: 'Ulashish', buyHint: 'Qanday xarid qilinadi: mahsulotni tanlang → sotuvchiga yozing', shareBz: 'Ulashish', moreMain: 'Ko‘proq e’lonlar asosiy TG-Bozorda', moreMainS: 'Barcha do‘konlar va mahsulotlar — bir joyda',
       accept: 'Qabul qilish', decline: 'Rad etish', ship: 'Yuborildi', finish: 'Bajarildi', approve: 'Tasdiqlash', reject: 'Rad etish', edit: 'Tahrirlash', hide: 'Yashirish', show: 'Ko‘rsatish', del: 'O‘chirish', confirmDel: 'Mahsulotni o‘chirasizmi?',
       managedT: 'Biz yuritayotgan do‘konlar', managedHint: 'Sotuvchi hali kirmagan. Unga taklif havolasini yuboring: ochsa, do‘kon uniki bo‘ladi.', invite: 'Taklif', joinedT: 'Do‘koningiz tayyor!', joinedS: 'Mahsulotlaringizni biz qo‘shib qo‘ydik. Narx va qoldiqni tekshiring, ⚙️ da yetkazib berish va kartani yozing.', eClaim: 'Havola eskirgan yoki do‘kon egasi bor', eHas: 'Sizda do‘kon bor. Ikkinchisi uchun bizga yozing', eAdm: 'Bu havola sotuvchi uchun',
       queueShops: 'Tekshiruvdagi do‘konlar', queueProducts: 'Tekshiruvdagi mahsulotlar', queueEmpty: 'Navbat bo‘sh', allOrders: 'So‘nggi buyurtmalar', reason: 'Sabab (ixtiyoriy)',
@@ -108,7 +108,7 @@
       pendingShop: 'Магазин на проверке (обычно до 24 часов). Товары можно добавлять уже сейчас — они появятся после одобрения.',
       addProduct: 'Добавить товар', editProduct: 'Изменить товар', pTitleUz: 'Название (узбекский)', pTitleRu: 'Название (русский)', price: 'Цена, сум', oldPrice: 'Старая цена (скидка)', qty: 'Количество', variants: 'Варианты (через запятую: S, M, L)',
       photos: 'Фото (до 6)', addPhoto: '+ Фото', descr: 'Описание', icon: 'Если нет фото — значок',
-      myProducts: 'Мои товары', incoming: 'Входящие заказы', views: 'просмотров', revenue: 'выручка', shopLink: 'Ссылка на магазин (для Instagram и канала)', copy: 'Копировать', share: 'Поделиться',
+      myProducts: 'Мои товары', incoming: 'Входящие заказы', views: 'просмотров', revenue: 'выручка', shopLink: 'Ссылка на магазин (для Instagram и канала)', copy: 'Копировать', share: 'Поделиться', buyHint: 'Как купить: выберите товар → напишите продавцу', shareBz: 'Поделиться', moreMain: 'Больше объявлений в основном TG-Bozor', moreMainS: 'Все магазины и товары в одном месте',
       accept: 'Принять', decline: 'Отклонить', ship: 'Отправлен', finish: 'Выполнен', approve: 'Одобрить', reject: 'Отклонить', edit: 'Изменить', hide: 'Скрыть', show: 'Показать', del: 'Удалить', confirmDel: 'Удалить товар?',
       managedT: 'Магазины, которые ведём мы', managedHint: 'Продавец ещё не заходил. Отправьте ему приглашение: откроет ссылку — магазин станет его.', invite: 'Приглашение', joinedT: 'Ваш магазин готов!', joinedS: 'Товары мы уже добавили. Проверьте цены и остаток, в ⚙️ укажите доставку и карту.', eClaim: 'Ссылка устарела или у магазина уже есть хозяин', eHas: 'У вас уже есть магазин. Напишите нам, чтобы добавить второй', eAdm: 'Эта ссылка — для продавца',
       queueShops: 'Магазины на проверке', queueProducts: 'Товары на проверке', queueEmpty: 'Очередь пуста', allOrders: 'Последние заказы', reason: 'Причина (необязательно)',
@@ -540,7 +540,7 @@
   // ---------- экраны ----------
   const V = {};
   // баннеры и категории не зависят от ответа сервера: показываем сразу, чтобы экран не прыгал
-  const homeBanners = () => '<div class="banners">' +
+  const homeBanners = () => '<div class="bhint"><span>' + t('buyHint') + '</span><button class="chip" data-sharehome="1">🔗 ' + t('shareBz') + '</button></div><div class="banners">' +
     '<div class="banner b1" data-go="#catalog"><span class="bnew">' + t('bNew') + '</span><b>' + t('banner1') + '</b><small>' + t('banner1s') + '</small><span class="bgo">' + t('bGo1') + ' →</span><span class="be" aria-hidden="true"><i>🛍️</i></span></div>' +
     '<div class="banner b2" data-go="#seller"><b>' + t('banner2') + '</b><small>' + t('banner2s') + '</small><span class="bgo">' + t('bGo2') + ' →</span><span class="be" aria-hidden="true"><i>🏪</i></span></div>' +
     '<div class="banner b3" data-go="#seller"><b>' + t('banner3') + '</b><small>' + t('banner3s') + '</small><span class="bgo">' + t('bGo3') + ' →</span><span class="be" aria-hidden="true"><i>🔗</i></span></div></div>' +
@@ -1640,7 +1640,7 @@
 
   // ---------- действия ----------
   document.addEventListener('click', async (e) => {
-    const el = e.target.closest('[data-more],[data-act],[data-go],[data-lang],[data-add],[data-fav],[data-var],[data-buy],[data-q],[data-way],[data-place],[data-contact],[data-sort],[data-semo],[data-pemo],[data-color],[data-saveshop],[data-saveprod],[data-newp],[data-editp],[data-hidep],[data-delp],[data-rmph],[data-copy],[data-share],[data-os],[data-mod],[data-contact-seller],[data-report],[data-sharep],[data-post],[data-parse],[data-dupp],[data-city],[data-rate],[data-msg],[data-vlink],[data-rmvid],[data-dadd],[data-ddel],[data-paychk],[data-shareh],[data-ask],[data-flt],[data-fpanel],[data-fpr],[data-svc],[data-retry],[data-rm],[data-full],[data-adm]');
+    const el = e.target.closest('[data-more],[data-act],[data-go],[data-lang],[data-add],[data-fav],[data-var],[data-buy],[data-q],[data-way],[data-place],[data-contact],[data-sort],[data-semo],[data-pemo],[data-color],[data-saveshop],[data-saveprod],[data-newp],[data-editp],[data-hidep],[data-delp],[data-rmph],[data-copy],[data-share],[data-sharehome],[data-tgl],[data-os],[data-mod],[data-contact-seller],[data-report],[data-sharep],[data-post],[data-parse],[data-dupp],[data-city],[data-rate],[data-msg],[data-vlink],[data-rmvid],[data-dadd],[data-ddel],[data-paychk],[data-shareh],[data-ask],[data-flt],[data-fpanel],[data-fpr],[data-svc],[data-retry],[data-rm],[data-full],[data-adm]');
     if (!el) return;
     const d = el.dataset;
     if (d.fav) { e.stopPropagation(); const fi = byData('fav', d.fav).indexOf(el), kb = e.detail === 0; const i = S.favs.indexOf(d.fav); i >= 0 ? S.favs.splice(i, 1) : S.favs.push(d.fav); save(); haptic(); render(); if (i < 0) bump(byData('fav', d.fav), 'pop'); if (kb) { const f = byData('fav', d.fav)[fi]; if (f) f.focus({ preventScroll: true }); } return; }
@@ -1674,6 +1674,9 @@
     if (d.delp) { if (!confirm(t('confirmDel'))) return; try { await api('deleteProduct', { id: d.delp }); D.myProducts = D.myProducts.filter((p) => p.id !== d.delp); D.products = D.products.filter((p) => p.id !== d.delp); reindex(); toast(t('saved')); location.hash = '#seller'; } catch (x) { fail(x); } return; }
     if (d.dadd) { readDl(); const used = dl.map((x) => x.c), home = val('s_city'); dl.push({ c: [home].concat('*', DC).find((c) => (c === '*' || DC.includes(c)) && !used.includes(c)), p: '' }); rerender(); const f = document.getElementById('sd_p' + (dl.length - 1)); if (f) f.focus(); return; }
     if (d.ddel) { readDl(); const keep = dl.filter((x, i) => i !== +d.ddel); dl = null; keepForm(); dl = keep; render(); restoreForm(); return; }
+    if (d.tgl) { if (tg) tg.openTelegramLink(d.tgl); else window.open(d.tgl, '_blank'); return; }
+    if (d.sharehome) { const hl = MM ? MM.link('home') : 'https://t.me/' + BOT + '?startapp=home', nm = V2 ? (S.lang === 'uz' ? MK.name.uz : MK.name.ru) : 'TG-Bozor', url = 'https://t.me/share/url?url=' + encodeURIComponent(hl) + '&text=' + encodeURIComponent('🛍️ ' + nm);
+      if (tg) tg.openTelegramLink(url); else if (navigator.share) navigator.share({ title: nm, url: hl }).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(hl).then(() => toast(t('copied')), () => window.open(url, '_blank')); else window.open(url, '_blank'); return; }
     if (d.shareh) { const url = 'https://t.me/share/url?url=' + encodeURIComponent('https://t.me/' + BOT + '?startapp=help') + '&text=' + encodeURIComponent('📘 TG-Bozor: ' + t('help')); if (tg) tg.openTelegramLink(url); else window.open(url, '_blank'); return; }
     if (d.paychk) {
       const [id, ok] = d.paychk.split(':'); if (ok === '0' && !confirm(t('rcNoQ'))) return;
