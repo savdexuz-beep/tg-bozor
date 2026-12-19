@@ -171,6 +171,7 @@ window.BOZOR_MM = function (E) {
     pr: (p) => {
       const k = kind(p), mode = (KINDS[k] && KINDS[k].price_mode) || 'fixed', a = p.attrs || {}, m = E.money(p.price);
       const u = (key) => optL(field(k, key), a[key]);
+      if ((mode === 'fixed' || mode === 'per_unit') && !(p.price > 0)) return t('negot');
       if (mode === 'fixed') return m;
       if (mode === 'per_unit') { const x = u('unit'); return m + (x ? ' / ' + x : ''); }
       if (!(p.price > 0)) return t('negot');

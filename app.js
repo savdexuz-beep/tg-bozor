@@ -36,7 +36,7 @@
       fSale: 'Chegirmali', fVideo: 'Videoli', fPrice: 'Narx', fFrom: 'dan', fTo: 'gacha', fReset: 'Tozalash', fP: ['100 000 gacha', '100–300 ming', '300 ming – 1 mln', '1 mln dan'], fEmpty: 'Bunday mahsulot hozircha yo‘q',
       askT: 'Sotuvchidan so‘rang', askH: 'Savolni bosing: sotuvchi bilan yozishma ochiladi, matn tayyor. Yuborishni o‘zingiz bosasiz.', askHi: 'Assalomu alaykum! TG-Bozordagi mahsulot bo‘yicha savolim bor:', askOk: 'Savol nusxalandi. Yozishmada matn bo‘lmasa, joylashtiring',
       ask: { stock: 'Hozir bormi?', size: 'Qanday o‘lchamlari bor?', color: 'Qanday ranglari bor?', deliv: 'Yetkazib berasizmi?', delivC: '{c} — yetkazib berasizmi?', photo: 'Yana rasm yoki video yubora olasizmi?', last: 'Oxirgi narxi qancha?', warr: 'Kafolati bormi?', fresh: 'Yaroqlilik muddati qancha?' },
-      negot: 'Kelishiladi', noContact: 'Sotuvchi aloqa ma’lumotini ko‘rsatmagan',
+      negot: 'Narx kelishiladi', noContact: 'Sotuvchi aloqa ma’lumotini ko‘rsatmagan',
       jobT: 'Vakansiyalar', jobLead: 'Ish beruvchilardan bo‘sh o‘rinlar', jobEmpty: 'Hozircha vakansiyalar yo‘q. Xodim kerakmi? Vakansiyangizni qo‘shing — bepul', jobAdd: 'Vakansiya qo‘shish', jobOrder: 'Murojaat qilish', jobHi: 'Assalomu alaykum! TG-Bozordagi vakansiyangiz bo‘yicha murojaat qilyapman:', askHiJ: 'Assalomu alaykum! TG-Bozordagi vakansiyangiz bo‘yicha savolim bor:',
       jobHint: 'Bu vakansiya: soni kerak emas. Maosh «…dan» deb ko‘rsatiladi, 0 yozsangiz — «Kelishiladi». Nomzod sizga to‘g‘ridan-to‘g‘ri yozadi.', jobPrice: 'Maosh (…dan), so‘m', jobVars: 'Ish turlari (vergul bilan)',
       askJ: { sched: 'Ish grafigi qanday?', pay: 'Maoshi qancha?', exp: 'Tajriba kerakmi?', where: 'Ish joyi qayerda?', start: 'Qachondan ishga chiqsa bo‘ladi?' },
@@ -115,7 +115,7 @@
       fSale: 'Со скидкой', fVideo: 'С видео', fPrice: 'Цена', fFrom: 'от', fTo: 'до', fReset: 'Сбросить', fP: ['до 100 000', '100–300 тыс.', '300 тыс. – 1 млн', 'от 1 млн'], fEmpty: 'Таких товаров пока нет',
       askT: 'Спросить продавца', askH: 'Нажмите на вопрос: откроется чат с продавцом, текст уже готов. Отправляете вы сами.', askHi: 'Здравствуйте! Вопрос по товару на TG-Bozor:', askOk: 'Вопрос скопирован. Если в чате пусто, вставьте его',
       ask: { stock: 'Есть в наличии?', size: 'Какие размеры есть?', color: 'Какие цвета есть?', deliv: 'Есть доставка?', delivC: 'Доставка есть? Мой город: {c}', photo: 'Можно ещё фото или видео?', last: 'Какая последняя цена?', warr: 'Есть гарантия?', fresh: 'Какой срок годности?' },
-      negot: 'Договорная', noContact: 'Продавец не указал контакт',
+      negot: 'Цена договорная', noContact: 'Продавец не указал контакт',
       jobT: 'Вакансии', jobLead: 'Работа от работодателей', jobEmpty: 'Вакансий пока нет. Ищете сотрудника? Добавьте вакансию — это бесплатно', jobAdd: 'Добавить вакансию', jobOrder: 'Откликнуться', jobHi: 'Здравствуйте! Хочу откликнуться на вакансию на TG-Bozor:', askHiJ: 'Здравствуйте! Вопрос по вакансии на TG-Bozor:',
       jobHint: 'Это вакансия: количество не нужно. Зарплата показывается как «от», если поставить 0 — «Договорная». Кандидат пишет вам напрямую.', jobPrice: 'Зарплата от, сум', jobVars: 'Виды работы (через запятую)',
       askJ: { sched: 'Какой график работы?', pay: 'Какая зарплата?', exp: 'Нужен ли опыт?', where: 'Где находится работа?', start: 'Когда можно выйти?' },
@@ -226,7 +226,7 @@
   const isJ = (p) => (MM ? MM.isJ(p) : !!p && p.cat === JOB);
   const K = (p, k) => MM ? MM.K(p, k) : t((isJ(p) || p === JOB ? 'job' : 'svc') + k); // ключ текста для услуги или вакансии
   // у услуги цена «от»: 50 000 so‘mdan / от 50 000 сум
-  const pr = (p) => MM ? MM.pr(p) : (!isS(p) ? money(p.price) : !(p.price > 0) ? t('negot') : S.lang === 'uz' ? money(p.price) + t('svcFrom') : t('svcFrom') + ' ' + money(p.price));
+  const pr = (p) => MM ? MM.pr(p) : (!isS(p) ? (p.price > 0 ? money(p.price) : t('negot')) : !(p.price > 0) ? t('negot') : S.lang === 'uz' ? money(p.price) + t('svcFrom') : t('svcFrom') + ' ' + money(p.price));
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // сердечко «избранное»: SVG вместо эмодзи (на разных системах эмодзи разного цвета)
   const heart = (on, sz) => '<svg class="hrt' + (on ? ' on' : '') + '" viewBox="0 0 24 24" width="' + (sz || 18) + '" height="' + (sz || 18) + '" aria-hidden="true"><path d="M12 20.3s-7.4-4.5-9.2-9.1C1.6 8 3.6 4.6 7 4.6c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.4 0 5.4 3.4 4.2 6.6-1.8 4.6-9.2 9.1-9.2 9.1z"/></svg>';
@@ -433,7 +433,7 @@
     return '<div class="card" data-go="#p/' + p.id + '"><div class="pic"' + tint(sh) + '>' + pic(p) + sale + (p.video || p.vlink ? '<span class="vb">▶</span>' : '') + (seen ? '<span class="seen" aria-hidden="true">' + t('seen') + '</span>' : '') + favBtn(p.id, 'fav') + '</div><div class="ci">' +
       '<div class="pname">' + esc(L(p)) + (seen ? '<span class="vh"> · ' + t('seen') + '</span>' : '') + '</div>' + (MM ? MM.cline(p) : '') + '<div class="pshop">' + esc(sh.name || '') + (sh.city ? ' · ' + esc(sh.city) : '') + '</div>' +
       (p.old ? '<div class="old">' + money(p.old) + '</div>' : '') + '<div class="cfoot"><div class="cpr"><div class="price">' + pr(p) + '</div></div>' +
-      (isS(p) ? '<button class="addbtn in" data-go="#p/' + p.id + '" aria-label="' + t('svcMore') + '"><span aria-hidden="true">→</span></button>' : p.stock > 0 ? '<button class="addbtn ' + (inCart ? 'in' : '') + '" data-add="' + p.id + '" aria-label="' + (inCart ? t('inCart') : t('add')) + '"><span aria-hidden="true">' + (inCart ? '✓' : '+') + '</span></button>' : '<div class="small muted">—</div>') + '</div></div></div>';
+      (isS(p) || !(p.price > 0) ? '<button class="addbtn in" data-go="#p/' + p.id + '" aria-label="' + t('svcMore') + '"><span aria-hidden="true">→</span></button>' : p.stock > 0 ? '<button class="addbtn ' + (inCart ? 'in' : '') + '" data-add="' + p.id + '" aria-label="' + (inCart ? t('inCart') : t('add')) + '"><span aria-hidden="true">' + (inCart ? '✓' : '+') + '</span></button>' : '<div class="small muted">—</div>') + '</div></div></div>';
   }
   const grid = (list) => list.length ? '<div class="grid">' + list.map(card).join('') + '</div>' : '<div class="empty"><div>🔎</div>' + t('nothing') + '</div>';
   // постепенная отрисовка длинного списка: первые PGN карточек, остальные порциями при прокрутке
@@ -480,6 +480,7 @@
   const skelCatalog = () => '<div class="sec" aria-busy="true" style="padding-top:12px"><div class="chips sk-chips" aria-hidden="true" style="padding:0 0 12px"><i></i><i></i><i></i><i></i></div>' + skelGrid(6) + '</div>';
   const rulesFoot = () => '<div class="rfoot"><button class="link small" data-go="#rules">' + t('rulesLink') + '</button></div>';
   function addToCart(pid, v) {
+    { const p0 = prodById(pid); if (p0 && !(p0.price > 0)) { toast(t('negot'), '💬'); return; } }
     const p = prodById(pid); if (!p) return;
     if (isS(p)) { location.hash = '#p/' + pid; return; }
     if (p.vars.length && !v) { location.hash = '#p/' + pid; return; }
@@ -642,7 +643,7 @@
       (more.length ? '<div class="h2" style="margin-top:18px">' + esc(sh.name || '') + '</div>' + grid(more) : '') +
       (simil.length ? '<div class="h2" style="margin-top:18px">' + t('similar') + '</div>' + grid(simil) : '') + '<div style="height:70px"></div></div>' +
       '<div class="action"><div class="in">' + prodIcon(sh, p) +
-      (isS(p) && p.status === 'ok' ? '<button class="btn" data-svc="' + p.id + '">' + K(p, 'Order') + '</button>' : p.stock > 0 && p.status === 'ok' ? '<button class="btn" data-buy="' + p.id + '">' + t('buyNow') + '</button>' : '<button class="btn" disabled>' + (p.status !== 'ok' ? t('st')[p.status] || '' : '—') + '</button>') + '</div></div>' + tabbar('catalog');
+      (isS(p) && p.status === 'ok' ? '<button class="btn" data-svc="' + p.id + '">' + K(p, 'Order') + '</button>' : !(p.price > 0) && p.status === 'ok' ? '<button class="btn" data-svc="' + p.id + '">' + t('writeSeller') + '</button>' : p.stock > 0 && p.status === 'ok' ? '<button class="btn" data-buy="' + p.id + '">' + t('buyNow') + '</button>' : '<button class="btn" disabled>' + (p.status !== 'ok' ? t('st')[p.status] || '' : '—') + '</button>') + '</div></div>' + tabbar('catalog');
   };
   const REV = {};
   function reviewsBlock(sh) {
@@ -1054,9 +1055,9 @@
   // услугу не кладут в корзину: клиент пишет мастеру с готовым текстом
   function orderService(id) {
     const p = prodById(id); if (!p) return;
-    if (chatOn(shopById(p.shop))) { chatGo(p.shop, p.id, K(p, 'Hi') + (sel[id] ? ' (' + sel[id] + ')' : '')); return; }
+    if (chatOn(shopById(p.shop))) { chatGo(p.shop, p.id, (isS(p) ? K(p, 'Hi') : t('askHi')) + (sel[id] ? ' (' + sel[id] + ')' : '')); return; }
     const c = (shopById(p.shop) || {}).contact;
-    const m = chatLink(c, K(p, 'Hi') + '\n«' + L(p) + '»' + (sel[id] ? ' (' + sel[id] + ')' : '') + ' — ' + pr(p) + '\n' + prodLink(id));
+    const m = chatLink(c, (isS(p) ? K(p, 'Hi') : t('askHi')) + '\n«' + L(p) + '»' + (sel[id] ? ' (' + sel[id] + ')' : '') + ' — ' + pr(p) + '\n' + prodLink(id));
     haptic('medium');
     if (m) openChat(m, 'copiedMsg'); else if (c) openContact(c); else toast(t('noContact'), '💬');
   }
