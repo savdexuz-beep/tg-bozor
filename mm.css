@@ -1,0 +1,30 @@
+/* Мульти-базар: только страницы /<id>/ (корень TG-Bozor этот файл не грузит). Цвета — из --accent* (их ставит mm.js из markets/<id>.js). */
+.banners .banner:first-child{color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2))!important}
+.banners .banner:first-child small{color:rgba(255,255,255,.9);opacity:1}
+.banners .banner:first-child .bgo{background:#fff;color:var(--accent2)}
+.svcb{background:linear-gradient(135deg,var(--accent-soft),#fff)}
+.mmlogo{font-size:19px;white-space:nowrap;min-width:0}
+.mmlogo span{overflow:hidden;text-overflow:ellipsis}
+.mmcl{font-size:11.5px;line-height:1.3;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mmrq{display:inline-block;font-size:10.5px;font-weight:800;color:var(--accent2);background:var(--accent-soft);border-radius:6px;padding:1px 6px;margin-right:4px;vertical-align:1px}
+.chips.mmk{padding-top:2px}
+.mmspecs{margin:0 0 14px}
+.mmspecs dl{margin:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.mmspecs dl>div{display:flex;gap:12px;padding:9px 12px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.35}
+.mmspecs dl>div:first-child{border-top:0}
+.mmspecs dt{color:var(--muted);flex:0 0 42%;min-width:0;overflow-wrap:anywhere}
+.mmspecs dd{margin:0;font-weight:600;flex:1;min-width:0;overflow-wrap:anywhere}
+.mmlinks{display:flex;flex-wrap:wrap;gap:6px}
+.mmlinks .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.mmseg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mmseg button{flex:1;min-width:0;min-height:44px;padding:8px 6px;font-weight:700;font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+.mmseg button.on{background:var(--accent);color:#fff}
+.mmfs{border:0;padding:0;margin:0 0 12px;min-width:0}
+.mmfs legend{padding:0;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:5px}
+.mmchk{display:flex;flex-wrap:wrap;gap:8px}
+.mmchk label{color:var(--text);margin:0;display:flex;align-items:center;gap:6px;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;font-size:13.5px;font-weight:600}
+.mmchk input,.mmbool input{width:auto;margin:0}
+.mmbool{gap:8px;margin:0 0 12px;min-height:40px}
+.mmdims{display:flex;gap:6px;align-items:center}
+.mmdims input{min-width:0}
+.banners .banner:first-child .bnew{background:rgba(255,255,255,.22);color:#fff}

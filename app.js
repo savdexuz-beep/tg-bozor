@@ -2,10 +2,11 @@
 (function () {
   'use strict';
   const API = 'https://xprotusvwqzngxxpysrm.supabase.co/functions/v1/bozor-api';
-  const BOT = 'tgbozor_uz_bot';
+  const MK = window.BOZOR_MARKET || null, V2 = !!MK; // другой базар (markets/<id>.js + mm.js); без конфига — TG-Bozor как есть
+  const BOT = V2 ? MK.telegram.bot : 'tgbozor_uz_bot';
   const W = window.Telegram && window.Telegram.WebApp;
   const tg = W && W.initData ? W : null;
-  const KEY = 'tgbozor_app_v1';
+  const KEY = V2 ? 'bozor_' + MK.id + '_app_v1' : 'tgbozor_app_v1';
   const $app = document.getElementById('app');
 
   // ---------- тексты ----------
@@ -170,7 +171,7 @@
     }
   };
 
-  const CATS = [
+  const CATS = V2 ? MK.categories : [
     { id: 'kiyim', e: '👗', uz: 'Kiyim-kechak', ru: 'Одежда и обувь' }, { id: 'tech', e: '🎧', uz: 'Elektronika', ru: 'Электроника' },
     { id: 'uy', e: '🏠', uz: 'Uy-ro‘zg‘or', ru: 'Для дома' }, { id: 'mebel', e: '🛋️', uz: 'Mebel', ru: 'Мебель' },
     { id: 'bola', e: '🧸', uz: 'Bolalar uchun', ru: 'Детям' }, { id: 'gozal', e: '💄', uz: 'Go‘zallik', ru: 'Красота' },
@@ -192,18 +193,21 @@
   const tgUser = (W && W.initDataUnsafe && W.initDataUnsafe.user) || null;
   if (!S.lang) S.lang = tgUser && tgUser.language_code === 'uz' ? 'uz' : (navigator.language || '').startsWith('uz') ? 'uz' : 'ru';
   if (!S.user.name && tgUser) S.user.name = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ');
-  const KEYC = 'tgbozor_cat_v1';
+  const KEYC = V2 ? 'bozor_' + MK.id + '_cat_v1' : 'tgbozor_cat_v1';
   const save = () => { const v = JSON.stringify(S); try { localStorage.setItem(KEY, v); } catch (e) { try { localStorage.removeItem(KEYC); localStorage.setItem(KEY, v); } catch (x) {} } };
   const t = (k) => T[S.lang][k] || T.ru[k] || k;
   const L = (o) => (o && (o[S.lang] || o.ru)) || '';
   const D = { shops: [], products: [], loaded: false, me: null, myProducts: [], shopOrders: null, myOrders: null, admin: null, gst: {} };
 
-  const pmap = (p) => ({ id: p.id, shop: p.shop, cat: p.cat, uz: p.title_uz, ru: p.title_ru, descr: p.descr || '', price: +p.price, old: +p.old_price || 0, e: p.emoji || '📦', vars: p.vars || [], stock: p.stock, sold: p.sold || 0, views: p.views || 0, photos: p.photos || [], video: p.video || '', vlink: p.video_link || '', status: p.status || 'ok', recheck: !!p.recheck, reason: p.reject_reason, created: Date.parse(p.created_at) || 0, lite: !!p.lite, pn: p.lite ? +p.photos_n || 0 : (p.photos || []).length });
+  const pmap = (p) => (MM ? MM.pm(pmap0(p), p) : pmap0(p));
+  const pmap0 = (p) => ({ id: p.id, shop: p.shop, cat: p.cat, uz: p.title_uz, ru: p.title_ru, descr: p.descr || '', price: +p.price, old: +p.old_price || 0, e: p.emoji || '📦', vars: p.vars || [], stock: p.stock, sold: p.sold || 0, views: p.views || 0, photos: p.photos || [], video: p.video || '', vlink: p.video_link || '', status: p.status || 'ok', recheck: !!p.recheck, reason: p.reject_reason, created: Date.parse(p.created_at) || 0, lite: !!p.lite, pn: p.lite ? +p.photos_n || 0 : (p.photos || []).length });
   // каталог приходит кратким (lite: начало описания и первое фото); полные описание и фото товара догружает loadFull при открытии.
   // FULL — полные ответы по id, FS — ход догрузки (load | ok | err | no — сервер полного не отдал | gone — не продаётся), XP/XS — открытые по ссылке товар и магазин, которых ещё нет в каталоге.
   // Форма продавца, «скрыть» и копия берут данные только из D.myProducts (ответ me, он всегда полный).
   const FULL = new Map(), XP = new Map(), XS = new Map(), FS = {};
   const LDESC = 160, TOP = 60; // длина краткого описания на сервере; сколько новых товаров просим для первого показа
+  const hasMedia = (p) => (p.pn > 0 || !!p.video) ? 1 : 0; // объявления с фото/видео выше (владелец 18.12)
+  const mediaFirst = (cmp) => (a, b) => (hasMedia(b) - hasMedia(a)) || cmp(a, b);
   const fill = (p, x) => { p.descr = x.descr || ''; p.photos = x.photos || []; p.pn = p.photos.length; p.lite = false; p._n = undefined; };
   const sameAs = (p, x) => (x.descr || '').startsWith(p.descr) && (x.photos || []).length === p.pn && (x.photos || [])[0] === p.photos[0]; // товар с тех пор не меняли
   // индексы каталога: id→магазин/товар, число карточек у магазина, магазины с карточками, города; строятся один раз после загрузки
@@ -217,12 +221,12 @@
   const avail = (c) => !GONE.has(c.pid) && !!prodById(c.pid);
   const catById = (id) => CATS.find((c) => c.id === id) || CATS[CATS.length - 1];
   const money = (n) => Number(n).toLocaleString('ru-RU').replace(/[ ,]/g, ' ') + ' ' + t('sum');
-  const SVC = 'xizmat', JOB = 'ish', NOC = [SVC, JOB];
-  const isS = (p) => !!p && NOC.includes(p.cat); // раздел без корзины: клиент пишет напрямую
-  const isJ = (p) => !!p && p.cat === JOB;
-  const K = (p, k) => t((isJ(p) || p === JOB ? 'job' : 'svc') + k); // ключ текста для услуги или вакансии
+  const SVC = 'xizmat', JOB = 'ish', NOC = V2 ? MK.categories.filter((c) => c.kinds[0] !== 'product' || !(MK.kinds.product && MK.kinds.product.cart)).map((c) => c.id) : [SVC, JOB];
+  const isS = (p) => (MM ? MM.isS(p) : !!p && NOC.includes(p.cat)); // раздел без корзины: клиент пишет напрямую
+  const isJ = (p) => (MM ? MM.isJ(p) : !!p && p.cat === JOB);
+  const K = (p, k) => MM ? MM.K(p, k) : t((isJ(p) || p === JOB ? 'job' : 'svc') + k); // ключ текста для услуги или вакансии
   // у услуги цена «от»: 50 000 so‘mdan / от 50 000 сум
-  const pr = (p) => (!isS(p) ? money(p.price) : !(p.price > 0) ? t('negot') : S.lang === 'uz' ? money(p.price) + t('svcFrom') : t('svcFrom') + ' ' + money(p.price));
+  const pr = (p) => MM ? MM.pr(p) : (!isS(p) ? money(p.price) : !(p.price > 0) ? t('negot') : S.lang === 'uz' ? money(p.price) + t('svcFrom') : t('svcFrom') + ' ' + money(p.price));
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // сердечко «избранное»: SVG вместо эмодзи (на разных системах эмодзи разного цвета)
   const heart = (on, sz) => '<svg class="hrt' + (on ? ' on' : '') + '" viewBox="0 0 24 24" width="' + (sz || 18) + '" height="' + (sz || 18) + '" aria-hidden="true"><path d="M12 20.3s-7.4-4.5-9.2-9.1C1.6 8 3.6 4.6 7 4.6c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.4 0 5.4 3.4 4.2 6.6-1.8 4.6-9.2 9.1-9.2 9.1z"/></svg>';
@@ -232,15 +236,15 @@
   const tint = (sh) => (sh && /^#[0-9a-f]{6}$/i.test(sh.color) ? ' style="--shop:' + sh.color + '"' : '');
   const cartCount = () => S.cart.reduce((a, c) => a + c.q, 0);
   const haptic = (k) => { try { tg && tg.HapticFeedback.impactOccurred(k || 'light'); } catch (e) {} };
-  const plural = (n) => { if (S.lang === 'uz') return n + ' ' + t('products'); const m = n % 10, h = n % 100; return n + ' ' + (m === 1 && h !== 11 ? 'товар' : m >= 2 && m <= 4 && (h < 12 || h > 14) ? 'товара' : 'товаров'); };
+  const plural = (n) => { if (MM) return MM.plural(n); if (S.lang === 'uz') return n + ' ' + t('products'); const m = n % 10, h = n % 100; return n + ' ' + (m === 1 && h !== 11 ? 'товар' : m >= 2 && m <= 4 && (h < 12 || h > 14) ? 'товара' : 'товаров'); };
   const revs = (n) => { if (S.lang === 'uz') return n + ' ' + t('revN'); const m = n % 10, h = n % 100; return n + ' ' + (m === 1 && h !== 11 ? 'отзыв' : m >= 2 && m <= 4 && (h < 12 || h > 14) ? 'отзыва' : 'отзывов'); };
   // рейтинг магазина считает сервер по оценкам покупателей выполненных заказов (review); нет отзывов — звёзд нет
   const hasRev = (sh) => !!sh && +sh.reviews > 0 && Number.isFinite(+sh.rating) && +sh.rating > 0;
   const r1 = (sh) => (+sh.rating).toFixed(1).replace('.', ',');
   const rateTxt = (sh) => (hasRev(sh) ? ' · ⭐ ' + r1(sh) + ' · ' + revs(+sh.reviews) : '');
-  const shopLink = (id) => 'https://t.me/' + BOT + '?startapp=s_' + id;
-  const inviteText = (s) => 'Assalomu alaykum! TG-Bozorda «' + s.name + '» do‘koningizni ochdik va mahsulotlaringizni qo‘ydik. Havolani oching, do‘kon sizniki bo‘ladi.\n\nЗдравствуйте! Мы открыли ваш магазин «' + s.name + '» в TG-Bozor и добавили товары. Откройте ссылку, и магазин станет вашим:\nhttps://t.me/' + BOT + '?startapp=c_' + s.claim;
-  const prodLink = (id) => 'https://t.me/' + BOT + '?startapp=p_' + id;
+  const shopLink = (id) => MM ? MM.link('s_' + id) : 'https://t.me/' + BOT + '?startapp=s_' + id;
+  const inviteText = (s) => MM ? MM.invite(s) : 'Assalomu alaykum! TG-Bozorda «' + s.name + '» do‘koningizni ochdik va mahsulotlaringizni qo‘ydik. Havolani oching, do‘kon sizniki bo‘ladi.\n\nЗдравствуйте! Мы открыли ваш магазин «' + s.name + '» в TG-Bozor и добавили товары. Откройте ссылку, и магазин станет вашим:\nhttps://t.me/' + BOT + '?startapp=c_' + s.claim;
+  const prodLink = (id) => MM ? MM.link('p_' + id) : 'https://t.me/' + BOT + '?startapp=p_' + id;
   // готовый текст объявления для Telegram-групп (формат, к которому привыкли в барахолках)
   function postText(p) {
     const sh = shopById(p.shop) || (D.me && D.me.shop) || {};
@@ -283,11 +287,12 @@
   async function api(action, body, ms) {
     const ac = ms && window.AbortController ? new AbortController() : null, tm = ac ? setTimeout(() => ac.abort(), ms) : 0;
     try {
-      const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', 'x-init-data': tg ? tg.initData : '' }, body: JSON.stringify(Object.assign({ action: action }, body || {})), signal: ac ? ac.signal : undefined });
+      if (MM) body = MM.req(action, body);
+      const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', 'x-init-data': tg ? tg.initData : '' }, body: JSON.stringify(Object.assign({ action: action }, body || {}, V2 ? { market: MK.id } : null)), signal: ac ? ac.signal : undefined });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) { const e = new Error(j.error || 'http ' + r.status); e.code = r.status; throw e; }
-      return j;
-    } catch (e) { if (e.name === 'AbortError') throw new Error('timeout'); throw e; } finally { clearTimeout(tm); } // у AbortError свой code = 20, его нельзя путать с ответом сервера
+      return MM ? MM.got(action, body, j) : j;
+    } catch (e) { if (e.name === 'AbortError') throw new Error('timeout'); if (MM) MM.err(e); throw e; } finally { clearTimeout(tm); } // у AbortError свой code = 20, его нельзя путать с ответом сервера
   }
   function reindex() {
     const sm = new Map(), pm = new Map(), cnt = new Map();
@@ -380,7 +385,7 @@
     if (D.joined) D.shopOrders = null; // заказы, пришедшие до входа продавца
     rerender(); chatMe();
   }
-  const needTg = (x) => '<div class="empty"><div>📱</div>' + t('openTg') + '<br><br><a class="btn" style="display:inline-block;padding:12px 22px" href="https://t.me/' + BOT + '?startapp=home">' + t('openTgBtn') + '</a>' + (x ? '<br><br>' + x : '') + '</div>';
+  const needTg = (x) => MM && !MM.ready() ? MM.soon(x) : '<div class="empty"><div>📱</div>' + t('openTg') + '<br><br><a class="btn" style="display:inline-block;padding:12px 22px" href="https://t.me/' + BOT + '?startapp=home">' + t('openTgBtn') + '</a>' + (x ? '<br><br>' + x : '') + '</div>';
   const ordBtn = () => '<button class="btn ghost cbtn" data-go="#orders">📦 ' + t('myOrders') + '</button>';
 
   // ---------- уведомления ----------
@@ -391,13 +396,13 @@
     el.innerHTML = '<i>' + (icon || '✅') + '</i><div>' + esc(text) + '</div>';
     el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
   }
-  const fail = (e) => { toast(t({ fill: 'fill', link: 'badLink', video: 'vBad', 'too big': 'vBig', 'storage full': 'vFull', card: 'badCard', cardname: 'badCardName', nodeliv: 'noDelivT', nopickup: 'noPickT', state: 'stateErr', image: 'badImg', claim: 'eClaim', hasshop: 'eHas', claimadmin: 'eAdm', limit: 'chatLimit', text: 'chatTooLong', geo: 'geoBad', addr: 'geoAddrBad', chatoff: 'chatOff', name: 'badName', auth: 'chatReopen', user: 'admNoOwner' }[e && e.message] || 'err'), '⚠️'); try { tg && tg.HapticFeedback.notificationOccurred('error'); } catch (x) {} };
+  const fail = (e) => { if (MM && MM.fail(e)) return; toast(t({ fill: 'fill', link: 'badLink', video: 'vBad', 'too big': 'vBig', 'storage full': 'vFull', card: 'badCard', cardname: 'badCardName', nodeliv: 'noDelivT', nopickup: 'noPickT', state: 'stateErr', image: 'badImg', claim: 'eClaim', hasshop: 'eHas', claimadmin: 'eAdm', limit: 'chatLimit', text: 'chatTooLong', geo: 'geoBad', addr: 'geoAddrBad', chatoff: 'chatOff', name: 'badName', auth: 'chatReopen', user: 'admNoOwner' }[e && e.message] || 'err'), '⚠️'); try { tg && tg.HapticFeedback.notificationOccurred('error'); } catch (x) {} };
 
   // ---------- общие куски ----------
   function header(o) {
     o = o || {};
     const back = o.back ? '<button class="back" data-act="back" aria-label="back">‹</button>' : '';
-    const title = o.title ? '<div class="title">' + esc(o.title) + '</div>' : '<div class="logo"><img src="logo.svg" alt="" width="43" height="33"><span>TG-<b>Bozor</b></span></div>';
+    const title = o.title ? '<div class="title">' + esc(o.title) + '</div>' : MM ? MM.logo() : '<div class="logo"><img src="logo.svg" alt="" width="43" height="33"><span>TG-<b>Bozor</b></span></div>';
     const lang = '<div class="lang"><button data-lang="uz" class="' + (S.lang === 'uz' ? 'on' : '') + '">UZ</button><button data-lang="ru" class="' + (S.lang === 'ru' ? 'on' : '') + '">RU</button></div>';
     // кнопка фильтров в поиске — только в большой шапке главной: обычная ссылка в каталог (там своя кнопка фильтров #fbtn)
     const fb = !o.hero ? '' : '<a class="sfb" href="#catalog" aria-label="' + t('catalog') + '"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></a>';
@@ -408,7 +413,7 @@
   }
   function tabbar(active) {
     // «Заказы» — в профиле; вкладка «Сообщения» видна всегда (без чата там подсказка и выход в заказы), чтобы панель не прыгала
-    const tabs = [['home', '🏠', t('home')], ['catalog', '🔍', t('catalog')], ['cart', '🛒', t('cart')], ['chats', '💬', t('chats')], ['profile', '👤', t('profile')]];
+    const tabs = [['home', '🏠', t('home')], ['catalog', '🔍', t('catalog')], ['cart', '🛒', t('cart')], ['chats', '💬', t('chats')], ['profile', '👤', t('profile')]].filter((x) => !MM || MM.tab(x[0]));
     return '<nav class="tabbar"><div class="in">' + tabs.map((x) => '<button class="tab ' + (active === x[0] ? 'on' : '') + '" data-go="#' + x[0] + '"' + (active === x[0] ? ' aria-current="page"' : '') + '><i aria-hidden="true">' + x[1] + '</i><span class="tl">' + x[2] + '</span>' + (x[0] === 'cart' && cartCount() ? '<em>' + cartCount() + '</em>' : x[0] === 'chats' ? chatTab() : '') + '</button>').join('') + '</div></nav>';
   }
   // картинка проявляется после загрузки; пока грузится — перелив (.shm). Уже загруженные адреса не мигают при повторном render()
@@ -426,7 +431,7 @@
     const sale = p.old ? '<span class="badge">−' + Math.round((1 - p.price / p.old) * 100) + '%</span>' : '';
     const seen = S.seen.includes(p.id);
     return '<div class="card" data-go="#p/' + p.id + '"><div class="pic"' + tint(sh) + '>' + pic(p) + sale + (p.video || p.vlink ? '<span class="vb">▶</span>' : '') + (seen ? '<span class="seen" aria-hidden="true">' + t('seen') + '</span>' : '') + favBtn(p.id, 'fav') + '</div><div class="ci">' +
-      '<div class="pname">' + esc(L(p)) + (seen ? '<span class="vh"> · ' + t('seen') + '</span>' : '') + '</div><div class="pshop">' + esc(sh.name || '') + (sh.city ? ' · ' + esc(sh.city) : '') + '</div>' +
+      '<div class="pname">' + esc(L(p)) + (seen ? '<span class="vh"> · ' + t('seen') + '</span>' : '') + '</div>' + (MM ? MM.cline(p) : '') + '<div class="pshop">' + esc(sh.name || '') + (sh.city ? ' · ' + esc(sh.city) : '') + '</div>' +
       (p.old ? '<div class="old">' + money(p.old) + '</div>' : '') + '<div class="cfoot"><div class="cpr"><div class="price">' + pr(p) + '</div></div>' +
       (isS(p) ? '<button class="addbtn in" data-go="#p/' + p.id + '" aria-label="' + t('svcMore') + '"><span aria-hidden="true">→</span></button>' : p.stock > 0 ? '<button class="addbtn ' + (inCart ? 'in' : '') + '" data-add="' + p.id + '" aria-label="' + (inCart ? t('inCart') : t('add')) + '"><span aria-hidden="true">' + (inCart ? '✓' : '+') + '</span></button>' : '<div class="small muted">—</div>') + '</div></div></div>';
   }
@@ -548,8 +553,8 @@
     if (noData() && !D.part) return header({ search: true, hero: true }) + banners + cats + errBlock() + rulesFoot() + tabbar('home');
     // списки главной считаем один раз на каталог, а не на каждую перерисовку
     const H = IX.home || (IX.home = (() => {
-      const list = D.products.filter((p) => !isS(p)), svc = D.products.filter(isS).sort((a, b) => b.created - a.created);
-      return { list: list, jobs: svc.filter(isJ), srv: svc.filter((p) => !isJ(p)), newest: list.slice().sort((a, b) => b.created - a.created).slice(0, 10), pop: list.slice().sort((a, b) => b.sold - a.sold).slice(0, 10) };
+      const list = D.products.filter((p) => !isS(p)), svc = D.products.filter(isS).sort(mediaFirst((a, b) => b.created - a.created));
+      return { list: list, jobs: svc.filter(isJ), srv: svc.filter((p) => !isJ(p)), newest: list.slice().sort(mediaFirst((a, b) => b.created - a.created)).slice(0, 10), pop: list.slice().sort(mediaFirst((a, b) => b.sold - a.sold)).slice(0, 10) };
     })());
     const list = H.list, jobs = H.jobs, srv = H.srv;
     const sb = (id, ico) => '<button class="svcb" data-go="#catalog/' + id + '"><i>' + ico + '</i><div><b>' + K(id, 'T') + '</b><small>' + K(id, 'Lead') + '</small></div></button>';
@@ -577,9 +582,9 @@
   const F = { sale: false, video: false, lo: 0, hi: 0, open: false, panel: false }; // open — поля цены, panel — вся панель фильтров
   const PR = [[0, 100000], [100000, 300000], [300000, 1000000], [1000000, 0]];
   const resetF = () => Object.assign(F, { sale: false, video: false, lo: 0, hi: 0, open: false });
-  const fits = (p) => (!F.sale || p.old > p.price) && (!F.video || p.video || p.vlink) && p.price >= F.lo && (!F.hi || p.price <= F.hi);
-  const fOn = () => F.sale || F.video || F.lo || F.hi;
-  const fN = () => (F.sale ? 1 : 0) + (F.video ? 1 : 0) + (F.lo || F.hi ? 1 : 0) + (cityF ? 1 : 0); // число активных фильтров на кнопке
+  const fits = (p) => (!MM || MM.fits(p)) && (!F.sale || p.old > p.price) && (!F.video || p.video || p.vlink) && p.price >= F.lo && (!F.hi || p.price <= F.hi);
+  const fOn = () => F.sale || F.video || F.lo || F.hi || (MM ? MM.fN() : 0);
+  const fN = () => (MM ? MM.fN() : 0) + (F.sale ? 1 : 0) + (F.video ? 1 : 0) + (F.lo || F.hi ? 1 : 0) + (cityF ? 1 : 0); // число активных фильтров на кнопке
   const fBtn = () => { const n = fN(); return '<button class="chip fbtn' + (n ? ' on' : '') + '" id="fbtn" data-fpanel="1" aria-expanded="' + F.panel + '" aria-controls="fpanel">' + t('filters') + (n ? ' · ' + n : F.panel ? ' ▴' : ' ▾') + '</button>'; };
   const n3 = (n) => money(n).replace(' ' + t('sum'), '');
   function filterBar() {
@@ -590,8 +595,8 @@
   const pricePanel = () => !F.open ? '' : '<div class="fprice"><div class="row"><input id="f_lo" inputmode="numeric" maxlength="13" aria-label="' + t('fPrice') + ' ' + t('fFrom') + '" placeholder="' + t('fFrom') + '" value="' + (F.lo ? n3(F.lo) : '') + '"><span>—</span><input id="f_hi" inputmode="numeric" maxlength="13" aria-label="' + t('fPrice') + ' ' + t('fTo') + '" placeholder="' + t('fTo') + '" value="' + (F.hi ? n3(F.hi) : '') + '"></div><div class="asks">' + PR.map((x, i) => '<button class="chip ' + (F.lo === x[0] && F.hi === x[1] ? 'on' : '') + '" data-fpr="' + i + '">' + t('fP')[i] + '</button>').join('') + '</div></div>';
   function catList(cat) {
     const q = (V._q || '').trim();
-    const list = D.products.filter((p) => (cat ? p.cat === cat : q || !isS(p)) && (!cityF || cityOf(shopById(p.shop)) === cityF) && fits(p) && match(p, V._q || ''));
-    list.sort(sortMode === 'cheap' ? (a, b) => a.price - b.price : sortMode === 'exp' ? (a, b) => b.price - a.price : sortMode === 'pop' ? (a, b) => b.sold - a.sold : (a, b) => b.created - a.created);
+    const list = D.products.filter((p) => (cat ? p.cat === cat : MM ? MM.inAll(p, q) : q || !isS(p)) && (!cityF || cityOf(shopById(p.shop)) === cityF) && fits(p) && match(p, V._q || ''));
+    list.sort(sortMode === 'cheap' ? (a, b) => a.price - b.price : sortMode === 'exp' ? (a, b) => b.price - a.price : sortMode === 'pop' ? mediaFirst((a, b) => b.sold - a.sold) : mediaFirst((a, b) => b.created - a.created));
     if (!list.length && D.wait) return loading(); // показан сохранённый каталог, свежий ещё в пути
     if (!list.length && fOn()) return '<div class="empty"><div>🔎</div>' + t('fEmpty') + '<br><br><button class="btn ghost" style="padding:12px 22px" data-flt="reset">' + t('fReset') + '</button></div>';
     if (!list.length && NOC.includes(cat) && !q) return '<div class="empty"><div>' + (cat === JOB ? '💼' : '🛠️') + '</div>' + K(cat, 'Empty') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + K(cat, 'Add') + '</button></div>';
@@ -649,7 +654,7 @@
   V.shop = (id) => {
     const sh = shopById(id);
     if (!sh) return header({ back: true, title: '' }) + (!D.loaded || D.wait ? loading() : noData() ? errBlock() : '<div class="empty"><div>🏪</div>' + t('nothing') + '</div>') + tabbar('catalog');
-    const list = D.products.concat([...XP.values()].filter((p) => !IX.p.has(p.id))).filter((p) => p.shop === id), part = !D.loaded || noData(); // part — известны не все товары магазина
+    const list = D.products.concat([...XP.values()].filter((p) => !IX.p.has(p.id))).filter((p) => p.shop === id).sort(mediaFirst((a, b) => b.created - a.created)), part = !D.loaded || noData(); // part — известны не все товары магазина
     return header({ back: true, title: sh.name }) +
       '<div class="shead"><div class="slogo" style="background:' + color(sh) + '">' + esc(sh.emoji || '🏪') + '</div><div style="flex:1"><h1>' + esc(sh.name) + '</h1><div class="small muted">📍 ' + esc(cityOf(sh)) + rateTxt(sh) + '</div>' + (sh.about ? '<div class="small" style="margin-top:4px">' + esc(sh.about) + '</div>' : '') + '</div></div>' +
       '<div class="sec" style="padding-top:0">' + shopGeo(sh) + '<div class="row shrow"><div class="muted small">' + (part ? '' : plural(list.length)) + '</div>' + shopContact(sh) + '<button class="chip" data-share="' + sh.id + '">🔗 ' + t('share') + '</button></div>' + extNote(sh) + (part && !list.length ? '' : pgrid(list)) + (!part ? '' : D.loaded ? errBlock() : loading()) + terms(sh) + reviewsBlock(sh) + '</div>' + tabbar('catalog');
@@ -1028,7 +1033,7 @@
   // готовые вопросы продавцу: лишние не показываем (размер уже в вариантах, город известен)
   function askList(p) {
     const a = t('ask'), city = S.user.city;
-    if (isS(p)) return Object.entries(t(isJ(p) ? 'askJ' : 'askS'));
+    if (isS(p) && (!MM || MM.kind(p) !== 'product')) return Object.entries(t(isJ(p) ? 'askJ' : 'askS'));
     const l = [['stock', a.stock]];
     if (p.cat === 'ovqat' || p.cat === 'gozal') l.push(['fresh', a.fresh]);
     else if (p.cat === 'tech') l.push(['warr', a.warr], ['color', a.color]);
@@ -1907,6 +1912,8 @@
     } catch (x) { fail(x); } finally { busy = false; if (route().startsWith('seller')) rerender(); }
   }
 
+  // другой базар: тексты, виды объявлений, поля, «скоро» — в mm.js; для TG-Bozor MM = null и ни один хук не срабатывает
+  const MM = V2 && window.BOZOR_MM ? window.BOZOR_MM({ MK: MK, T: T, S: S, D: D, F: F, V: V, IX: IX, CATS: CATS, NOC: NOC, tg: tg, W: W, BOT: BOT, esc: esc, t: t, L: L, money: money, catById: catById, shopById: shopById, prodById: prodById, api: api, toast: toast, render: render, rerender: rerender, save: save, header: header, tabbar: tabbar, homeBanners: homeBanners, grid: grid, pgrid: pgrid, skelGrid: skelGrid, errBlock: errBlock, noData: noData, partBar: partBar, rulesFoot: rulesFoot, loading: loading, route: route, haptic: haptic, color: color, cityOf: cityOf }) : null;
   // ---------- запуск ----------
   const cssv = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const hex = (v) => (/^#[0-9a-f]{6}$/i.test(v) ? v : '');
