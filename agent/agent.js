@@ -20,7 +20,7 @@
 
   // ---------- нормализация (латиница без апострофов; кириллица -> латиница) ----------
   const CYR = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'j', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'x', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'sh', ъ: '', ы: 'i', ь: '', э: 'e', ю: 'yu', я: 'ya', ў: 'o', қ: 'q', ғ: 'g', ҳ: 'h' };
-  const norm = (s) => String(s == null ? '' : s).toLowerCase().replace(/[‘’ʻʼ'`´]/g, '').replace(/ö/g, 'o').replace(/ğ/g, 'g').replace(/ş/g, 'sh').replace(/ç/g, 'ch')
+  const norm = (s) => String(s == null ? '' : s).toLowerCase().replace(/[‘’ʻʼʿ′'`´]/g, '').replace(/ö/g, 'o').replace(/ğ/g, 'g').replace(/ş/g, 'sh').replace(/ç/g, 'ch')
     .replace(/[а-яёўқғҳ]/g, (c) => CYR[c] != null ? CYR[c] : c).replace(/[^a-z0-9 \-–—.,]+/g, ' ').replace(/\s+/g, ' ').trim();
   const words = (s) => norm(s).replace(/[.,\-–—]+/g, ' ').split(' ').filter(Boolean);
 
@@ -37,6 +37,8 @@
     ['kompyuter|компьютер|pc|пк|sistemnik', 'texnika'], ['monitor|монитор', 'texnika'], ['televizor|телевизор|tv|тв', 'texnika'], ['konditsioner|кондиционер|kondisioner|split|сплит', 'texnika'],
     ['xolodilnik|холодильник|muzlatgich', 'texnika'], ['stiralnaya|стиральная|стиралка|kirmashina|kir yuvish', 'texnika'], ['changyutgich|пылесос|pylesos', 'texnika'],
     ['mikroto‘lqinli|микроволновка|mikrovolnovka|mikrovolnovaya', 'texnika'], ['printer|принтер', 'texnika'], ['kamera|камера|fotoapparat', 'texnika'], ['quloqchin|наушники|naushnik|airpods', 'texnika'],
+    ['apple|эпл|macbook|макбук', 'texnika'], ['lenovo|леново', 'texnika'], ['asus|асус', 'texnika'], ['acer|эйсер', 'texnika'], ['huawei|хуавей', 'texnika'], ['nokia|нокиа', 'texnika'], ['realme|реалми', 'texnika'], ['oppo|оппо', 'texnika'],
+    ['artel|артель', 'texnika'], ['shivaki|шивaки', 'texnika'], ['hisense|хайсенс', 'texnika'], ['bosch|бош', 'texnika'],
     ['gaz plita|газовая плита|plita gaz|duxovka|духовка', 'texnika'], ['texnika|техника|elektronika|электроника', 'texnika', 1],
     // material
     ['kafel|кафель|plitka|плитка|keramika|керамика|keramogranit', 'material'], ['sement|цемент|tsement', 'material'], ['gipsokarton|гипсокартон|gipskarton|gkl|гкл', 'material'],
@@ -50,7 +52,7 @@
     ['banner|баннер|vizitka|визитка|vizitki', 'dizayn'], ['qadoq|упаковка|upakovka', 'dizayn'], ['poligrafiya|полиграфия|pechat|печать|bosma', 'dizayn'], ['maket|макет', 'dizayn'],
     ['illyustratsiya|иллюстрация', 'dizayn'], ['grafik|график|figma|фигма|ui|ux', 'dizayn'], ['dizayn|дизайн|dizayner|дизайнер', 'dizayn it', 1],
     // it
-    ['sayt|сайт|website|veb|veb-sayt|landing|лендинг|internet-magazin|интернет-магазин', 'it'], ['bot|бот|telegram-bot|chatbot', 'it'], ['dasturchi|программист|dasturlash|разработчик|developer|razrabotchik', 'it'],
+    ['sayt|sajt|сайт|website|veb|veb-sayt|landing|лендинг|internet-magazin|интернет-магазин', 'it'], ['bot|бот|telegram-bot|chatbot', 'it'], ['dasturchi|программист|dasturlash|разработчик|developer|razrabotchik', 'it'],
     ['ilova|приложение|prilojenie|mobil|мобильное', 'it'], ['crm|срм|erp|1c|1с|avtomatlashtirish|автоматизация', 'it'], ['hosting|хостинг|domen|домен', 'it'],
     ['smm|смм|targetolog|таргетолог|target|таргет', 'it dizayn'], ['server|сервер|tarmoq|сеть|wifi|вайфай', 'it'], ['it|айти|ай-ти|kompyuter ustasi|системный администратор|sisadmin', 'it', 1],
     // общий TG-Bozor
@@ -160,6 +162,125 @@
   }
   const marketsOf = (q) => (q.any ? ALL : q.markets);
 
+  // =====================================================================
+  //  Устойчивость к опечаткам (без платного ИИ). Алгоритм — в fuzzy.js.
+  //  correct(raw) -> { text, changes:[{from,to,disp}] }: исправленный текст и список правок.
+  //  Порядок для каждого неизвестного слова: раскладка клавиатуры -> числовой контекст (mln/gacha) -> словарь/города/служебные слова
+  //  (скелет x/h q/k, Дамерау–Левенштейн, триграммы) -> слова каталога -> склейка «di van» -> разрыв «divantoshkent».
+  //  Слова с цифрами не трогаем; города не превращаем в категории.
+  // =====================================================================
+  const FZ = window.SDXFuzzy;
+  const LEX = ('salom assalom assalomu privet zdravstvuyte zdravstvuy hello rahmat raxmat spasibo blagodaryu thanks kuzat kuzatish kuzatib sledi sledit slezhu otslezhivat uvedomlenie podpiska xabarnoma ' +
+    'taqqosla taqqoslash solishtir solishtirish sravni sravnit sravnenie pochem narxlar narxi tsena tseni ortacha srednyaya srednie arzon arzonroq deshevo deshevle deshevyj byudjetnyj ' +
+    'ilova ilovalar prilozhenie prilozheniya bozorlar bazary yordam pomosh spravka savol vopros qidiruv poisk izlash izlayman izlayapman qidiryapman qidiraman kerak olmoqchiman nuzhen nujen nujna hochu xochu kupit nayti naiti pokazhi pokaji korsat bormi ' +
+    'shikoyat zhaloba pojalovatsya dostavka yetkazib yetkazish oplata tolov kontakt aloqa komissiya bepul pravila qoidalar taqiqlangan magazin dokon sotmoqchiman prodat').split(' ').map(norm).filter(Boolean);
+  const LEXSET = new Set(LEX);
+  const KNOWN_EXTRA = new Set(('yaxshi yaxshisi katta kichik yangi eski rangli sifatli qimmat qora oq qizil sariq yashil kerakli yoq nima qanday qayerda nega qachon srochno tez tezda bugun ertaga hozir sizga novyj staryj novoe bolshoj malenkij krasivyj ' +
+    'ishlatilgan ishlangan bunday shunday arzonlari bor gosht go‘sht myaso firma firmalar sinij siniy sinyaya goluboj').split(' ').map(norm));
+  const CTXW = ['mln', 'million', 'milyon', 'ming', 'mlrd', 'milliard', 'gacha', 'tagacha', 'ichida', 'boshlab', 'ortiq', 'yuqori', 'pastroq', 'arzonroq', 'qimmatroq', 'dorozhe', 'deshevle'];
+  const IDX = FZ ? new FZ.Index() : null;
+  if (IDX) {
+    G.forEach((g) => g.terms.forEach((t) => {
+      if (t.includes(' ')) { const j = t.replace(/ /g, ''); if (/^[a-z]+$/.test(j) && j.length >= 6) IDX.add({ w: j, out: t, kind: 'dict', gid: g.id }); }
+      else if (/^[a-z]+$/.test(t) && t.length >= 3) IDX.add({ w: t, out: t, kind: 'dict', gid: g.id });
+    }));
+    CITY.forEach((c) => c[1].forEach((s) => IDX.add({ w: s, out: s, kind: 'city', city: c[0] })));
+    LEX.forEach((w) => { if (/^[a-z]+$/.test(w)) IDX.add({ w, out: w, kind: 'lex' }); });
+    CTXW.forEach((w) => IDX.add({ w, out: w, kind: 'ctx' }));
+  }
+  let CIDX = FZ ? new FZ.Index() : null, catVer = -1, CATV = 0; // индекс слов из названий товаров (пересобирается при загрузке каталога)
+  function catIndex() {
+    if (!FZ || catVer === CATV) return CIDX;
+    CIDX = new FZ.Index(); const cnt = new Map();
+    ALL.forEach((m) => { const c = CACHE[m]; if (c && c.list) c.list.forEach((p) => p._tw.forEach((w) => { if (/^[a-z]{4,}$/.test(w)) cnt.set(w, (cnt.get(w) || 0) + 1); })); });
+    cnt.forEach((n, w) => CIDX.add({ w, out: w, kind: 'cat', n }));
+    catVer = CATV; return CIDX;
+  }
+  const unitRe = /^(mlrd|mln|million|millon|milyon|milliard|ming|tis|tys)/, dirW = new Set(MAXW.concat(MINW));
+  const cityKnown = (t) => /^(viloyat|oblast|obl)/.test(t) || CITY.some((c) => c[1].some((s) => t.startsWith(s) && t.length <= s.length + 5));
+  // слово из словаря: точное, с суффиксом (divanlar) или русским окончанием (плитку). Более короткое слово «noutbk» — уже опечатка.
+  const dictKnown = (t) => G.some((g) => g.terms.some((tm) => tm === t || (!tm.includes(' ') && ((tm.length >= 3 && t.length > tm.length && t.startsWith(tm) && t.length - tm.length <= 5) ||
+    (tm.length >= 5 && t.length >= tm.length && cpl(t, tm) >= Math.max(5, tm.length - 3) && t.length - tm.length <= 4)))));
+  const knownWord = (t) => /\d/.test(t) || STOP.has(t) || CHEAP.has(t) || dirW.has(t) || unitRe.test(t) || KNOWN_EXTRA.has(t) || LEXSET.has(t) || cityKnown(t) || dictKnown(t) || (catIndex() && catIndex().has(t));
+  const dispOf = (it) => {
+    if (it.kind === 'dict') { const raw = DICT[it.gid][0].split('|')[0]; return { uz: raw, ru: G[it.gid].ru || raw }; }
+    if (it.kind === 'city') return { uz: it.city, ru: it.city };
+    return { uz: it.out, ru: it.out };
+  };
+  const numLike = (s) => /^\d[\d.,]*$/.test(s);
+  function layoutHit(low) {
+    const c = [];
+    if (/^[a-z\[\];',.`]+$/.test(low)) { const r = FZ.swapEN(low); if (r) c.push(norm(r)); } // ghbdtn -> привет -> privet
+    if (/^[а-яё]+$/.test(low)) { const r = FZ.swapRU(low); if (r) c.push(r); } // вшмфт -> divan
+    let best = null;
+    for (const w of c) { if (w.length < 3 || !/^[a-z]+$/.test(w)) continue; const h = IDX.find(w, {}); if (h && (h.how === 'sk' || w.length >= 6) && (!best || h.d < best.d)) best = h; }
+    return best;
+  }
+  function correct(raw) {
+    const text0 = String(raw == null ? '' : raw).trim(), res = { text: text0, changes: [] };
+    if (!FZ || !IDX || !text0) return res;
+    const CI = catIndex(), T = [];
+    text0.split(/\s+/).forEach((p) => {
+      const nt = norm(p).replace(/^[.,\-–—]+|[.,\-–—]+$/g, '');
+      if (/^[a-z]+$/.test(nt)) { T.push({ raw: p, nt, low: p.toLowerCase() }); return; }
+      if (/^[a-z0-9]+$/.test(nt) && /[a-z]{3}\d|\d[a-z]{2}/.test(nt)) { // склеено с цифрами: divan3mln -> divan 3 mln
+        nt.replace(/([a-z]{3})(\d)/g, '$1 $2').replace(/(\d)([a-z]{2})/g, '$1 $2').split(' ').forEach((x) => T.push({ raw: x, nt: /^[a-z]+$/.test(x) ? x : null, low: x, sp: true }));
+        return;
+      }
+      T.push({ raw: p, nt: null, low: p.toLowerCase() });
+    });
+    const O = [], ch = []; let mod = false, prev = '';
+    const find = (w, ctx) => IDX.find(w, { ctx }) || CI.find(w, {});
+    const rec = (from, it, out) => { ch.push({ from, to: out, disp: dispOf(it) }); mod = true; };
+    const push = (s) => { O.push(s); prev = norm(s); };
+    for (let i = 0; i < T.length; i++) {
+      const t = T[i], nt = t.nt;
+      if (!nt) { // слово с знаками раскладки (ноутбук = «yjen,er»): пробуем только смену раскладки
+        const lh0 = t.low && /^[a-z\[\];',.`]{3,}$/.test(t.low) && /[\[\];',.`]/.test(t.low) && /[a-z]/.test(t.low) ? layoutHit(t.low) : null;
+        if (lh0 && lh0.how === 'sk') { rec(t.raw, lh0.it, lh0.it.out); push(lh0.it.out); } else { push(t.raw); if (t.sp) mod = true; }
+        continue;
+      }
+      if (t.sp) mod = true;
+      const ctx = numLike(prev) || unitRe.test(prev);
+      // склейка «di van», «te le fon»: 2–3 слова подряд неизвестны, вместе — слово словаря
+      let merged = false;
+      for (let k = 3; k >= 2 && !merged; k--) {
+        const grp = T.slice(i, i + k);
+        if (grp.length < k || !grp.every((x) => x.nt && x.nt.length >= 2 && !knownWord(x.nt))) continue;
+        const j = grp.map((x) => x.nt).join('');
+        if (j.length < 5) continue;
+        const h = find(j, false);
+        if (h && (h.how === 'sk' || h.d <= 1) && h.it.kind !== 'ctx') {
+          if (grp.map((x) => x.nt).join(' ') === h.it.out) { grp.forEach((x) => push(x.raw)); i += k - 1; merged = true; break; } // «gaz plita» набрано как есть: оставляем, слова не трогаем
+          rec(grp.map((x) => x.raw).join(' '), h.it, h.it.out); push(h.it.out); i += k - 1; merged = true;
+        }
+      }
+      if (merged) continue;
+      if (nt.length < 3 || knownWord(nt)) { push(t.raw); continue; }
+      const lh = layoutHit(t.low); // точное совпадение после смены раскладки сильнее любых правок букв
+      let h = lh && lh.how === 'sk' ? lh : find(nt, ctx) || lh;
+      if (h) { rec(t.raw.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''), h.it, h.it.out); push(h.it.out); continue; }
+      if (nt.length >= 7) { // слитно: divantoshkent, mlngacha
+        let sp = null;
+        for (let k = 3; k <= nt.length - 3 && !sp; k++) {
+          const a = nt.slice(0, k), b = nt.slice(k), ok = (x) => unitRe.test(x) || dirW.has(x) || cityKnown(x) || (x.length >= 4 && dictKnown(x));
+          if (ok(a) && ok(b)) sp = [a, b];
+        }
+        if (sp) {
+          const ds = sp.map((x) => { const f = IDX.find(x, { ctx: true }); return f ? dispOf(f.it) : { uz: x, ru: x }; });
+          ch.push({ from: t.raw, to: sp.join(' '), disp: { uz: ds.map((d) => d.uz).join(' '), ru: ds.map((d) => d.ru).join(' ') } }); mod = true;
+          sp.forEach(push); continue;
+        }
+      }
+      push(t.raw);
+    }
+    if (mod) res.text = O.join(' ');
+    res.changes = ch;
+    return res;
+  }
+  // откат правок: вернуть то, что человек набрал
+  const undoText = (text, corr) => { let s = text; (corr || []).forEach((c) => { s = s.replace(new RegExp('(^|\\s)' + c.to.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=\\s|$)', 'i'), (m0, a0) => a0 + c.from); }); return s; };
+
   // ---------- нормализация записи каталога ----------
   const isUrl = (u) => typeof u === 'string' && /^(https:\/\/|\.{1,2}\/|\/(?!\/))[^\s"'<>]+$/i.test(u);
   function mapProduct(p, shops, market) {
@@ -224,7 +345,7 @@
       if (id !== 'tgbozor' && (j.market === undefined || j.ready === false)) { CACHE[id] = { at: Date.now(), list: [], off: true }; return []; } // старый сервер/рынок не готов: не подмешиваем чужое
       const shops = new Map(j.shops.filter((s) => s && s.id != null).map((s) => [s.id, s]));
       const list = j.products.map((p) => mapProduct(p, shops, id)).filter(Boolean);
-      CACHE[id] = { at: Date.now(), list };
+      CACHE[id] = { at: Date.now(), list }; CATV++;
       return list;
     } catch (e) { CACHE[id] = { err: true, at: Date.now() }; return []; } finally { clearTimeout(tm); }
   }
@@ -270,7 +391,9 @@
       dT: 'Kuzatuv: yangi e’lonlar', dN: '{n} ta yangi', dSeen: 'Ko‘rdim', dAll: 'Hammasini ko‘rish', hasW: 'Kuzatuvlarim ({n})',
       appsT: 'Mini-ilovalar', appsS: 'Bosing — Telegram’da ochiladi.', open: 'Ochish',
       faqMenu: 'Qaysi savol qiziqtiradi?', faqMore: 'Boshqa savollar', faqUnknown: 'Bu haqida aniq ma’lumotim yo‘q. Administratorga yozing.', faqAdmin: '@savdex_admin ga yozish',
-      ex1: 'divan 3 mln gacha Toshkent', ex2: 'noutbuk 5 mln gacha', ex3: 'kafel arzon', ex4: 'sayt yasash 2 mln dan',
+      ex1: 'divan 3 mln gacha Toshkent', ex2: 'noutbuk 5 mln gacha', ex3: 'kafel arzon', ex4: 'sayt yasash 2 mln dan', ex5: 'eng arzon konditsioner', ex6: 'kuzat iphone 15',
+      inLabel: 'So‘rovingiz', olx: 'OLX.uz da qidirish', olxNote: 'OLX — alohida sayt, u yerdagi e’lonlarni biz tekshirmaymiz.',
+      dym: 'Ehtimol, siz shuni nazarda tutdingiz: {w}?', dymNo: 'Yozilganidek qidirish', dymOff: 'Yozilganidek qidiryapman: «{w}».', dymRe: 'Tuzatishni qaytarish', welcomeT: 'Nima topamiz?',
       cx1: 'eng arzon divan', cx2: 'noutbuk narxlarini taqqosla', cx3: 'kafel narxlari',
     },
     ru: {
@@ -294,7 +417,9 @@
       dT: 'Слежение: новые объявления', dN: 'новых: {n}', dSeen: 'Просмотрено', dAll: 'Показать все', hasW: 'Мои слежения ({n})',
       appsT: 'Мои приложения', appsS: 'Нажмите — откроется в Telegram.', open: 'Открыть',
       faqMenu: 'Что вас интересует?', faqMore: 'Другие вопросы', faqUnknown: 'Точного ответа на это у меня нет. Напишите администратору.', faqAdmin: 'Написать @savdex_admin',
-      ex1: 'диван до 3 млн Ташкент', ex2: 'нужен ноутбук до 5 млн', ex3: 'плитка подешевле', ex4: 'сайт от 2 млн',
+      ex1: 'диван до 3 млн Ташкент', ex2: 'нужен ноутбук до 5 млн', ex3: 'плитка подешевле', ex4: 'сайт от 2 млн', ex5: 'сравни цены на кондиционер', ex6: 'следи за iphone 15',
+      inLabel: 'Ваш запрос', olx: 'Искать на OLX', olxNote: 'OLX — отдельный сайт, объявления там мы не проверяем.',
+      dym: 'Возможно, вы имели в виду: {w}?', dymNo: 'Искать как написано', dymOff: 'Ищу как написано: «{w}».', dymRe: 'Вернуть исправление', welcomeT: 'Что найдём?',
       cx1: 'самый дешёвый диван', cx2: 'сравни цены на ноутбук', cx3: 'цены на плитку',
     },
   };
@@ -360,7 +485,13 @@
   const subj = (q) => q.groups.some((g) => !g.generic) || q.keywords.length > 0;
   const hasNonGen = (q) => q.groups.some((g) => !g.generic);
 
-  function intent(raw) {
+  // опечатки исправляем до разбора намерения; список правок едет вместе с ответом (для «Возможно, вы имели в виду»)
+  function intent(raw0) {
+    const fx = correct(String(raw0 || '').trim().slice(0, 300)), r = intentCore(fx.text);
+    if (fx.changes.length) r.corr = fx.changes;
+    return r;
+  }
+  function intentCore(raw) {
     raw = String(raw || '').trim().slice(0, 300);
     const n = norm(raw); if (!n) return { t: 'fallback' };
     const nw = n.split(' ').length, q0 = parse(raw);
@@ -384,7 +515,9 @@
   try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); if (s.lang === 'uz' || s.lang === 'ru') lang = s.lang; else if ((navigator.language || '').toLowerCase().startsWith('uz')) lang = 'uz'; } catch (e) {}
   const tr = (k, o) => { let s = (T[lang] && T[lang][k]) || T.ru[k] || k; if (o) Object.keys(o).forEach((x) => { s = s.split('{' + x + '}').join(o[x]); }); return s; };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const money = (n) => Number(n).toLocaleString('ru-RU').replace(/[\s\u00a0,]/g, ' ') + ' ' + tr('sum');
+  const num = (n) => Number(n).toLocaleString('ru-RU').replace(/[\s\u00a0,]/g, ' ');
+  const money = (n) => num(n) + ' ' + tr('sum');
+  const moneyH = (n) => esc(num(n)) + ' <span class="cur">' + esc(tr('sum')) + '</span>';
   const limit = (n, dir) => { const v = n >= 1e6 ? fmtN(n / 1e6) + (lang === 'uz' ? ' mln' : ' млн') : fmtN(n / 1e3) + (lang === 'uz' ? ' ming' : ' тыс'); return lang === 'uz' ? v + ' ' + (dir === 'max' ? tr('upto') : tr('from')) : (dir === 'max' ? tr('upto') : tr('from')) + ' ' + v; };
   const mName = (id) => MARKETS[id][lang];
   const $ = (id) => document.getElementById(id);
@@ -423,13 +556,31 @@
     if (q.cheap) parts.push(tr('cheap'));
     return parts.join(' · ');
   }
+  const SVG_CHAT = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4.2 3.4c-.5.4-1.3 0-1.3-.7V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
   function card(p) {
     const link = deepLink(p), sl = sellerLink(p.contact), title = lang === 'uz' ? p.uz : p.ru, mk = MARKETS[p.market];
-    const pr = p.price > 0 ? '<b class="p">' + esc(money(p.price)) + '</b>' + (p.old > p.price ? ' <s class="o" title="' + esc(tr('sold')) + '">' + esc(money(p.old)) + '</s>' : '') : '<b class="p n">' + esc(tr('negot')) + '</b>';
-    return '<article class="card"><div class="pic">' + (p.photo ? '<img src="' + esc(p.photo) + '" width="88" height="88" loading="lazy" decoding="async" alt="">' : '<span aria-hidden="true">' + mk.e + '</span>') + '</div>' +
-      '<div class="cb"><span class="badge">' + esc(mk.e + ' ' + mk[lang]) + '</span><h3>' + esc(title) + '</h3><div>' + pr + '</div><div class="mut">' + esc([p.city, p.shop].filter(Boolean).join(' · ')) + '</div>' +
-      '<div class="acts">' + a('btn', link, tr('view')) + (sl ? a('btn sec', sl, tr('write')) : '') + '</div></div></article>';
+    const pr = p.price > 0 ? '<b class="p">' + moneyH(p.price) + '</b>' + (p.old > p.price ? ' <s class="o" title="' + esc(tr('sold')) + '">' + esc(money(p.old)) + '</s>' : '') : '<b class="p n">' + esc(tr('negot')) + '</b>';
+    return '<article class="card"><div class="pic">' + (p.photo ? '<img src="' + esc(p.photo) + '" width="320" height="240" loading="lazy" decoding="async" alt="">' : '<span class="ph" aria-hidden="true">' + mk.e + '</span>') +
+      '<span class="badge m-' + esc(p.market) + '">' + esc(mk.e + ' ' + mk[lang]) + '</span></div>' +
+      '<div class="cb"><h3>' + esc(title) + '</h3><div class="pr">' + pr + '</div><div class="mut loc">' + esc([p.city, p.shop].filter(Boolean).join(' · ')) + '</div>' +
+      '<div class="acts">' + a('btn', link, tr('view')) + (sl ? '<a class="btn sec ic" href="' + esc(sl) + '" data-act="open" data-url="' + esc(sl) + '" target="_blank" rel="noopener" aria-label="' + esc(tr('write')) + '" title="' + esc(tr('write')) + '">' + SVG_CHAT + '</a>' : '') + '</div></div></article>';
   }
+  // OLX: только ссылка на поиск (скрапинга нет). Формат https://www.olx.uz/list/q-<запрос>/ — единственный, который видно в открытых ссылках OLX;
+  // параметры цены и города нигде не документированы, поэтому их не добавляем.
+  function olxUrl(m) {
+    const q = m.q, orig = {};
+    String(m.text || '').split(/\s+/).forEach((w) => { const k = norm(w); if (k && !orig[k]) orig[k] = w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''); });
+    let gs = q.groups.filter((g) => !g.generic); if (!gs.length) gs = q.groups;
+    const ws = gs.map((g) => (lang === 'ru' && g.ru) || g.label).concat(q.keywords.map((k) => orig[k] || k)).filter((x, i, arr) => x && arr.indexOf(x) === i).slice(0, 6);
+    return ws.length ? 'https://www.olx.uz/list/q-' + encodeURIComponent(ws.join('-').toLowerCase()) + '/' : '';
+  }
+  const olxHtml = (m) => { const u = olxUrl(m); return u ? '<div class="olx"><a class="btn sec olxb" href="' + esc(u) + '" data-act="open" data-url="' + esc(u) + '" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🔎</span> ' + esc(tr('olx')) + '</a><div class="mut">' + esc(tr('olxNote')) + '</div></div>' : ''; };
+  const dymHtml = (m) => {
+    if (!m.corr || !m.corr.length) return '';
+    const w = m.corr.map((c) => c.disp[lang] || c.to).filter((x, i, arr) => arr.indexOf(x) === i).join(', ');
+    return m.fixOn !== false ? '<div class="dym" role="note"><span>' + esc(tr('dym', { w: '' })).replace(/\s*\?$/, '') + ' <b>' + esc(w) + '</b>?</span>' + cb('fixtoggle', m.id, tr('dymNo')) + '</div>'
+      : '<div class="dym" role="note"><span>' + esc(tr('dymOff', { w: m.textOrig })) + '</span>' + cb('fixtoggle', m.id, tr('dymRe')) + '</div>';
+  };
   const cb = (act, id, label, v) => '<button type="button" class="chip" data-act="' + act + '"' + (id != null ? ' data-id="' + esc(id) + '"' : '') + (v != null ? ' data-v="' + esc(v) + '"' : '') + '>' + esc(label) + '</button>';
   const chipsOf = (arr) => '<div class="chips">' + arr.join('') + '</div>';
   const exChips = (keys) => chipsOf(keys.map((k) => cb('ex', null, tr(k), tr(k))));
@@ -457,7 +608,7 @@
   }
   function resHtml(m) {
     let body = '';
-    if (m.loading) body = '<div class="load" role="status">' + esc(tr('loading')) + '</div>';
+    if (m.loading) body = '<div class="load" role="status"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>' + esc(tr('loading')) + '</span></div><div class="skl" aria-hidden="true"><div class="skc"></div><div class="skc"></div></div>';
     else if (m.fail) body = '<div class="warn">' + esc(tr('allFail')) + '</div><button type="button" class="btn" data-act="retry" data-id="' + m.id + '">' + esc(tr('retry')) + '</button>';
     else {
       if (m.partial && m.partial.length) body += '<div class="warn">' + esc(tr('partial', { m: m.partial.map(mName).join(', ') })) + '</div>';
@@ -468,10 +619,11 @@
         body += '<div class="mut cnt">' + esc(m.list.length > k ? tr('foundMore', { n: m.list.length, k }) : tr('found', { n: m.list.length })) + '</div><div class="list">' + m.list.slice(0, k).map(card).join('') + '</div>';
         if (m.list.length > k) body += '<button type="button" class="btn sec" data-act="more" data-id="' + m.id + '">' + esc(tr('more')) + '</button>';
       }
+      body += olxHtml(m);
       if (m.note) body += '<div class="ok">' + esc(tr(m.note.k, m.note.o)) + '</div>';
       else if (m.mode !== 'compare' && m.text) body += '<div class="acts2">' + (m.saved ? '<span class="chip on">' + esc(tr('wSaved')) + '</span>' : cb('wsave', m.id, tr('wSave'))) + '</div>';
     }
-    return '<div class="und"><span class="mut">' + esc(tr('u')) + ':</span> <b>' + esc(understood(m.q)) + '</b></div>' + body;
+    return dymHtml(m) + '<div class="und"><span class="mut">' + esc(tr('u')) + ':</span> <b>' + esc(understood(m.q)) + '</b></div>' + body;
   }
   const appsHtml = () => '<b>' + esc(tr('appsT')) + '</b><div class="mut">' + esc(tr('appsS')) + '</div><div class="apps">' +
     APP_LIST.map((x) => a('app', appLink(x.id), '').replace('></a>', '><i aria-hidden="true">' + x.e + '</i><span><b>' + esc(x.name[lang]) + '</b><small>' + esc(x.sub[lang]) + '</small></span><em>' + esc(tr('open')) + '</em></a>')).join('') + '</div>';
@@ -483,25 +635,36 @@
   const digestHtml = (m) => '<b>' + esc(tr('dT')) + '</b>' + m.items.map((it) => '<section class="dg" data-w="' + esc(it.wid) + '"><div class="und"><b>' + esc(it.text) + '</b> <span class="mut">' + esc(tr('dN', { n: it.fresh.length })) + '</span></div><div class="list">' + it.fresh.slice(0, 3).map(card).join('') + '</div><div class="acts2">' + cb('wseen', null, tr('dSeen'), it.wid) + cb('wall', null, tr('dAll'), it.wid) + '</div></section>').join('');
 
   function bubble(m) {
-    if (m.role === 'u') return '<div class="row user"><div class="bub">' + esc(m.text) + '</div></div>';
+    const nw = m._a ? '' : ' new';
+    if (m.role === 'u') return '<div class="row user' + nw + '"><div class="bub">' + esc(m.text) + '</div></div>';
     let inner = '';
     if (m.kind === 'search' || m.kind === 'compare') inner = resHtml(m);
     else if (m.kind === 'digest') inner = digestHtml(m);
     else inner = m.f();
-    return '<div class="row bot" data-kind="' + esc(m.kind) + '"><div class="bub">' + inner + '</div></div>';
+    return '<div class="row bot' + nw + '" data-kind="' + esc(m.kind) + '"><div class="bub">' + inner + '</div></div>';
   }
+  const EXE = { ex1: '🛋️', ex2: '💻', ex3: '🧱', ex4: '🌐', ex5: '⚖️', ex6: '🔔' }, QE = { search: '🔎', compare: '⚖️', watch: '🔔', apps: '🧩', help: '💬' };
+  let helloDone = false, forceScroll = false; // forceScroll: человек только что отправил сообщение — прокрутить, даже если он листал выше
   function render(keep) {
     const log = $('log'); if (!log) return;
     const atEnd = log.scrollHeight - log.scrollTop - log.clientHeight < 90;
-    let h = '<div class="row bot" data-kind="hello"><div class="bub"><p>' + esc(tr('hello')) + '</p><div class="mut">' + esc(tr('helloS')) + '</div>' + exChips(['ex1', 'ex2', 'ex3', 'ex4']) + (watches.length ? chipsOf([cb('quick', null, tr('hasW', { n: watches.length }), 'watch')]) : '') + '</div></div>';
+    let h = '<div class="row bot' + (helloDone ? '' : ' new') + '" data-kind="hello"><div class="bub welcome"><div class="wtop"><img class="wlogo" src="savdex-logo.png" width="52" height="52" alt="SavdEx"><div><b class="wh1">' + esc(tr('welcomeT')) + '</b><p>' + esc(tr('hello')) + '</p></div></div><div class="mut">' + esc(tr('helloS')) + '</div><div class="exg">' +
+      ['ex1', 'ex2', 'ex3', 'ex4', 'ex5', 'ex6'].map((k) => '<button type="button" class="exb" data-act="ex" data-v="' + esc(tr(k)) + '"><i aria-hidden="true">' + EXE[k] + '</i><span>' + esc(tr(k)) + '</span></button>').join('') + '</div>' +
+      (watches.length ? chipsOf([cb('quick', null, tr('hasW', { n: watches.length }), 'watch')]) : '') + '</div></div>';
+    helloDone = true;
     msgs.forEach((m) => { h += bubble(m); });
     log.innerHTML = h;
-    if (!keep || atEnd) log.scrollTop = log.scrollHeight;
+    msgs.forEach((m) => { m._a = 1; });
+    if (!keep || atEnd || forceScroll) { forceScroll = false; // к концу ленты; если ответ выше экрана — к началу вопроса, чтобы видеть «Понял» и первые карточки
+      const us = log.querySelectorAll('.row.user'), lu = us[us.length - 1], bottom = log.scrollHeight;
+      const top = lu ? lu.getBoundingClientRect().top - log.getBoundingClientRect().top + log.scrollTop - 8 : 0;
+      log.scrollTop = lu && bottom - top > log.clientHeight ? top : bottom;
+    }
     document.documentElement.lang = lang;
-    $('in').placeholder = tr('ph'); $('send').textContent = tr('send'); $('ttl').textContent = tr('title'); $('subt').textContent = tr('sub');
-    $('skip').textContent = tr('skip'); $('back').setAttribute('aria-label', tr('back')); $('back').hidden = !msgs.length; $('lab').textContent = tr('send');
+    $('in').placeholder = tr('ph'); $('sendl').textContent = tr('send'); $('ttl').textContent = tr('title'); $('subt').textContent = tr('sub');
+    $('skip').textContent = tr('skip'); $('back').setAttribute('aria-label', tr('back')); $('back').hidden = !msgs.length; document.body.classList.toggle('chat', msgs.length > 0); $('lab').textContent = tr('inLabel');
     $('quick').setAttribute('aria-label', tr('quick'));
-    $('quick').innerHTML = ['search', 'compare', 'watch', 'apps', 'help'].map((k) => '<button type="button" class="qc" data-act="quick" data-v="' + k + '">' + esc(tr('q_' + k)) + '</button>').join('');
+    $('quick').innerHTML = ['search', 'compare', 'watch', 'apps', 'help'].map((k) => '<button type="button" class="qc" data-act="quick" data-v="' + k + '"><span aria-hidden="true">' + QE[k] + '</span> ' + esc(tr('q_' + k)) + '</button>').join('');
     document.querySelectorAll('.lang button').forEach((b) => { b.classList.toggle('on', b.dataset.lang === lang); b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'); });
     document.title = tr('title');
     if (tg) { try { if (msgs.length) W.BackButton.show(); else W.BackButton.hide(); } catch (e) {} }
@@ -513,6 +676,10 @@
     const ids = marketsOf(m.q), need = ids.filter((x) => !(CACHE[x] && CACHE[x].list));
     await ensure(need);
     if (m.seq !== my) return;
+    if (m.fixOn !== false && !m.mutated) { // каталог загрузился: слова из названий товаров тоже участвуют в исправлении опечаток
+      const c = correct(m.text);
+      if (c.changes.length) { m.corr = (m.corr || []).concat(c.changes); m.textFix = c.text; m.text = c.text; m.textOrig = undoText(c.text, m.corr); m.q = parse(c.text); m.fixOn = true; }
+    }
     m.loading = false; m.partial = failed(ids);
     if (m.partial.length === ids.length) { m.fail = true; m.list = []; } else m.list = search(m.q, pool());
     m.shown = 12;
@@ -532,7 +699,8 @@
     const s = new Set(w.seen); list.forEach((p) => s.add(pkey(p))); w.seen = [...s].slice(-400); saveW();
   }
   function startSearch(text, mode, extra) {
-    const m = Object.assign({ role: 'b', kind: mode === 'compare' ? 'compare' : 'search', mode: mode || 'search', id: ++uid, q: parse(text), text, list: [], shown: 12 }, extra || {});
+    const corr = (extra && extra.corr) || [];
+    const m = Object.assign({ role: 'b', kind: mode === 'compare' ? 'compare' : 'search', mode: mode || 'search', id: ++uid, q: parse(text), text, textFix: text, textOrig: undoText(text, corr), corr, fixOn: true, list: [], shown: 12 }, extra || {});
     msgs.push(m); run(m); return m;
   }
   const botFn = (kind, f) => { msgs.push({ role: 'b', kind, f }); render(); };
@@ -543,23 +711,23 @@
       case 'caps': return botFn('caps', () => '<p>' + esc(tr('caps')) + '</p><ul class="caps">' + [1, 2, 3, 4, 5].map((i) => '<li>' + esc(tr('caps' + i)) + '</li>').join('') + '</ul>' + exChips(['ex1', 'ex2']));
       case 'hint': return botFn('hint', () => it.k === 'compare' ? '<p>' + esc(tr('cmpHint')) + '</p>' + exChips(['cx1', 'cx2', 'cx3']) : '<p>' + esc(tr('searchHint')) + '</p>' + exChips(['ex1', 'ex2', 'ex3', 'ex4']));
       case 'watchlist': return botFn('watchlist', watchListHtml);
-      case 'watch': return startSearch(it.text, 'search', { autoWatch: true });
-      case 'compare': return startSearch(it.text, 'compare');
+      case 'watch': return startSearch(it.text, 'search', { autoWatch: true, corr: it.corr });
+      case 'compare': return startSearch(it.text, 'compare', { corr: it.corr });
       case 'apps': return botFn('apps', appsHtml);
       case 'faqmenu': return botFn('faqmenu', () => '<p>' + esc(tr('faqMenu')) + '</p>' + faqChips(''));
       case 'faq': return botFn('faq', () => faqHtml(faqById(it.id)));
-      case 'search': return startSearch(it.text, 'search');
+      case 'search': return startSearch(it.text, 'search', { corr: it.corr });
       case 'unknown': return botFn('unknown', () => '<p>' + esc(tr('faqUnknown')) + '</p><div class="acts2">' + a('btn', ADMIN_URL, tr('faqAdmin')) + '</div><div class="mut">' + esc(tr('faqMore')) + '</div>' + faqChips(''));
       default: return botFn('fallback', () => '<p>' + esc(tr('fallback')) + '</p>' + chipsOf(['search', 'compare', 'watch', 'apps', 'help'].map((k) => cb('quick', null, tr('q_' + k), k))));
     }
   }
   function ask(text) {
     text = String(text || '').trim().slice(0, 300); if (!text) return;
-    hap('light'); msgs.push({ role: 'u', text }); answer(intent(text), text);
+    hap('light'); forceScroll = true; msgs.push({ role: 'u', text }); answer(intent(text), text);
   }
   const QI = { search: { t: 'hint', k: 'search' }, compare: { t: 'hint', k: 'compare' }, watch: { t: 'watchlist' }, apps: { t: 'apps' }, help: { t: 'faqmenu' } };
   const byId = (id) => msgs.find((x) => x.role === 'b' && x.id === +id);
-  function mutate(id, f) { const m = byId(id); if (!m) return; f(m.q); run(m); }
+  function mutate(id, f) { const m = byId(id); if (!m) return; m.mutated = true; f(m.q); run(m); }
   function reset() { seq++; msgs.length = 0; render(); }
 
   function onClick(e) {
@@ -569,11 +737,13 @@
       hap('light');
       const url = el.dataset.url || el.href;
       if (tg && /^https:\/\/t\.me\//.test(url)) { e.preventDefault(); try { tg.openTelegramLink(url); } catch (x) { window.open(url, '_blank'); } }
+      else if (tg && /^https:\/\/www\.olx\.uz\//.test(url)) { e.preventDefault(); try { tg.openLink(url); } catch (x) { window.open(url, '_blank'); } }
       return;
     }
     if (act === 'ex') return ask(v);
-    if (act === 'quick') { hap('light'); msgs.push({ role: 'u', text: tr('q_' + v) }); return answer(QI[v] || { t: 'fallback' }); }
-    if (act === 'faq') { const f = faqById(v); if (f) { hap('light'); msgs.push({ role: 'u', text: f.q[lang] }); botFn('faq', () => faqHtml(f)); } return; }
+    if (act === 'fixtoggle') { const m = byId(id); if (m) { hap('light'); m.fixOn = m.fixOn === false; m.text = m.fixOn ? m.textFix : m.textOrig; m.q = parse(m.text); m.mutated = false; m.saved = false; m.note = null; run(m); } return; }
+    if (act === 'quick') { hap('light'); forceScroll = true; msgs.push({ role: 'u', text: tr('q_' + v) }); return answer(QI[v] || { t: 'fallback' }); }
+    if (act === 'faq') { const f = faqById(v); if (f) { hap('light'); forceScroll = true; msgs.push({ role: 'u', text: f.q[lang] }); botFn('faq', () => faqHtml(f)); } return; }
     if (act === 'more') { const m = byId(id); if (m) { m.shown += 12; render(true); } return; }
     if (act === 'retry') { const m = byId(id); if (m) { ALL.forEach((x) => { if (CACHE[x] && CACHE[x].err) delete CACHE[x]; }); run(m); } return; }
     if (act === 'rmc') return mutate(id, (q) => { q.city = ''; q.cityObl = false; });
@@ -605,10 +775,12 @@
 
   // ---------- старт ----------
   function init() {
-    root.innerHTML = '<a class="skip" id="skip" href="#in"></a><header class="top"><div class="toprow"><button type="button" class="back" id="back" hidden>‹</button><div class="brand"><h1 class="title" id="ttl"></h1><div class="subt" id="subt"></div></div>' +
+    root.innerHTML = '<a class="skip" id="skip" href="#in"></a><header class="top"><div class="toprow"><button type="button" class="back" id="back" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '<img class="logo" src="savdex-logo.png" width="40" height="40" alt="SavdEx"><div class="brand"><h1 class="title" id="ttl"></h1><div class="subt" id="subt"></div></div>' +
       '<div class="lang" role="group" aria-label="Til / Язык"><button type="button" data-lang="uz">UZ</button><button type="button" data-lang="ru">RU</button></div></div></header>' +
       '<main class="main"><div id="log" class="log" role="log" aria-live="polite"></div></main><div class="quick" id="quick" role="group"></div>' +
-      '<form class="form" id="form" autocomplete="off"><label class="sr" id="lab" for="in"></label><input id="in" type="text" maxlength="300" enterkeyhint="send" autocomplete="off"><button class="btn" id="send" type="submit"></button></form>';
+      '<form class="form" id="form" autocomplete="off"><label class="sr" id="lab" for="in"></label><input id="in" type="text" maxlength="300" enterkeyhint="send" autocomplete="off" autocapitalize="none" spellcheck="false">' +
+      '<button class="send" id="send" type="submit"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3.4 11.2 19.6 4.3c.8-.3 1.5.4 1.2 1.2L13.9 20.6c-.4.9-1.7.8-1.9-.2l-1.4-5.6-5.7-1.5c-1-.3-1.1-1.5-.2-2z" fill="currentColor"/></svg><span class="sr" id="sendl"></span></button></form>';
     $('form').addEventListener('submit', (e) => { e.preventDefault(); const i = $('in'); const v = i.value; i.value = ''; ask(v); });
     root.addEventListener('click', onClick);
     document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => {
@@ -616,12 +788,12 @@
       render(true);
     }));
     $('back').addEventListener('click', reset);
+    $('in').addEventListener('focus', () => { ensure(ALL); }, { once: true }); // каталоги подгружаем, пока человек печатает: слова из них помогают исправлять опечатки
     if (tg) {
       document.body.classList.add('tg');
       try { W.ready(); W.expand(); W.BackButton.onClick(reset); } catch (x) {}
-      try { const tp = W.themeParams || {}, hex = (c) => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c); const st = document.documentElement.style;
-        if (W.colorScheme === 'dark') { document.body.classList.add('dark'); if (hex(tp.bg_color)) st.setProperty('--bg', tp.bg_color); if (hex(tp.text_color)) st.setProperty('--fg', tp.text_color); if (hex(tp.hint_color)) st.setProperty('--mut', tp.hint_color); if (hex(tp.secondary_bg_color)) st.setProperty('--card', tp.secondary_bg_color); } } catch (x) {}
-      try { W.setHeaderColor('#0C301C'); } catch (x) {}
+      // Светлая белая тема всегда (брендбук): цвета Telegram-темы не используем, шапку, фон и нижнюю панель красим в белый
+      ['setHeaderColor', 'setBackgroundColor', 'setBottomBarColor'].forEach((f) => { try { W[f]('#ffffff'); } catch (x) {} });
       const vh = () => { try { if (W.viewportStableHeight) document.documentElement.style.setProperty('--vh', W.viewportStableHeight + 'px'); } catch (x) {} };
       vh(); try { W.onEvent('viewportChanged', vh); } catch (x) {}
     }
@@ -629,6 +801,11 @@
     checkWatches();
     const qs = new URLSearchParams(location.search).get('q'); if (qs) ask(qs);
   }
-  window.AG = { intent, parse, search, norm, mapProduct, marketsOf, MARKETS, FAQ_IDS: FAQ.map((f) => f.id), STORE };
+  // для тестов: что понял помощник после исправления опечаток
+  function analyze(text) {
+    const it = intent(text), q = parse(it.text != null ? it.text : text);
+    return { t: it.t, text: it.text != null ? it.text : '', corr: (it.corr || []).map((c) => c.from + '>' + c.to), groups: q.groups.map((g) => g.label), generic: q.groups.filter((g) => g.generic).map((g) => g.label), keywords: q.keywords, max: q.max, min: q.min, city: q.city, markets: marketsOf(q) };
+  }
+  window.AG = { intent, parse, search, norm, mapProduct, marketsOf, MARKETS, FAQ_IDS: FAQ.map((f) => f.id), STORE, correct, analyze, undoText, olxUrl: (t) => olxUrl({ q: parse(t), text: t }) };
   if (root) init();
 })();
