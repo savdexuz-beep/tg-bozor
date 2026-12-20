@@ -1,0 +1,48 @@
+/* Yordamchi: только токены из ../style.css (цвета рынка/темы меняются сами) */
+#yd{max-width:480px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);position:relative}
+#yd .top{position:relative;flex:0 0 auto}
+.ydsub{font-size:12px;color:var(--on-dark-2);margin-top:1px}
+#yd .toprow .title{line-height:1.15}
+.ydmain{flex:1 1 auto;min-height:0;display:flex}
+.ydlog{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 12px 10px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.ydrow{display:flex;margin:0 0 12px}
+.ydrow.user{justify-content:flex-end}
+.ydbub{max-width:92%;min-width:0;overflow-wrap:anywhere;border-radius:18px;padding:12px 14px;font-size:15px;line-height:1.4}
+.ydrow.bot .ydbub{background:var(--bg2);border:1px solid var(--line);border-top-left-radius:6px;color:var(--text);width:100%;max-width:100%}
+.ydrow.user .ydbub{background:var(--accent);color:var(--on-dark);border-top-right-radius:6px;font-weight:600}
+.ydmeta{font-size:13px;color:var(--muted)}
+.ydund b{color:var(--accent2)}
+.ydchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ydchip{display:inline-flex;align-items:center;min-height:36px;border-radius:var(--r-pill);background:var(--bg);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--text);max-width:100%}
+.ydchip .ydc-l{padding:6px 4px 6px 12px;min-height:36px;font-weight:700;text-align:left;overflow-wrap:anywhere;color:inherit}
+.ydchip .ydc-x{min-width:36px;min-height:36px;font-size:18px;line-height:1;color:var(--muted);border-radius:var(--r-pill)}
+.ydchip.pr{background:var(--accent-soft);border-color:var(--lime-line)}
+.ydchip.mk{background:var(--lime-soft);border-color:var(--lime-line)}
+.ydchip.near{padding:7px 13px;text-align:left;cursor:pointer;background:var(--accent-soft);color:var(--accent2);border-color:var(--lime-line)}
+.ydeditp{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.ydeditp[hidden]{display:none}
+.ydnum{width:90px;min-height:44px;padding:8px 10px}
+.ydlist{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+.ydcard{display:flex;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:10px;box-shadow:var(--shadow);min-width:0}
+.ydpic{flex:0 0 96px;width:96px;height:96px;border-radius:var(--r-sm);overflow:hidden;background:linear-gradient(180deg,var(--pic-top),var(--pic-bot));display:flex;align-items:center;justify-content:center;font-size:34px}
+.ydpic img{width:100%;height:100%;object-fit:cover;display:block}
+.ydbody{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.ydbadge{align-self:flex-start;font-size:11.5px;font-weight:800;background:var(--accent-soft);color:var(--accent2);border-radius:var(--r-xs);padding:2px 8px;max-width:100%;overflow-wrap:anywhere}
+.ydt{margin:0;font-size:14.5px;line-height:1.25;font-weight:700;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ydp{font-size:15px;color:var(--accent2)}
+.ydp.ydn{color:var(--muted);font-weight:600}
+.ydo{font-size:12px;color:var(--muted)}
+.ydbody .ydmeta{overflow-wrap:anywhere}
+.ydacts{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.ydbtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:14px;background:var(--accent);color:var(--on-dark);font-weight:800;font-size:14px;text-align:center}
+.ydbtn.sec{background:var(--accent-soft);color:var(--accent2)}
+.ydmore,.ydreq{margin-top:10px;display:flex;width:100%}
+.ydload{color:var(--muted);padding:6px 0}
+.ydwarn{background:var(--warn-soft);color:var(--warn-ink);border:1px solid var(--warn-line);border-radius:var(--r-sm);padding:8px 10px;font-size:13px;margin:8px 0}
+.ydempty{margin-top:8px}
+.ydnear{display:flex;flex-direction:column;gap:6px;align-items:flex-start;margin:8px 0}
+.ydform{flex:0 0 auto;display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));padding-bottom:calc(8px + env(safe-area-inset-bottom) + var(--kb,0px));background:var(--bg);border-top:1px solid var(--line)}
+.ydform input{flex:1;min-width:0;font-size:16px;min-height:48px;border-radius:14px}
+.ydform .ydbtn{flex:0 0 auto}
+.ydsr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:360px){.ydpic{flex-basis:80px;width:80px;height:80px}.ydbub{padding:10px 11px}.ydform .ydbtn{padding:0 10px}}

@@ -528,3 +528,7 @@ em.cnt{font-style:normal}
 
 .bhint{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 16px 0;font-size:12.5px;line-height:1.4;color:var(--muted)}
 .bhint .chip{flex:none;min-height:36px}
+:root{--chg:#B91C1C;--chg2:#991B1B;--chg-soft:#FEE2E2;--chg-line:#FCA5A5}
+.chgsec{padding-top:10px;padding-bottom:0}
+.chgb{margin-bottom:0;background:linear-gradient(135deg,var(--chg-soft),var(--bg));border-color:var(--chg-line)}
+.chgb i{background:var(--chg);border-color:var(--chg2);color:var(--on-dark)}
