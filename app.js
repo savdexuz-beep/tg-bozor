@@ -173,11 +173,11 @@
 
   Object.assign(T.uz, { today: 'bugun', yesterday: 'kecha', fWeek: 'So‘nggi 7 kun' });
   Object.assign(T.ru, { today: 'сегодня', yesterday: 'вчера', fWeek: 'За неделю' });
-  Object.assign(T.uz, { recentT: 'Yaqinda ko‘rilgan', recentClear: 'Tozalash' });
+  Object.assign(T.uz, { recentT: 'Yaqinda ko‘rilganlar', recentClear: 'Tozalash' });
   Object.assign(T.ru, { recentT: 'Недавно смотрели', recentClear: 'Очистить' });
   Object.assign(T.uz, { findQ: 'Topa olmadingizmi?', findBtn: 'Nima izlayotganingizni yozing', findText: 'Assalomu alaykum! {m}da topa olmadim. Izlayapman:' });
-  Object.assign(T.ru, { findQ: 'Не нашли?', findBtn: 'Напишите, что ищете', findText: 'Здравствуйте! Не нашёл в {m}. Ищу:' });
-  Object.assign(T.uz, { noCity: 'Shahri ko‘rsatilmagan' });
+  Object.assign(T.ru, { findQ: 'Не нашли?', findBtn: 'Напишите, что ищете', findText: 'Здравствуйте! В {m} не нашлось. Ищу:' });
+  Object.assign(T.uz, { noCity: 'Shahar ko‘rsatilmagan' });
   Object.assign(T.ru, { noCity: 'Город не указан' });
   const CATS = V2 ? MK.categories : [
     { id: 'kiyim', e: '👗', uz: 'Kiyim-kechak', ru: 'Одежда и обувь' }, { id: 'tech', e: '🎧', uz: 'Elektronika', ru: 'Электроника' },
@@ -326,7 +326,7 @@
   })]; return mq[1]; };
   const match = (p, q) => { const l = qTerms(q); if (!l.length) return true; sText(p); return l.every((x) => x.re.test(p._t) || x.re.test(p._n)); };
   // вес слова: раздел (вакансии, категория) > целое слово в названии > начало слова в названии > то же в описании > середина слова
-  const score = (p, x) => ((x.job && isJ(p)) || x.head.test(p._c) ? 8 : x.whole.test(p._t) ? 6 : x.head.test(p._t) ? 5 : x.whole.test(p._n) ? 4 : x.head.test(p._n) ? 3 : x.re.test(p._t) ? 2 : 1);
+  const score = (p, x) => (x.job && isJ(p) ? 9 : x.head.test(p._c) ? 8 : x.whole.test(p._t) ? 6 : x.head.test(p._t) ? 5 : x.whole.test(p._n) ? 4 : x.head.test(p._n) ? 3 : x.re.test(p._t) ? 2 : 1);
   const rank = (p, q) => { const l = qTerms(q); if (!l.length) return 0; sText(p); return l.reduce((a, x) => a + score(p, x), 0); };
   const idle = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 800 }) : setTimeout(f, 40));
   // строки поиска досчитываем в простое порциями по ~8 мс, чтобы первый ввод в поиск не тормозил
@@ -486,7 +486,7 @@
     const d = new Date(p.created), now = new Date(), n = dayNo(now) - dayNo(d), y = d.getFullYear() !== now.getFullYear();
     if (n === 0) return t('today');
     if (n === 1) return t('yesterday');
-    return S.lang === 'uz' ? d.getDate() + '-' + UZM[d.getMonth()] + (y ? ' ' + d.getFullYear() : '') : d.toLocaleDateString('ru-RU', y ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'long' });
+    return S.lang === 'uz' ? (y ? d.getFullYear() + '-yil ' : '') + d.getDate() + '-' + UZM[d.getMonth()] : d.toLocaleDateString('ru-RU', y ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'long' });
   }
   const fresh = (p) => p.created > 0 && dayNo(new Date()) - dayNo(new Date(p.created)) < 7;
   // чип «За неделю» есть, только если он что-то отсеивает и что-то оставляет
@@ -1175,6 +1175,8 @@
     else if (!plus && d.length === 20 && d[0] === '8' && d[10] === '8') d = d.slice(0, 10);
     if (d.length === 9 && !plus) return '998' + d;
     if (d.length === 10 && d[0] === '8' && !plus) return '998' + d.slice(1);
+    const own = raw.match(/^\s*\+?998[\s().-]*\d{2}[\s().-]*\d{3}[\s.-]*\d{2}[\s.-]*\d{2}(?!\d)/); // «+998901234567 24/7»: хвост не часть номера
+    if (own) return own[0].replace(/\D/g, '');
     if (d.startsWith('998')) return d.length === 12 || d.length === 24 ? d.slice(0, 12) : '';
     return plus && d.length >= 10 && d.length <= 15 ? d : '';
   }
