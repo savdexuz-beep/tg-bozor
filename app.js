@@ -1,7 +1,7 @@
 // TG-Bozor — Telegram Mini App (рабочая версия, данные с сервера bozor-api).
 (function () {
   'use strict';
-  const API = 'https://xprotusvwqzngxxpysrm.supabase.co/functions/v1/bozor-api';
+  const API = 'https://bozor.198-163-199-119.sslip.io/functions/v1/bozor-api';
   const MK = window.BOZOR_MARKET || null, V2 = !!MK; // другой базар (markets/<id>.js + mm.js); без конфига — TG-Bozor как есть
   const BOT = V2 ? MK.telegram.bot : 'tgbozor_uz_bot';
   const W = window.Telegram && window.Telegram.WebApp;

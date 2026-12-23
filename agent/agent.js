@@ -2,7 +2,7 @@
 // Движок разбора запроса и поиска скопирован из ../yordamchi/yordamchi.js и адаптирован (без Chegirma).
 (function () {
   'use strict';
-  const API = 'https://xprotusvwqzngxxpysrm.supabase.co/functions/v1/bozor-api';
+  const API = 'https://bozor.198-163-199-119.sslip.io/functions/v1/bozor-api';
   const KEY = 'tgbozor_app_v1'; // язык общий с основным сайтом
   const W = window.Telegram && window.Telegram.WebApp;
   const tg = W && W.initData ? W : null;
