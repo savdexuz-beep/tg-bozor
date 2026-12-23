@@ -571,14 +571,16 @@
     '<div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>';
   // как в макете: первые 8 категорий (2 ряда по 4); все остальные — по ссылке «Barchasi →» и в каталоге
   const homeCats = () => { const l = CATS.filter((c) => !NOC.includes(c.id) && c.id !== 'boshqa'); return '<div class="sec"><div class="h2">' + t('cats') + '<a href="#catalog">' + t('seeAll') + ' →</a></div><div class="cats">' + l.map((c) => '<button class="cat" data-go="#catalog/' + c.id + '"><i>' + c.e + '</i>' + esc(L(c)) + '</button>').join('') + '</div></div>'; };
+  // «Популярное»: по просмотрам (или продажам), без того, что уже стоит в «Новинках»; меньше 4 таких — блока нет
+  const popular = (list) => { const skip = new Set(list.slice().sort(mediaFirst((a, b) => b.created - a.created)).slice(0, 6)), w = (p) => p.views || p.sold; const l = list.filter((p) => w(p) > 0 && !skip.has(p)).sort((a, b) => w(b) - w(a)).slice(0, 6); return l.length < 4 ? [] : l; };
   V.home = () => {
     const banners = homeBanners(), cats = homeCats();
-    if (!D.loaded && !D.part) return header({ search: true, hero: true }) + banners + cats + '<div class="sec" aria-busy="true"><div class="h2">' + t('newest') + '</div>' + skelGrid(4) + '</div>' + rulesFoot() + tabbar('home');
+    if (!D.loaded && !D.part) return header({ search: true, hero: true }) + '<div class="sec" aria-busy="true"><div class="h2">' + t('newest') + '</div>' + skelGrid(4) + '</div>' + banners + cats + rulesFoot() + tabbar('home');
     if (noData() && !D.part) return header({ search: true, hero: true }) + banners + cats + errBlock() + rulesFoot() + tabbar('home');
     // списки главной считаем один раз на каталог, а не на каждую перерисовку
     const H = IX.home || (IX.home = (() => {
       const list = D.products.filter((p) => !isS(p)), svc = D.products.filter(isS).sort(mediaFirst((a, b) => b.created - a.created));
-      return { list: list, jobs: svc.filter(isJ), srv: svc.filter((p) => !isJ(p)), newest: list.slice().sort(mediaFirst((a, b) => b.created - a.created)).slice(0, 10), pop: list.slice().sort(mediaFirst((a, b) => b.sold - a.sold)).slice(0, 10) };
+      return { list: list, jobs: svc.filter(isJ), srv: svc.filter((p) => !isJ(p)), newest: list.slice().sort(mediaFirst((a, b) => b.created - a.created)).slice(0, 10), pop: popular(list) };
     })());
     const list = H.list, jobs = H.jobs, srv = H.srv;
     const sb = (id, ico) => '<button class="svcb" data-go="#catalog/' + id + '"><i>' + ico + '</i><div><b>' + K(id, 'T') + '</b><small>' + K(id, 'Lead') + '</small></div></button>';
@@ -587,12 +589,11 @@
       (jobs.length ? '<div class="h2" style="margin-top:14px">' + t('jobT') + '<a href="#catalog/' + JOB + '">' + t('seeAll') + ' →</a></div>' + grid(jobs.slice(0, 4)) : '') + '</div>';
     const newest = H.newest, pop = H.pop;
     // магазины и «Популярное» по первой порции не считаем: список целиком другой
-    const soon = !D.part ? '' : D.loadErr ? '' : '<div class="sec" aria-busy="true"><div class="h2">' + t('popular') + '</div>' + skelGrid(4) + '</div>';
     if (!list.length && !D.part) return header({ search: true, hero: true }) + banners + cats + svcBlock + '<div class="empty"><div>🏪</div><b>' + t('empty') + '</b><br>' + t('emptyS') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + t('becomeSeller') + '</button></div>' + rulesFoot() + tabbar('home');
-    return header({ search: true, hero: true }) + partBar() + banners + cats +
-      (!list.length ? '' : '<div class="sec"><div class="h2">' + t('newest') + '<a href="#catalog">' + t('seeAll') + ' →</a></div>' + grid(newest.slice(0, 6)) + '</div>') + svcBlock + soon +
+    return header({ search: true, hero: true }) + partBar() +
+      (!list.length ? '' : '<div class="sec"><div class="h2">' + t('newest') + '<a href="#catalog">' + t('seeAll') + ' →</a></div>' + grid(newest.slice(0, 6)) + '</div>') + banners + cats + svcBlock +
       (IX.shops.length && !D.part ? '<div class="sec"><div class="h2">' + t('shops') + '</div><div class="chips" style="padding:0">' + IX.shops.slice(0, 20).map((s) => '<button class="chip" data-go="#shop/' + esc(s.id) + '">' + esc(s.emoji || '🏪') + ' ' + esc(s.name) + '</button>').join('') + (IX.shops.length > 20 ? '<button class="chip on" data-go="#shops">' + t('allShops') + ' ›</button>' : '') + '</div></div>' : '') +
-      (list.length > 6 && !D.part ? '<div class="sec"><div class="h2">' + t('popular') + '</div>' + grid(pop) + '</div>' : '') + rulesFoot() + tabbar('home');
+      (pop.length && !D.part ? '<div class="sec"><div class="h2">' + t('popular') + '</div>' + grid(pop) + '</div>' : '') + rulesFoot() + tabbar('home');
   };
   const shopRow = (s) => '<button class="srow" data-go="#shop/' + esc(s.id) + '"><span class="se" style="background:' + color(s) + '">' + esc(s.emoji || '🏪') + '</span><span class="sn"><b>' + esc(s.name) + '</b><small>' + esc(cityOf(s)) + (hasRev(s) ? ' · ⭐ ' + r1(s) + ' (' + +s.reviews + ')' : '') + ' · ' + plural(IX.cnt.get(s.id) || 0) + '</small></span><i aria-hidden="true">›</i></button>';
   V.shops = () => {
