@@ -175,6 +175,8 @@
   Object.assign(T.ru, { today: 'сегодня', yesterday: 'вчера', fWeek: 'За неделю' });
   Object.assign(T.uz, { recentT: 'Yaqinda ko‘rilgan', recentClear: 'Tozalash' });
   Object.assign(T.ru, { recentT: 'Недавно смотрели', recentClear: 'Очистить' });
+  Object.assign(T.uz, { findQ: 'Topa olmadingizmi?', findBtn: 'Nima izlayotganingizni yozing', findText: 'Assalomu alaykum! {m}da topa olmadim. Izlayapman:' });
+  Object.assign(T.ru, { findQ: 'Не нашли?', findBtn: 'Напишите, что ищете', findText: 'Здравствуйте! Не нашёл в {m}. Ищу:' });
   const CATS = V2 ? MK.categories : [
     { id: 'kiyim', e: '👗', uz: 'Kiyim-kechak', ru: 'Одежда и обувь' }, { id: 'tech', e: '🎧', uz: 'Elektronika', ru: 'Электроника' },
     { id: 'uy', e: '🏠', uz: 'Uy-ro‘zg‘or', ru: 'Для дома' }, { id: 'mebel', e: '🛋️', uz: 'Mebel', ru: 'Мебель' },
@@ -638,15 +640,20 @@
     return c('sale', F.sale, '🔥 ' + t('fSale')) + c('video', F.video, '🎬 ' + t('fVideo')) + c('price', F.lo || F.hi, '💰 ' + (F.lo && F.hi ? n3(F.lo) + ' – ' + n3(F.hi) : a || b || t('fPrice')) + (F.open ? ' ▴' : ' ▾')) + (fOn() ? c('reset', false, '✕ ' + t('fReset')) : '');
   }
   const pricePanel = () => !F.open ? '' : '<div class="fprice"><div class="row"><input id="f_lo" inputmode="numeric" maxlength="13" aria-label="' + t('fPrice') + ' ' + t('fFrom') + '" placeholder="' + t('fFrom') + '" value="' + (F.lo ? n3(F.lo) : '') + '"><span>—</span><input id="f_hi" inputmode="numeric" maxlength="13" aria-label="' + t('fPrice') + ' ' + t('fTo') + '" placeholder="' + t('fTo') + '" value="' + (F.hi ? n3(F.hi) : '') + '"></div><div class="asks">' + PR.map((x, i) => '<button class="chip ' + (F.lo === x[0] && F.hi === x[1] ? 'on' : '') + '" data-fpr="' + i + '">' + t('fP')[i] + '</button>').join('') + '</div></div>';
+  function findBlock(q) {
+    const m = V2 ? L(MK.name) : 'TG-Bozor', url = 'https://t.me/savdex_admin?text=' + encodeURIComponent(t('findText').replace('{m}', m) + ' ' + q.slice(0, 100));
+    return '<div class="find"><b>' + t('findQ') + '</b><a class="btn ghost" data-find="1" href="' + esc(url) + '" target="_blank" rel="noopener">✈️ ' + t('findBtn') + '</a></div>';
+  }
+  document.addEventListener('click', (e) => { const a = e.target.closest('[data-find]'); if (a && tg) { e.preventDefault(); tg.openTelegramLink(a.href); } });
   function catList(cat) {
     const q = (V._q || '').trim();
     const list = D.products.filter((p) => (cat ? p.cat === cat : MM ? MM.inAll(p, q) : q || !isS(p)) && (!cityF || cityOf(shopById(p.shop)) === cityF) && fits(p) && match(p, V._q || ''));
     list.sort(sortMode === 'cheap' ? (a, b) => a.price - b.price : sortMode === 'exp' ? (a, b) => b.price - a.price : sortMode === 'pop' ? mediaFirst((a, b) => b.sold - a.sold) : mediaFirst((a, b) => b.created - a.created));
     if (q && sortMode !== 'cheap' && sortMode !== 'exp') list.sort((a, b) => rank(b, q) - rank(a, q)); // сортировка устойчивая: внутри ранга порядок прежний
     if (!list.length && D.wait) return loading(); // показан сохранённый каталог, свежий ещё в пути
-    if (!list.length && fOn()) return '<div class="empty"><div>🔎</div>' + t('fEmpty') + '<br><br><button class="btn ghost" style="padding:12px 22px" data-flt="reset">' + t('fReset') + '</button></div>';
+    if (!list.length && fOn()) return '<div class="empty"><div>🔎</div>' + t('fEmpty') + '<br><br><button class="btn ghost" style="padding:12px 22px" data-flt="reset">' + t('fReset') + '</button></div>' + findBlock(q);
     if (!list.length && NOC.includes(cat) && !q) return '<div class="empty"><div>' + (cat === JOB ? '💼' : '🛠️') + '</div>' + K(cat, 'Empty') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + K(cat, 'Add') + '</button></div>';
-    return '<div class="muted small" style="margin-bottom:8px">' + (NOC.includes(cat) ? K(cat, 'T') + ': ' + list.length : plural(list.length)) + '</div>' + pgrid(list);
+    return '<div class="muted small" style="margin-bottom:8px">' + (NOC.includes(cat) ? K(cat, 'T') + ': ' + list.length : plural(list.length)) + '</div>' + pgrid(list) + findBlock(q);
   }
   V.catalog = (cat) => {
     if (!D.loaded) return header({ search: true, q: V._q || '' }) + skelCatalog() + tabbar('catalog');

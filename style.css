@@ -124,6 +124,8 @@ a{color:var(--accent);text-decoration:none}
 
 /* product grid: белая карточка, внутри светло-лаймовая картинка, внизу цена и круглая «+» */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.find{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;margin-top:16px}
+.find .btn{display:block;width:100%;padding:12px}
 .rstrip{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;overscroll-behavior-x:contain}
 .rstrip>.card{flex:0 0 44%}
 .h2 .link{min-height:44px;margin:-12px 0}
