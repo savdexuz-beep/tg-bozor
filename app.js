@@ -626,7 +626,7 @@
     topBtn: 'TOPga chiqarish', topUntil: 'TOPda: {d}gacha', topName: 'E’lonni TOPga chiqarish',
     topDays: '{n} kun', topNote: 'To‘lov Telegram yulduzlari bilan. {n} davomida boshqalardan yuqorida ko‘rsatiladi, xaridorlar sonini va’da qilmaymiz',
     topMark: 'Kartochkada «Reklama» belgisi bo‘ladi. Narx bo‘yicha saralashda tartib o‘zgarmaydi.', topAdds: 'Yangi kunlar qolgan muddatga qo‘shiladi.',
-    topTest: 'Sinov rejimi: tugmani faqat adminlar ko‘radi, narxi 1 yulduz.', topPay: 'To‘lash · {n} ⭐', topOpen: 'Hisob ochilmoqda…',
+    topTest: 'Sinov rejimi: tugmani faqat adminlar ko‘radi, narxi 1 yulduz.', topTerms: 'Shartlar va qaytarish: botda /terms va /paysupport', topPay: 'To‘lash · {n} ⭐', topOpen: 'Hisob ochilmoqda…',
     topWait: 'To‘lov tekshirilmoqda…', topLate: 'To‘lov hali tasdiqlanmadi. Yulduzlar yechilgan bo‘lsa, ikkinchi marta to‘lamang: e’lon TOPga chiqqach, bot xabar beradi.',
     topCancel: 'To‘lov bekor qilindi', topFail: 'To‘lov o‘tmadi', topBad: 'To‘lov hisobga olinmadi. @savdex_admin ga yozing', topOff: 'To‘lovlar hozir o‘chirilgan',
     topClose: 'Yopish', topFree: 'TOP bepul (admin)', topDel: 'TOPdan olish', topDelQ: 'TOP olib tashlansinmi? To‘langan kunlar ham yo‘qoladi.', topDeld: 'TOPdan olindi',
@@ -637,7 +637,7 @@
     topBtn: 'Поднять в ТОП', topUntil: 'В ТОПе до {d}', topName: 'Поднять объявление в ТОП',
     topDays: '{n}', topNote: 'Оплата звёздами Telegram. Показ выше других {n}, число покупателей не обещаем',
     topMark: 'На карточке будет пометка «Реклама». При сортировке по цене порядок не меняется.', topAdds: 'Новые дни добавятся к оставшемуся сроку.',
-    topTest: 'Тестовый режим: кнопку видят только админы, цена 1 звезда.', topPay: 'Оплатить · {n} ⭐', topOpen: 'Открываю счёт…',
+    topTest: 'Тестовый режим: кнопку видят только админы, цена 1 звезда.', topTerms: 'Условия и возврат: команды /terms и /paysupport в боте', topPay: 'Оплатить · {n} ⭐', topOpen: 'Открываю счёт…',
     topWait: 'Проверяю оплату…', topLate: 'Оплата ещё не подтверждена. Если звёзды списались, второй раз не платите: когда объявление поднимется, бот напишет.',
     topCancel: 'Оплата отменена', topFail: 'Оплата не прошла', topBad: 'Платёж не засчитан. Напишите @savdex_admin', topOff: 'Платежи сейчас выключены',
     topClose: 'Закрыть', topFree: 'ТОП бесплатно (админ)', topDel: 'Снять из ТОПа', topDelQ: 'Снять ТОП? Оплаченные дни тоже пропадут.', topDeld: 'ТОП снят',
@@ -658,10 +658,11 @@
   function topBox(p) {
     if (!tg || !D.me || p.status !== 'ok') return '';
     let h = '', shown = false;
-    if (ownShop(p.shop)) {
+    const own = ownShop(p.shop);
+    if (own || D.me.admin) { // админ видит оплату на любом товаре только в пробном режиме
       if (!TOPP[p.id]) loadTop(p.id);
       const x = TOPP[p.id];
-      if (x.mode !== 'off') { const u = Date.parse(x.top_until) || 0; shown = u > Date.now(); h += (shown ? '<div class="topu">⭐ ' + untilTxt(u) + '</div>' : '') + '<button class="btn" data-tp="open:' + p.id + '">⭐ ' + t('topBtn') + '</button>'; }
+      if (x.mode === 'test' || (own && x.mode !== 'off')) { const u = Date.parse(x.top_until) || 0; shown = u > Date.now(); h += (shown ? '<div class="topu">⭐ ' + untilTxt(u) + '</div>' : '') + '<button class="btn" data-tp="open:' + p.id + '">⭐ ' + t('topBtn') + '</button>'; }
     }
     if (D.me.admin) {
       const c = IX.p.get(p.id) || p;
@@ -686,7 +687,7 @@
     else if (x.step) h += '<div class="note topmsg" role="alert">' + t(x.step === 'bad' ? 'topBad' : 'topLate') + '</div><div class="shb">' + close('topClose') + '</div>';
     else h += (info.mode === 'test' ? '<div class="note topmsg">' + t('topTest') + '</div>' : '') +
       '<div class="topplans">' + info.plans.map((y) => '<button data-tp="plan:' + esc(y.id) + '" aria-pressed="' + (y === plan) + '"' + (x.busy ? ' disabled' : '') + '><span>' + daysTxt(y.days) + '</span><b>' + +y.stars + ' ⭐' + (y.uzs > 0 ? '<small>≈ ' + money(y.uzs) + '</small>' : '') + '</b></button>').join('') + '</div>' +
-      '<p class="topnote">' + t('topNote').replace('{n}', daysTxt(plan.days)) + '.</p><p class="small muted">' + t('topMark') + (Date.parse(info.top_until) > Date.now() ? ' ' + t('topAdds') : '') + '</p>' +
+      '<p class="topnote">' + t('topNote').replace('{n}', daysTxt(plan.days)) + '.</p><p class="small muted">' + t('topMark') + ' ' + t('topTerms') + '.' + (Date.parse(info.top_until) > Date.now() ? ' ' + t('topAdds') : '') + '</p>' +
       '<div class="shb">' + close('chatCancel') + '<button class="btn" data-tp="pay"' + (x.busy ? ' disabled' : '') + '>' + (x.busy ? t('topOpen') : t('topPay').replace('{n}', +plan.stars)) + '</button></div>';
     s.innerHTML = '<div class="shbg" data-ch="gclose"></div><div class="shp" role="dialog" aria-modal="true" aria-label="' + t('topName') + '">' + h + '</div>';
     const f = s.querySelector('[aria-pressed=true]:not([disabled]),.shb button:not([disabled])'); if (f) try { f.focus({ preventScroll: true }); } catch (e) {}
