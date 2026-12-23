@@ -171,6 +171,8 @@
     }
   };
 
+  Object.assign(T.uz, { today: 'bugun', yesterday: 'kecha', fWeek: 'So‘nggi 7 kun' });
+  Object.assign(T.ru, { today: 'сегодня', yesterday: 'вчера', fWeek: 'За неделю' });
   const CATS = V2 ? MK.categories : [
     { id: 'kiyim', e: '👗', uz: 'Kiyim-kechak', ru: 'Одежда и обувь' }, { id: 'tech', e: '🎧', uz: 'Elektronika', ru: 'Электроника' },
     { id: 'uy', e: '🏠', uz: 'Uy-ro‘zg‘or', ru: 'Для дома' }, { id: 'mebel', e: '🛋️', uz: 'Mebel', ru: 'Мебель' },
@@ -448,13 +450,26 @@
   const vtag = (p) => '<video class="pv" src="' + esc(p.video) + '"' + (p.photos[0] ? ' poster="' + esc(p.photos[0]) + '" preload="none"' : ' preload="metadata"') + ' controls playsinline></video>';
   const VHOST = [['youtu', 'YouTube'], ['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['t.me', 'Telegram']];
   const vbtn = (p) => p.vlink ? '<button class="chip" data-vlink="' + esc(p.vlink) + '">▶️ ' + t('watch') + ' · ' + (VHOST.find((h) => p.vlink.indexOf(h[0]) > 0) || ['', ''])[1] + '</button>' : '';
+  // дата объявления из created_at каталога; нет даты — нет строки. Месяцы uz свои: Chrome отдаёт «2026 M12 11»
+  const UZM = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
+  const dayNo = (d) => Math.round(new Date(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  function when(p) {
+    if (!p.created) return '';
+    const d = new Date(p.created), now = new Date(), n = dayNo(now) - dayNo(d), y = d.getFullYear() !== now.getFullYear();
+    if (n === 0) return t('today');
+    if (n === 1) return t('yesterday');
+    return S.lang === 'uz' ? d.getDate() + '-' + UZM[d.getMonth()] + (y ? ' ' + d.getFullYear() : '') : d.toLocaleDateString('ru-RU', y ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'long' });
+  }
+  const fresh = (p) => p.created > 0 && dayNo(new Date()) - dayNo(new Date(p.created)) < 7;
+  // чип «За неделю» есть, только если он что-то отсеивает и что-то оставляет
+  const weekChip = () => { const n = D.products.filter(fresh).length; return F.week || (n > 0 && n < D.products.length) ? '<button class="chip ' + (F.week ? 'on' : '') + '" data-flt="week" aria-pressed="' + !!F.week + '">' + t('fWeek') + '</button>' : ''; };
   function card(p) {
     const sh = shopById(p.shop) || {};
     const inCart = S.cart.some((c) => c.pid === p.id);
     const sale = p.old ? '<span class="badge">−' + Math.round((1 - p.price / p.old) * 100) + '%</span>' : '';
     const seen = S.seen.includes(p.id);
     return '<div class="card" data-go="#p/' + p.id + '"><div class="pic"' + tint(sh) + '>' + pic(p) + sale + (p.video || p.vlink ? '<span class="vb">▶</span>' : '') + (seen ? '<span class="seen" aria-hidden="true">' + t('seen') + '</span>' : '') + favBtn(p.id, 'fav') + '</div><div class="ci">' +
-      '<div class="pname">' + esc(L(p)) + (seen ? '<span class="vh"> · ' + t('seen') + '</span>' : '') + '</div>' + (MM ? MM.cline(p) : '') + '<div class="pshop">' + esc(sh.name || '') + (sh.city ? ' · ' + esc(sh.city) : '') + '</div>' +
+      '<div class="pname">' + esc(L(p)) + (seen ? '<span class="vh"> · ' + t('seen') + '</span>' : '') + '</div>' + (MM ? MM.cline(p) : '') + '<div class="pshop">' + esc(sh.name || '') + (sh.city ? ' · ' + esc(sh.city) : '') + '</div>' + (p.created ? '<div class="pshop">' + when(p) + '</div>' : '') +
       (p.old ? '<div class="old">' + money(p.old) + '</div>' : '') + '<div class="cfoot"><div class="cpr"><div class="price">' + pr(p) + '</div></div>' +
       (isS(p) || !(p.price > 0) ? '<button class="addbtn in" data-go="#p/' + p.id + '" aria-label="' + t('svcMore') + '"><span aria-hidden="true">→</span></button>' : p.stock > 0 ? '<button class="addbtn ' + (inCart ? 'in' : '') + '" data-add="' + p.id + '" aria-label="' + (inCart ? t('inCart') : t('add')) + '"><span aria-hidden="true">' + (inCart ? '✓' : '+') + '</span></button>' : '<div class="small muted">—</div>') + '</div></div></div>';
   }
@@ -467,7 +482,7 @@
     if (!list.length) return grid(list);
     PG.fn = fn || card;
     // ключ = экран + поиск + сортировка + фильтры; сменился — снова первые PGN
-    const k = route() + '|' + (V._q || '') + '|' + sortMode + '|' + cityF + '|' + (F.sale ? 1 : 0) + '' + (F.video ? 1 : 0) + '|' + F.lo + '-' + F.hi;
+    const k = route() + '|' + (V._q || '') + '|' + sortMode + '|' + cityF + '|' + (F.sale ? 1 : 0) + '' + (F.video ? 1 : 0) + (F.week ? 'w' : '') + '|' + F.lo + '-' + F.hi;
     if (PG.k !== k) { PG.k = k; PG.n = PGN; }
     PG.list = list; PG.n = Math.min(Math.max(PG.n, PGN), list.length);
     return '<div class="' + (cls || 'grid') + '" id="pg">' + list.slice(0, PG.n).map(PG.fn).join('') + '</div><span class="vh" id="pgs" role="status" aria-live="polite"></span>' + (PG.n < list.length ? pgMoreBtn() : '');
@@ -606,9 +621,9 @@
   // фильтры каталога: скидка, видео, цена
   const F = { sale: false, video: false, lo: 0, hi: 0, open: false, panel: false }; // open — поля цены, panel — вся панель фильтров
   const PR = [[0, 100000], [100000, 300000], [300000, 1000000], [1000000, 0]];
-  const resetF = () => Object.assign(F, { sale: false, video: false, lo: 0, hi: 0, open: false });
-  const fits = (p) => (!MM || MM.fits(p)) && (!F.sale || p.old > p.price) && (!F.video || p.video || p.vlink) && p.price >= F.lo && (!F.hi || p.price <= F.hi);
-  const fOn = () => F.sale || F.video || F.lo || F.hi || (MM ? MM.fN() : 0);
+  const resetF = () => Object.assign(F, { week: false, sale: false, video: false, lo: 0, hi: 0, open: false });
+  const fits = (p) => (!F.week || fresh(p)) && (!MM || MM.fits(p)) && (!F.sale || p.old > p.price) && (!F.video || p.video || p.vlink) && p.price >= F.lo && (!F.hi || p.price <= F.hi);
+  const fOn = () => F.week || F.sale || F.video || F.lo || F.hi || (MM ? MM.fN() : 0);
   const fN = () => (MM ? MM.fN() : 0) + (F.sale ? 1 : 0) + (F.video ? 1 : 0) + (F.lo || F.hi ? 1 : 0) + (cityF ? 1 : 0); // число активных фильтров на кнопке
   const fBtn = () => { const n = fN(); return '<button class="chip fbtn' + (n ? ' on' : '') + '" id="fbtn" data-fpanel="1" aria-expanded="' + F.panel + '" aria-controls="fpanel">' + t('filters') + (n ? ' · ' + n : F.panel ? ' ▴' : ' ▾') + '</button>'; };
   const n3 = (n) => money(n).replace(' ' + t('sum'), '');
@@ -635,7 +650,7 @@
     const cities = IX.cities;
     if (cityF && !cities.includes(cityF)) cityF = '';
     const chips = '<div class="chips" style="padding-top:12px"><button class="chip ' + (!cat ? 'on' : '') + '" data-go="#catalog">' + t('all') + '</button>' + CATS.filter((c) => NOC.includes(c.id)).concat(CATS.filter((c) => !NOC.includes(c.id))).map((c) => '<button class="chip ' + (cat === c.id ? 'on' : '') + '" data-go="#catalog/' + c.id + '">' + c.e + ' ' + esc(L(c)) + '</button>').join('') + '</div>';
-    const sorts = '<div class="chips" id="frow">' + fBtn() + [['new', t('sNew')], ['pop', t('sPop')], ['cheap', t('sCheap')], ['exp', t('sExp')]].map((x) => '<button class="chip ' + (sortMode === x[0] ? 'on' : '') + '" data-sort="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
+    const sorts = '<div class="chips" id="frow">' + fBtn() + weekChip() + [['new', t('sNew')], ['pop', t('sPop')], ['cheap', t('sCheap')], ['exp', t('sExp')]].map((x) => '<button class="chip ' + (sortMode === x[0] ? 'on' : '') + '" data-sort="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
     const cityRow = cities.length > 1 ? '<div class="chips"><button class="chip ' + (!cityF ? 'on' : '') + '" data-city="">📍 ' + t('allCities') + '</button>' + cities.map((c) => '<button class="chip ' + (cityF === c ? 'on' : '') + '" data-city="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>' : '';
     return header({ search: true, q: q }) + chips + sorts + '<div id="fpanel"' + (F.panel ? '' : ' hidden') + '><div class="chips" id="fbar">' + filterBar() + '</div>' + pricePanel() + cityRow + '</div><div class="sec" id="res" style="padding-top:0">' + catList(cat) + '</div>' + tabbar('catalog');
   };
@@ -661,7 +676,7 @@
     const simil = D.products.filter((x) => x.cat === p.cat && x.shop !== p.shop).sort((a, b) => Math.abs(a.price - p.price) - Math.abs(b.price - p.price)).slice(0, 4);
     return header({ back: true, title: L(catById(p.cat)) }) + gallery + '<div class="pp">' +
       '<div class="row"><div class="price">' + pr(p) + '</div>' + (p.old ? '<span class="old">' + money(p.old) + '</span>' : '') + favBtn(p.id, 'pfav', 24) + '</div>' +
-      '<h1>' + esc(L(p)) + '</h1>' + (isS(p) ? '' : '<div class="small muted">' + t('stock') + ': ' + p.stock + ' ' + t('pcs') + (p.sold ? ' · ' + p.sold + ' ' + t('sold') : '') + '</div>') + '<div style="height:10px"></div>' + (p.vlink ? '<div style="margin-bottom:12px">' + vbtn(p) + '</div>' : '') + vars +
+      '<h1>' + esc(L(p)) + '</h1>' + (p.created ? '<div class="small muted">🕒 ' + when(p) + '</div>' : '') + (isS(p) ? '' : '<div class="small muted">' + t('stock') + ': ' + p.stock + ' ' + t('pcs') + (p.sold ? ' · ' + p.sold + ' ' + t('sold') : '') + '</div>') + '<div style="height:10px"></div>' + (p.vlink ? '<div style="margin-bottom:12px">' + vbtn(p) + '</div>' : '') + vars +
       '<button class="shopbox" data-go="#shop/' + sh.id + '"><div class="slogo" style="background:' + color(sh) + '">' + esc(sh.emoji || '🏪') + '</div><div style="flex:1"><b>' + esc(sh.name || '') + '</b><div class="small muted">📍 ' + esc(cityOf(sh)) + rateTxt(sh) + '</div></div>›</button>' + shopGeo(sh) +
       askBlock(p, sh) + extNote(sh) + '<div class="h2">' + t('desc') + '</div><div class="desc" id="pdesc">' + descHtml(p) + '</div>' + (isS(p) ? '' : terms(sh)) +
       '<div class="row" style="gap:8px;margin-top:14px"><button class="chip" data-sharep="' + p.id + '">🔗 ' + t('share') + '</button>' + (D.me && D.me.shop && D.me.shop.id === p.shop ? '<button class="chip" data-post="' + p.id + '">' + t('postBtn') + '</button>' : '') + '<button class="link small" style="margin-left:auto" data-report="' + p.id + '">⚑ ' + t('report') + '</button></div>' +
