@@ -473,13 +473,18 @@
   const fresh = (p) => p.created > 0 && dayNo(new Date()) - dayNo(new Date(p.created)) < 7;
   // чип «За неделю» есть, только если он что-то отсеивает и что-то оставляет
   const weekChip = () => { const n = D.products.filter(fresh).length; return F.week || (n > 0 && n < D.products.length) ? '<button class="chip ' + (F.week ? 'on' : '') + '" data-flt="week" aria-pressed="' + !!F.week + '">' + t('fWeek') + '</button>' : ''; };
+  // телефон в названии не показываем в карточке (формат узбекских номеров; цены без «сум» под него не попадают)
+  const TELRE = /(?:(?:тел(?:ефон)?|tel(?:efon)?)[\s.:]*)?(?<![\d+])(?:\+?998[\s().-]*)?\(?(?:20|33|50|55|6[1-9]|7[0-9]|88|9[0134579])\)?[\s().-]*\d{3}[\s.-]*\d{2}[\s.-]*\d{2}(?!\d)(?!\s*(?:сум|so.m|sum|\$))/gi;
+  const noTel = (s) => String(s).replace(TELRE, '').replace(/\(\s*\)/g, '').replace(/\s{2,}/g, ' ').replace(/^[\s,.;:|\/-]+|[\s,;:|\/(-]+$/g, '') || String(s);
+  // на странице убираем номер, только если он есть в контакте магазина (кнопки связи), иначе он бы пропал совсем
+  const h1Name = (p, sh) => { const c = String(sh.contact || '').replace(/\D/g, ''); return String(L(p)).match(TELRE) && L(p).match(TELRE).every((x) => c.includes(x.replace(/\D/g, '').slice(-9))) ? noTel(L(p)) : L(p); };
   function card(p) {
     const sh = shopById(p.shop) || {};
     const inCart = S.cart.some((c) => c.pid === p.id);
     const sale = p.old ? '<span class="badge">−' + Math.round((1 - p.price / p.old) * 100) + '%</span>' : '';
     const seen = S.seen.includes(p.id);
     return '<div class="card" data-go="#p/' + p.id + '"><div class="pic"' + tint(sh) + '>' + pic(p) + sale + (p.video || p.vlink ? '<span class="vb">▶</span>' : '') + (seen ? '<span class="seen" aria-hidden="true">' + t('seen') + '</span>' : '') + favBtn(p.id, 'fav') + '</div><div class="ci">' +
-      '<div class="pname">' + esc(L(p)) + (seen ? '<span class="vh"> · ' + t('seen') + '</span>' : '') + '</div>' + (MM ? MM.cline(p) : '') + '<div class="pshop">' + esc(sh.name || '') + (sh.city ? ' · ' + esc(sh.city) : '') + '</div>' + (p.created ? '<div class="pshop">' + when(p) + '</div>' : '') +
+      '<div class="pname">' + esc(noTel(L(p))) + (seen ? '<span class="vh"> · ' + t('seen') + '</span>' : '') + '</div>' + (MM ? MM.cline(p) : '') + '<div class="pshop">' + esc(sh.name || '') + (sh.city ? ' · ' + esc(sh.city) : '') + '</div>' + (p.created ? '<div class="pshop">' + when(p) + '</div>' : '') +
       (p.old ? '<div class="old">' + money(p.old) + '</div>' : '') + '<div class="cfoot"><div class="cpr"><div class="price">' + pr(p) + '</div></div>' +
       (isS(p) || !(p.price > 0) ? '<button class="addbtn in" data-go="#p/' + p.id + '" aria-label="' + t('svcMore') + '"><span aria-hidden="true">→</span></button>' : p.stock > 0 ? '<button class="addbtn ' + (inCart ? 'in' : '') + '" data-add="' + p.id + '" aria-label="' + (inCart ? t('inCart') : t('add')) + '"><span aria-hidden="true">' + (inCart ? '✓' : '+') + '</span></button>' : '<div class="small muted">—</div>') + '</div></div></div>';
   }
@@ -698,7 +703,7 @@
     const simil = D.products.filter((x) => x.cat === p.cat && x.shop !== p.shop && !x.dup).sort((a, b) => Math.abs(a.price - p.price) - Math.abs(b.price - p.price)).slice(0, 4);
     return header({ back: true, title: L(catById(p.cat)) }) + gallery + '<div class="pp">' +
       '<div class="row"><div class="price">' + pr(p) + '</div>' + (p.old ? '<span class="old">' + money(p.old) + '</span>' : '') + favBtn(p.id, 'pfav', 24) + '</div>' +
-      '<h1>' + esc(L(p)) + '</h1>' + (p.created ? '<div class="small muted">🕒 ' + when(p) + '</div>' : '') + (isS(p) ? '' : '<div class="small muted">' + t('stock') + ': ' + p.stock + ' ' + t('pcs') + (p.sold ? ' · ' + p.sold + ' ' + t('sold') : '') + '</div>') + '<div style="height:10px"></div>' + (p.vlink ? '<div style="margin-bottom:12px">' + vbtn(p) + '</div>' : '') + vars +
+      '<h1>' + esc(h1Name(p, sh)) + '</h1>' + (p.created ? '<div class="small muted">🕒 ' + when(p) + '</div>' : '') + (isS(p) ? '' : '<div class="small muted">' + t('stock') + ': ' + p.stock + ' ' + t('pcs') + (p.sold ? ' · ' + p.sold + ' ' + t('sold') : '') + '</div>') + '<div style="height:10px"></div>' + (p.vlink ? '<div style="margin-bottom:12px">' + vbtn(p) + '</div>' : '') + vars +
       '<button class="shopbox" data-go="#shop/' + sh.id + '"><div class="slogo" style="background:' + color(sh) + '">' + esc(sh.emoji || '🏪') + '</div><div style="flex:1"><b>' + esc(sh.name || '') + '</b><div class="small muted">📍 ' + esc(cityOf(sh)) + rateTxt(sh) + '</div></div>›</button>' + shopGeo(sh) +
       askBlock(p, sh) + extNote(sh) + '<div class="h2">' + t('desc') + '</div><div class="desc" id="pdesc">' + descHtml(p) + '</div>' + (isS(p) ? '' : terms(sh)) +
       '<div class="row" style="gap:8px;margin-top:14px"><button class="chip" data-sharep="' + p.id + '">🔗 ' + t('share') + '</button>' + (D.me && D.me.shop && D.me.shop.id === p.shop ? '<button class="chip" data-post="' + p.id + '">' + t('postBtn') + '</button>' : '') + '<button class="link small" style="margin-left:auto" data-report="' + p.id + '">⚑ ' + t('report') + '</button></div>' +
