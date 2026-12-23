@@ -630,7 +630,7 @@
     topWait: 'To‘lov tekshirilmoqda…', topLate: 'To‘lov hali tasdiqlanmadi. Yulduzlar yechilgan bo‘lsa, ikkinchi marta to‘lamang: e’lon TOPga chiqqach, bot xabar beradi.',
     topCancel: 'To‘lov bekor qilindi', topFail: 'To‘lov o‘tmadi', topBad: 'To‘lov hisobga olinmadi. @savdex_admin ga yozing', topOff: 'To‘lovlar hozir o‘chirilgan',
     topClose: 'Yopish', topFree: 'TOP bepul (admin)', topDel: 'TOPdan olish', topDelQ: 'TOP olib tashlansinmi? To‘langan kunlar ham yo‘qoladi.', topDeld: 'TOPdan olindi',
-    adMark: 'Reklama', paysT: 'To‘lovlar', paysNo: 'Hali to‘lovlar yo‘q', paysBack: 'Pulni qaytarish', paysBackQ: '{n} qaytarilsinmi? E’londan to‘langan TOP kunlari olinadi.', paysBacked: 'Qaytarildi',
+    adMark: 'Reklama', paysT: 'To‘lovlar', paysNo: 'Hali to‘lovlar yo‘q', paysBack: 'Pulni qaytarish', paysBackQ: '{n} qaytarilsinmi? E’londan to‘langan TOP kunlari olinadi.', paysBacked: 'Qaytarildi', paysBackQm: '{n} qaytarilsinmi?',
     paysSt: { new: 'Kutilmoqda', paid: 'To‘langan', refunded: 'Qaytarilgan', canceled: 'Bekor qilingan', mismatch: 'Mos kelmadi' }
   });
   Object.assign(T.ru, {
@@ -641,7 +641,7 @@
     topWait: 'Проверяю оплату…', topLate: 'Оплата ещё не подтверждена. Если звёзды списались, второй раз не платите: когда объявление поднимется, бот напишет.',
     topCancel: 'Оплата отменена', topFail: 'Оплата не прошла', topBad: 'Платёж не засчитан. Напишите @savdex_admin', topOff: 'Платежи сейчас выключены',
     topClose: 'Закрыть', topFree: 'ТОП бесплатно (админ)', topDel: 'Снять из ТОПа', topDelQ: 'Снять ТОП? Оплаченные дни тоже пропадут.', topDeld: 'ТОП снят',
-    adMark: 'Реклама', paysT: 'Платежи', paysNo: 'Платежей пока нет', paysBack: 'Вернуть оплату', paysBackQ: 'Вернуть {n}? Оплаченные дни ТОПа у объявления снимутся.', paysBacked: 'Оплата возвращена',
+    adMark: 'Реклама', paysT: 'Платежи', paysNo: 'Платежей пока нет', paysBack: 'Вернуть оплату', paysBackQ: 'Вернуть {n}? Оплаченные дни ТОПа у объявления снимутся.', paysBacked: 'Оплата возвращена', paysBackQm: 'Вернуть {n}?',
     paysSt: { new: 'Ждёт оплаты', paid: 'Оплачен', refunded: 'Возвращён', canceled: 'Отменён', mismatch: 'Не совпал' }
   });
   const daysTxt = (n) => (S.lang === 'uz' ? t('topDays').replace('{n}', n) : n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'день' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'дня' : 'дней'));
@@ -685,7 +685,7 @@
     if (x.step === 'wait') h += '<div class="empty shw" role="status"><div class="spin"></div>' + t('topWait') + '</div><div class="shb">' + close('topClose') + '</div>';
     else if (x.step) h += '<div class="note topmsg" role="alert">' + t(x.step === 'bad' ? 'topBad' : 'topLate') + '</div><div class="shb">' + close('topClose') + '</div>';
     else h += (info.mode === 'test' ? '<div class="note topmsg">' + t('topTest') + '</div>' : '') +
-      '<div class="topplans">' + info.plans.map((y) => '<button data-tp="plan:' + esc(y.id) + '" aria-pressed="' + (y === plan) + '"' + (x.busy ? ' disabled' : '') + '><span>' + daysTxt(y.days) + '</span><b>' + +y.stars + ' ⭐</b></button>').join('') + '</div>' +
+      '<div class="topplans">' + info.plans.map((y) => '<button data-tp="plan:' + esc(y.id) + '" aria-pressed="' + (y === plan) + '"' + (x.busy ? ' disabled' : '') + '><span>' + daysTxt(y.days) + '</span><b>' + +y.stars + ' ⭐' + (y.uzs > 0 ? '<small>≈ ' + money(y.uzs) + '</small>' : '') + '</b></button>').join('') + '</div>' +
       '<p class="topnote">' + t('topNote').replace('{n}', daysTxt(plan.days)) + '.</p><p class="small muted">' + t('topMark') + (Date.parse(info.top_until) > Date.now() ? ' ' + t('topAdds') : '') + '</p>' +
       '<div class="shb">' + close('chatCancel') + '<button class="btn" data-tp="pay"' + (x.busy ? ' disabled' : '') + '>' + (x.busy ? t('topOpen') : t('topPay').replace('{n}', +plan.stars)) + '</button></div>';
     s.innerHTML = '<div class="shbg" data-ch="gclose"></div><div class="shp" role="dialog" aria-modal="true" aria-label="' + t('topName') + '">' + h + '</div>';
@@ -695,6 +695,7 @@
     const x = TS; if (!x || x.busy) return; x.busy = true; topDraw();
     try {
       const r = await api('payStart', { pid: x.pid, plan: x.plan }, 20000);
+      if (G !== x) return; // лист закрыли, пока открывался счёт: окно оплаты не показываем
       if (!r.link || !r.pay_id) throw new Error('bad pay');
       let inv = false; try { inv = !!tg.openInvoice && tg.isVersionAtLeast('6.1'); } catch (e) {}
       if (!inv) { tg.openTelegramLink(r.link); topWait(x, r.pay_id); return; } // старый Telegram: счёт открывается ссылкой, ответа окна не будет
@@ -737,10 +738,10 @@
     return '<div class="h2" style="margin-top:16px">' + t('paysT') + (l ? ' (' + l.length + ')' : '') + '</div>' +
       (PAYS === 'err' ? '<div class="small muted">' + t('loadFail') + ' <button class="link" data-tp="pays">' + t('retry') + '</button></div>' : !l ? loading() : !l.length ? '<div class="muted small">' + t('paysNo') + '</div>' :
         '<div class="olist">' + l.map((x) => '<div class="ocard pay"><div class="oh"><b>' + payAmt(x) + ' · ' + daysTxt(x.days) + '</b><span class="st ' + ({ paid: 'done', new: 'new', mismatch: 'accepted' }[x.status] || 'cancel') + '">' + (t('paysSt')[x.status] || esc(x.status)) + '</span></div><div class="oi">' + esc((S.lang === 'uz' ? x.product_title_uz || x.product_title_ru : x.product_title_ru || x.product_title_uz) || '—') + '<br>🏪 ' + esc(x.shop_name || '') + '<br><span class="muted">' + admAt(x.paid_at || x.created_at) + ' · ' + esc(x.provider) + '</span></div>' +
-          (x.status === 'paid' ? '<div class="obtns"><button class="btn danger" data-tp="back:' + esc(x.id) + '">' + t('paysBack') + '</button></div>' : '') + '</div>').join('') + '</div>');
+          (x.status === 'paid' || x.status === 'mismatch' ? '<div class="obtns"><button class="btn danger" data-tp="back:' + esc(x.id) + '">' + t('paysBack') + '</button></div>' : '') + '</div>').join('') + '</div>');
   }
   async function payBack(id, el) {
-    const x = Array.isArray(PAYS) && PAYS.find((y) => y.id === id); if (!x || !confirm(t('paysBackQ').replace('{n}', payAmt(x)))) return;
+    const x = Array.isArray(PAYS) && PAYS.find((y) => y.id === id); if (!x || !confirm(t(x.status === 'mismatch' ? 'paysBackQm' : 'paysBackQ').replace('{n}', payAmt(x)))) return;
     el.disabled = true;
     try { const r = await api('payRefund', { pay_id: id }, 30000); x.status = r.status || 'refunded'; toast(t('paysBacked')); stay(render); loadCatalog(1); } catch (e) { fail(e); el.disabled = false; }
   }
