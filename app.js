@@ -301,7 +301,7 @@
   const PHONE = /\+?\d(?:[\s().-]*\d){8,}/g;
   const noContacts = (s) => String(s || '').split('\n').filter((l) => !/^[^\p{L}\p{N}+@]*(телефон|тел(?!\p{L})|telefon\s*(raqam|:)|tel(?!\p{L})|контакт|aloqa|murojaat)/iu.test(l) && !/@\w{3}|t\.me\//i.test(l) && !(l.match(PHONE) && l.replace(PHONE, '').replace(/[^\p{L}]/gu, '').length < 25)).join(' ').replace(PHONE, ' ');
   // p._t — название, p._n — всё остальное (описание, магазин, категория)
-  const sText = (p) => { if (p._n === undefined) { const sh = shopById(p.shop) || {}, c = catById(p.cat); p._t = norm(String(p.uz + ' ' + p.ru).replace(PHONE, ' ')); p._n = norm(noContacts(p.descr) + ' ' + String(sh.name || '').replace(PHONE, ' ') + ' ' + c.uz + ' ' + c.ru); } return p._n; };
+  const sText = (p) => { if (p._n === undefined) { const sh = shopById(p.shop) || {}, c = catById(p.cat); p._t = norm(String(p.uz + ' ' + p.ru).replace(PHONE, ' ')); p._c = norm(c.uz + ' ' + c.ru); p._n = norm(noContacts(p.descr) + ' ' + String(sh.name || '').replace(PHONE, ' ') + ' ' + c.uz + ' ' + c.ru); } return p._n; };
   // синонимы UZ/RU (после norm кириллица уже латиницей): «что набрали» → «что ещё искать». «!» — только целое слово
   const SYN = [
     ['telefon smartfon', 'telefon smartfon iphone ayfon redmi'], ['iphone ayfon', 'iphone ayfon'], ['samsung', 'samsung'], ['redmi', 'redmi'],
@@ -313,16 +313,21 @@
   ];
   const wre = (w) => { const ex = w.slice(-1) === '!', x = (ex ? w.slice(0, -1) : w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return '(?:^|[^a-z0-9])' + x + (ex ? '(?:lar|i|a|y)?(?![a-z0-9])' : ''); };
   let mq = [null, []];
+  const reEsc = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // целое слово (с коротким окончанием: divani, диванов) и начало слова — для порядка выдачи
+  const whole = (w) => '(?:^|[^a-z0-9])' + reEsc(w) + '(?:lar|lari|ni|ga|ov|om|i|a|y|u|e)?(?![a-z0-9])';
+  const head = (w) => '(?:^|[^a-z0-9])' + reEsc(w);
   // запрос → по одной проверке на слово; все слова должны найтись
   const qTerms = (q) => { if (mq[0] !== q) mq = [q, norm(q).trim().split(/\s+/).filter(Boolean).map((w) => {
     const g = SYN.find((x) => x[0].split(' ').some((k) => (k.slice(-1) === '!' ? w === k.slice(0, -1) : w === k || (k.length > 4 && w.startsWith(k)))));
-    const alt = g ? g[1].split(' ').map(wre) : [];
-    const own = w.length > 3 && !(g && g[0].split(' ').includes(w + '!')) ? w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : wre(w + '!');
-    return new RegExp([own].concat(alt).join('|'));
+    const syn = g ? g[1].split(' ') : [], alt = syn.map(wre), words = [w].concat(syn.map((x) => x.replace('!', '')));
+    const own = w.length > 3 && !(g && g[0].split(' ').includes(w + '!')) ? reEsc(w) : wre(w + '!');
+    return { re: new RegExp([own].concat(alt).join('|')), whole: new RegExp(words.map(whole).join('|')), head: new RegExp((w.length > 3 ? [head(w)] : [whole(w)]).concat(alt).join('|')), job: !!g && g[1].indexOf('vakansiya') >= 0 };
   })]; return mq[1]; };
-  const match = (p, q) => { const l = qTerms(q); if (!l.length) return true; sText(p); return l.every((re) => re.test(p._t) || re.test(p._n)); };
-  // 2 — все слова в названии, 1 — часть, 0 — только в описании
-  const rank = (p, q) => { const l = qTerms(q); if (!l.length) return 0; sText(p); const n = l.filter((re) => re.test(p._t)).length; return n === l.length ? 2 : n ? 1 : 0; };
+  const match = (p, q) => { const l = qTerms(q); if (!l.length) return true; sText(p); return l.every((x) => x.re.test(p._t) || x.re.test(p._n)); };
+  // вес слова: раздел (вакансии, категория) > целое слово в названии > начало слова в названии > то же в описании > середина слова
+  const score = (p, x) => ((x.job && isJ(p)) || x.head.test(p._c) ? 8 : x.whole.test(p._t) ? 6 : x.head.test(p._t) ? 5 : x.whole.test(p._n) ? 4 : x.head.test(p._n) ? 3 : x.re.test(p._t) ? 2 : 1);
+  const rank = (p, q) => { const l = qTerms(q); if (!l.length) return 0; sText(p); return l.reduce((a, x) => a + score(p, x), 0); };
   const idle = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 800 }) : setTimeout(f, 40));
   // строки поиска досчитываем в простое порциями по ~8 мс, чтобы первый ввод в поиск не тормозил
   function warmSearch() { const l = D.products; let i = 0; const run = () => { const end = Date.now() + 8; while (i < l.length && Date.now() < end) sText(l[i++]); if (i < l.length && l === D.products) idle(run); }; idle(run); }
@@ -341,9 +346,9 @@
   function reindex() {
     const sm = new Map(), pm = new Map(), cnt = new Map();
     D.shops.forEach((x) => sm.set(x.id, x)); D.products.forEach((p) => pm.set(p.id, p));
-    // повтор «магазин + название + цена» в списках показываем один раз (остаётся с фото и новее); по ссылке и в корзине открывается любой
+    // повтор «магазин + название + цена + описание» в списках показываем один раз (остаётся с фото и новее); по ссылке и в корзине открывается любой
     const one = new Set();
-    D.products.slice().sort(mediaFirst((a, b) => b.created - a.created)).forEach((p) => { const k = [p.shop, String(p.uz || '').trim().toLowerCase(), String(p.ru || '').trim().toLowerCase(), p.price].join('|'); p.dup = one.has(k); one.add(k); if (!p.dup) cnt.set(p.shop, (cnt.get(p.shop) || 0) + 1); });
+    D.products.slice().sort(mediaFirst((a, b) => b.created - a.created)).forEach((p) => { const k = [p.shop, String(p.uz || '').trim().toLowerCase(), String(p.ru || '').trim().toLowerCase(), p.price, String(p.descr || '').replace(/\s+/g, ' ').trim().toLowerCase()].join('|'); p.dup = one.has(k); one.add(k); if (!p.dup) cnt.set(p.shop, (cnt.get(p.shop) || 0) + 1); });
     IX.s = sm; IX.p = pm; IX.cnt = cnt; IX.home = null;
     IX.shops = D.shops.filter((x) => cnt.get(x.id) > 0).sort((a, b) => cnt.get(b.id) - cnt.get(a.id)); // магазины без карточек не показываем
     const cs = new Set(IX.shops.map(cityOf)), hasN = cs.delete(NOCITY); IX.cities = [...cs].sort().concat(hasN ? [NOCITY] : []);
@@ -635,7 +640,8 @@
     const newest = H.newest, pop = H.pop;
     // магазины и «Популярное» по первой порции не считаем: список целиком другой
     if (!list.length && !D.part) return header({ search: true, hero: true }) + banners + cats + svcBlock + '<div class="empty"><div>🏪</div><b>' + t('empty') + '</b><br>' + t('emptyS') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + t('becomeSeller') + '</button></div>' + rulesFoot() + tabbar('home');
-    return header({ search: true, hero: true }) + partBar() +
+    const catRow = '<div class="chips homecats" style="padding-top:10px">' + CATS.map((c) => '<button class="chip" data-go="#catalog/' + c.id + '">' + c.e + ' ' + esc(L(c)) + '</button>').join('') + '</div>';
+    return header({ search: true, hero: true }) + partBar() + (!list.length ? '' : catRow) +
       (!list.length ? '' : '<div class="sec"><div class="h2">' + t('newest') + '<a href="#catalog">' + t('seeAll') + ' →</a></div>' + grid(newest.slice(0, 6)) + '</div>') + recentBlock() + banners + cats + svcBlock +
       (IX.shops.length && !D.part ? '<div class="sec"><div class="h2">' + t('shops') + '</div><div class="chips" style="padding:0">' + IX.shops.slice(0, 20).map((s) => '<button class="chip" data-go="#shop/' + esc(s.id) + '">' + esc(s.emoji || '🏪') + ' ' + esc(s.name) + '</button>').join('') + (IX.shops.length > 20 ? '<button class="chip on" data-go="#shops">' + t('allShops') + ' ›</button>' : '') + '</div></div>' : '') +
       (pop.length && !D.part ? '<div class="sec"><div class="h2">' + t('popular') + '</div>' + grid(pop) + '</div>' : '') + rulesFoot() + tabbar('home');
@@ -781,7 +787,11 @@
       '<div class="sec" style="padding-top:0">' + shopGeo(sh) + '<div class="row shrow"><div class="muted small">' + (part ? '' : plural(list.length)) + '</div>' + shopContact(sh) + '<button class="chip" data-share="' + sh.id + '">🔗 ' + t('share') + '</button></div>' + shopBar(sh) + extNote(sh) + (part && !list.length ? '' : pgrid(list)) + (!part ? '' : D.loaded ? errBlock() : loading()) + terms(sh) + reviewsBlock(sh) + '</div>' + tabbar('catalog');
   };
   const cName = (c) => (c.nm ? (S.lang === 'uz' ? c.nm[0] || c.nm[1] : c.nm[1] || c.nm[0]) : '') || '—';
-  const offRow = (c) => { const p = !GONE.has(c.pid) && prodById(c.pid); return '<div class="citem off"><div class="mini" aria-hidden="true">📦</div><div class="cn"><div class="nm">' + esc(cName(c)) + '</div>' + (c.v ? '<div class="small muted">' + esc(c.v) + '</div>' : '') + (p ? '<button class="link small offgo" data-go="#p/' + esc(c.pid) + '">' + t('cartOff') + ' ›</button>' : '<div class="na">' + t('noStock') + '</div>') + '</div><button class="chip rm" data-rm="' + c.i + '">' + t('rmItem') + '</button></div>'; };
+  const offRow = (c) => {
+    const p = !GONE.has(c.pid) && prodById(c.pid), sh = p ? shopById(p.shop) || {} : {};
+    const ways = p ? icons(sh.contact, t('askHi') + '\n«' + L(p) + '»' + (c.v ? ' (' + c.v + ')' : '') + ' — ' + pr(p) + '\n' + prodLink(p.id), sh) : '';
+    return '<div class="citem off"><div class="mini" aria-hidden="true">📦</div><div class="cn"><div class="' + (p ? '' : 'nm') + '">' + esc(p ? L(p) : cName(c)) + (c.q > 1 ? ' × ' + c.q : '') + '</div>' + (c.v ? '<div class="small muted">' + esc(c.v) + '</div>' : '') + (p ? '<button class="link small offgo" data-go="#p/' + esc(c.pid) + '">' + t('cartOff') + ' ›</button>' + ways : '<div class="na">' + t('noStock') + '</div>') + '</div><button class="chip rm" data-rm="' + c.i + '">' + t('rmItem') + '</button></div>';
+  };
   const offBlock = () => { const l = S.cart.map((c, i) => Object.assign({ i: i }, c)).filter((c) => !avail(c)); return l.length ? '<div class="cgroup">' + l.map(offRow).join('') + '</div>' : ''; };
   // корзину без каталога не показываем «пустой» и не помечаем всё недоступным
   const cartHold = () => (!D.loaded || noData()) && !S.cart.every(avail);
@@ -792,7 +802,8 @@
     const items = S.cart.filter(avail).map((c) => { const p = prodById(c.pid); if (!c.nm) { c.nm = [p.uz, p.ru]; fix = true; } return Object.assign({ p: p }, c); });
     if (fix) save();
     const off = offBlock();
-    if (!items.length) return header({ title: t('cart') }) + (off ? '<div class="sec">' + off + '</div>' : '') + '<div class="empty"' + (off ? ' style="padding-top:20px"' : '') + '><div>🛒</div>' + t('emptyCart') + '<br><br><button class="btn" style="padding:12px 20px" data-go="#catalog">' + t('toCatalog') + '</button></div>' + tabbar('cart');
+    if (!items.length && off) return header({ title: t('cart') }) + '<div class="sec">' + off + '<button class="btn ghost" style="width:100%" data-go="#catalog">' + t('toCatalog') + '</button></div>' + tabbar('cart');
+    if (!items.length) return header({ title: t('cart') }) + '<div class="empty"><div>🛒</div>' + t('emptyCart') + '<br><br><button class="btn" style="padding:12px 20px" data-go="#catalog">' + t('toCatalog') + '</button></div>' + tabbar('cart');
     const by = {}; items.forEach((c) => { (by[c.p.shop] = by[c.p.shop] || []).push(c); });
     const total = items.reduce((a, c) => a + c.p.price * c.q, 0);
     return header({ title: t('cart') }) + '<div class="sec">' + Object.keys(by).map((sid) => {
@@ -1149,12 +1160,23 @@
   }
   // в contact бывает «@имя», «номер», «номер / @имя», «номер / номер»; из почты (a@mail.uz) имя не берём
   function parseContact(contact) {
-    const c = String(contact || '').trim(), re = /(^|[^\w.])(?:@|(?:https?:\/\/)?(?:t|telegram)\.me\/)([a-z]\w{3,31})(?!\w|\.\w)/gi, at = re.exec(c);
-    const user = at ? at[2] : TGNAME.test(c) ? c : '';
+    // ссылки-приглашения (t.me/joinchat/…, t.me/+…) — не имя и не номер; t.me/+998… из одних цифр остаётся номером
+    const c = String(contact || '').replace(/(?:https?:\/\/)?(?:t|telegram)\.me\/(?:joinchat(?![\w])\S*|\+(?!\d+(?![\w-]))\S*)/gi, ' ').trim();
+    const re = /(^|[^\w.])(?:@|(?:https?:\/\/)?(?:t|telegram)\.me\/)([a-z]\w{3,31})(?!\w|\.\w)/gi, at = re.exec(c);
+    const user = at ? at[2] : ''; // одно слово без @ и ссылки именем не считаем
     const m = c.replace(re, '$1 ').replace(/\S*@\S*/g, ' ').match(/\+?\d(?:[\s().-]*\d){8,}/);
-    let d = m ? m[0].replace(/\D/g, '') : '';
-    if (d.length === 9) d = '998' + d; else if (d.length === 18 && m[0][0] !== '+') d = '998' + d.slice(0, 9); else if (d.startsWith('998')) d = d.slice(0, 12);
-    return { user: user, phone: d.length >= 10 && d.length <= 15 ? d : '' };
+    return { user: user, phone: m ? uzPhone(m[0]) : '' };
+  }
+  // 90-123-45-67, 8-90-123-45-67, 998… → 998XXXXXXXXX; чужая страна только с «+»; непонятное — пусто (кнопки нет)
+  function uzPhone(raw) {
+    const plus = raw[0] === '+';
+    let d = raw.replace(/\D/g, '');
+    if (!plus && d.length === 18) d = d.slice(0, 9); // два номера подряд
+    else if (!plus && d.length === 20 && d[0] === '8' && d[10] === '8') d = d.slice(0, 10);
+    if (d.length === 9 && !plus) return '998' + d;
+    if (d.length === 10 && d[0] === '8' && !plus) return '998' + d.slice(1);
+    if (d.startsWith('998')) return d.length === 12 || d.length === 24 ? d.slice(0, 12) : '';
+    return plus && d.length >= 10 && d.length <= 15 ? d : '';
   }
   function openChat(m, done) {
     if (m.txt && navigator.clipboard) navigator.clipboard.writeText(m.txt).then(() => toast(t(done)), () => {});
