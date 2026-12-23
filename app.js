@@ -171,6 +171,14 @@
     }
   };
 
+  Object.assign(T.uz, { today: 'bugun', yesterday: 'kecha', fWeek: 'So‘nggi 7 kun' });
+  Object.assign(T.ru, { today: 'сегодня', yesterday: 'вчера', fWeek: 'За неделю' });
+  Object.assign(T.uz, { recentT: 'Yaqinda ko‘rilgan', recentClear: 'Tozalash' });
+  Object.assign(T.ru, { recentT: 'Недавно смотрели', recentClear: 'Очистить' });
+  Object.assign(T.uz, { findQ: 'Topa olmadingizmi?', findBtn: 'Nima izlayotganingizni yozing', findText: 'Assalomu alaykum! {m}da topa olmadim. Izlayapman:' });
+  Object.assign(T.ru, { findQ: 'Не нашли?', findBtn: 'Напишите, что ищете', findText: 'Здравствуйте! Не нашёл в {m}. Ищу:' });
+  Object.assign(T.uz, { noCity: 'Shahri ko‘rsatilmagan' });
+  Object.assign(T.ru, { noCity: 'Город не указан' });
   const CATS = V2 ? MK.categories : [
     { id: 'kiyim', e: '👗', uz: 'Kiyim-kechak', ru: 'Одежда и обувь' }, { id: 'tech', e: '🎧', uz: 'Elektronika', ru: 'Электроника' },
     { id: 'uy', e: '🏠', uz: 'Uy-ro‘zg‘or', ru: 'Для дома' }, { id: 'mebel', e: '🛋️', uz: 'Mebel', ru: 'Мебель' },
@@ -191,6 +199,7 @@
   let S; try { S = Object.assign(def(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = def(); }
   S.seen = Array.isArray(S.seen) ? S.seen.filter((x) => typeof x === 'string').slice(0, 200) : []; // открытые товары, новые первыми; только на этом устройстве
   const tgUser = (W && W.initDataUnsafe && W.initDataUnsafe.user) || null;
+  S.recent = Array.isArray(S.recent) ? S.recent.filter((x) => typeof x === 'string').slice(0, 10) : []; // «Недавно смотрели», только на этом устройстве
   if (!S.lang) S.lang = tgUser && tgUser.language_code === 'uz' ? 'uz' : (navigator.language || '').startsWith('uz') ? 'uz' : 'ru';
   if (!S.user.name && tgUser) S.user.name = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ');
   const KEYC = V2 ? 'bozor_' + MK.id + '_cat_v1' : 'tgbozor_cat_v1';
@@ -288,9 +297,32 @@
   // поиск: латиница/кириллица, o‘/g‘/ö/ş/ç
   const CYR = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'j', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'x', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'sh', ъ: '', ы: 'i', ь: '', э: 'e', ю: 'yu', я: 'ya', ў: 'o', қ: 'q', ғ: 'g', ҳ: 'h' };
   const norm = (s) => String(s).toLowerCase().replace(/[‘’ʻʼ'`]/g, '').replace(/ö/g, 'o').replace(/ğ/g, 'g').replace(/ş/g, 'sh').replace(/ç/g, 'ch').replace(/[а-яёўқғҳ]/g, (c) => CYR[c]);
-  const sText = (p) => { if (p._n === undefined) { const sh = shopById(p.shop) || {}, c = catById(p.cat); p._n = norm(p.uz + ' ' + p.ru + ' ' + p.descr + ' ' + (sh.name || '') + ' ' + c.uz + ' ' + c.ru); } return p._n; };
-  let mq = [null, ''];
-  const match = (p, q) => { const n = mq[0] === q ? mq[1] : (mq = [q, norm(q).trim()])[1]; return !n || sText(p).includes(n); };
+  // контактные строки и номера в поиске не участвуют: иначе «telefon» находит двери по строке «Телефон: …»
+  const PHONE = /\+?\d(?:[\s().-]*\d){8,}/g;
+  const noContacts = (s) => String(s || '').split('\n').filter((l) => !/^[^\p{L}\p{N}+@]*(телефон|тел(?!\p{L})|telefon\s*(raqam|:)|tel(?!\p{L})|контакт|aloqa|murojaat)/iu.test(l) && !/@\w{3}|t\.me\//i.test(l) && !(l.match(PHONE) && l.replace(PHONE, '').replace(/[^\p{L}]/gu, '').length < 25)).join(' ').replace(PHONE, ' ');
+  // p._t — название, p._n — всё остальное (описание, магазин, категория)
+  const sText = (p) => { if (p._n === undefined) { const sh = shopById(p.shop) || {}, c = catById(p.cat); p._t = norm(String(p.uz + ' ' + p.ru).replace(PHONE, ' ')); p._n = norm(noContacts(p.descr) + ' ' + String(sh.name || '').replace(PHONE, ' ') + ' ' + c.uz + ' ' + c.ru); } return p._n; };
+  // синонимы UZ/RU (после norm кириллица уже латиницей): «что набрали» → «что ещё искать». «!» — только целое слово
+  const SYN = [
+    ['telefon smartfon', 'telefon smartfon iphone ayfon redmi'], ['iphone ayfon', 'iphone ayfon'], ['samsung', 'samsung'], ['redmi', 'redmi'],
+    ['divan devan', 'divan devan'], ['ish! rabota vakansiya', 'ish! vakansiya'], ['usta! master', 'usta! master'],
+    ['muzlatgich xolodilnik', 'muzlatgich xolodilnik'], ['televizor', 'televizor tv!'], ['konditsioner kondisioner kondicioner', 'konditsioner kondisioner kondicioner'],
+    ['noutbuk laptop notebook', 'noutbuk laptop notebook'], ['shkaf javon', 'shkaf javon'], ['krovat karavot', 'krovat karavot'],
+    ['eshik dver', 'eshik! dver'], ['gilam kovyor kover', 'gilam kovyor kover'], ['velosiped', 'velosiped'], ['stiral kir!', 'stiral kir!'],
+    ['remont tamir', 'remont tamir'], ['santexnik', 'santexnik'], ['mashina! avtomobil', 'mashina avtomobil']
+  ];
+  const wre = (w) => { const ex = w.slice(-1) === '!', x = (ex ? w.slice(0, -1) : w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return '(?:^|[^a-z0-9])' + x + (ex ? '(?:lar|i|a|y)?(?![a-z0-9])' : ''); };
+  let mq = [null, []];
+  // запрос → по одной проверке на слово; все слова должны найтись
+  const qTerms = (q) => { if (mq[0] !== q) mq = [q, norm(q).trim().split(/\s+/).filter(Boolean).map((w) => {
+    const g = SYN.find((x) => x[0].split(' ').some((k) => (k.slice(-1) === '!' ? w === k.slice(0, -1) : w === k || (k.length > 4 && w.startsWith(k)))));
+    const alt = g ? g[1].split(' ').map(wre) : [];
+    const own = w.length > 3 && !(g && g[0].split(' ').includes(w + '!')) ? w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : wre(w + '!');
+    return new RegExp([own].concat(alt).join('|'));
+  })]; return mq[1]; };
+  const match = (p, q) => { const l = qTerms(q); if (!l.length) return true; sText(p); return l.every((re) => re.test(p._t) || re.test(p._n)); };
+  // 2 — все слова в названии, 1 — часть, 0 — только в описании
+  const rank = (p, q) => { const l = qTerms(q); if (!l.length) return 0; sText(p); const n = l.filter((re) => re.test(p._t)).length; return n === l.length ? 2 : n ? 1 : 0; };
   const idle = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 800 }) : setTimeout(f, 40));
   // строки поиска досчитываем в простое порциями по ~8 мс, чтобы первый ввод в поиск не тормозил
   function warmSearch() { const l = D.products; let i = 0; const run = () => { const end = Date.now() + 8; while (i < l.length && Date.now() < end) sText(l[i++]); if (i < l.length && l === D.products) idle(run); }; idle(run); }
@@ -308,7 +340,10 @@
   }
   function reindex() {
     const sm = new Map(), pm = new Map(), cnt = new Map();
-    D.shops.forEach((x) => sm.set(x.id, x)); D.products.forEach((p) => { pm.set(p.id, p); cnt.set(p.shop, (cnt.get(p.shop) || 0) + 1); });
+    D.shops.forEach((x) => sm.set(x.id, x)); D.products.forEach((p) => pm.set(p.id, p));
+    // повтор «магазин + название + цена» в списках показываем один раз (остаётся с фото и новее); по ссылке и в корзине открывается любой
+    const one = new Set();
+    D.products.slice().sort(mediaFirst((a, b) => b.created - a.created)).forEach((p) => { const k = [p.shop, String(p.uz || '').trim().toLowerCase(), String(p.ru || '').trim().toLowerCase(), p.price].join('|'); p.dup = one.has(k); one.add(k); if (!p.dup) cnt.set(p.shop, (cnt.get(p.shop) || 0) + 1); });
     IX.s = sm; IX.p = pm; IX.cnt = cnt; IX.home = null;
     IX.shops = D.shops.filter((x) => cnt.get(x.id) > 0).sort((a, b) => cnt.get(b.id) - cnt.get(a.id)); // магазины без карточек не показываем
     const cs = new Set(IX.shops.map(cityOf)), hasN = cs.delete(NOCITY); IX.cities = [...cs].sort().concat(hasN ? [NOCITY] : []);
@@ -438,13 +473,31 @@
   const vtag = (p) => '<video class="pv" src="' + esc(p.video) + '"' + (p.photos[0] ? ' poster="' + esc(p.photos[0]) + '" preload="none"' : ' preload="metadata"') + ' controls playsinline></video>';
   const VHOST = [['youtu', 'YouTube'], ['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['t.me', 'Telegram']];
   const vbtn = (p) => p.vlink ? '<button class="chip" data-vlink="' + esc(p.vlink) + '">▶️ ' + t('watch') + ' · ' + (VHOST.find((h) => p.vlink.indexOf(h[0]) > 0) || ['', ''])[1] + '</button>' : '';
+  // дата объявления из created_at каталога; нет даты — нет строки. Месяцы uz свои: Chrome отдаёт «2026 M12 11»
+  const UZM = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
+  const dayNo = (d) => Math.round(new Date(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  function when(p) {
+    if (!p.created) return '';
+    const d = new Date(p.created), now = new Date(), n = dayNo(now) - dayNo(d), y = d.getFullYear() !== now.getFullYear();
+    if (n === 0) return t('today');
+    if (n === 1) return t('yesterday');
+    return S.lang === 'uz' ? d.getDate() + '-' + UZM[d.getMonth()] + (y ? ' ' + d.getFullYear() : '') : d.toLocaleDateString('ru-RU', y ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'long' });
+  }
+  const fresh = (p) => p.created > 0 && dayNo(new Date()) - dayNo(new Date(p.created)) < 7;
+  // чип «За неделю» есть, только если он что-то отсеивает и что-то оставляет
+  const weekChip = () => { const n = D.products.filter(fresh).length; return F.week || (n > 0 && n < D.products.length) ? '<button class="chip ' + (F.week ? 'on' : '') + '" data-flt="week" aria-pressed="' + !!F.week + '">' + t('fWeek') + '</button>' : ''; };
+  // телефон в названии не показываем в карточке (формат узбекских номеров; цены без «сум» под него не попадают)
+  const TELRE = /(?:(?:тел(?:ефон)?|tel(?:efon)?)[\s.:]*)?(?<![\d+])(?:\+?998[\s().-]*)?\(?(?:20|33|50|55|6[1-9]|7[0-9]|88|9[0134579])\)?[\s().-]*\d{3}[\s.-]*\d{2}[\s.-]*\d{2}(?!\d)(?!\s*(?:сум|so.m|sum|\$))/gi;
+  const noTel = (s) => String(s).replace(TELRE, '').replace(/\(\s*\)/g, '').replace(/\s{2,}/g, ' ').replace(/^[\s,.;:|\/-]+|[\s,;:|\/(-]+$/g, '') || String(s);
+  // на странице убираем номер, только если он есть в контакте магазина (кнопки связи), иначе он бы пропал совсем
+  const h1Name = (p, sh) => { const c = String(sh.contact || '').replace(/\D/g, ''); return String(L(p)).match(TELRE) && L(p).match(TELRE).every((x) => c.includes(x.replace(/\D/g, '').slice(-9))) ? noTel(L(p)) : L(p); };
   function card(p) {
     const sh = shopById(p.shop) || {};
     const inCart = S.cart.some((c) => c.pid === p.id);
     const sale = p.old ? '<span class="badge">−' + Math.round((1 - p.price / p.old) * 100) + '%</span>' : '';
     const seen = S.seen.includes(p.id);
     return '<div class="card" data-go="#p/' + p.id + '"><div class="pic"' + tint(sh) + '>' + pic(p) + sale + (p.video || p.vlink ? '<span class="vb">▶</span>' : '') + (seen ? '<span class="seen" aria-hidden="true">' + t('seen') + '</span>' : '') + favBtn(p.id, 'fav') + '</div><div class="ci">' +
-      '<div class="pname">' + esc(L(p)) + (seen ? '<span class="vh"> · ' + t('seen') + '</span>' : '') + '</div>' + (MM ? MM.cline(p) : '') + '<div class="pshop">' + esc(sh.name || '') + (sh.city ? ' · ' + esc(sh.city) : '') + '</div>' +
+      '<div class="pname">' + esc(noTel(L(p))) + (seen ? '<span class="vh"> · ' + t('seen') + '</span>' : '') + '</div>' + (MM ? MM.cline(p) : '') + '<div class="pshop">' + esc(sh.name || '') + (sh.city ? ' · ' + esc(sh.city) : '') + '</div>' + (p.created ? '<div class="pshop">' + when(p) + '</div>' : '') +
       (p.old ? '<div class="old">' + money(p.old) + '</div>' : '') + '<div class="cfoot"><div class="cpr"><div class="price">' + pr(p) + '</div></div>' +
       (isS(p) || !(p.price > 0) ? '<button class="addbtn in" data-go="#p/' + p.id + '" aria-label="' + t('svcMore') + '"><span aria-hidden="true">→</span></button>' : !linked(sh) ? msgIco(p, sh) : p.stock > 0 ? '<button class="addbtn ' + (inCart ? 'in' : '') + '" data-add="' + p.id + '" aria-label="' + (inCart ? t('inCart') : t('add')) + '"><span aria-hidden="true">' + (inCart ? '✓' : '+') + '</span></button>' : '<div class="small muted">—</div>') + '</div></div></div>';
   }
@@ -457,7 +510,7 @@
     if (!list.length) return grid(list);
     PG.fn = fn || card;
     // ключ = экран + поиск + сортировка + фильтры; сменился — снова первые PGN
-    const k = route() + '|' + (V._q || '') + '|' + sortMode + '|' + cityF + '|' + (F.sale ? 1 : 0) + '' + (F.video ? 1 : 0) + '|' + F.lo + '-' + F.hi;
+    const k = route() + '|' + (V._q || '') + '|' + sortMode + '|' + cityF + '|' + (F.sale ? 1 : 0) + '' + (F.video ? 1 : 0) + (F.week ? 'w' : '') + '|' + F.lo + '-' + F.hi;
     if (PG.k !== k) { PG.k = k; PG.n = PGN; }
     PG.list = list; PG.n = Math.min(Math.max(PG.n, PGN), list.length);
     return '<div class="' + (cls || 'grid') + '" id="pg">' + list.slice(0, PG.n).map(PG.fn).join('') + '</div><span class="vh" id="pgs" role="status" aria-live="polite"></span>' + (PG.n < list.length ? pgMoreBtn() : '');
@@ -561,14 +614,18 @@
     '<div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>';
   // как в макете: первые 8 категорий (2 ряда по 4); все остальные — по ссылке «Barchasi →» и в каталоге
   const homeCats = () => { const l = CATS.filter((c) => !NOC.includes(c.id) && c.id !== 'boshqa'); return '<div class="sec"><div class="h2">' + t('cats') + '<a href="#catalog">' + t('seeAll') + ' →</a></div><div class="cats">' + l.map((c) => '<button class="cat" data-go="#catalog/' + c.id + '"><i>' + c.e + '</i>' + esc(L(c)) + '</button>').join('') + '</div></div>'; };
+  // «Популярное»: по просмотрам (или продажам), без того, что уже стоит в «Новинках»; меньше 4 таких — блока нет
+  const popular = (list) => { const skip = new Set(list.slice().sort(mediaFirst((a, b) => b.created - a.created)).slice(0, 6)), w = (p) => p.views || p.sold; const l = list.filter((p) => w(p) > 0 && !skip.has(p)).sort((a, b) => w(b) - w(a)).slice(0, 6); return l.length < 4 ? [] : l; };
+  const recentBlock = () => { const l = S.recent.map(prodById).filter(Boolean); return l.length ? '<div class="sec"><div class="h2">' + t('recentT') + '<button class="link small" data-rclear="1">' + t('recentClear') + '</button></div><div class="rstrip">' + l.map(card).join('') + '</div></div>' : ''; };
+  document.addEventListener('click', (e) => { if (!e.target.closest('[data-rclear]')) return; S.recent = []; save(); render(); });
   V.home = () => {
     const banners = homeBanners(), cats = homeCats();
-    if (!D.loaded && !D.part) return header({ search: true, hero: true }) + banners + cats + '<div class="sec" aria-busy="true"><div class="h2">' + t('newest') + '</div>' + skelGrid(4) + '</div>' + rulesFoot() + tabbar('home');
+    if (!D.loaded && !D.part) return header({ search: true, hero: true }) + '<div class="sec" aria-busy="true"><div class="h2">' + t('newest') + '</div>' + skelGrid(4) + '</div>' + banners + cats + rulesFoot() + tabbar('home');
     if (noData() && !D.part) return header({ search: true, hero: true }) + banners + cats + errBlock() + rulesFoot() + tabbar('home');
     // списки главной считаем один раз на каталог, а не на каждую перерисовку
     const H = IX.home || (IX.home = (() => {
-      const list = D.products.filter((p) => !isS(p)), svc = D.products.filter(isS).sort(mediaFirst((a, b) => b.created - a.created));
-      return { list: list, jobs: svc.filter(isJ), srv: svc.filter((p) => !isJ(p)), newest: list.slice().sort(mediaFirst((a, b) => b.created - a.created)).slice(0, 10), pop: list.slice().sort(mediaFirst((a, b) => b.sold - a.sold)).slice(0, 10) };
+      const list = D.products.filter((p) => !p.dup && !isS(p)), svc = D.products.filter((p) => !p.dup && isS(p)).sort(mediaFirst((a, b) => b.created - a.created));
+      return { list: list, jobs: svc.filter(isJ), srv: svc.filter((p) => !isJ(p)), newest: list.slice().sort(mediaFirst((a, b) => b.created - a.created)).slice(0, 10), pop: popular(list) };
     })());
     const list = H.list, jobs = H.jobs, srv = H.srv;
     const sb = (id, ico) => '<button class="svcb" data-go="#catalog/' + id + '"><i>' + ico + '</i><div><b>' + K(id, 'T') + '</b><small>' + K(id, 'Lead') + '</small></div></button>';
@@ -577,12 +634,11 @@
       (jobs.length ? '<div class="h2" style="margin-top:14px">' + t('jobT') + '<a href="#catalog/' + JOB + '">' + t('seeAll') + ' →</a></div>' + grid(jobs.slice(0, 4)) : '') + '</div>';
     const newest = H.newest, pop = H.pop;
     // магазины и «Популярное» по первой порции не считаем: список целиком другой
-    const soon = !D.part ? '' : D.loadErr ? '' : '<div class="sec" aria-busy="true"><div class="h2">' + t('popular') + '</div>' + skelGrid(4) + '</div>';
     if (!list.length && !D.part) return header({ search: true, hero: true }) + banners + cats + svcBlock + '<div class="empty"><div>🏪</div><b>' + t('empty') + '</b><br>' + t('emptyS') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + t('becomeSeller') + '</button></div>' + rulesFoot() + tabbar('home');
-    return header({ search: true, hero: true }) + partBar() + banners + cats +
-      (!list.length ? '' : '<div class="sec"><div class="h2">' + t('newest') + '<a href="#catalog">' + t('seeAll') + ' →</a></div>' + grid(newest.slice(0, 6)) + '</div>') + svcBlock + soon +
+    return header({ search: true, hero: true }) + partBar() +
+      (!list.length ? '' : '<div class="sec"><div class="h2">' + t('newest') + '<a href="#catalog">' + t('seeAll') + ' →</a></div>' + grid(newest.slice(0, 6)) + '</div>') + recentBlock() + banners + cats + svcBlock +
       (IX.shops.length && !D.part ? '<div class="sec"><div class="h2">' + t('shops') + '</div><div class="chips" style="padding:0">' + IX.shops.slice(0, 20).map((s) => '<button class="chip" data-go="#shop/' + esc(s.id) + '">' + esc(s.emoji || '🏪') + ' ' + esc(s.name) + '</button>').join('') + (IX.shops.length > 20 ? '<button class="chip on" data-go="#shops">' + t('allShops') + ' ›</button>' : '') + '</div></div>' : '') +
-      (list.length > 6 && !D.part ? '<div class="sec"><div class="h2">' + t('popular') + '</div>' + grid(pop) + '</div>' : '') + rulesFoot() + tabbar('home');
+      (pop.length && !D.part ? '<div class="sec"><div class="h2">' + t('popular') + '</div>' + grid(pop) + '</div>' : '') + rulesFoot() + tabbar('home');
   };
   const shopRow = (s) => '<button class="srow" data-go="#shop/' + esc(s.id) + '"><span class="se" style="background:' + color(s) + '">' + esc(s.emoji || '🏪') + '</span><span class="sn"><b>' + esc(s.name) + '</b><small>' + esc(cityOf(s)) + (hasRev(s) ? ' · ⭐ ' + r1(s) + ' (' + +s.reviews + ')' : '') + ' · ' + plural(IX.cnt.get(s.id) || 0) + '</small></span><i aria-hidden="true">›</i></button>';
   V.shops = () => {
@@ -595,9 +651,9 @@
   // фильтры каталога: скидка, видео, цена
   const F = { sale: false, video: false, lo: 0, hi: 0, open: false, panel: false }; // open — поля цены, panel — вся панель фильтров
   const PR = [[0, 100000], [100000, 300000], [300000, 1000000], [1000000, 0]];
-  const resetF = () => Object.assign(F, { sale: false, video: false, lo: 0, hi: 0, open: false });
-  const fits = (p) => (!MM || MM.fits(p)) && (!F.sale || p.old > p.price) && (!F.video || p.video || p.vlink) && p.price >= F.lo && (!F.hi || p.price <= F.hi);
-  const fOn = () => F.sale || F.video || F.lo || F.hi || (MM ? MM.fN() : 0);
+  const resetF = () => Object.assign(F, { week: false, sale: false, video: false, lo: 0, hi: 0, open: false });
+  const fits = (p) => (!F.week || fresh(p)) && (!MM || MM.fits(p)) && (!F.sale || p.old > p.price) && (!F.video || p.video || p.vlink) && p.price >= F.lo && (!F.hi || p.price <= F.hi);
+  const fOn = () => F.week || F.sale || F.video || F.lo || F.hi || (MM ? MM.fN() : 0);
   const fN = () => (MM ? MM.fN() : 0) + (F.sale ? 1 : 0) + (F.video ? 1 : 0) + (F.lo || F.hi ? 1 : 0) + (cityF ? 1 : 0); // число активных фильтров на кнопке
   const fBtn = () => { const n = fN(); return '<button class="chip fbtn' + (n ? ' on' : '') + '" id="fbtn" data-fpanel="1" aria-expanded="' + F.panel + '" aria-controls="fpanel">' + t('filters') + (n ? ' · ' + n : F.panel ? ' ▴' : ' ▾') + '</button>'; };
   const n3 = (n) => money(n).replace(' ' + t('sum'), '');
@@ -607,14 +663,24 @@
     return c('sale', F.sale, '🔥 ' + t('fSale')) + c('video', F.video, '🎬 ' + t('fVideo')) + c('price', F.lo || F.hi, '💰 ' + (F.lo && F.hi ? n3(F.lo) + ' – ' + n3(F.hi) : a || b || t('fPrice')) + (F.open ? ' ▴' : ' ▾')) + (fOn() ? c('reset', false, '✕ ' + t('fReset')) : '');
   }
   const pricePanel = () => !F.open ? '' : '<div class="fprice"><div class="row"><input id="f_lo" inputmode="numeric" maxlength="13" aria-label="' + t('fPrice') + ' ' + t('fFrom') + '" placeholder="' + t('fFrom') + '" value="' + (F.lo ? n3(F.lo) : '') + '"><span>—</span><input id="f_hi" inputmode="numeric" maxlength="13" aria-label="' + t('fPrice') + ' ' + t('fTo') + '" placeholder="' + t('fTo') + '" value="' + (F.hi ? n3(F.hi) : '') + '"></div><div class="asks">' + PR.map((x, i) => '<button class="chip ' + (F.lo === x[0] && F.hi === x[1] ? 'on' : '') + '" data-fpr="' + i + '">' + t('fP')[i] + '</button>').join('') + '</div></div>';
+  function findBlock(q) {
+    const m = V2 ? L(MK.name) : 'TG-Bozor', url = 'https://t.me/savdex_admin?text=' + encodeURIComponent(t('findText').replace('{m}', m) + ' ' + q.slice(0, 100));
+    return '<div class="find"><b>' + t('findQ') + '</b><a class="btn ghost" data-find="1" href="' + esc(url) + '" target="_blank" rel="noopener">✈️ ' + t('findBtn') + '</a></div>';
+  }
+  document.addEventListener('click', (e) => { const a = e.target.closest('[data-find]'); if (a && tg) { e.preventDefault(); tg.openTelegramLink(a.href); } });
+  const noCity = (p) => !(shopById(p.shop) || {}).city;
   function catList(cat) {
     const q = (V._q || '').trim();
-    const list = D.products.filter((p) => (cat ? p.cat === cat : MM ? MM.inAll(p, q) : q || !isS(p)) && (!cityF || cityOf(shopById(p.shop)) === cityF) && fits(p) && match(p, V._q || ''));
+    const list = D.products.filter((p) => !p.dup && (cat ? p.cat === cat : MM ? MM.inAll(p, q) : q || !isS(p)) && (!cityF || cityOf(shopById(p.shop)) === cityF || noCity(p)) && fits(p) && match(p, V._q || ''));
     list.sort(sortMode === 'cheap' ? (a, b) => a.price - b.price : sortMode === 'exp' ? (a, b) => b.price - a.price : sortMode === 'pop' ? mediaFirst((a, b) => b.sold - a.sold) : mediaFirst((a, b) => b.created - a.created));
+    if (q && sortMode !== 'cheap' && sortMode !== 'exp') list.sort((a, b) => rank(b, q) - rank(a, q)); // сортировка устойчивая: внутри ранга порядок прежний
+    // выбран город: сначала его объявления, потом отдельным блоком те, где город не указан
+    const rest = cityF && cityF !== NOCITY ? list.filter(noCity) : [], own = rest.length ? list.filter((p) => !noCity(p)) : list;
+    const all = rest.length ? own.concat(rest) : list, cardC = rest.length ? (p) => (p === rest[0] ? '<div class="nocity">' + t('noCity') + ' · ' + rest.length + '</div>' : '') + card(p) : card;
     if (!list.length && D.wait) return loading(); // показан сохранённый каталог, свежий ещё в пути
-    if (!list.length && fOn()) return '<div class="empty"><div>🔎</div>' + t('fEmpty') + '<br><br><button class="btn ghost" style="padding:12px 22px" data-flt="reset">' + t('fReset') + '</button></div>';
+    if (!list.length && fOn()) return '<div class="empty"><div>🔎</div>' + t('fEmpty') + '<br><br><button class="btn ghost" style="padding:12px 22px" data-flt="reset">' + t('fReset') + '</button></div>' + findBlock(q);
     if (!list.length && NOC.includes(cat) && !q) return '<div class="empty"><div>' + (cat === JOB ? '💼' : '🛠️') + '</div>' + K(cat, 'Empty') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + K(cat, 'Add') + '</button></div>';
-    return '<div class="muted small" style="margin-bottom:8px">' + (NOC.includes(cat) ? K(cat, 'T') + ': ' + list.length : plural(list.length)) + '</div>' + pgrid(list);
+    return '<div class="muted small" style="margin-bottom:8px">' + (NOC.includes(cat) ? K(cat, 'T') + ': ' + own.length : plural(own.length)) + '</div>' + pgrid(all, cardC) + findBlock(q);
   }
   V.catalog = (cat) => {
     if (!D.loaded) return header({ search: true, q: V._q || '' }) + skelCatalog() + tabbar('catalog');
@@ -623,7 +689,7 @@
     const cities = IX.cities;
     if (cityF && !cities.includes(cityF)) cityF = '';
     const chips = '<div class="chips" style="padding-top:12px"><button class="chip ' + (!cat ? 'on' : '') + '" data-go="#catalog">' + t('all') + '</button>' + CATS.filter((c) => NOC.includes(c.id)).concat(CATS.filter((c) => !NOC.includes(c.id))).map((c) => '<button class="chip ' + (cat === c.id ? 'on' : '') + '" data-go="#catalog/' + c.id + '">' + c.e + ' ' + esc(L(c)) + '</button>').join('') + '</div>';
-    const sorts = '<div class="chips" id="frow">' + fBtn() + [['new', t('sNew')], ['pop', t('sPop')], ['cheap', t('sCheap')], ['exp', t('sExp')]].map((x) => '<button class="chip ' + (sortMode === x[0] ? 'on' : '') + '" data-sort="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
+    const sorts = '<div class="chips" id="frow">' + fBtn() + weekChip() + [['new', t('sNew')], ['pop', t('sPop')], ['cheap', t('sCheap')], ['exp', t('sExp')]].map((x) => '<button class="chip ' + (sortMode === x[0] ? 'on' : '') + '" data-sort="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
     const cityRow = cities.length > 1 ? '<div class="chips"><button class="chip ' + (!cityF ? 'on' : '') + '" data-city="">📍 ' + t('allCities') + '</button>' + cities.map((c) => '<button class="chip ' + (cityF === c ? 'on' : '') + '" data-city="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>' : '';
     return header({ search: true, q: q }) + chips + sorts + '<div id="fpanel"' + (F.panel ? '' : ' hidden') + '><div class="chips" id="fbar">' + filterBar() + '</div>' + pricePanel() + cityRow + '</div><div class="sec" id="res" style="padding-top:0">' + catList(cat) + '</div>' + tabbar('catalog');
   };
@@ -660,14 +726,15 @@
     if (!p) return header({ back: true, title: '' }) + (!D.loaded || D.wait || FS[id] === 'load' ? loading() : noData() || FS[id] === 'err' ? errBlock() : '<div class="empty"><div>🔎</div>' + t('nothing') + '</div>') + tabbar('catalog');
     const sh = shopById(p.shop) || {};
     seenAdd(id);
+    if (S.recent[0] !== id) { S.recent = [id].concat(S.recent.filter((x) => x !== id)).slice(0, 10); save(); }
     if (!viewed[id]) { viewed[id] = 1; api('view', { pid: id }).catch(() => {}); }
     const gallery = p.photos.length || p.video ? '<div class="gallery">' + (p.video ? vtag(p) : '') + p.photos.map(gimg).join('') + gph(p).repeat(Math.max(0, p.pn - p.photos.length)) + '</div>' + gdots(Math.max(p.pn, p.photos.length) + (p.video ? 1 : 0)) : '<div class="ppic"' + tint(sh) + '>' + p.e + '</div>';
     const vars = p.vars.length ? '<div class="small muted" style="font-weight:700">' + t('variant') + '</div><div class="vars">' + p.vars.map((v) => '<button class="var ' + (sel[id] === v ? 'on' : '') + '" data-var="' + esc(v) + '">' + esc(v) + '</button>').join('') + '</div>' : '';
-    const more = D.products.filter((x) => x.shop === p.shop && x.id !== p.id).slice(0, 4);
-    const simil = D.products.filter((x) => x.cat === p.cat && x.shop !== p.shop).sort((a, b) => Math.abs(a.price - p.price) - Math.abs(b.price - p.price)).slice(0, 4);
+    const more = D.products.filter((x) => x.shop === p.shop && x.id !== p.id && !x.dup).slice(0, 4);
+    const simil = D.products.filter((x) => x.cat === p.cat && x.shop !== p.shop && !x.dup).sort((a, b) => Math.abs(a.price - p.price) - Math.abs(b.price - p.price)).slice(0, 4);
     return header({ back: true, title: L(catById(p.cat)) }) + gallery + '<div class="pp">' +
       '<div class="row"><div class="price">' + pr(p) + '</div>' + (p.old ? '<span class="old">' + money(p.old) + '</span>' : '') + favBtn(p.id, 'pfav', 24) + '</div>' +
-      '<h1>' + esc(L(p)) + '</h1>' + (isS(p) ? '' : '<div class="small muted">' + t('stock') + ': ' + p.stock + ' ' + t('pcs') + (p.sold ? ' · ' + p.sold + ' ' + t('sold') : '') + '</div>') + '<div style="height:10px"></div>' + (p.vlink ? '<div style="margin-bottom:12px">' + vbtn(p) + '</div>' : '') + vars +
+      '<h1>' + esc(h1Name(p, sh)) + '</h1>' + (p.created ? '<div class="small muted">🕒 ' + when(p) + '</div>' : '') + (isS(p) ? '' : '<div class="small muted">' + t('stock') + ': ' + p.stock + ' ' + t('pcs') + (p.sold ? ' · ' + p.sold + ' ' + t('sold') : '') + '</div>') + '<div style="height:10px"></div>' + (p.vlink ? '<div style="margin-bottom:12px">' + vbtn(p) + '</div>' : '') + vars +
       '<button class="shopbox" data-go="#shop/' + sh.id + '"><div class="slogo" style="background:' + color(sh) + '">' + esc(sh.emoji || '🏪') + '</div><div style="flex:1"><b>' + esc(sh.name || '') + '</b><div class="small muted">📍 ' + esc(cityOf(sh)) + rateTxt(sh) + '</div></div>›</button>' + shopGeo(sh) +
       askBlock(p, sh) + extNote(sh) + '<div class="h2">' + t('desc') + '</div><div class="desc" id="pdesc">' + descHtml(p) + '</div>' + (isS(p) ? '' : terms(sh)) +
       '<div class="row" style="gap:8px;margin-top:14px"><button class="chip" data-sharep="' + p.id + '">🔗 ' + t('share') + '</button>' + (D.me && D.me.shop && D.me.shop.id === p.shop ? '<button class="chip" data-post="' + p.id + '">' + t('postBtn') + '</button>' : '') + '<button class="link small" style="margin-left:auto" data-report="' + p.id + '">⚑ ' + t('report') + '</button></div>' +
@@ -708,7 +775,7 @@
   V.shop = (id) => {
     const sh = shopById(id);
     if (!sh) return header({ back: true, title: '' }) + (!D.loaded || D.wait ? loading() : noData() ? errBlock() : '<div class="empty"><div>🏪</div>' + t('nothing') + '</div>') + tabbar('catalog');
-    const list = D.products.concat([...XP.values()].filter((p) => !IX.p.has(p.id))).filter((p) => p.shop === id).sort(mediaFirst((a, b) => b.created - a.created)), part = !D.loaded || noData(); // part — известны не все товары магазина
+    const list = D.products.concat([...XP.values()].filter((p) => !IX.p.has(p.id))).filter((p) => p.shop === id && !p.dup).sort(mediaFirst((a, b) => b.created - a.created)), part = !D.loaded || noData(); // part — известны не все товары магазина
     return header({ back: true, title: sh.name }) +
       '<div class="shead"><div class="slogo" style="background:' + color(sh) + '">' + esc(sh.emoji || '🏪') + '</div><div style="flex:1"><h1>' + esc(sh.name) + '</h1><div class="small muted">📍 ' + esc(cityOf(sh)) + rateTxt(sh) + '</div>' + (sh.about ? '<div class="small" style="margin-top:4px">' + esc(sh.about) + '</div>' : '') + '</div></div>' +
       '<div class="sec" style="padding-top:0">' + shopGeo(sh) + '<div class="row shrow"><div class="muted small">' + (part ? '' : plural(list.length)) + '</div>' + shopContact(sh) + '<button class="chip" data-share="' + sh.id + '">🔗 ' + t('share') + '</button></div>' + shopBar(sh) + extNote(sh) + (part && !list.length ? '' : pgrid(list)) + (!part ? '' : D.loaded ? errBlock() : loading()) + terms(sh) + reviewsBlock(sh) + '</div>' + tabbar('catalog');
