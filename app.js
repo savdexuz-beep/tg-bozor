@@ -276,9 +276,32 @@
   // поиск: латиница/кириллица, o‘/g‘/ö/ş/ç
   const CYR = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'j', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'x', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'sh', ъ: '', ы: 'i', ь: '', э: 'e', ю: 'yu', я: 'ya', ў: 'o', қ: 'q', ғ: 'g', ҳ: 'h' };
   const norm = (s) => String(s).toLowerCase().replace(/[‘’ʻʼ'`]/g, '').replace(/ö/g, 'o').replace(/ğ/g, 'g').replace(/ş/g, 'sh').replace(/ç/g, 'ch').replace(/[а-яёўқғҳ]/g, (c) => CYR[c]);
-  const sText = (p) => { if (p._n === undefined) { const sh = shopById(p.shop) || {}, c = catById(p.cat); p._n = norm(p.uz + ' ' + p.ru + ' ' + p.descr + ' ' + (sh.name || '') + ' ' + c.uz + ' ' + c.ru); } return p._n; };
-  let mq = [null, ''];
-  const match = (p, q) => { const n = mq[0] === q ? mq[1] : (mq = [q, norm(q).trim()])[1]; return !n || sText(p).includes(n); };
+  // контактные строки и номера в поиске не участвуют: иначе «telefon» находит двери по строке «Телефон: …»
+  const PHONE = /\+?\d(?:[\s().-]*\d){8,}/g;
+  const noContacts = (s) => String(s || '').split('\n').filter((l) => !/^[^\p{L}\p{N}+@]*(телефон|тел(?!\p{L})|telefon\s*(raqam|:)|tel(?!\p{L})|контакт|aloqa|murojaat)/iu.test(l) && !/@\w{3}|t\.me\//i.test(l) && !(l.match(PHONE) && l.replace(PHONE, '').replace(/[^\p{L}]/gu, '').length < 25)).join(' ').replace(PHONE, ' ');
+  // p._t — название, p._n — всё остальное (описание, магазин, категория)
+  const sText = (p) => { if (p._n === undefined) { const sh = shopById(p.shop) || {}, c = catById(p.cat); p._t = norm(String(p.uz + ' ' + p.ru).replace(PHONE, ' ')); p._n = norm(noContacts(p.descr) + ' ' + String(sh.name || '').replace(PHONE, ' ') + ' ' + c.uz + ' ' + c.ru); } return p._n; };
+  // синонимы UZ/RU (после norm кириллица уже латиницей): «что набрали» → «что ещё искать». «!» — только целое слово
+  const SYN = [
+    ['telefon smartfon', 'telefon smartfon iphone ayfon redmi'], ['iphone ayfon', 'iphone ayfon'], ['samsung', 'samsung'], ['redmi', 'redmi'],
+    ['divan devan', 'divan devan'], ['ish! rabota vakansiya', 'ish! vakansiya'], ['usta! master', 'usta! master'],
+    ['muzlatgich xolodilnik', 'muzlatgich xolodilnik'], ['televizor', 'televizor tv!'], ['konditsioner kondisioner kondicioner', 'konditsioner kondisioner kondicioner'],
+    ['noutbuk laptop notebook', 'noutbuk laptop notebook'], ['shkaf javon', 'shkaf javon'], ['krovat karavot', 'krovat karavot'],
+    ['eshik dver', 'eshik! dver'], ['gilam kovyor kover', 'gilam kovyor kover'], ['velosiped', 'velosiped'], ['stiral kir!', 'stiral kir!'],
+    ['remont tamir', 'remont tamir'], ['santexnik', 'santexnik'], ['mashina! avtomobil', 'mashina avtomobil']
+  ];
+  const wre = (w) => { const ex = w.slice(-1) === '!', x = (ex ? w.slice(0, -1) : w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return '(?:^|[^a-z0-9])' + x + (ex ? '(?:lar|i|a|y)?(?![a-z0-9])' : ''); };
+  let mq = [null, []];
+  // запрос → по одной проверке на слово; все слова должны найтись
+  const qTerms = (q) => { if (mq[0] !== q) mq = [q, norm(q).trim().split(/\s+/).filter(Boolean).map((w) => {
+    const g = SYN.find((x) => x[0].split(' ').some((k) => (k.slice(-1) === '!' ? w === k.slice(0, -1) : w === k || (k.length > 4 && w.startsWith(k)))));
+    const alt = g ? g[1].split(' ').map(wre) : [];
+    const own = w.length > 3 && !(g && g[0].split(' ').includes(w + '!')) ? w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : wre(w + '!');
+    return new RegExp([own].concat(alt).join('|'));
+  })]; return mq[1]; };
+  const match = (p, q) => { const l = qTerms(q); if (!l.length) return true; sText(p); return l.every((re) => re.test(p._t) || re.test(p._n)); };
+  // 2 — все слова в названии, 1 — часть, 0 — только в описании
+  const rank = (p, q) => { const l = qTerms(q); if (!l.length) return 0; sText(p); const n = l.filter((re) => re.test(p._t)).length; return n === l.length ? 2 : n ? 1 : 0; };
   const idle = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 800 }) : setTimeout(f, 40));
   // строки поиска досчитываем в простое порциями по ~8 мс, чтобы первый ввод в поиск не тормозил
   function warmSearch() { const l = D.products; let i = 0; const run = () => { const end = Date.now() + 8; while (i < l.length && Date.now() < end) sText(l[i++]); if (i < l.length && l === D.products) idle(run); }; idle(run); }
@@ -598,6 +621,7 @@
     const q = (V._q || '').trim();
     const list = D.products.filter((p) => (cat ? p.cat === cat : MM ? MM.inAll(p, q) : q || !isS(p)) && (!cityF || cityOf(shopById(p.shop)) === cityF) && fits(p) && match(p, V._q || ''));
     list.sort(sortMode === 'cheap' ? (a, b) => a.price - b.price : sortMode === 'exp' ? (a, b) => b.price - a.price : sortMode === 'pop' ? mediaFirst((a, b) => b.sold - a.sold) : mediaFirst((a, b) => b.created - a.created));
+    if (q && sortMode !== 'cheap' && sortMode !== 'exp') list.sort((a, b) => rank(b, q) - rank(a, q)); // сортировка устойчивая: внутри ранга порядок прежний
     if (!list.length && D.wait) return loading(); // показан сохранённый каталог, свежий ещё в пути
     if (!list.length && fOn()) return '<div class="empty"><div>🔎</div>' + t('fEmpty') + '<br><br><button class="btn ghost" style="padding:12px 22px" data-flt="reset">' + t('fReset') + '</button></div>';
     if (!list.length && NOC.includes(cat) && !q) return '<div class="empty"><div>' + (cat === JOB ? '💼' : '🛠️') + '</div>' + K(cat, 'Empty') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + K(cat, 'Add') + '</button></div>';
