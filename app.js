@@ -328,7 +328,10 @@
   }
   function reindex() {
     const sm = new Map(), pm = new Map(), cnt = new Map();
-    D.shops.forEach((x) => sm.set(x.id, x)); D.products.forEach((p) => { pm.set(p.id, p); cnt.set(p.shop, (cnt.get(p.shop) || 0) + 1); });
+    D.shops.forEach((x) => sm.set(x.id, x)); D.products.forEach((p) => pm.set(p.id, p));
+    // повтор «магазин + название + цена» в списках показываем один раз (остаётся с фото и новее); по ссылке и в корзине открывается любой
+    const one = new Set();
+    D.products.slice().sort(mediaFirst((a, b) => b.created - a.created)).forEach((p) => { const k = [p.shop, String(p.uz || '').trim().toLowerCase(), String(p.ru || '').trim().toLowerCase(), p.price].join('|'); p.dup = one.has(k); one.add(k); if (!p.dup) cnt.set(p.shop, (cnt.get(p.shop) || 0) + 1); });
     IX.s = sm; IX.p = pm; IX.cnt = cnt; IX.home = null;
     IX.shops = D.shops.filter((x) => cnt.get(x.id) > 0).sort((a, b) => cnt.get(b.id) - cnt.get(a.id)); // магазины без карточек не показываем
     const cs = new Set(IX.shops.map(cityOf)), hasN = cs.delete(NOCITY); IX.cities = [...cs].sort().concat(hasN ? [NOCITY] : []);
@@ -603,7 +606,7 @@
     if (noData() && !D.part) return header({ search: true, hero: true }) + banners + cats + errBlock() + rulesFoot() + tabbar('home');
     // списки главной считаем один раз на каталог, а не на каждую перерисовку
     const H = IX.home || (IX.home = (() => {
-      const list = D.products.filter((p) => !isS(p)), svc = D.products.filter(isS).sort(mediaFirst((a, b) => b.created - a.created));
+      const list = D.products.filter((p) => !p.dup && !isS(p)), svc = D.products.filter((p) => !p.dup && isS(p)).sort(mediaFirst((a, b) => b.created - a.created));
       return { list: list, jobs: svc.filter(isJ), srv: svc.filter((p) => !isJ(p)), newest: list.slice().sort(mediaFirst((a, b) => b.created - a.created)).slice(0, 10), pop: popular(list) };
     })());
     const list = H.list, jobs = H.jobs, srv = H.srv;
@@ -650,7 +653,7 @@
   const noCity = (p) => !(shopById(p.shop) || {}).city;
   function catList(cat) {
     const q = (V._q || '').trim();
-    const list = D.products.filter((p) => (cat ? p.cat === cat : MM ? MM.inAll(p, q) : q || !isS(p)) && (!cityF || cityOf(shopById(p.shop)) === cityF || noCity(p)) && fits(p) && match(p, V._q || ''));
+    const list = D.products.filter((p) => !p.dup && (cat ? p.cat === cat : MM ? MM.inAll(p, q) : q || !isS(p)) && (!cityF || cityOf(shopById(p.shop)) === cityF || noCity(p)) && fits(p) && match(p, V._q || ''));
     list.sort(sortMode === 'cheap' ? (a, b) => a.price - b.price : sortMode === 'exp' ? (a, b) => b.price - a.price : sortMode === 'pop' ? mediaFirst((a, b) => b.sold - a.sold) : mediaFirst((a, b) => b.created - a.created));
     if (q && sortMode !== 'cheap' && sortMode !== 'exp') list.sort((a, b) => rank(b, q) - rank(a, q)); // сортировка устойчивая: внутри ранга порядок прежний
     // выбран город: сначала его объявления, потом отдельным блоком те, где город не указан
@@ -691,8 +694,8 @@
     if (!viewed[id]) { viewed[id] = 1; api('view', { pid: id }).catch(() => {}); }
     const gallery = p.photos.length || p.video ? '<div class="gallery">' + (p.video ? vtag(p) : '') + p.photos.map(gimg).join('') + gph(p).repeat(Math.max(0, p.pn - p.photos.length)) + '</div>' + gdots(Math.max(p.pn, p.photos.length) + (p.video ? 1 : 0)) : '<div class="ppic"' + tint(sh) + '>' + p.e + '</div>';
     const vars = p.vars.length ? '<div class="small muted" style="font-weight:700">' + t('variant') + '</div><div class="vars">' + p.vars.map((v) => '<button class="var ' + (sel[id] === v ? 'on' : '') + '" data-var="' + esc(v) + '">' + esc(v) + '</button>').join('') + '</div>' : '';
-    const more = D.products.filter((x) => x.shop === p.shop && x.id !== p.id).slice(0, 4);
-    const simil = D.products.filter((x) => x.cat === p.cat && x.shop !== p.shop).sort((a, b) => Math.abs(a.price - p.price) - Math.abs(b.price - p.price)).slice(0, 4);
+    const more = D.products.filter((x) => x.shop === p.shop && x.id !== p.id && !x.dup).slice(0, 4);
+    const simil = D.products.filter((x) => x.cat === p.cat && x.shop !== p.shop && !x.dup).sort((a, b) => Math.abs(a.price - p.price) - Math.abs(b.price - p.price)).slice(0, 4);
     return header({ back: true, title: L(catById(p.cat)) }) + gallery + '<div class="pp">' +
       '<div class="row"><div class="price">' + pr(p) + '</div>' + (p.old ? '<span class="old">' + money(p.old) + '</span>' : '') + favBtn(p.id, 'pfav', 24) + '</div>' +
       '<h1>' + esc(L(p)) + '</h1>' + (p.created ? '<div class="small muted">🕒 ' + when(p) + '</div>' : '') + (isS(p) ? '' : '<div class="small muted">' + t('stock') + ': ' + p.stock + ' ' + t('pcs') + (p.sold ? ' · ' + p.sold + ' ' + t('sold') : '') + '</div>') + '<div style="height:10px"></div>' + (p.vlink ? '<div style="margin-bottom:12px">' + vbtn(p) + '</div>' : '') + vars +
@@ -714,7 +717,7 @@
   V.shop = (id) => {
     const sh = shopById(id);
     if (!sh) return header({ back: true, title: '' }) + (!D.loaded || D.wait ? loading() : noData() ? errBlock() : '<div class="empty"><div>🏪</div>' + t('nothing') + '</div>') + tabbar('catalog');
-    const list = D.products.concat([...XP.values()].filter((p) => !IX.p.has(p.id))).filter((p) => p.shop === id).sort(mediaFirst((a, b) => b.created - a.created)), part = !D.loaded || noData(); // part — известны не все товары магазина
+    const list = D.products.concat([...XP.values()].filter((p) => !IX.p.has(p.id))).filter((p) => p.shop === id && !p.dup).sort(mediaFirst((a, b) => b.created - a.created)), part = !D.loaded || noData(); // part — известны не все товары магазина
     return header({ back: true, title: sh.name }) +
       '<div class="shead"><div class="slogo" style="background:' + color(sh) + '">' + esc(sh.emoji || '🏪') + '</div><div style="flex:1"><h1>' + esc(sh.name) + '</h1><div class="small muted">📍 ' + esc(cityOf(sh)) + rateTxt(sh) + '</div>' + (sh.about ? '<div class="small" style="margin-top:4px">' + esc(sh.about) + '</div>' : '') + '</div></div>' +
       '<div class="sec" style="padding-top:0">' + shopGeo(sh) + '<div class="row shrow"><div class="muted small">' + (part ? '' : plural(list.length)) + '</div>' + shopContact(sh) + '<button class="chip" data-share="' + sh.id + '">🔗 ' + t('share') + '</button></div>' + extNote(sh) + (part && !list.length ? '' : pgrid(list)) + (!part ? '' : D.loaded ? errBlock() : loading()) + terms(sh) + reviewsBlock(sh) + '</div>' + tabbar('catalog');
