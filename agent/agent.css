@@ -99,6 +99,7 @@ button,input,a{font:inherit}
 .loc{font-size:12px;line-height:1.3;margin-bottom:6px}
 .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
 .acts .btn:not(.ic){flex:1;min-width:0;padding:0 6px;font-size:14px;overflow:hidden;text-overflow:ellipsis}
+.alt{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;font-size:12px;opacity:.8}.alt a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .acts2{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 
 /* «Возможно, вы имели в виду», OLX */

@@ -163,6 +163,13 @@ a{color:var(--accent);text-decoration:none}
 /* sticky action */
 .action{position:fixed;left:0;right:0;bottom:calc(70px + env(safe-area-inset-bottom));z-index:25;pointer-events:none}
 .action .in{max-width:480px;margin:0 auto;padding:10px 16px;background:linear-gradient(transparent,var(--bg) 30%);pointer-events:auto;display:flex;gap:10px}
+.action .in.walt{flex-wrap:wrap;row-gap:8px;padding-bottom:6px;background:linear-gradient(transparent,var(--bg) 14px)}.action .ibar{flex:1 0 100%}
+/* значки связи в фирменных цветах */
+.ibar{display:flex;justify-content:center;gap:12px;margin:8px 0}.action .ibar{margin:0}
+.ib{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:#fff;flex:0 0 auto}
+.ib-tg{background:#1E8CC8}.ib-wa{background:#128C7E}.ib-ig{background:linear-gradient(45deg,#C85A0A,#D6246E 50%,#7B2FBF)}.ib-tel{background:#15803D}
+.cbox{margin:10px 0}.cbig{display:block;width:100%;border:0}.dlink{font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
+a.addbtn{display:flex;align-items:center;justify-content:center}.offgo{text-align:left;min-height:44px}
 .btn{background:var(--accent);color:var(--on-dark);border-radius:14px;padding:14px;font-weight:800;font-size:15px;flex:1;text-align:center}
 .btn:active{background:var(--accent2)}
 .btn.sec2{background:var(--accent-soft);color:var(--accent2);flex:0 0 auto;padding:14px 16px}

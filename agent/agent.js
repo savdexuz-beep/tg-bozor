@@ -290,7 +290,7 @@
     const price = Number(p.price) || 0, old = Number(p.old_price) || 0;
     const sh = shops.get(p.shop) || {}, ph = Array.isArray(p.photos) ? p.photos.find(isUrl) : '';
     const o = { id: String(p.id), market, uz: String(p.title_uz || p.title_ru || ''), ru: String(p.title_ru || p.title_uz || ''), descr: String(p.descr || ''), price, old, cat: String(p.cat || ''),
-      photo: ph || '', hasPhoto: !!ph || Number(p.photos_n) > 0, shop: String(sh.name || ''), city: String(sh.city || ''), contact: String(sh.contact || ''), created: Date.parse(p.created_at) || 0 };
+      photo: ph || '', hasPhoto: !!ph || Number(p.photos_n) > 0, shop: String(sh.name || ''), city: String(sh.city || ''), contact: String(sh.contact || ''), tgu: String(sh.tg || ''), created: Date.parse(p.created_at) || 0 };
     o._t = norm(o.uz + ' ' + o.ru); o._o = norm(o.descr + ' ' + o.cat + ' ' + o.shop);
     o._tw = o._t.split(' '); o._ow = o._o.split(' ');
     return o;
@@ -537,12 +537,26 @@
   // ---------- ссылки ----------
   const deepLink = (p) => 'https://t.me/' + MARKETS[p.market].bot + '?startapp=p_' + encodeURIComponent(p.id);
   const appLink = (id) => id === 'crm' ? CRM_URL : 'https://t.me/' + MARKETS[id].bot + '?startapp=home';
-  const sellerLink = (c) => {
-    const s = String(c || '').trim(); if (!s) return '';
-    const u = /^(?:https?:\/\/)?t\.me\/([A-Za-z0-9_]{4,32})\/?$/.exec(s) || /^@([A-Za-z0-9_]{4,32})$/.exec(s);
-    if (u) return 'https://t.me/' + u[1];
-    const ph = s.replace(/[^\d+]/g, ''); if (/^\+?\d{9,15}$/.test(ph)) return 'tel:' + ph;
-    return '';
+  // переписка с продавцом — всегда Telegram (sh.tg → @имя → номер); звонок и WhatsApp только отдельными ссылками
+  const TGNAME = /^[a-z]\w{3,31}$/i;
+  function parseContact(contact) {
+    const c = String(contact || '').trim(), re = /(^|[^\w.])(?:@|(?:https?:\/\/)?(?:t|telegram)\.me\/)([a-z]\w{3,31})(?!\w|\.\w)/gi, at = re.exec(c);
+    const user = at ? at[2] : TGNAME.test(c) ? c : '';
+    const m = c.replace(re, '$1 ').replace(/\S*@\S*/g, ' ').match(/\+?\d(?:[\s().-]*\d){8,}/);
+    let d = m ? m[0].replace(/\D/g, '') : '';
+    if (d.length === 9) d = '998' + d; else if (d.length === 18 && m[0][0] !== '+') d = '998' + d.slice(0, 9); else if (d.startsWith('998')) d = d.slice(0, 12);
+    return { user: user, phone: d.length >= 10 && d.length <= 15 ? d : '' };
+  }
+  const sellerText = (p) => (lang === 'uz' ? 'Assalomu alaykum! TG-Bozordagi e’loningiz bo‘yicha savolim bor:' : 'Здравствуйте! Вопрос по вашему объявлению на TG-Bozor:') + '\n«' + (lang === 'uz' ? p.uz : p.ru) + '»\n' + deepLink(p);
+  const sellerLink = (p) => {
+    const c = parseContact(p.contact), own = String(p.tgu || '').trim().replace(/^@/, ''), user = TGNAME.test(own) ? own : c.user;
+    const to = user || (c.phone ? '+' + c.phone : '');
+    return to ? 'https://t.me/' + to + '?text=' + encodeURIComponent(sellerText(p)) : '';
+  };
+  const altRow = (p) => {
+    const n = parseContact(p.contact).phone; if (!n) return '';
+    const wa = 'https://wa.me/' + n + '?text=' + encodeURIComponent(sellerText(p)), ru = lang !== 'uz';
+    return '<div class="alt"><span>' + esc(ru ? 'Нет ответа в Telegram?' : 'Telegramda javob yo‘qmi?') + '</span><a href="tel:+' + n + '">' + esc(ru ? 'Позвонить' : 'Qo‘ng‘iroq qilish') + '</a><a href="' + esc(wa) + '" data-act="open" data-url="' + esc(wa) + '" target="_blank" rel="noopener">WhatsApp</a></div>';
   };
   const a = (cls, url, label) => '<a class="' + cls + '" href="' + esc(url) + '" data-act="open" data-url="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label) + '</a>';
 
@@ -558,12 +572,12 @@
   }
   const SVG_CHAT = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4.2 3.4c-.5.4-1.3 0-1.3-.7V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
   function card(p) {
-    const link = deepLink(p), sl = sellerLink(p.contact), title = lang === 'uz' ? p.uz : p.ru, mk = MARKETS[p.market];
+    const link = deepLink(p), sl = sellerLink(p), title = lang === 'uz' ? p.uz : p.ru, mk = MARKETS[p.market];
     const pr = p.price > 0 ? '<b class="p">' + moneyH(p.price) + '</b>' + (p.old > p.price ? ' <s class="o" title="' + esc(tr('sold')) + '">' + esc(money(p.old)) + '</s>' : '') : '<b class="p n">' + esc(tr('negot')) + '</b>';
     return '<article class="card"><div class="pic">' + (p.photo ? '<img src="' + esc(p.photo) + '" width="320" height="240" loading="lazy" decoding="async" alt="">' : '<span class="ph" aria-hidden="true">' + mk.e + '</span>') +
       '<span class="badge m-' + esc(p.market) + '">' + esc(mk.e + ' ' + mk[lang]) + '</span></div>' +
       '<div class="cb"><h3>' + esc(title) + '</h3><div class="pr">' + pr + '</div><div class="mut loc">' + esc([p.city, p.shop].filter(Boolean).join(' · ')) + '</div>' +
-      '<div class="acts">' + a('btn', link, tr('view')) + (sl ? '<a class="btn sec ic" href="' + esc(sl) + '" data-act="open" data-url="' + esc(sl) + '" target="_blank" rel="noopener" aria-label="' + esc(tr('write')) + '" title="' + esc(tr('write')) + '">' + SVG_CHAT + '</a>' : '') + '</div></div></article>';
+      '<div class="acts">' + a('btn', link, tr('view')) + (sl ? '<a class="btn sec ic" href="' + esc(sl) + '" data-act="open" data-url="' + esc(sl) + '" data-copy="' + esc(sellerText(p)) + '" target="_blank" rel="noopener" aria-label="' + esc(tr('write')) + '" title="' + esc(tr('write')) + '">' + SVG_CHAT + '</a>' : '') + '</div>' + altRow(p) + '</div></article>';
   }
   // OLX: только ссылка на поиск (скрапинга нет). Формат https://www.olx.uz/list/q-<запрос>/ — единственный, который видно в открытых ссылках OLX;
   // параметры цены и города нигде не документированы, поэтому их не добавляем.
@@ -736,8 +750,9 @@
     if (act === 'open') {
       hap('light');
       const url = el.dataset.url || el.href;
+      if (el.dataset.copy && navigator.clipboard) navigator.clipboard.writeText(el.dataset.copy).catch(() => {});
       if (tg && /^https:\/\/t\.me\//.test(url)) { e.preventDefault(); try { tg.openTelegramLink(url); } catch (x) { window.open(url, '_blank'); } }
-      else if (tg && /^https:\/\/www\.olx\.uz\//.test(url)) { e.preventDefault(); try { tg.openLink(url); } catch (x) { window.open(url, '_blank'); } }
+      else if (tg && /^https:\/\/(www\.olx\.uz|wa\.me)\//.test(url)) { e.preventDefault(); try { tg.openLink(url); } catch (x) { window.open(url, '_blank'); } }
       return;
     }
     if (act === 'ex') return ask(v);
