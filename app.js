@@ -177,6 +177,8 @@
   Object.assign(T.ru, { recentT: 'Недавно смотрели', recentClear: 'Очистить' });
   Object.assign(T.uz, { findQ: 'Topa olmadingizmi?', findBtn: 'Nima izlayotganingizni yozing', findText: 'Assalomu alaykum! {m}da topa olmadim. Izlayapman:' });
   Object.assign(T.ru, { findQ: 'Не нашли?', findBtn: 'Напишите, что ищете', findText: 'Здравствуйте! Не нашёл в {m}. Ищу:' });
+  Object.assign(T.uz, { noCity: 'Shahri ko‘rsatilmagan' });
+  Object.assign(T.ru, { noCity: 'Город не указан' });
   const CATS = V2 ? MK.categories : [
     { id: 'kiyim', e: '👗', uz: 'Kiyim-kechak', ru: 'Одежда и обувь' }, { id: 'tech', e: '🎧', uz: 'Elektronika', ru: 'Электроника' },
     { id: 'uy', e: '🏠', uz: 'Uy-ro‘zg‘or', ru: 'Для дома' }, { id: 'mebel', e: '🛋️', uz: 'Mebel', ru: 'Мебель' },
@@ -645,15 +647,19 @@
     return '<div class="find"><b>' + t('findQ') + '</b><a class="btn ghost" data-find="1" href="' + esc(url) + '" target="_blank" rel="noopener">✈️ ' + t('findBtn') + '</a></div>';
   }
   document.addEventListener('click', (e) => { const a = e.target.closest('[data-find]'); if (a && tg) { e.preventDefault(); tg.openTelegramLink(a.href); } });
+  const noCity = (p) => !(shopById(p.shop) || {}).city;
   function catList(cat) {
     const q = (V._q || '').trim();
-    const list = D.products.filter((p) => (cat ? p.cat === cat : MM ? MM.inAll(p, q) : q || !isS(p)) && (!cityF || cityOf(shopById(p.shop)) === cityF) && fits(p) && match(p, V._q || ''));
+    const list = D.products.filter((p) => (cat ? p.cat === cat : MM ? MM.inAll(p, q) : q || !isS(p)) && (!cityF || cityOf(shopById(p.shop)) === cityF || noCity(p)) && fits(p) && match(p, V._q || ''));
     list.sort(sortMode === 'cheap' ? (a, b) => a.price - b.price : sortMode === 'exp' ? (a, b) => b.price - a.price : sortMode === 'pop' ? mediaFirst((a, b) => b.sold - a.sold) : mediaFirst((a, b) => b.created - a.created));
     if (q && sortMode !== 'cheap' && sortMode !== 'exp') list.sort((a, b) => rank(b, q) - rank(a, q)); // сортировка устойчивая: внутри ранга порядок прежний
+    // выбран город: сначала его объявления, потом отдельным блоком те, где город не указан
+    const rest = cityF && cityF !== NOCITY ? list.filter(noCity) : [], own = rest.length ? list.filter((p) => !noCity(p)) : list;
+    const all = rest.length ? own.concat(rest) : list, cardC = rest.length ? (p) => (p === rest[0] ? '<div class="nocity">' + t('noCity') + ' · ' + rest.length + '</div>' : '') + card(p) : card;
     if (!list.length && D.wait) return loading(); // показан сохранённый каталог, свежий ещё в пути
     if (!list.length && fOn()) return '<div class="empty"><div>🔎</div>' + t('fEmpty') + '<br><br><button class="btn ghost" style="padding:12px 22px" data-flt="reset">' + t('fReset') + '</button></div>' + findBlock(q);
     if (!list.length && NOC.includes(cat) && !q) return '<div class="empty"><div>' + (cat === JOB ? '💼' : '🛠️') + '</div>' + K(cat, 'Empty') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + K(cat, 'Add') + '</button></div>';
-    return '<div class="muted small" style="margin-bottom:8px">' + (NOC.includes(cat) ? K(cat, 'T') + ': ' + list.length : plural(list.length)) + '</div>' + pgrid(list) + findBlock(q);
+    return '<div class="muted small" style="margin-bottom:8px">' + (NOC.includes(cat) ? K(cat, 'T') + ': ' + own.length : plural(own.length)) + '</div>' + pgrid(all, cardC) + findBlock(q);
   }
   V.catalog = (cat) => {
     if (!D.loaded) return header({ search: true, q: V._q || '' }) + skelCatalog() + tabbar('catalog');
