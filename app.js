@@ -45,7 +45,7 @@
       askS: { when: 'Qachon kela olasiz?', visit: 'Uyga kelib xizmat ko‘rsatasizmi?', cost: 'Mening ishim qanchaga tushadi?', guar: 'Ishingizga kafolat berasizmi?', works: 'Ishlaringizdan namuna ko‘rsata olasizmi?' },
       sum: 'so‘m', nothing: 'Hech narsa topilmadi', sPop: 'Ommabop', sCheap: 'Arzonroq', sExp: 'Qimmatroq', sNew: 'Yangi', products: 'mahsulot', seeAll: 'Barchasi', more: 'Yana ko‘rsatish', shown: '{n} / {m} ko‘rsatildi',
       banner1: 'Telegramdan chiqmasdan xarid qiling', banner1s: 'Do‘konlar va mahsulotlar bir joyda', banner2: 'Do‘koningizni 5 daqiqada oching', banner2s: 'Bepul. Komissiyasiz.', banner3: 'Sotuvchilar uchun', banner3s: 'O‘z havolangiz — Instagram va kanal uchun',
-      copied: 'Havola nusxalandi', copiedMsg: 'Xabar nusxalandi. Yozishmada matn bo‘lmasa, joylashtiring', msgSeller: 'Sotuvchiga yozish', wrMaster: 'Ustaga yozish', wrJob: 'Ish beruvchiga yozish', cartOff: 'Sotuvchi ilovaga ulanmagan. Unga to‘g‘ridan-to‘g‘ri yozing', aTg: 'Telegram’da yozish', aWa: 'WhatsApp’da yozish', aIg: 'Instagram’da yozish', aCall: 'Qo‘ng‘iroq qilish', aRow: 'Bog‘lanish', buyerHi: 'Assalomu alaykum! TG-Bozordagi buyurtmangiz bo‘yicha yozyapman: №', shopHi: 'Assalomu alaykum! TG-Bozordagi do‘koningiz bo‘yicha yozyapman:', ordHi: 'Assalomu alaykum! TG-Bozordagi buyurtmam bo‘yicha yozyapman:', msgTg: 'Telegram’da yozish', okGuest: 'Buyurtma sotuvchiga yuborildi. Tezroq javob olish uchun sotuvchiga yozing:', guestNote: 'Buyurtma holati shu yerda ko‘rinadi. Ro‘yxat faqat shu brauzerda saqlanadi.', rate: 'Baholang', thanks: 'Rahmat! Baho qabul qilindi', reviewQ: 'Izoh (ixtiyoriy):', reviewsT: 'Sharhlar', noReviews: 'Hali sharh yo‘q', webOrder: 'saytdan', hello: 'Assalomu alaykum! TG-Bozor orqali buyurtma', fromSite: 'Ism', postBtn: '📋 Guruhlar uchun matn', postCopied: 'E’lon matni nusxalandi — guruhga joylang', pasteLbl: 'Telegramdagi e’loningizni joylang — maydonlar o‘zi to‘ladi', pasteBtn: '✨ To‘ldirish', pasted: 'To‘ldirildi, tekshiring', dupBtn: '📄 Nusxa', allCities: 'Barcha shaharlar', similar: 'O‘xshash mahsulotlar', order: 'Buyurtma', added: 'Savatga qo‘shildi', welcome: 'Salom', guest: 'Mehmon', youPhone: 'Telefoningizni faqat sotuvchi, buyurtmani qabul qilgach ko‘radi.',
+      copied: 'Havola nusxalandi', copiedMsg: 'Xabar nusxalandi. Yozishmada matn bo‘lmasa, joylashtiring', msgSeller: 'Sotuvchiga yozish', wrMaster: 'Ustaga yozish', wrJob: 'Ish beruvchiga yozish', cartOff: 'Savat orqali buyurtma hozircha yo‘q. Sotuvchiga yozing', aTg: 'Telegram’da yozish', aWa: 'WhatsApp’da yozish', aIg: 'Instagram’da yozish', aCall: 'Qo‘ng‘iroq qilish', aRow: 'Bog‘lanish', buyerHi: 'Assalomu alaykum! TG-Bozordagi buyurtmangiz bo‘yicha yozyapman: №', shopHi: 'Assalomu alaykum! TG-Bozordagi do‘koningiz bo‘yicha yozyapman:', ordHi: 'Assalomu alaykum! TG-Bozordagi buyurtmam bo‘yicha yozyapman:', msgTg: 'Telegram’da yozish', okGuest: 'Buyurtma sotuvchiga yuborildi. Tezroq javob olish uchun sotuvchiga yozing:', guestNote: 'Buyurtma holati shu yerda ko‘rinadi. Ro‘yxat faqat shu brauzerda saqlanadi.', rate: 'Baholang', thanks: 'Rahmat! Baho qabul qilindi', reviewQ: 'Izoh (ixtiyoriy):', reviewsT: 'Sharhlar', noReviews: 'Hali sharh yo‘q', webOrder: 'saytdan', hello: 'Assalomu alaykum! TG-Bozor orqali buyurtma', fromSite: 'Ism', postBtn: '📋 Guruhlar uchun matn', postCopied: 'E’lon matni nusxalandi — guruhga joylang', pasteLbl: 'Telegramdagi e’loningizni joylang — maydonlar o‘zi to‘ladi', pasteBtn: '✨ To‘ldirish', pasted: 'To‘ldirildi, tekshiring', dupBtn: '📄 Nusxa', allCities: 'Barcha shaharlar', similar: 'O‘xshash mahsulotlar', order: 'Buyurtma', added: 'Savatga qo‘shildi', welcome: 'Salom', guest: 'Mehmon', youPhone: 'Telefoningizni faqat sotuvchi, buyurtmani qabul qilgach ko‘radi.',
       openShop: 'Do‘konni ko‘rish', addFirst: 'Hali mahsulot yo‘q — birinchisini qo‘shing', empty: 'Hozircha mahsulotlar yo‘q', emptyS: 'Birinchi sotuvchi bo‘ling — do‘kon ochish bepul!',
       openTg: 'Bu amal uchun ilovani Telegramda oching', openTgBtn: 'Telegramda ochish', loading: 'Yuklanmoqda…', loadFail: 'Yuklab bo‘lmadi', loadFailS: 'Internetni tekshirib, qayta urinib ko‘ring', retry: 'Qayta urinish', staleNote: 'Saqlangan ma’lumotlar ko‘rsatilmoqda', noStock: 'hozir mavjud emas', rmItem: 'Olib tashlash', allShops: 'Barcha do‘konlar', shopsN: 'Do‘konlar: {n}', err: 'Xatolik. Qayta urinib ko‘ring.', saved: 'Saqlandi',
       gone: 'Ba’zi mahsulotlar sotuvdan chiqdi yoki tugadi — savat yangilandi', uploading: 'Rasm yuklanmoqda…', videoL: 'Video (30 soniyagacha)', addVideo: '+ Video', vLinkL: 'Yoki videoga havola (Instagram, YouTube, Telegram, TikTok)', vPrep: 'Tayyorlanmoqda', vUp: 'Yuklanmoqda', vWait: 'Video hali yuklanmoqda, biroz kuting', vOk: 'Video qo‘shildi', vCut: 'Video qo‘shildi: birinchi 30 soniyasi olindi', vBad: 'Bu video ochilmadi. Boshqa video tanlang yoki havola qo‘ying', vBig: 'Video juda katta. Qisqaroq video tanlang yoki havola qo‘ying', vFull: 'Video uchun joy tugadi. Havola qo‘ying', badLink: 'Havola Instagram, YouTube, Telegram yoki TikTok’dan bo‘lsin', vKeep: 'Video tayyor bo‘lguncha ekranni yopmang', watch: 'Videoni ko‘rish', buyer: 'Xaridor', newShopSent: 'Do‘kon tekshiruvga yuborildi', report: 'Shikoyat qilish', reported: 'Shikoyat yuborildi', reasonQ: 'Nima noto‘g‘ri?',
@@ -128,7 +128,7 @@
       askS: { when: 'Когда сможете приехать?', visit: 'Выезжаете на дом?', cost: 'Сколько будет стоить моя работа?', guar: 'Даёте гарантию на работу?', works: 'Можно примеры ваших работ?' },
       sum: 'сум', nothing: 'Ничего не найдено', sPop: 'Популярные', sCheap: 'Дешевле', sExp: 'Дороже', sNew: 'Новые', products: 'товаров', seeAll: 'Все', more: 'Показать ещё', shown: 'Показано {n} из {m}',
       banner1: 'Покупки, не выходя из Telegram', banner1s: 'Магазины и товары в одном месте', banner2: 'Откройте магазин за 5 минут', banner2s: 'Бесплатно. Без комиссии.', banner3: 'Для продавцов', banner3s: 'Своя ссылка-витрина для Instagram и канала',
-      copied: 'Ссылка скопирована', copiedMsg: 'Сообщение скопировано. Если в чате пусто, вставьте его', msgSeller: 'Написать продавцу', wrMaster: 'Написать мастеру', wrJob: 'Написать работодателю', cartOff: 'Продавец не подключён к приложению. Напишите ему напрямую', aTg: 'Написать в Telegram', aWa: 'Написать в WhatsApp', aIg: 'Написать в Instagram', aCall: 'Позвонить', aRow: 'Связаться', buyerHi: 'Здравствуйте! Пишу по вашему заказу на TG-Bozor: №', shopHi: 'Здравствуйте! Пишу по вашему магазину на TG-Bozor:', ordHi: 'Здравствуйте! Пишу по моему заказу на TG-Bozor:', msgTg: 'Написать в Telegram', okGuest: 'Заказ отправлен продавцу. Чтобы ответили быстрее, напишите продавцу:', guestNote: 'Статус заказа виден здесь. Список хранится только в этом браузере.', rate: 'Оцените', thanks: 'Спасибо! Оценка принята', reviewQ: 'Отзыв (необязательно):', reviewsT: 'Отзывы', noReviews: 'Отзывов пока нет', webOrder: 'с сайта', hello: 'Здравствуйте! Заказ через TG-Bozor', fromSite: 'Имя', postBtn: '📋 Текст для групп', postCopied: 'Текст объявления скопирован — вставьте в группу', pasteLbl: 'Вставьте ваше объявление из Telegram — поля заполнятся сами', pasteBtn: '✨ Заполнить', pasted: 'Заполнено, проверьте', dupBtn: '📄 Копия', allCities: 'Все города', similar: 'Похожие товары', order: 'Заказ', added: 'Добавлено в корзину', welcome: 'Привет', guest: 'Гость', youPhone: 'Телефон увидит только продавец и только после принятия заказа.',
+      copied: 'Ссылка скопирована', copiedMsg: 'Сообщение скопировано. Если в чате пусто, вставьте его', msgSeller: 'Написать продавцу', wrMaster: 'Написать мастеру', wrJob: 'Написать работодателю', cartOff: 'Заказ через корзину пока недоступен. Напишите продавцу', aTg: 'Написать в Telegram', aWa: 'Написать в WhatsApp', aIg: 'Написать в Instagram', aCall: 'Позвонить', aRow: 'Связаться', buyerHi: 'Здравствуйте! Пишу по вашему заказу на TG-Bozor: №', shopHi: 'Здравствуйте! Пишу по вашему магазину на TG-Bozor:', ordHi: 'Здравствуйте! Пишу по моему заказу на TG-Bozor:', msgTg: 'Написать в Telegram', okGuest: 'Заказ отправлен продавцу. Чтобы ответили быстрее, напишите продавцу:', guestNote: 'Статус заказа виден здесь. Список хранится только в этом браузере.', rate: 'Оцените', thanks: 'Спасибо! Оценка принята', reviewQ: 'Отзыв (необязательно):', reviewsT: 'Отзывы', noReviews: 'Отзывов пока нет', webOrder: 'с сайта', hello: 'Здравствуйте! Заказ через TG-Bozor', fromSite: 'Имя', postBtn: '📋 Текст для групп', postCopied: 'Текст объявления скопирован — вставьте в группу', pasteLbl: 'Вставьте ваше объявление из Telegram — поля заполнятся сами', pasteBtn: '✨ Заполнить', pasted: 'Заполнено, проверьте', dupBtn: '📄 Копия', allCities: 'Все города', similar: 'Похожие товары', order: 'Заказ', added: 'Добавлено в корзину', welcome: 'Привет', guest: 'Гость', youPhone: 'Телефон увидит только продавец и только после принятия заказа.',
       openShop: 'Посмотреть магазин', addFirst: 'Товаров пока нет — добавьте первый', empty: 'Товаров пока нет', emptyS: 'Станьте первым продавцом — открыть магазин бесплатно!',
       openTg: 'Для этого откройте приложение в Telegram', openTgBtn: 'Открыть в Telegram', loading: 'Загрузка…', loadFail: 'Не удалось загрузить', loadFailS: 'Проверьте интернет и попробуйте ещё раз', retry: 'Повторить', staleNote: 'Показаны сохранённые данные', noStock: 'нет в наличии', rmItem: 'Убрать', allShops: 'Все магазины', shopsN: 'Магазинов: {n}', err: 'Ошибка. Попробуйте ещё раз.', saved: 'Сохранено',
       gone: 'Часть товаров закончилась или снята с продажи — корзина обновлена', uploading: 'Загружаю фото…', videoL: 'Видео (до 30 секунд)', addVideo: '+ Видео', vLinkL: 'Или ссылка на видео (Instagram, YouTube, Telegram, TikTok)', vPrep: 'Готовлю', vUp: 'Загружаю', vWait: 'Видео ещё загружается, подождите немного', vOk: 'Видео добавлено', vCut: 'Видео добавлено: взяты первые 30 секунд', vBad: 'Это видео не открылось. Выберите другое или вставьте ссылку', vBig: 'Видео слишком большое. Выберите короче или вставьте ссылку', vFull: 'Место для видео закончилось. Вставьте ссылку', badLink: 'Нужна ссылка из Instagram, YouTube, Telegram или TikTok', vKeep: 'Не закрывайте экран, пока видео готовится', watch: 'Смотреть видео', buyer: 'Покупатель', newShopSent: 'Магазин отправлен на проверку', report: 'Пожаловаться', reported: 'Жалоба отправлена', reasonQ: 'Что не так?',
@@ -511,8 +511,9 @@
   // чип «За неделю» есть, только если он что-то отсеивает и что-то оставляет
   const weekChip = () => { const n = D.products.filter(fresh).length; return F.week || (n > 0 && n < D.products.length) ? '<button class="chip ' + (F.week ? 'on' : '') + '" data-flt="week" aria-pressed="' + !!F.week + '">' + t('fWeek') + '</button>' : ''; };
   // телефон в названии не показываем в карточке (формат узбекских номеров; цены без «сум» под него не попадают)
-  const TELRE = /(?:(?:тел(?:ефон)?|tel(?:efon)?)[\s.:]*)?(?<![\d+])(?:\+?998[\s().-]*)?\(?(?:20|33|50|55|6[1-9]|7[0-9]|88|9[0134579])\)?[\s().-]*\d{3}[\s.-]*\d{2}[\s.-]*\d{2}(?!\d)(?!\s*(?:сум|so.m|sum|\$))/gi;
-  const noTel = (s) => String(s).replace(TELRE, '').replace(/\(\s*\)/g, '').replace(/\s{2,}/g, ' ').replace(/^[\s,.;:|\/-]+|[\s,;:|\/(-]+$/g, '') || String(s);
+  // без (?<!…): айфоны с iOS до 16.4 такой файл не читают целиком
+  const TELRE = /(^|[^\d+])(?:(?:тел(?:ефон)?|tel(?:efon)?)[\s.:]*)?(?:\+?998[\s().-]*)?\(?(?:20|33|50|55|6[1-9]|7[0-9]|88|9[0134579])\)?[\s().-]*\d{3}[\s.-]*\d{2}[\s.-]*\d{2}(?!\d)(?!\s*(?:сум|so.m|sum|\$))/gi;
+  const noTel = (s) => String(s).replace(TELRE, '$1').replace(/\(\s*\)/g, '').replace(/\s{2,}/g, ' ').replace(/^[\s,.;:|\/-]+|[\s,;:|\/(-]+$/g, '') || String(s);
   // на странице убираем номер, только если он есть в контакте магазина (кнопки связи), иначе он бы пропал совсем
   const h1Name = (p, sh) => { const c = String(sh.contact || '').replace(/\D/g, ''); return String(L(p)).match(TELRE) && L(p).match(TELRE).every((x) => c.includes(x.replace(/\D/g, '').slice(-9))) ? noTel(L(p)) : L(p); };
   function card(p) {
@@ -999,7 +1000,8 @@
       '<div class="sum total"><span>' + t('total') + '</span><span>' + money(total) + '</span></div>' + (ask && !needCity ? '<div class="small muted" style="text-align:right">' + t('plusDel') + '</div>' : '') + '<div style="height:70px"></div></div>' +
       '<div class="action"><div class="in"><button class="btn" data-place="1"' + (busy || bad ? ' disabled' : '') + '>' + t('place') + '</button></div></div>' + tabbar('cart');
   };
-  const msgBtns = (list) => (list || []).map((o) => { const s = shopById(o.shop); if (chatOn(s)) return chatBtn(s, 'btn cok', '💬 ' + t('msgSeller') + ' · №' + o.no, '', t('chatOrderNo').replace('{n}', o.no)); const m = sellerMsg(o); return m ? '<a class="btn" style="display:block;margin:8px auto;max-width:320px;padding:12px" data-msg="' + o.no + '" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + '✈️ ' + t('msgTg') + ' · №' + o.no + '</a>' + altRow(o.contact, m.txt, shopById(o.shop) || o.bz_shops) : ''; }).join('');
+  // заказ целиком — в мессенджер, как раньше; не вошедшему продавцу ещё и кнопка внутреннего чата
+  const msgBtns = (list) => (list || []).map((o) => { const s = shopById(o.shop), m = sellerMsg(o), inner = chatOn(s) && s.chat !== true ? chatBtn(s, 'btn cok', '💬 ' + t('msgSeller') + ' · №' + o.no, '', t('chatOrderNo').replace('{n}', o.no)) : ''; return (m ? '<a class="btn" style="display:block;margin:8px auto;max-width:320px;padding:12px" data-msg="' + o.no + '" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + '✈️ ' + t('msgTg') + ' · №' + o.no + '</a>' + altRow(o.contact, m.txt, shopById(o.shop) || o.bz_shops) : '') + inner; }).join('');
   V.ok = () => header({ title: t('orders') }) + '<div class="ok-screen"><div>🎉</div><h2>' + t('okTitle') + '</h2><p class="muted">' + (tg ? t('okText') : t('okGuest')) + '</p>' + msgBtns(V._okOrders) + (V._okNos ? '<p><b>' + esc(V._okNos) + '</b></p>' : '') + '<br><button class="btn" style="padding:12px 22px" data-go="#orders">' + t('myOrders') + '</button></div>' + tabbar('profile');
   const FLOW = ['new', 'accepted', 'shipped', 'done'];
   function orderCard(o, mode) {
@@ -1409,7 +1411,15 @@
   const ownShop = (id) => !!(D.me && D.me.shop && D.me.shop.id === id);
   // Внутренний чат: продавец вошёл (sh.chat) или у магазина есть контакт (тогда диалог ждёт продавца).
   // CH.no — магазины, где сервер ответил nochat (старый сервер): там остаётся внешний мессенджер.
-  const chatOn = (sh) => chatSys() && !!sh && UUID.test(sh.id) && !ownShop(sh.id) && (sh.chat === true || (!CH.no.has(sh.id) && !!String(sh.contact || '').trim() && (!MM || MM.ready())));
+  const chatOn = (sh) => chatSys() && !!sh && UUID.test(sh.id) && !ownShop(sh.id) && (sh.chat === true || (!CH.no.has(sh.id) && canPass(sh) && (!MM || MM.ready())));
+  // есть кому передать сообщение и чем подтвердить магазин: узбекский номер, @имя, ссылка t.me или поле tg (reachable на сервере)
+  // без lookbehind: старые iOS не разберут весь файл
+  const IGPART = /(^|[^\w@.\/])(?:instagram|insta|инстаграм|инста|ig)(?:\s*[:\-–]\s*|\s+)@?[\w.]+|(?:https?:\/\/)?(?:www\.)?instagram\.com\/\S*/gi;
+  function canPass(sh) {
+    if (String(sh.tg || '').trim()) return true;
+    const c = String(sh.contact || '').replace(IGPART, '$1 ').trim(), x = parseContact(c);
+    return TGNAME.test(c) || !!x.user || /^998\d{9}$/.test(x.phone);
+  }
   const CH = { no: new Set(), unread: { b: 0, s: 0 }, has: false, pingAt: 0, by: {}, order: {}, tone: {}, list: { b: null, s: null }, more: {}, lerr: false, lback: 0, lk: '', lt: 0, pre: null, maxH: 0, w: 0, atB: true };
   const CHS = new Map(); // открытые за сеанс диалоги — только в памяти: в localStorage переписку не пишем
   let C = null;
@@ -1673,13 +1683,14 @@
     return '<div class="cbar" role="status"><span>' + t(tx) + '</span>' + (k === 'me' ? '<button class="chip on" data-ch="block">' + t('chatUnblock') + '</button>' : k === 'nochat' || k === 'chatfull' ? ext : '') + '</div>';
   }
   const fallbackText = (c) => { const p = c.pid && prodById(c.pid), d = draftGet(c).trim(); return d ? d + (p ? '\n' + prodLink(p.id) : '') : p ? prodText(p) : t('shopHi') + '\n' + shopLink(c.shopId); };
-  const replyLink = (id) => (MM ? MM.link('m_' + id) : 'https://t.me/' + BOT + '?startapp=m_' + id);
+  // reply_bot — бот базара магазина: продавец читает диалог только там (зеркальная карточка в другом базаре)
+  const replyLink = (c) => (c.rbot ? 'https://t.me/' + c.rbot + '?startapp=m_' + c.id : MM ? MM.link('m_' + c.id) : 'https://t.me/' + BOT + '?startapp=m_' + c.id);
   // то, что покупатель сам перешлёт продавцу: его слова, товар, ссылка на ответ
   function offText(c) {
     const said = c.msgs.filter((m) => m.me && m.kind === 'text').slice(-3).map((m) => m.text).join('\n'), all = Array.from(said);
     const p = headProd(c), app = V2 ? MK.name[S.lang] || MK.name.ru : 'TG-Bozor';
     return t('chatOffHi').replace('{app}', app) + (said ? '\n«' + (all.length > 300 ? all.slice(0, 300).join('') + '…' : said) + '»' : '') +
-      (p ? '\n' + t('chatOffItem') + ': ' + p.ttl + (p.ok ? '\n' + prodLink(p.id) : '') : '') + '\n\n' + t('chatOffReply') + ': ' + replyLink(c.id);
+      (p ? '\n' + t('chatOffItem') + ': ' + p.ttl + (p.ok ? '\n' + prodLink(p.id) : '') : '') + '\n\n' + t('chatOffReply') + ': ' + replyLink(c);
   }
   // продавец ещё не вошёл: после первого своего сообщения — плашка с кнопками передачи
   function offHtml(c) {
@@ -1739,6 +1750,7 @@
     const look = () => barOf(c) + silentHtml(c) + c.side, was = look();
     if (r.side) c.side = r.side === 's' ? 's' : 'b';
     if (typeof r.offline === 'boolean') c.offl = r.offline; // старый сервер поля не шлёт — остаётся false
+    if (/^\w{3,64}$/.test(r.reply_bot || '')) c.rbot = r.reply_bot;
     if (r.blocked) { c.blocked = { me: !!r.blocked.me, other: !!r.blocked.other }; if (!c.blocked.other && c.bar === 'blocked') c.bar = ''; }
     if (r.readonly !== undefined) { c.readonly = !!r.readonly; if (!c.readonly && c.bar === 'shop') c.bar = ''; }
     if (r.silent_h !== undefined) c.silent = +r.silent_h || 0;
@@ -1829,6 +1841,7 @@
     try { const d = await api('me'); meIn(d); D.myProducts = (d.products || []).map(pmap); } catch (x) {}
     CHS.delete(c.key); CH.list.b = CH.list.s = null; if (C === c) C = null; // диалог открываем заново, уже как продавец
     render(); loadCatalog(1);
+    askWrite(); // продавец мог не запускать бота: без разрешения уведомления не дойдут
   }
   // черновик стал диалогом: тот же экран, в адресе — настоящий id
   function chatRekey(c, id) {
@@ -1890,7 +1903,7 @@
   const redraw = (c, m, h) => { const e = onChat(c) && pendEl(m.cid); if (e) e.outerHTML = h; };
   function sendOk(c, m, r, withP) {
     const first = !c.id, b = CH.atB; if (withP) c.pidSent = true; c.act = Date.now(); if (first) { c.fresh = true; chatRekey(c, r.chat); }
-    c.pend = c.pend.filter((x) => x !== m); const a = addMsgs(c, [r.msg]); learn(c, { offline: r.offline });
+    c.pend = c.pend.filter((x) => x !== m); const a = addMsgs(c, [r.msg]); learn(c, { offline: r.offline, reply_bot: r.reply_bot });
     if (onChat(c)) {
       let nx = pendEl(m.cid); while (nx && (nx = nx.nextElementSibling) && !nx.dataset.mid); // после «Повторить»: ниже уже есть сообщения, ушедшие раньше
       if (first) chatPaint(c, true); else if (nx || (a.length && a.low)) feedFull(c); else redraw(c, m, a.length ? bub(c, a[0]) : '');
@@ -1899,7 +1912,10 @@
     }
     chatNext(c); try { tg.HapticFeedback.notificationOccurred('success'); } catch (x) {}
     // бот сможет сообщить об ответе только с разрешения; спрашиваем один раз, после первой отправки
-    if (first && c.notify && !S.wa) try { if (tg.requestWriteAccess && tg.isVersionAtLeast('6.9')) { S.wa = 1; save(); tg.requestWriteAccess((ok) => { if (ok) api('chatNotify', { on: true }).catch(() => {}); }); } } catch (x) {}
+    if (first && c.notify && !S.wa) askWrite();
+  }
+  function askWrite() {
+    try { if (tg.requestWriteAccess && tg.isVersionAtLeast('6.9')) { S.wa = 1; save(); tg.requestWriteAccess((ok) => { if (ok) api('chatNotify', { on: true }).catch(() => {}); }); } } catch (x) {}
   }
   function sendErr(c, m, e) {
     const k = e.code || 0;

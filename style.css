@@ -406,6 +406,7 @@ a.btn { text-decoration: none; text-align: center; }
 .citem.off .nm{color:var(--muted);text-decoration:line-through}
 .citem.off .na{color:var(--warn-ink-2);font-size:12.5px;font-weight:700;margin-top:2px}
 .citem .rm{min-height:44px;flex:0 0 auto}
+.citem.off .ibar{flex-wrap:wrap;justify-content:flex-start;gap:8px}
 .slist{display:flex;flex-direction:column;gap:8px}
 .srow{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);text-align:left;box-shadow:var(--shadow)}
 .srow .se{width:42px;height:42px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 auto;border:1px solid var(--line-2)}
