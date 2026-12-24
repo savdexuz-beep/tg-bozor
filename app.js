@@ -182,9 +182,9 @@
   // продавец: цена, черновики, первый экран формы, подтверждение магазина
   Object.assign(T.uz, {
     priceAsk: 'Narxni so‘mda yozing, masalan 3 500 000', priceUsd: 'Narx dollarda. So‘mda yozing', offSale: 'Sotuvdan olindi. Xaridorlar uni ko‘rmaydi',
-    drNote: 'Avval yozganlaringiz qaytarildi', drClear: 'Tozalash', fMore: 'Qo‘shimcha', titleL: 'Nomi', wTitle: 'Nomini yozing', wPrice: 'Narxni yozing', wShop: 'Do‘kon nomini yozing', wOffer: 'Qoidalarga roziligingizni belgilang', wContact: 'Telefon raqamingiz yoki @username yozing',
-    newShopSent: 'Tekshiruvga yuborildi. Tasdiqlangach bot sizga yozadi', botWill: 'Botga yozishga ruxsat bering: tasdiqlangach xabar beradi.', asBuyer: 'Xaridor ko‘zi bilan ko‘rish', chg: 'O‘zgartirish', offBtn: 'Sotuvdan olish', prevNote: 'Buni hozircha faqat siz ko‘rasiz', shopNamePh: 'Do‘koningiz nomi',
-    claimFree: 'Bu bepul', claimAdded: 'Do‘koningizni ochiq Telegram guruhi yoki kanalidan olib qo‘shdik', claimAddedUs: 'Do‘koningizni bazarga biz qo‘shdik', claimWhy: 'Raqam faqat do‘kon sizniki ekanini tekshirish uchun so‘raladi', claimNoSms: 'SMS-kod ham, karta ham kerak emas', claimAdm: '@savdex_admin ga yozish',
+    drNote: 'Avval yozganlaringiz qaytarildi', drClear: 'Tozalash', fMore: 'Qo‘shimcha', titleL: 'Nomi', wTitle: 'Nomini yozing', wPrice: 'Narxni yozing', wShop: 'Do‘kon nomini yozing', wOffer: 'Qoidalarga rozilik belgisini qo‘ying', wContact: 'Aloqa uchun telefon yoki @username yozing',
+    newShopSent: 'Tekshiruvga yuborildi. Tasdiqlangach bot sizga yozadi', botWill: 'Botga sizga yozishga ruxsat bering: tasdiqlangach xabar beradi.', asBuyer: 'Xaridor ko‘zi bilan ko‘rish', chg: 'O‘zgartirish', offBtn: 'Sotuvdan olish', prevNote: 'Buni hozircha faqat siz ko‘rasiz', shopNamePh: 'Do‘koningiz nomi',
+    claimFree: 'Bu bepul', claimAdded: 'Do‘koningizni ochiq Telegram guruhi yoki kanalidan olib qo‘shdik', claimAddedUs: 'Do‘koningizni bazarga biz qo‘shdik', claimWhy: 'Raqam faqat do‘kon sizniki ekanini tekshirish uchun so‘raladi', claimNoSms: 'SMS-kod ham, karta ham kerak emas', claimAdm: '@savdex_admin’ga yozish',
     claimTxtNo: 'Assalomu alaykum! {app}da «{name}» do‘konini tasdiqlay olmayapman: raqam mos kelmadi. Suhbat: {id}', claimTxtHas: 'Assalomu alaykum! {app}da menda allaqachon do‘kon bor, «{name}» do‘koni ham meniki. Suhbat: {id}'
   });
   Object.assign(T.ru, {
@@ -205,7 +205,7 @@
   Object.assign(T.uz, {
     searchPh: 'Mahsulot qidirish', favTab: 'Saralangan', btnWrite: 'Yozish', btnMore: 'Batafsil', slowNet: 'Internet sekin, yuklanmoqda…', noPriceN: 'Narxi yozilmagan', otherMk: '{m}da qidirib ko‘ring', cityT: 'Shahar', favEmpty: 'Hozircha hech narsa saqlanmagan. Mahsulotdagi yurakchani bosing', notJoined: 'Telegramdagi e’lon, sotuvchi hali bozorga kirmagan',
     salary: 'Maosh kelishiladi', askTJ: 'Ish beruvchidan so‘rang', askTS: 'Ustadan so‘rang', askHJ: 'Savolni bosing: ish beruvchi bilan yozishma ochiladi, matn tayyor. Yuborishni o‘zingiz bosasiz.', askHS: 'Savolni bosing: usta bilan yozishma ochiladi, matn tayyor. Yuborishni o‘zingiz bosasiz.',
-    tgAbout: 'Telegramdan olingan e’lon. Sizniki bo‘lsa:', offSend: 'Sotuvchiga Telegramda yuborish', offWa: 'WhatsApp', offCall: 'Qo‘ng‘iroq',
+    tgAbout: 'Telegramdan olingan e’lon. Sizniki bo‘lsa, yozing:', offSend: 'Sotuvchiga Telegramda yuborish', offWa: 'WhatsApp', offCall: 'Qo‘ng‘iroq',
     offAbout: '«{t}»{p} bo‘yicha ', offMsg: 'Assalomu alaykum! {about}savolim bor{q}. E’loningiz Telegramdagi bepul {app}da turibdi. Javob berish: {link}', mln: 'mln', th: 'ming'
   });
   Object.assign(T.ru, {
@@ -403,6 +403,9 @@
   function warmSearch() { const l = D.products; let i = 0; const run = () => { const end = Date.now() + 8; while (i < l.length && Date.now() < end) sText(l[i++]); if (i < l.length && l === D.products) idle(run); }; idle(run); }
 
   // ---------- API ----------
+  // счётчики без личных данных (stat.js); нет файла или старый сервер — всё работает как раньше
+  const ST = window.BZS || { ev() {}, search() {}, init() {}, box: () => '' }, STEV = { chatOpen: 'chat', guestOrder: 'order', placeOrder: 'order', saveProduct: 'sell' }, stSeen = {};
+  const stCat = () => { const m = /^#p\/([\w-]+)/.exec(location.hash), p = m && IX.p.get(m[1]); return (p && p.cat) || ''; };
   async function api(action, body, ms) {
     const ac = ms && window.AbortController ? new AbortController() : null, tm = ac ? setTimeout(() => ac.abort(), ms) : 0;
     try {
@@ -410,6 +413,7 @@
       const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', 'x-init-data': tg ? tg.initData : '' }, body: JSON.stringify(Object.assign({ action: action }, body || {}, V2 ? { market: MK.id } : null)), signal: ac ? ac.signal : undefined });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) { const e = new Error(j.error || 'http ' + r.status); e.code = r.status; e.data = j; throw e; }
+      if (STEV[action] && !(body && body.chat) && !(action === 'saveProduct' && body && body.id)) ST.ev(STEV[action], stCat());
       return MM ? MM.got(action, body, j) : j;
     } catch (e) { if (e.name === 'AbortError') throw new Error('timeout'); if (MM) MM.err(e); throw e; } finally { clearTimeout(tm); } // у AbortError свой code = 20, его нельзя путать с ответом сервера
   }
@@ -893,7 +897,7 @@
     if (!(V2 && PRM[MK.id])) return t('fP')[i];
     const ru = S.lang === 'ru';
     if (!x[0]) return ru ? t('fTo') + ' ' + short(x[1]) : short(x[1]) + ' ' + t('fTo');
-    if (!x[1]) return ru ? t('fFrom') + ' ' + short(x[0]) : short(x[0]) + ' ' + t('fFrom');
+    if (!x[1]) return ru ? t('fFrom') + ' ' + short(x[0]) : short(x[0]) + ' ' + t('fFrom') + ' yuqori';
     const same = (x[0] >= 1e6) === (x[1] >= 1e6);
     return (same ? short(x[0]).split(' ')[0] : short(x[0])) + '–' + short(x[1]);
   };
@@ -951,6 +955,7 @@
   function catList(cat) {
     const q = (V._q || '').trim();
     let list = pickList(cat);
+    if (q && !D.wait) ST.search(q, list.length || (cat || cityF || fOn() ? 1 : 0)); // пусто из-за фильтра — не «нет товара»
     // без цены — в конце сортировки «дешевле»
     const low = (p) => (p.price > 0 ? p.price : 1e15);
     list.sort(sortMode === 'cheap' ? (a, b) => low(a) - low(b) : sortMode === 'exp' ? (a, b) => b.price - a.price : sortMode === 'pop' ? mediaFirst((a, b) => b.sold - a.sold) : mediaFirst((a, b) => b.created - a.created));
@@ -1014,6 +1019,7 @@
     seenAdd(id);
     if (S.recent[0] !== id) { S.recent = [id].concat(S.recent.filter((x) => x !== id)).slice(0, 10); save(); }
     const mine = ownShop(p.shop) ? D.myProducts.find((x) => x.id === p.id) : null; // свой товар: «Изменить» и «Снять с продажи» вместо корзины
+    if (!mine && !stSeen[id]) { stSeen[id] = 1; ST.ev('view', p.cat); }
     if (!viewed[id] && !mine) { viewed[id] = 1; api('view', { pid: id }).catch(() => {}); }
     const gallery = p.photos.length || p.video ? '<div class="gallery">' + (p.video ? vtag(p) : '') + p.photos.map(gimg).join('') + gph(p).repeat(Math.max(0, p.pn - p.photos.length)) + '</div>' + gdots(Math.max(p.pn, p.photos.length) + (p.video ? 1 : 0)) : '<div class="ppic"' + tint(sh) + '>' + p.e + '</div>';
     const vars = p.vars.length ? '<div class="small muted" style="font-weight:700">' + t('variant') + '</div><div class="vars">' + p.vars.map((v) => '<button class="var ' + (sel[id] === v ? 'on' : '') + '" data-var="' + esc(v) + '">' + esc(v) + '</button>').join('') + '</div>' : '';
@@ -1315,7 +1321,7 @@
     if (!dl) dl = (sh.delivery || []).map((d) => ({ c: d.c, p: String(d.p) }));
     if (!shopEmoji) shopEmoji = sh.emoji || '🏪';
     if (!colorPick) colorPick = sh.color || COLORS[0];
-    return '<div class="field"><label>' + t('shopName') + '</label><input id="s_name" maxlength="60" value="' + esc(sh.name || '') + '" placeholder="' + (V2 ? t('shopNamePh') : 'Nafis Butik') + '"></div>' +
+    return '<div class="field"><label>' + t('shopName') + '</label><input id="s_name" maxlength="40" value="' + esc(sh.name || '') + '" placeholder="' + (V2 ? t('shopNamePh') : 'Nafis Butik') + '"></div>' +
       '<div class="field"><label>' + t('city') + '</label><select id="s_city">' + CITIES.map((c) => '<option value="' + esc(c) + '"' + (c === sh.city ? ' selected' : '') + '>' + esc(cityName(c)) + '</option>').join('') + '</select></div>' +
       '<div class="field"><label>' + t('shopCat') + '</label><select id="s_cat">' + CATS.map((c) => '<option value="' + c.id + '"' + (c.id === sh.cat ? ' selected' : '') + '>' + c.e + ' ' + esc(L(c)) + '</option>').join('') + '</select></div>' +
       '<div class="field"><label>' + t('about') + '</label><textarea id="s_about" rows="2" maxlength="500">' + esc(sh.about || '') + '</textarea></div>' +
@@ -1427,6 +1433,7 @@
     if (!tg || !(D.me && D.me.admin)) return header({ back: true, title: t('admin') }) + (D.me ? needTg() : loading()) + tabbar('profile');
     if (!D.admin) { api('adminData').then((d) => { D.admin = d; render(); }).catch(fail); return header({ back: true, title: t('admin') }) + loading() + tabbar('profile'); }
     const a = D.admin;
+    if (D.stat === undefined) { D.stat = null; api('adminStats', { days: 14 }).then((d) => { D.stat = d; if (route() === 'admin') stay(render); }).catch(() => {}); } // старый сервер: блока нет
     const shopQ = (a.shops || []).map((s) => '<div class="ocard"><div class="oh"><b>' + esc(s.emoji) + ' ' + esc(s.name) + '</b><span class="st pending">' + t('st').pending + '</span></div><div class="oi">📍 ' + esc(s.city) + ' · ' + esc(L(catById(s.cat))) + '<br>' + esc(s.about) + '<br>💬 ' + esc(s.contact) + '</div><div class="obtns"><button class="btn" data-mod="shop:' + s.id + ':ok">' + t('approve') + '</button><button class="btn danger" data-mod="shop:' + s.id + ':rejected">' + t('reject') + '</button></div></div>').join('');
     const prodQ = (a.products || []).map((p0) => { const p = pmap(p0); return '<div class="ocard"><div class="row" style="align-items:flex-start"><div class="mini amini">' + pic(p, 'im') + '</div><div class="oi" style="flex:1"><b>' + esc(p.ru) + '</b> / ' + esc(p.uz) + '<br>' + money(p.price) + ' · ' + p.stock + ' ' + t('pcs') + '<br>🏪 ' + esc((p0.bz_shops || {}).name || '') + (p.status === 'ok' ? '<br><span class="st accepted">' + t('reBadge') + '</span>' : '') + (p.descr ? '<br><span class="small muted">' + esc(p.descr.slice(0, 160)) + '</span>' : '') + '</div></div>' + (p.video ? '<div class="avid">' + vtag(p) + '</div>' : '') + (p.vlink ? '<div style="margin-top:8px">' + vbtn(p) + '</div>' : '') + (p.photos.length > 1 ? '<div class="phs" style="margin-top:8px">' + p.photos.slice(1).map((u) => '<div class="ph"><img src="' + esc(u) + '" alt=""></div>').join('') + '</div>' : '') + '<div class="obtns"><button class="btn" data-mod="product:' + p.id + ':ok">' + t('approve') + '</button><button class="btn danger" data-mod="product:' + p.id + ':rejected">' + t('reject') + '</button></div></div>'; }).join('');
     const reps = a.chat_reports || [], names = a.recheck_shops || []; // старый сервер их не присылает
@@ -1438,6 +1445,7 @@
       '<div class="h2" style="margin-top:16px">' + t('queueShops') + ' (' + (a.shops || []).length + ')</div>' + (shopQ || '<div class="muted small">' + t('queueEmpty') + '</div>') +
       '<div class="h2" style="margin-top:16px">' + t('queueProducts') + ' (' + (a.products || []).length + ')</div>' + (prodQ || '<div class="muted small">' + t('queueEmpty') + '</div>') +
       ((a.managed || []).length ? '<div class="h2" style="margin-top:16px">' + t('managedT') + ' (' + a.managed.length + ')</div><div class="note">' + t('managedHint') + '</div>' + a.managed.map((s) => '<div class="ocard"><div class="oh"><b>' + esc(s.emoji) + ' ' + esc(s.name) + '</b><span class="small muted">' + s.count + ' ' + t('pcs') + '</span></div><div class="oi">📍 ' + esc(s.city) + '<br>💬 <a' + extAttr(s.contact, { plain: 1, tg: s.tg }) + '>' + esc(s.contact) + '</a></div><div class="obtns"><button class="btn" data-copy="' + esc(inviteText(s)) + '">🔗 ' + t('invite') + '</button><button class="btn ghost" data-go="#shop/' + s.id + '">👀 ' + t('openShop') + '</button></div></div>').join('') : '') +
+      ST.box(D.stat, { uz: S.lang === 'uz', esc: esc, cat: (k) => L(catById(k)) || k }) +
       paysHtml() +
       '<div class="h2" style="margin-top:16px">' + t('allOrders') + '</div>' + ((a.orders || []).length ? '<div class="olist">' + a.orders.map((o) => orderCard(o, 'admin')).join('') + '</div>' : '<div class="muted small">' + t('noOrders') + '</div>') +
       '</div>' + tabbar('profile');
@@ -2676,5 +2684,7 @@
   else if (sp === 'help') location.hash = '#help';
   else if (/^(seller|orders|admin|catalog|cart|help|chats|chats\/s)$/.test(go) || (go.startsWith('chat/') && UUID.test(go.slice(5)))) location.hash = '#' + go;
   else if (location.hash.indexOf('tgWebApp') >= 0) history.replaceState(null, '', location.pathname + location.search + '#home');
+  ST.init({ market: V2 ? MK.id : 'tg', tg: !!tg, start: sp, search: location.search, ref: document.referrer, origin: location.origin, cat: stCat,
+    send: (list) => fetch(API, { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ action: 'stat', ev: list }, V2 ? { market: MK.id } : null)) }) });
   navEnter(); bootNav = navId; loadCached(); D.wait = true; render(); loadCatalog(); loadMe(); if (!tg) refresh();
 })();
