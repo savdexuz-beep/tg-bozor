@@ -16,7 +16,7 @@ window.BOZOR_MM = function (E) {
   const rep = (v, nm) => (typeof v === 'string' ? v.split('TG-Bozor').join(nm) : Array.isArray(v) ? v.map((x) => rep(x, nm)) : v && typeof v === 'object' ? Object.keys(v).reduce((a, k) => { a[k] = rep(v[k], nm); return a; }, {}) : v);
   const X = {
     uz: {
-      search: 'E’lon yoki do‘kon qidirish', newest: 'Yangi e’lonlar', addProduct: 'E’lon qo‘shish', editProduct: 'E’lonni tahrirlash', myProducts: 'E’lonlarim',
+      search: 'E’lon yoki do‘kon qidirish', searchPh: 'E’lon qidirish', newest: 'Yangi e’lonlar', addProduct: 'E’lon qo‘shish', editProduct: 'E’lonni tahrirlash', myProducts: 'E’lonlarim',
       banner1: NAME.uz, banner1s: MK.tagline.uz,
       kproduct: 'Mahsulotlar', kservice: 'Xizmatlar', krequest: 'So‘rovlar', kvacancy: 'Vakansiyalar',
       kproductL: 'Yangi va ishlatilgan', kserviceL: 'Ustalar va mutaxassislar', krequestL: 'Mijozlar topshiriqlari', kvacancyL: 'Ish beruvchilardan bo‘sh o‘rinlar',
@@ -28,10 +28,10 @@ window.BOZOR_MM = function (E) {
       soonT: 'Tez orada', soonBtn: 'Kanalga obuna bo‘lish', mmFill: 'To‘ldiring: ', mmBad: 'Tekshiring: ', mmLinkBad: 'Havola https:// bilan boshlanib, sayt manzili bo‘lsin',
       mmTgSeller: 'Mahsulotlaringiz TG-Bozorda turibdimi? Ular TG-Bozorda boshqariladi va bu yerda ham ko‘rinadi.', mmTgBtn: 'TG-Bozorni ochish',
       expired: 'Muddati o‘tdi', renew: 'Uzaytirish', renewed: 'So‘rov yana 30 kun ko‘rinadi', expT: 'Muddati o‘tgan so‘rovlar', mmNoCart: 'Bu bozorda savat yo‘q — sotuvchiga yozing',
-      mmPrice: 'Narxni yozing', mmAttrs: 'Ma’lumotlar juda uzun', mmKind: 'Bu bo‘limda bunday e’lon turi yo‘q'
+      mmPrice: 'Narxni yozing', variants: 'Variantlar (vergul bilan)', mmAttrs: 'Ma’lumotlar juda uzun', mmKind: 'Bu bo‘limda bunday e’lon turi yo‘q'
     },
     ru: {
-      search: 'Поиск объявлений и магазинов', newest: 'Новые объявления', addProduct: 'Добавить объявление', editProduct: 'Изменить объявление', myProducts: 'Мои объявления',
+      search: 'Поиск объявлений и магазинов', searchPh: 'Найти объявление', newest: 'Новые объявления', addProduct: 'Добавить объявление', editProduct: 'Изменить объявление', myProducts: 'Мои объявления',
       banner1: NAME.ru, banner1s: MK.tagline.ru,
       kproduct: 'Товары', kservice: 'Услуги', krequest: 'Заявки', kvacancy: 'Вакансии',
       kproductL: 'Новое и б/у', kserviceL: 'Мастера и специалисты', krequestL: 'Задачи от клиентов', kvacancyL: 'Свободные места от работодателей',
@@ -43,7 +43,7 @@ window.BOZOR_MM = function (E) {
       soonT: 'Скоро', soonBtn: 'Подписаться на канал', mmFill: 'Заполните: ', mmBad: 'Проверьте: ', mmLinkBad: 'Ссылка должна начинаться с https:// и вести на сайт',
       mmTgSeller: 'Ваши товары уже на TG-Bozor? Они управляются в TG-Bozor и видны здесь тоже.', mmTgBtn: 'Открыть TG-Bozor',
       expired: 'Срок истёк', renew: 'Продлить', renewed: 'Заявка снова видна 30 дней', expT: 'Заявки с истёкшим сроком', mmNoCart: 'На этом базаре нет корзины — напишите продавцу',
-      mmPrice: 'Укажите цену', mmAttrs: 'Слишком много данных', mmKind: 'В этом разделе нет такого типа объявления'
+      mmPrice: 'Укажите цену', variants: 'Варианты (через запятую)', mmAttrs: 'Слишком много данных', mmKind: 'В этом разделе нет такого типа объявления'
     }
   };
   // площадка заявок (dizayn, it): кабинет — «профиль», а не «магазин»
@@ -105,7 +105,7 @@ window.BOZOR_MM = function (E) {
   let fpId = ''; // id объявления в форме «изменить» (app.js держит его в своей переменной editId)
   const curP = () => (route() === 'seller/edit-p' ? D.myProducts.find((x) => x.id === fpId) || null : null);
   const $ = (id) => document.getElementById(id);
-  function formKinds(cat) { const c = CAT.get(cat) || MK.categories[0]; return D.me && !D.me.shop ? c.kinds.filter((k) => k === 'request') : c.kinds; }
+  function formKinds(cat) { const c = CAT.get(cat) || MK.categories[0]; return D.me && !(D.me.shop && D.me.shop.id) ? c.kinds.filter((k) => k === 'request') : c.kinds; }
   function formKind(cat, p) { const ks = formKinds(cat); return [fk, p && p.kind, preKind].find((k) => k && ks.includes(k)) || ks[0] || kindOfCat(cat); }
   const fid = (f, i) => 'a_' + f.key + (i === undefined ? '' : '_' + i);
   function fieldHtml(f, v) {
@@ -123,14 +123,16 @@ window.BOZOR_MM = function (E) {
     if (f.type === 'tags') return '<div class="field"><label for="' + id + '">' + lab + ' <span class="muted">(' + t('tagsHint') + ')</span></label><input id="' + id + '" maxlength="300" value="' + esc(Array.isArray(v) ? v.join(', ') : '') + '"></div>';
     return '<div class="field"><label for="' + id + '">' + lab + '</label><input id="' + id + '" maxlength="' + (f.max || 80) + '" value="' + esc(typeof v === 'string' ? v : '') + '"></div>';
   }
-  function formBlock(cat, p) {
-    const k = formKind(cat, p), ks = formKinds(cat), a = (p && p.attrs) || {};
+  // поля формы: выбор вида, обязательные — на первом экране, остальные — в «Дополнительно»
+  function formParts(cat, p) {
+    const k = formKind(cat, p), ks = formKinds(cat), a = (p && p.attrs) || {}, list = fieldsOf(k, cat), opt = list.filter((f) => !f.required);
     const seg = ks.length > 1 ? '<div class="field"><label>' + t('kindL') + '</label><div class="mmseg" role="group">' + ks.map((x) => '<button type="button" data-mmk="' + x + '" class="' + (x === k ? 'on' : '') + '" aria-pressed="' + (x === k) + '">' + t('k' + x) + '</button>').join('') + '</div></div>' : '';
-    return seg + '<div id="mmfields">' + fieldsOf(k, cat).map((f) => fieldHtml(f, a[f.key])).join('') + '</div>';
+    const html = (l) => l.map((f) => fieldHtml(f, a[f.key])).join('');
+    return { seg: seg, req: html(list.filter((f) => f.required)), opt: html(opt), product: k === 'product', filled: opt.some((f) => has(a[f.key]) && a[f.key] !== false) };
   }
   const RX_LINK = /(https?:\/\/|www\.|t\.me\/|@[a-z0-9_]{4,})/i;
   const okUrl = (u) => { if (u.length > 200 || !/^https:\/\//i.test(u)) return false; try { const x = new URL(u); return !x.username && !x.port && !/^\d+(\.\d+){3}$/.test(x.hostname) && !x.hostname.startsWith('[') && !/(^|\.)xn--/.test(x.hostname) && x.hostname.includes('.'); } catch (e) { return false; } };
-  function stop(key, msg, f) { toast(msg + (f ? LL(f) : ''), '⚠️'); const el = $(key); if (el) setTimeout(() => { const n = $(key); if (n) { n.focus(); n.scrollIntoView({ block: 'center' }); } }, 80); const e = new Error('mm'); e.mm = 1; throw e; }
+  function stop(key, msg, f) { E.fieldErr(key, msg + (f ? LL(f) : '')); const e = new Error('mm'); e.mm = 1; throw e; }
   function formData(body) { // поля вида → attrs; проверки как на сервере (DESIGN §2)
     const cat = body.cat, k = formKind(cat, D.myProducts.find((x) => x.id === body.id)), K = KINDS[k] || {}, attrs = {};
     if ((K.price_mode === 'fixed' || K.price_mode === 'per_unit') && !(+body.price > 0)) stop('n_price', t('mmPrice'));
@@ -154,6 +156,8 @@ window.BOZOR_MM = function (E) {
   // ---------- хуки app.js ----------
   const H = {
     kind: kind,
+    fields: formParts,
+    state: (v) => { if (v === undefined) return { fk: fk, nl: nLinks }; fk = v.fk || ''; nLinks = v.nl || {}; return null; }, // для черновика
     pm: (o, p) => { o.kind = p.kind || ''; o.attrs = p.attrs && typeof p.attrs === 'object' && !Array.isArray(p.attrs) ? p.attrs : {}; o.exp = p.expires_at || null; o.src = p.src || ''; o.client = !!p.client; return o; },
     isS: (p) => !!p && !(kind(p) === 'product' && CART),
     isJ: (p) => !!p && kind(p) === 'vacancy',
@@ -189,6 +193,7 @@ window.BOZOR_MM = function (E) {
       return p ? Object.assign({ kind: kind(p), attrs: p.attrs || {} }, body) : body;
     },
     got: (action, body, j) => {
+      if (action === 'catalog' && j && j.same) return j;
       if (action === 'catalog' && j) {
         const legacy = j.market === undefined; // сервер v13: market не знает, прислал весь TG-Bozor
         setReady(legacy ? false : j.ready !== false);
@@ -215,10 +220,10 @@ window.BOZOR_MM = function (E) {
       if (m === 'performer') { toast(t('perfHint'), 'ℹ️'); return true; }
       if (m === 'kind') { toast(t('mmKind'), '⚠️'); return true; }
       if (m === 'attrs') { toast(t('mmAttrs'), '⚠️'); return true; }
-      if (m === 'price') { toast(t('mmPrice'), '⚠️'); return true; }
+      if (m === 'price') { E.fieldErr('n_price', t('mmPrice')); return true; }
       if (m === 'limit' && formOpen()) { toast(t('reqLimit'), '⚠️'); return true; }
       const a = /^attr:([a-z0-9_]+)$/.exec(m);
-      if (a) { const f = KL.map((k) => field(k, a[1])).find(Boolean); toast(t('mmFill') + (f ? LL(f) : a[1]), '⚠️'); const el = $('a_' + a[1]) || $('a_' + a[1] + '_0'); if (el) setTimeout(() => el.focus(), 80); return true; }
+      if (a) { const f = KL.map((k) => field(k, a[1])).find(Boolean); E.fieldErr($('a_' + a[1]) ? 'a_' + a[1] : 'a_' + a[1] + '_0', t('mmFill') + (f ? LL(f) : a[1])); return true; }
       return false;
     },
     logo: () => { const n = LL(NAME), i = n.lastIndexOf(' '); return '<div class="logo mmlogo"><span>' + (i > 0 ? esc(n.slice(0, i)) + ' <b>' + esc(n.slice(i + 1)) + '</b>' : esc(n)) + '</span></div>'; },
@@ -236,10 +241,10 @@ window.BOZOR_MM = function (E) {
     },
     fits: (p) => {
       if (F.kind && kind(p) !== F.kind) return false;
-      const a = p.attrs || {};
-      return Object.keys(F.at || {}).every((key) => { const v = a[key], w = F.at[key]; return w === true ? v === true : Array.isArray(v) ? v.includes(w) : v === w; });
+      return fitsAt(p, F.at || {});
     },
     fN: () => Object.keys(F.at || {}).length,
+    chips: (c) => { const el = $('mmf'), h = el && attrChips(c); if (el) el.innerHTML = h || ''; },
     inAll: (p, q) => !!q || !!F.kind || kind(p) !== 'vacancy'
   };
   F.kind = ''; F.at = {};
@@ -255,29 +260,44 @@ window.BOZOR_MM = function (E) {
   const kindBtns = () => { const l = KL.filter((k) => k !== MAIN); if (!l.length) return ''; const ico = { service: '🛠️', request: '📝', vacancy: '💼' }; return '<div class="sec" style="padding-top:0;padding-bottom:0"><div class="svcrow"' + (l.length === 1 ? ' style="grid-template-columns:1fr"' : '') + '>' + l.slice(0, 2).map((k) => '<button class="svcb" data-mmgo="' + k + '"><i>' + ico[k] + '</i><div><b>' + t('k' + k) + '</b><small>' + t('k' + k + 'L') + '</small></div></button>').join('') + '</div></div>'; };
   V.home = () => {
     const hd = E.header({ search: true }) + E.partBar(), top = E.homeBanners().replace('<span class="be">🛍️</span>', '<span class="be">' + esc(MK.emoji) + '</span>') + homeCats() + kindBtns();
-    if (!D.loaded && !D.part) return hd + top + '<div class="sec" aria-busy="true"><div class="h2">' + t('newest') + '</div>' + E.skelGrid(4) + '</div>' + E.rulesFoot() + E.tabbar('home');
-    if (E.noData() && !D.part) return hd + top + E.errBlock() + E.rulesFoot() + E.tabbar('home');
+    // сначала товары: ряд разделов чипами, новые объявления, потом баннер и плитки
+    const catRow = '<div class="chips homecats" style="padding-top:10px">' + MK.categories.filter((c) => c.id !== 'boshqa' && c.kinds[0] !== 'vacancy').map((c) => '<button class="chip" data-go="#catalog/' + esc(c.id) + '">' + c.e + ' ' + esc(L(c)) + '</button>').join('') + '</div>';
+    if (!D.loaded && !D.part) return hd + catRow + '<div class="sec newest" aria-busy="true"><div class="h2">' + t('newest') + '</div>' + E.skelGrid(4) + '</div>' + top + E.rulesFoot() + E.tabbar('home');
+    if (E.noData()) return hd + E.errBlock() + top + E.rulesFoot() + E.tabbar('home');
     const by = byKind(), main = by[MAIN] || [];
     if (!D.products.length && !D.part) return hd + top + '<div class="empty"><div>' + esc(MK.emoji) + '</div>' + esc(LL(MK.texts.empty.home)) + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + t('becomeSeller') + '</button></div>' + mainCard() + E.rulesFoot() + E.tabbar('home');
     const more = (k) => '<a href="#catalog" data-mmgo="' + k + '">' + t('seeAll') + ' ›</a>';
     const secs = KL.filter((k) => k !== MAIN && (by[k] || []).length).map((k) => '<div class="sec" style="padding-top:4px"><div class="h2">' + t('k' + k) + more(k) + '</div>' + E.grid(by[k].slice(0, 4)) + '</div>').join('');
     const pop = MAIN === 'product' && main.length > 6 && main.some((p) => p.sold > 0) && !D.part ? '<div class="sec"><div class="h2">' + t('popular') + '</div>' + E.grid(main.slice().sort((a, b) => b.sold - a.sold).slice(0, 10)) + '</div>' : '';
     const shops = E.IX.shops.filter((s) => !s.client);
-    return hd + top + (main.length ? '<div class="sec"><div class="h2">' + t('newest') + more(MAIN) + '</div>' + E.grid(main.slice(0, 6)) + '</div>' : '') + secs +
+    return hd + (main.length ? catRow + '<div class="sec newest"><div class="h2">' + t('newest') + more(MAIN) + '</div>' + E.grid(main.slice(0, 6)) + '</div>' : '') + top + secs +
       (shops.length && !D.part ? '<div class="sec"><div class="h2">' + t('shops') + '</div><div class="chips" style="padding:0">' + shops.slice(0, 20).map((s) => '<button class="chip" data-go="#shop/' + esc(s.id) + '">' + esc(s.emoji || '🏪') + ' ' + esc(s.name) + '</button>').join('') + (shops.length > 20 ? '<button class="chip on" data-go="#shops">' + t('allShops') + ' ›</button>' : '') + '</div></div>' : '') + pop + (D.products.length < 20 && !D.part ? mainCard() : '') + E.rulesFoot() + E.tabbar('home');
   };
+  const fitsAt = (p, at) => Object.keys(at).every((key) => { const v = (p.attrs || {})[key], w = at[key]; return w === true ? v === true : Array.isArray(v) ? v.includes(w) : v === w; });
+  function attrChips(c) { // null — у раздела нет полей-фильтров
+    const cat = CAT.get(c), kl = cat ? cat.kinds : KL, seen = new Set(), list = [];
+    (F.kind ? [F.kind] : kl).forEach((k) => ((KINDS[k] && KINDS[k].fields) || []).forEach((f) => {
+      if (!f.filter || seen.has(f.key) || (cat && f.cats && !f.cats.includes(cat.id))) return; seen.add(f.key);
+      if (f.type === 'bool') list.push([f.key, true, LL(f), f.key + ':1']);
+      if (f.type === 'enum' || f.type === 'multi') f.options.forEach((x) => list.push([f.key, x.v, LL(x), f.key + ':' + x.v]));
+    }));
+    if (!list.length) return null;
+    const at = F.at; let base;
+    F.at = {}; try { base = E.pickList(c); } finally { F.at = at; }
+    return list.map((x) => {
+      const on = at[x[0]] === x[1], want = Object.assign({}, at); want[x[0]] = x[1];
+      const n = base.reduce((a, p) => a + (fitsAt(p, want) ? 1 : 0), 0);
+      return n || on ? '<button class="chip ' + (on ? 'on' : '') + '" data-mmf="' + esc(x[3]) + '" aria-pressed="' + on + '">' + esc(x[2]) + ' · ' + n + '</button>' : '';
+    }).join('');
+  }
   V.catalog = (c) => {
     let h = o.catalog(c);
     if (!D.loaded || E.noData()) return h;
     const cat = CAT.get(c), kl = cat ? cat.kinds : KL;
-    if (kl.length > 1) h = h.replace('<div class="chips" id="frow">', '<div class="chips mmk" role="group" aria-label="' + esc(t('kindL')) + '"><button class="chip ' + (!F.kind ? 'on' : '') + '" data-mmkind="">' + t('mmAllK') + '</button>' + kl.map((k) => '<button class="chip ' + (F.kind === k ? 'on' : '') + '" data-mmkind="' + k + '">' + t('k' + k) + '</button>').join('') + '</div><div class="chips" id="frow">');
-    const seen = new Set(), chips = [];
-    (F.kind ? [F.kind] : kl).forEach((k) => ((KINDS[k] && KINDS[k].fields) || []).forEach((f) => {
-      if (!f.filter || seen.has(f.key) || (cat && f.cats && !f.cats.includes(cat.id))) return; seen.add(f.key);
-      if (f.type === 'bool') chips.push([f.key + ':1', F.at[f.key] === true, LL(f)]);
-      if (f.type === 'enum' || f.type === 'multi') f.options.forEach((x) => chips.push([f.key + ':' + x.v, F.at[f.key] === x.v, LL(x)]));
-    }));
-    if (chips.length) h = h.replace('<div class="chips" id="fbar">', '<div class="chips" id="mmf">' + chips.map((x) => '<button class="chip ' + (x[1] ? 'on' : '') + '" data-mmf="' + esc(x[0]) + '" aria-pressed="' + x[1] + '">' + esc(x[2]) + '</button>').join('') + '</div><div class="chips" id="fbar">');
+    // ряд типов: пока тип не выбран — внутри «Фильтров», выбранный — на виду, чтобы его было легко снять
+    if (kl.length > 1) { const at = F.kind ? '<div class="chips" id="frow">' : '<div class="chips" id="fbar">'; h = h.replace(at, '<div class="chips mmk" role="group" aria-label="' + esc(t('kindL')) + '"><button class="chip ' + (!F.kind ? 'on' : '') + '" data-mmkind="">' + t('mmAllK') + '</button>' + kl.map((k) => '<button class="chip ' + (F.kind === k ? 'on' : '') + '" data-mmkind="' + k + '">' + t('k' + k) + '</button>').join('') + '</div>' + at); }
+    const chips = attrChips(c);
+    if (chips !== null) h = h.replace('<div class="chips" id="fbar">', '<div class="chips" id="mmf">' + chips + '</div><div class="chips" id="fbar">');
     return h;
   };
   V.p = (id) => {
@@ -287,7 +307,7 @@ window.BOZOR_MM = function (E) {
       return v ? '<div><dt>' + esc(LL(f)) + '</dt><dd>' + v + '</dd></div>' : '';
     }).join('');
     const sp = (k === 'request' ? '<div style="margin:-4px 0 10px"><span class="mmrq">' + t('mmReq') + '</span></div>' : '') + (rows ? '<div class="mmspecs"><div class="h2">' + t('specs') + '</div><dl>' + rows + '</dl></div>' : '');
-    if (sp) h = h.replace('<div class="h2">' + t('desc') + '</div>', sp + '<div class="h2">' + t('desc') + '</div>');
+    if (sp) h = h.replace('<!--specs-->', () => sp);
     const sh = E.shopById(p.shop); if (sh && sh.client) h = h.replace('<button class="shopbox" data-go="#shop/' + sh.id + '"', '<button class="shopbox" disabled');
     return h;
   };
@@ -308,12 +328,6 @@ window.BOZOR_MM = function (E) {
       D.me.shop = { id: '', cat: first.id, status: 'ok', name: '' }; fk = 'request';
       try { h = o.seller(a); } finally { D.me.shop = null; }
     } else h = o.seller(a);
-    if (a === 'add' || a === 'edit-p') {
-      const pp = curP(), sel = /<select id="n_cat">[\s\S]*?<option value="([^"]*)" selected/.exec(h);
-      const cat = sel ? sel[1] : pp ? pp.cat : MK.categories[0].id; // та же категория, что выбрана в форме app.js
-      h = h.replace('<div class="field"><label>' + t('descr') + '</label>', formBlock(cat, pp) + '<div class="field"><label>' + t('descr') + '</label>');
-      if (formKind(cat, pp) !== 'product') h = h.replace(/<div class="field" style="flex:1"><label>[^<]*<\/label><input id="n_old"[^>]*><\/div>/, '<input id="n_old" type="hidden" value="">'); // скидка — только у товара
-    }
     if (!a && D.me.shop) {
       const now = Date.now(), ex = D.myProducts.filter((p) => kind(p) === 'request' && p.exp && Date.parse(p.exp) <= now);
       if (ex.length) h = h.replace('<div class="h2">' + t('incoming') + '</div>', '<div class="h2">⌛ ' + t('expT') + '</div>' + ex.map((p) => '<div class="ocard"><div class="oh"><b>' + esc(L(p)) + '</b><span class="st rejected">' + t('expired') + '</span></div><button class="btn ghost" style="margin-top:8px" data-mmrenew="' + esc(p.id) + '">' + t('renew') + '</button></div>').join('') + '<div class="h2">' + t('incoming') + '</div>');
