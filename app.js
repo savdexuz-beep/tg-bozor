@@ -1018,6 +1018,10 @@
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-noprice]'); if (!b) return; npOpen = !npOpen; const r = document.getElementById('res'); if (r) { r.innerHTML = catList(route().split('/')[1]); pgWire(); } });
   // мало результатов — тот же запрос сразу по всем базарам; «назад» там возвращает сюда
   const everywhere = (q) => !q ? '' : '<div class="find"><a class="btn ghost" href="' + (V2 ? '../' : '') + 'agent/?from=' + (V2 ? MK.id : 'tg') + '&amp;lang=' + S.lang + '&amp;q=' + encodeURIComponent([...q].slice(0, 100).join('')) + '">' + Is('🔎') + t('allMk') + '</a></div>';
+  // вернулись из помощника: тот же поиск на месте, набирать заново не надо (хранится один раз, только в этой вкладке)
+  const backQ = KEY + '_backq';
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href*="agent/?from="]')) try { sessionStorage.setItem(backQ, (V._q || '').slice(0, 200)); } catch (x) {} });
+  try { const b = sessionStorage.getItem(backQ); if (b !== null) { sessionStorage.removeItem(backQ); if (/^#catalog/.test(location.hash)) V._q = b; } } catch (x) {}
   function catList(cat) {
     const q = (V._q || '').trim();
     let list = pickList(cat);
