@@ -919,7 +919,9 @@
     '<div class="bhint"><span>' + t('buyHint') + '</span><button class="chip" data-sharehome="1">' + Is('🔗') + t('shareBz') + '</button></div>';
   // как в макете: первые 8 категорий (2 ряда по 4); все остальные — по ссылке «Barchasi →» и в каталоге
   // категории всегда сразу под поиском: крупные значки в два ряда, вбок листаются (владелец, 25.12)
-  const catTop = (l) => '<div class="cattop"><div class="h2">' + t('cats') + '<a href="#catalog">' + t('seeAll') + ' →</a></div><div class="chips homecats">' + l.map((c) => '<button class="cat" data-go="#catalog/' + esc(c.id) + '"><i>' + CI(c) + '</i>' + esc(L(c)) + '</button>').join('') + '</div></div>';
+  // длинные слова не наезжают на соседнюю плитку: мягкий перенос или чуть уже буквы
+  const catName = (s) => esc(s).replace(/(металло|пило|автома|avtomat)(?=прокат|материал|тизац|lashtir)/gi, '$1&shy;');
+  const catTop = (l) => '<div class="cattop"><div class="h2">' + t('cats') + '<a href="#catalog">' + t('seeAll') + ' →</a></div><div class="chips homecats">' + l.map((c) => '<button class="cat' + (/[^\s\/-]{12,}/.test(L(c)) ? ' lw' : '') + '" data-go="#catalog/' + esc(c.id) + '"><i>' + CI(c) + '</i>' + catName(L(c)) + '</button>').join('') + '</div></div>';
   const homeCats = () => catTop(CATS.filter((c) => !NOC.includes(c.id)));
   // «Популярное»: по просмотрам (или продажам), без того, что уже стоит в «Новинках»; меньше 4 таких — блока нет
   const popular = (list) => { const skip = new Set(topFirst(list.slice().sort(mediaFirst((a, b) => b.created - a.created))).slice(0, 6)), w = (p) => p.views || p.sold; const l = list.filter((p) => w(p) > 0 && !skip.has(p)).sort((a, b) => w(b) - w(a)).slice(0, 6); return l.length < 4 ? [] : l; };

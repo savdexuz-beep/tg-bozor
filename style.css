@@ -670,7 +670,8 @@ html.fq .catchips,html.fq .citybar,html.fq .mmk,html.fq #frow .chip:not(.fbtn){d
 /* категории под поиском: два ряда, листаются вбок */
 .cattop{padding:12px 0 2px}.cattop .h2{padding:0 16px;margin-bottom:8px}
 .homecats{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:92px;gap:10px 2px;padding:0 12px 8px!important;scroll-padding:0 12px}
-.homecats .cat{justify-content:flex-start;margin:0;gap:5px;font-size:12px;letter-spacing:-.25px;min-height:78px}
+.homecats .cat{justify-content:flex-start;margin:0;gap:5px;font-size:12px;letter-spacing:-.25px;word-spacing:1.5px;min-height:78px}
+.homecats .cat.lw{letter-spacing:-.6px}
 .homecats .cat i{width:52px;height:52px;font-size:26px;flex:none}
 .homecats .cat i .ic{width:30px;height:30px}
 /* у края всегда видна половина следующей плитки: понятно, что ряд листается */
