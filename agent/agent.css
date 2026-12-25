@@ -48,9 +48,10 @@ button,input,a{font:inherit}
 .wh1{display:block;font-size:19px;line-height:1.2;font-weight:800;color:var(--gd);margin-bottom:2px}
 .wtop p{margin:0;font-size:14px}
 .exg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
-.exb{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--gd);font-weight:700;font-size:14px;line-height:1.25;text-align:left;cursor:pointer;box-shadow:var(--sh);transition:transform .12s,border-color .12s}
-.exb i{flex:none;font-style:normal;font-size:22px;width:28px;text-align:center}
-.exb span{min-width:0}
+.exb{display:flex;align-items:center;gap:6px;min-height:52px;padding:8px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--gd);font-weight:700;font-size:14px;line-height:1.25;text-align:left;cursor:pointer;box-shadow:var(--sh);transition:transform .12s,border-color .12s}
+.exb i{flex:none;font-style:normal;font-size:20px;width:24px;text-align:center}
+.exb span{min-width:0;overflow-wrap:break-word}
+.ncity{grid-column:1/-1;margin-top:6px;font-weight:800;font-size:14px}
 .exb:active{transform:scale(.98);border-color:var(--g)}
 @media (hover:hover){.exb:hover{border-color:var(--g)}}
 

@@ -25,7 +25,7 @@
   const words = (s) => norm(s).replace(/[.,\-–—]+/g, ' ').split(' ').filter(Boolean);
 
   // ---------- словарь: группа синонимов (UZ|RU|EN) -> рынки; g = «общее слово рынка», по нему только выбираем рынок ----------
-  // [слова через |, рынки через пробел или '', generic]
+  // [слова через |, рынки через пробел или '', generic, признаки: end — только с настоящим окончанием, person — это мастер, job — вакансии, svc — услуги, all — искать везде]
   const DICT = [
     // mebel
     ['divan|диван|sofa|софа|burchak divan', 'mebel'], ['kreslo|кресло', 'mebel'], ['shkaf|шкаф|javon|shkaf-kupe|шкаф-купе', 'mebel'], ['stol|стол|stolik|столик', 'mebel'],
@@ -34,7 +34,7 @@
     ['garnitur|гарнитур', 'mebel'], ['mebel|мебель|mebellar', 'mebel', 1], ['furnitura|фурнитура', 'mebel'], ['ldsp|лдсп|dsp|мдф|mdf', 'mebel'],
     // texnika
     ['noutbuk|ноутбук|laptop|notebook|лэптоп', 'texnika'], ['telefon|телефон|smartfon|смартфон', 'texnika'], ['iphone|айфон', 'texnika'], ['samsung|самсунг', 'texnika'], ['xiaomi|ксиоми|сяоми|redmi|редми', 'texnika'], ['planshet|планшет|ipad|айпад', 'texnika'],
-    ['kompyuter|компьютер|pc|пк|sistemnik', 'texnika'], ['monitor|монитор', 'texnika'], ['televizor|телевизор|tv|тв', 'texnika'], ['konditsioner|кондиционер|kondisioner|split|сплит', 'texnika'],
+    ['kompyuter|компьютер|pc|пк|sistemnik', 'texnika'], ['monitor|монитор', 'texnika'], ['televizor|телевизор|tv|тв|телик', 'texnika'], ['konditsioner|кондиционер|kondisioner|split|сплит|кондер|кондёр', 'texnika'],
     ['xolodilnik|холодильник|muzlatgich', 'texnika'], ['stiralnaya|стиральная|стиралка|kirmashina|kir yuvish', 'texnika'], ['changyutgich|пылесос|pylesos', 'texnika'],
     ['mikroto‘lqinli|микроволновка|mikrovolnovka|mikrovolnovaya', 'texnika'], ['printer|принтер', 'texnika'], ['kamera|камера|fotoapparat', 'texnika'], ['quloqchin|наушники|naushnik|airpods', 'texnika'],
     ['apple|эпл|macbook|макбук', 'texnika'], ['lenovo|леново', 'texnika'], ['asus|асус', 'texnika'], ['acer|эйсер', 'texnika'], ['huawei|хуавей', 'texnika'], ['nokia|нокиа', 'texnika'], ['realme|реалми', 'texnika'], ['oppo|оппо', 'texnika'],
@@ -46,7 +46,7 @@
     ['oboy|обои|oboi', 'material'], ['santexnika|сантехника|unitaz|унитаз|vanna|ванна|smesitel|смеситель|kran|кран|dush', 'material'], ['truba|труба|polipropilen', 'material'],
     ['kabel|кабель|rozetka|розетка|elektr|электрика', 'material'], ['shifer|шифер|metallocherepitsa|металлочерепица|krovlya|кровля|tom yopish', 'material'],
     ['qum|песок|pesok|shag‘al|щебень|sheben', 'material'], ['penoplast|пенопласт|uteplitel|утеплитель', 'material'], ['eshik|дверь|dver|deraza|окно|okno', 'material'],
-    ['shpaklyovka|шпаклевка|shpatlevka|kley|клей|gruntovka', 'material'], ['drel|дрель|perforator|перфоратор|shurupovert|asbob|инструмент|instrument', 'material'], ['material|материал|qurilish|строительный|remont|ремонт|ta‘mir', 'material', 1],
+    ['shpaklyovka|шпаклевка|shpatlevka|kley|клей|gruntovka', 'material'], ['drel|дрель|perforator|перфоратор|shurupovert|asbob|инструмент|instrument', 'material'], ['material|материал|qurilish|строительный', 'material', 1],
     // dizayn
     ['logo|лого|логотип|logotip', 'dizayn'], ['brend|бренд|brending|брендинг', 'dizayn'], ['interyer|интерьер|interer', 'dizayn'], ['eksteryer|экстерьер', 'dizayn'], ['vizualizatsiya|визуализация|render|рендер|3d', 'dizayn'],
     ['banner|баннер|vizitka|визитка|vizitki', 'dizayn'], ['qadoq|упаковка|upakovka', 'dizayn'], ['poligrafiya|полиграфия|pechat|печать|bosma', 'dizayn'], ['maket|макет', 'dizayn'],
@@ -59,20 +59,35 @@
     ['kiyim|одежда|ko‘ylak|платье|plate|рубашка|kurtka|куртка|shim|брюки|djinsi|джинсы|palto|пальто', 'tgbozor'], ['krossovka|кроссовки|poyabzal|обувь|tufli|туфли|botinka|ботинки', 'tgbozor'],
     ['sumka|сумка|ryukzak|рюкзак', 'tgbozor'], ['kosmetika|косметика|parfyum|духи|krem|крем', 'tgbozor'], ['oyinchoq|игрушка|igrushka|bolalar kiyimi|детский', 'tgbozor'],
     ['asal|мед|мёд|yong‘oq|орехи|quruq meva|сухофрукты|oziq-ovqat|продукты', 'tgbozor'], ['avto|авто|mashina|машина|moshina|shina|шины|akkumulyator|аккумулятор', 'tgbozor'],
-    ['kitob|книга|sport|спорт|velosiped|велосипед', 'tgbozor'],
+    ['kitob|книга|sport|спорт', 'tgbozor'], ['velosiped|велосипед|velik|велик', 'tgbozor', 0, 'end'], ['gilam|ковер|ковёр|ковры|ковров', 'tgbozor mebel'], ['haydovchi|водитель|voditel|shofyor|шофер', 'tgbozor', 0, 'exact'],
     // работа и услуги — во всех базарах
-    ['ish|работа|vakansiya|вакансия|ish o‘rni|usta|мастер|xizmat|услуга|uslugi', '', 1],
+    ['santexnik|сантехник', 'tgbozor material', 0, 'person'], ['elektrik|электрик|elektromontaj|электромонтаж', 'tgbozor material', 0, 'person'],
+    ['remont|ремонт|ta‘mir|tamirlash', '', 0, 'svc all'],
+    ['ish|работа|работу|работы|vakansiya|вакансия|вакансии|ish o‘rni', '', 1, 'end job'], ['usta|мастер|xizmat|услуга|услугу|услуги|uslugi', '', 1, 'end svc'],
   ];
-  const G = DICT.map((d, i) => ({ id: i, ru: d[0].split('|').find((x) => /[а-яё]/i.test(x)) || '', terms: d[0].split('|').map(norm).filter(Boolean), markets: d[1] ? d[1].split(' ') : [], generic: !!d[2] }));
-  const STOP = new Set(('kerak nujen nujna nujno nuzhen nuzhno izlayapman izlayman qidiryapman qidiraman sotib olmoqchiman olmoqchi olaman xohlayman hochu xochu kupit ishchu poiskat naiti ' +
+  const G = DICT.map((d, i) => ({ id: i, ru: d[0].split('|').find((x) => /[а-яё]/i.test(x)) || '', terms: d[0].split('|').map(norm).filter(Boolean), markets: d[1] ? d[1].split(' ') : [], generic: !!d[2], f: d[3] ? d[3].split(' ') : [] }));
+  // «ustanovka» — не «usta», «santexnika» — не «santexnik»
+  const ENDING = /^(|lar|lari|larni|i|si|ni|ga|da|dan|ning|a|u|y|e|ov|om|am|ami)$/, PERSON_END = /^(|lar|lari|larni|i|ni|ga|ov|om|am|ami)$/;
+  const PERSON_VERB = /^(ishu|ishchu|nujen|nuzhen|vizvat|vizovite)$/;
+  const prefixOf = (t, tm) => tm === t || (!tm.includes(' ') && ((tm.length >= 3 && t.length > tm.length && t.startsWith(tm) && t.length - tm.length <= 5) || (tm.length >= 5 && cpl(t, tm) >= Math.max(5, tm.length - 3) && Math.abs(t.length - tm.length) <= 4)));
+  const PERSON_NEAR = /^(usta|uslug|xizmat|master|servis)/; // «услуги сантехника», «santexnika xizmati» — мастер, а не товар
+  function groupOf(t, before, after) {
+    const person = G.find((x) => x.f.includes('person') && x.terms.some((tm) => t === tm + 'a'));
+    if (person && (before.some((w) => PERSON_VERB.test(w) || PERSON_NEAR.test(w)) || (after || []).some((w) => PERSON_NEAR.test(w)))) return person; // «ищу сантехника» — мастер, «нужна сантехника» — товар
+    return G.find((x) => x.terms.includes(t)) ||
+      G.find((x) => (x.f.includes('end') || x.f.includes('person')) && x.terms.some((tm) => t.startsWith(tm) && (x.f.includes('person') ? PERSON_END : ENDING).test(t.slice(tm.length)))) ||
+      G.find((x) => !x.f.includes('end') && !x.f.includes('person') && x.terms.some((tm) => prefixOf(t, tm)));
+  }
+  const STOP = new Set(('yasash yaratish podeshevle byudjet atrofida okolo srochno mne trebuetsya trebuyutsya kerak nujen nujna nujno nuzhen nuzhno izlayapman izlayman qidiryapman qidiraman sotib olmoqchiman olmoqchi olaman xohlayman hochu xochu kupit ishchu poiskat naiti ' +
     'narxi narx narxda narxlarda cena tsena tseni stoimost sum som so‘m summa ichida ' + 'va i v na po dlya dlia za s so u ' + 'bor bormi bormi? iltimos pojaluysta pomogite yordam bering menga mne mozhno xohlardim ' +
     'ta dona shtuk sht ot do dan gacha gach tagacha dagi da ga ni ning bilan haqida hududida goroda gorode shaxrida shahrida shaxar shahar gorod chegirma skidka skidki aksiya akciya promokod sale rasprodaja ishu ishchu').split(' ').map(norm).filter(Boolean));
-  const CHEAP = new Set(['arzon', 'arzonroq', 'deshevo', 'deshevyj', 'deshevyy', 'deshevle', 'deshevaya', 'deshevye', 'byudjetnyy', 'budjet', 'kam', 'econom', 'ekonom']);
+  const CHEAP = new Set(['podeshevle', 'arzon', 'arzonroq', 'deshevo', 'deshevyj', 'deshevyy', 'deshevle', 'deshevaya', 'deshevye', 'byudjetnyy', 'budjet', 'kam', 'econom', 'ekonom']);
   const MAXW = ['gacha', 'gach', 'tagacha', 'do', 'ichida', 'arzonroq', 'deshevle', 'deshevl', 'maks', 'max', 'pastroq'];
   const MINW = ['dan', 'ot', 'ortiq', 'boshlab', 'dorozhe', 'doroje', 'qimmatroq', 'yuqori', 'minimum', 'min'];
 
   // ---------- города ----------
-  const CITY = [['Toshkent', ['toshkent', 'tashkent']], ['Samarqand', ['samarqand', 'samarkand']], ['Buxoro', ['buxoro', 'buxara', 'bukhara', 'bukhoro']], ['Namangan', ['namangan']],
+  const DISTRICTS = ['chilonzor', 'chilanzar', 'yunusobod', 'yunusabad', 'sergeli'];
+  const CITY = [['Toshkent', ['toshkent', 'tashkent'].concat(DISTRICTS)], ['Samarqand', ['samarqand', 'samarkand']], ['Buxoro', ['buxoro', 'buxara', 'bukhara', 'bukhoro']], ['Namangan', ['namangan']],
     ['Andijon', ['andijon', 'andijan']], ['Farg‘ona', ['fargona', 'fergana', 'qoqon', 'kokand', 'margilon', 'margilan']], ['Nukus', ['nukus']], ['Qarshi', ['qarshi', 'karshi']], ['Termiz', ['termiz', 'termez']],
     ['Jizzax', ['jizzax', 'djizak', 'dzhizak', 'jizak']], ['Guliston', ['guliston', 'gulistan']], ['Navoiy', ['navoiy', 'navoi']], ['Urganch', ['urganch', 'urgench']], ['Xiva', ['xiva']]];
   const NATIONAL = norm('Butun O‘zbekiston');
@@ -92,6 +107,7 @@
   function parse(raw) {
     let n = norm(raw);
     const q = { raw: String(raw || ''), keywords: [], groups: [], markets: [], any: true, max: 0, min: 0, city: '', cityObl: false, cheap: false };
+    n = n.replace(/\bne (doroje|dorozhe|bolee|bolshe)\b/g, 'do').replace(/\bne deshevle\b/g, 'ot').replace(/\bna dom\b/g, ' '); // «не дороже» — потолок
     // 1 500 000 -> 1500000
     for (let i = 0; i < 4; i++) n = n.replace(/(\d) (?=\d{3}(?!\d))/g, '$1');
     n = n.replace(/\b\d{1,3}(?:[.,]\d{3}){2,}(?!\d)/g, (x) => x.replace(/[.,]/g, '')); // 1.234.567 / 1,234,567 -> 1234567
@@ -138,6 +154,7 @@
     const kept = [];
     toks.forEach((t) => {
       const c = CITY.find((x) => x[1].some((s) => t.startsWith(s) && t.length <= s.length + 5));
+      const d = DISTRICTS.find((s) => t.startsWith(s)); if (d) q.district = d; // район не теряется: такие объявления выше
       if (c && !q.city) { q.city = c[0]; return; }
       if (c) return;
       if (/^(viloyat|oblast|obl|viloyati|viloyatida|oblasti)/.test(t)) { q.cityObl = true; return; }
@@ -151,12 +168,13 @@
       if (CHEAP.has(t)) { q.cheap = true; continue; }
       let g = two && G.find((x) => x.terms.includes(two));
       if (g) i++;
-      else g = G.find((x) => x.terms.some((tm) => tm === t || (tm.length >= 3 && t.length > tm.length && t.startsWith(tm) && t.length - tm.length <= 5 && !tm.includes(' ') || tm.length >= 5 && !tm.includes(' ') && cpl(t, tm) >= Math.max(5, tm.length - 3) && Math.abs(t.length - tm.length) <= 4)));
-      if (g) { if (!seen.has(g.id)) { seen.add(g.id); q.groups.push({ id: g.id, label: g.terms[0], ru: g.ru, terms: g.terms, generic: g.generic, markets: g.markets }); } continue; }
+      else g = groupOf(t, kept.slice(0, i), kept.slice(i + 1));
+      if (g) { if (!seen.has(g.id)) { seen.add(g.id); q.groups.push({ id: g.id, label: g.terms[0], ru: g.ru, terms: g.terms, generic: g.generic, markets: g.markets, f: g.f }); } continue; }
       if (STOP.has(t) || t.length < 2 && !/\d/.test(t)) continue;
       if (!kwSet.has(t)) { kwSet.add(t); q.keywords.push(t); }
     }
     const mk = new Set(); q.groups.forEach((g) => g.markets.forEach((x) => mk.add(x)));
+    if (q.groups.some((g) => g.f.includes('all'))) mk.clear(); // ремонт чего угодно — по всем базарам
     q.markets = [...mk]; q.any = !q.markets.length;
     return q;
   }
@@ -176,7 +194,7 @@
     'shikoyat zhaloba pojalovatsya dostavka yetkazib yetkazish oplata tolov kontakt aloqa komissiya bepul pravila qoidalar taqiqlangan magazin dokon sotmoqchiman prodat').split(' ').map(norm).filter(Boolean);
   const LEXSET = new Set(LEX);
   const KNOWN_EXTRA = new Set(('yaxshi yaxshisi katta kichik yangi eski rangli sifatli qimmat qora oq qizil sariq yashil kerakli yoq nima qanday qayerda nega qachon srochno tez tezda bugun ertaga hozir sizga novyj staryj novoe bolshoj malenkij krasivyj ' +
-    'ishlatilgan ishlangan bunday shunday arzonlari bor gosht go‘sht myaso firma firmalar sinij siniy sinyaya goluboj').split(' ').map(norm));
+    'haydovchi voditel konsultant telik konder kover velik chilonzor svyazatsya prodavshitsa ishlatilgan ishlangan bunday shunday arzonlari bor gosht go‘sht myaso firma firmalar sinij siniy sinyaya goluboj').split(' ').map(norm));
   const CTXW = ['mln', 'million', 'milyon', 'ming', 'mlrd', 'milliard', 'gacha', 'tagacha', 'ichida', 'boshlab', 'ortiq', 'yuqori', 'pastroq', 'arzonroq', 'qimmatroq', 'dorozhe', 'deshevle'];
   const IDX = FZ ? new FZ.Index() : null;
   if (IDX) {
@@ -289,7 +307,7 @@
     if (p.expires_at && Date.parse(p.expires_at) < Date.now()) return null;
     const price = Number(p.price) || 0, old = Number(p.old_price) || 0;
     const sh = shops.get(p.shop) || {}, ph = Array.isArray(p.photos) ? p.photos.find(isUrl) : '';
-    const o = { id: String(p.id), market, uz: String(p.title_uz || p.title_ru || ''), ru: String(p.title_ru || p.title_uz || ''), descr: String(p.descr || ''), price, old, cat: String(p.cat || ''),
+    const o = { id: String(p.id), kind: p.kind || '', market, uz: String(p.title_uz || p.title_ru || ''), ru: String(p.title_ru || p.title_uz || ''), descr: String(p.descr || ''), price, old, usd: p.usd === 1, cat: String(p.cat || ''),
       photo: ph || '', hasPhoto: !!ph || Number(p.photos_n) > 0, shop: String(sh.name || ''), city: String(sh.city || ''), contact: String(sh.contact || ''), tgu: String(sh.tg || ''), created: Date.parse(p.created_at) || 0 };
     o._t = norm(o.uz + ' ' + o.ru); o._o = norm(o.descr + ' ' + o.cat + ' ' + o.shop);
     o._tw = o._t.split(' '); o._ow = o._o.split(' ');
@@ -300,17 +318,23 @@
     if (!term) return false;
     if (term.includes(' ')) return false;
     if (term.length <= 3) return ws.some((w) => w === term || (w.startsWith(term) && /^\d/.test(w.slice(term.length)))); // «tv», «pc», «ui»
+    if (term === 'keramika') return ws.some((w) => w.startsWith(term)); // без основы: иначе «плитка» тянет «keramik g‘isht»
     const stem = term.length >= 6 ? term.slice(0, term.length - 2) : term;
     return ws.some((w) => w.startsWith(stem) || (w.length >= 4 && term.startsWith(w) && term.length - w.length <= 3));
   };
   const phraseHit = (txt, term) => term.includes(' ') && (' ' + txt + ' ').includes(' ' + term + ' ');
   function score(q, p) {
     const need = [];
-    q.groups.filter((g) => !g.generic).forEach((g) => need.push(g.terms));
-    q.keywords.forEach((k) => need.push([k]));
+    q.groups.filter((g) => !g.generic).forEach((g) => need.push({ terms: g.terms, exact: g.f.includes('person') || g.f.includes('exact') }));
+    q.keywords.forEach((k) => need.push({ terms: [k] }));
+    const has = (f) => q.groups.some((g) => g.f.includes(f));
+    const service = p.cat === 'xizmat' || p.kind === 'service';
+    // запрос только из «работа» / «мастер, услуга»: не весь каталог
+    if (!need.length && (has('job') || has('svc')) && !((has('job') && (p.cat === 'ish' || p.kind === 'vacancy')) || (has('svc') && service))) return -1;
     let hit = 0, s = 0;
-    need.forEach((terms) => {
-      const inT = terms.some((t) => wordHit(p._tw, t) || phraseHit(p._t, t)), inO = !inT && terms.some((t) => wordHit(p._ow, t) || phraseHit(p._o, t));
+    need.forEach((x) => {
+      const hitIn = (ws, txt) => x.terms.some((t) => (x.exact ? ws.some((w) => w.startsWith(t)) : wordHit(ws, t)) || phraseHit(txt, t));
+      const inT = hitIn(p._tw, p._t), inO = !inT && hitIn(p._ow, p._o);
       if (inT) { hit++; s += 10; } else if (inO) { hit++; s += 4; }
     });
     const must = need.length <= 2 ? need.length : need.length - 1;
@@ -319,15 +343,21 @@
     if (q.min && p.price > 0 && p.price < q.min) return -1;
     if (q.max || q.min) s += p.price > 0 ? 3 + (q.max ? 2 * Math.min(1, p.price / q.max) : 0) : -1; // цена «kelishiladi» — слабее
     if (q.city) { const c = cityMatch(q, p.city); if (!c) return -1; s += 3 * c; }
+    if (service && (has('person') || q.groups.some((g) => g.f.includes('svc') && !g.generic))) s += 6; // ищут мастера — услуги выше товаров
+    if (q.district && (p._t.includes(q.district) || p._o.includes(q.district))) s += 3;
     if (p.hasPhoto) s += 2;
     if (q.cheap && p.price > 0) s += 4 * (1 - Math.min(1, p.price / (q.max || Math.max(p.price, 1e7))));
     if (!q.any && q.markets.includes(p.market)) s += 2;
     return s;
   }
+  // выбран город: сначала он, потом «город не указан», потом «вся страна»
+  const cityTier = (q, p) => (cityMatch(q, p.city) === 1 ? 0 : norm(p.city) ? 2 : 1);
+  // фраза без слов словаря — это поиск, только если её слова (все или все кроме одного, не меньше двух) есть в названии объявления
+  const softOk = (q, products) => { const need = Math.max(Math.min(2, q.keywords.length), q.keywords.length - 1); return search(q, products).some((p) => { const tw = p._t.split(/[ \-–—.,]+/); return q.keywords.filter((k) => wordHit(tw, k)).length >= need; }); };
   function search(q, products) {
     const out = [];
     products.forEach((p) => { if (marketsOf(q).includes(p.market)) { const s = score(q, p); if (s >= 0) out.push({ p, s }); } });
-    out.sort((a, b) => b.s - a.s || (q.cheap ? (a.p.price || 9e15) - (b.p.price || 9e15) : 0) || b.p.created - a.p.created || (a.p.id < b.p.id ? -1 : 1));
+    out.sort((a, b) => (q.city && !q.cityObl ? cityTier(q, a.p) - cityTier(q, b.p) : 0) || b.s - a.s || (q.cheap ? (a.p.price || 9e15) - (b.p.price || 9e15) : 0) || b.p.created - a.p.created || (a.p.id < b.p.id ? -1 : 1));
     return out.map((x) => x.p);
   }
 
@@ -381,7 +411,7 @@
       caps: 'Men quyidagilarni bilaman:', caps1: 'Qidiruv: barcha bozorlardan mahsulot va xizmat', caps2: 'Taqqoslash: eng arzon, o‘rtacha va eng qimmat narx', caps3: 'Kuzatuv: yangi e’lonlar chiqsa, ko‘rsataman', caps4: 'Mini-ilovalar: bozorlarni bir bosishda ochish', caps5: 'Yordam: do‘kon ochish, sotib olish, yetkazib berish haqida savollar',
       fallback: 'Buni to‘liq tushunmadim. Men bozorlardan qidirishni, narxlarni solishtirishni, yangi e’lonlarni kuzatishni va savollarga javob berishni bilaman. Pastdan tanlang yoki mahsulot nomini yozing.',
       u: 'Tushundim', from: 'dan', upto: 'gacha', any: 'Barcha bozorlardan', cheap: 'arzonlari', mOne: '{m} bozoridan', mMany: '{m} bozorlaridan',
-      found: '{n} ta natija', foundMore: '{n} ta natija (eng yaxshi {k} tasi)', loading: 'Bozorlardan qidiryapman…',
+      noCityT: 'Shahar ko‘rsatilmagan', allCountry: 'Butun O‘zbekiston', nearNone: 'Qisqaroq yoki boshqa so‘z bilan yozib ko‘ring.', found: '{n} ta natija', foundMore: '{n} ta natija (eng yaxshi {k} tasi)', loading: 'Bozorlardan qidiryapman…',
       view: 'Ko‘rish', write: 'Sotuvchiga yozish', negot: 'kelishiladi', sum: 'so‘m', sold: 'Eski narx', more: 'Yana ko‘rsatish', retry: 'Qayta urinish',
       empty: 'Afsuski, aniq mos e’lon topilmadi.', near: 'Yaqin variantlar', nearCity: 'Shaharsiz ({n} ta)', nearCityN: 'Shaharsiz', nearPrice: 'Narx {p} gacha ({n} ta)', nearNoPrice: 'Narx chegarasisiz ({n} ta)', nearAll: 'Barcha bozorlardan',
       partial: 'Ba’zi bozorlar javob bermadi: {m}. Natijalar to‘liq bo‘lmasligi mumkin.', allFail: 'Bozorlar hozir javob bermayapti. Internetni tekshirib, qayta urinib ko‘ring.',
@@ -407,7 +437,7 @@
       caps: 'Вот что я умею:', caps1: 'Поиск: товары и услуги по всем базарам', caps2: 'Сравнение: минимум, медиана и максимум цены', caps3: 'Слежение: покажу, если появятся новые объявления', caps4: 'Мои приложения: открыть базары в один клик', caps5: 'Помощь: вопросы про магазин, покупку и доставку',
       fallback: 'Не совсем понял. Я умею искать по базарам, сравнивать цены, следить за новыми объявлениями и отвечать на вопросы. Выберите ниже или напишите название товара.',
       u: 'Понял', from: 'от', upto: 'до', any: 'Все базары', cheap: 'подешевле', mOne: 'в базаре «{m}»', mMany: 'в базарах: {m}',
-      found: 'Найдено: {n}', foundMore: 'Найдено: {n} (лучшие {k})', loading: 'Ищу по базарам…',
+      noCityT: 'Город не указан', allCountry: 'Вся страна', nearNone: 'Напишите короче или другим словом.', found: 'Найдено: {n}', foundMore: 'Найдено: {n} (лучшие {k})', loading: 'Ищу по базарам…',
       view: 'Смотреть', write: 'Написать продавцу', negot: 'договорная', sum: 'сум', sold: 'Старая цена', more: 'Показать ещё', retry: 'Повторить',
       empty: 'К сожалению, точных совпадений нет.', near: 'Ближайшие варианты', nearCity: 'Без города ({n})', nearCityN: 'Без города', nearPrice: 'Цена до {p} ({n})', nearNoPrice: 'Без лимита цены ({n})', nearAll: 'По всем базарам',
       partial: 'Часть базаров не ответила: {m}. Результаты могут быть неполными.', allFail: 'Базары сейчас не отвечают. Проверьте интернет и повторите.',
@@ -434,7 +464,7 @@
       q: { uz: 'Ma’lumotni o‘chirish', ru: 'Удалить данные' },
       a: { uz: ['Ba’zi do‘konlarni ochiq Telegram guruhlaridagi ommaviy e’lonlar asosida o‘zimiz yaratganmiz. Unda «Telegram guruhidan olingan» deb yozilgan.', 'E’lon muallifi bunday do‘konni o‘ziga olishi yoki olib tashlashni so‘rashi mumkin: @savdex_admin ga yozing. Murojaatdan keyin 24 soat ichida kartochka va aloqa raqamini o‘chiramiz va qayta joylamaymiz.'],
         ru: ['Часть магазинов создана нами по публичным объявлениям из открытых Telegram-групп. Там написано: «Взято из Telegram-группы».', 'Автор может забрать такой магазин или попросить убрать его: напишите @savdex_admin. Мы удалим карточку и контакт в течение 24 часов после обращения и не опубликуем их повторно.'] }, admin: 1 },
-    { id: 'open', strong: 1, rx: /(dokon|magazin|shop)\w* (och|otkr|yarat|sozd)|(och|otkr|sozd|yarat)\w* (dokon|magazin)|sotuvchi bol|prodavc|sotmoqchiman|sotaman|prodat|prodav|sotish|elon qosh|razmest|dobavit\w* tovar|mahsulot qosh|how to sell|ochmoqchiman/,
+    { id: 'open', strong: 1, rx: /(dokon|magazin|shop)\w* (och|otkr|yarat|sozd)|(och|otkr|sozd|yarat)\w* (dokon|magazin)|sotuvchi bol|stat\w* prodav|sotmoqchiman|sotaman|prodat|prodavat|prodayu|sotish|elon qosh|razmest|dobavit\w* tovar|mahsulot qosh|how to sell|ochmoqchiman/,
       q: { uz: 'Do‘kon ochish', ru: 'Открыть магазин' },
       a: { uz: ['TG-Bozorda: «Profil» → «Sotuvchi bo‘lish». Do‘kon nomi, shahar, kategoriya va aloqa uchun @username yoki telefonni yozing. Do‘kon tekshiriladi, odatda 24 soatgacha.', 'Do‘kon ochish bepul, komissiya yo‘q. Pul to‘g‘ridan-to‘g‘ri sizga tushadi.', 'Mahsulot qo‘shish: «Mahsulot qo‘shish» tugmasi — rasm, 30 soniyagacha video, nom va narx.'],
         ru: ['В TG-Bozor: «Профиль» → «Стать продавцом». Напишите название, город, категорию и контакт: @username или телефон. Магазин проверяется, обычно до 24 часов.', 'Открыть магазин бесплатно, комиссии нет. Деньги приходят сразу вам.', 'Добавить товар: кнопка «Добавить товар» — фото, видео до 30 секунд, название и цена.'] }, app: 'tgbozor' },
@@ -458,7 +488,7 @@
       q: { uz: 'Qoidalar', ru: 'Правила' },
       a: { uz: ['Taqiqlangan: qurol va o‘q-dorilar, giyohvand moddalar, alkogol, tamaki va vayplar, dori-darmonlar, yovvoyi va Qizil kitobdagi hayvonlar, soxta tovarlar, hujjatlar, o‘g‘irlangan buyumlar.', 'Biz sotuvchi emasmiz va tovarni kafolatlamaymiz. Tovar va tavsif uchun sotuvchi javob beradi. Tovarni olishda tekshiring.'],
         ru: ['Запрещены: оружие и боеприпасы, наркотики, алкоголь, табак и вейпы, лекарства, дикие и краснокнижные животные, подделки, документы, краденое.', 'Мы не продавец и не гарантируем товар. За описание и товар отвечает продавец. Проверяйте товар при получении.'] } },
-    { id: 'contacts', strong: 1, rx: /aloqa|kontakt|svyaz|admin|boglan|podderj|support|operator|swyaz/,
+    { id: 'contacts', strong: 1, rx: /aloqa|kontakt|svyaz|admin|boglan|podderj|support|s operator|operator bilan|swyaz/,
       q: { uz: 'Aloqa', ru: 'Связаться' },
       a: { uz: ['Aloqa: @savdex_admin'], ru: ['Связь: @savdex_admin'] }, admin: 1 },
   ];
@@ -506,6 +536,8 @@
     if (RX.help.test(n) && !hasNonGen(q0)) return { t: 'faqmenu' };
     if (q0.groups.length || q0.max || q0.min || q0.city || RX.verb.test(n)) return { t: 'search', text: raw };
     if (!RX.question.test(n) && q0.keywords.length === 1 && nw === 1 && n.length >= 3) return { t: 'search', text: raw };
+    // «yuk tashish», «13 pro»: ищем, но если таких объявлений нет — отвечаем «не понял»
+    if (!RX.question.test(n) && nw > 1 && q0.keywords.length >= 1 && q0.keywords.length <= 4 && q0.keywords.every((k) => k.length > 2 || /\d/.test(k)) && q0.keywords.some((k) => /[a-z]{3}/.test(k))) return { t: 'search', text: raw, soft: true };
     if (RX.question.test(n)) return { t: 'unknown' };
     return { t: 'fallback' };
   }
@@ -582,7 +614,7 @@
   const SVG_CHAT = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4.2 3.4c-.5.4-1.3 0-1.3-.7V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
   function card(p) {
     const link = deepLink(p), sl = sellerLink(p), title = lang === 'uz' ? p.uz : p.ru, mk = MARKETS[p.market];
-    const pr = p.price > 0 ? '<b class="p">' + moneyH(p.price) + '</b>' + (p.old > p.price ? ' <s class="o" title="' + esc(tr('sold')) + '">' + esc(money(p.old)) + '</s>' : '') : '<b class="p n">' + esc(tr('negot')) + '</b>';
+    const pr = p.price > 0 ? '<b class="p">' + (p.usd ? '≈\u00a0' : '') + moneyH(p.price) + '</b>' + (p.old > p.price ? ' <s class="o" title="' + esc(tr('sold')) + '">' + esc(money(p.old)) + '</s>' : '') : '<b class="p n">' + esc(tr('negot')) + '</b>';
     return '<article class="card"><div class="pic">' + (p.photo ? '<img src="' + esc(p.photo) + '" width="320" height="240" loading="lazy" decoding="async" alt="">' : '<span class="ph" aria-hidden="true">' + mk.e + '</span>') +
       '<span class="badge m-' + esc(p.market) + '">' + esc(mk.e + ' ' + mk[lang]) + '</span></div>' +
       '<div class="cb"><h3>' + esc(title) + '</h3><div class="pr">' + pr + '</div><div class="mut loc">' + esc([cityName(p.city), snm(p.shop)].filter(Boolean).join(' · ')) + '</div>' +
@@ -609,14 +641,13 @@
   const exChips = (keys) => chipsOf(keys.map((k) => cb('ex', null, tr(k), tr(k))));
 
   function emptyHtml(m) {
-    const q = m.q, pl = pool(), h = ['<div class="empty"><b>' + esc(tr('empty')) + '</b><div class="mut">' + esc(tr('near')) + '</div><div class="chips">'];
+    const q = m.q, pl = pool(), h = [];
     const rel = (f) => { const c = JSON.parse(JSON.stringify(q)); f(c); return search(c, pl).length; };
     if (q.city) { const n = rel((c) => { c.city = ''; }); h.push(cb('rmc', m.id, n ? tr('nearCity', { n }) : tr('nearCityN'))); }
     if (q.max) { const hi = Math.ceil(q.max * 1.3 / 1e5) * 1e5, n = rel((c) => { c.max = hi; }); if (n) h.push(cb('raise', m.id, tr('nearPrice', { p: limit(hi, 'max').replace(tr('upto'), '').trim(), n }).replace(/\s+/g, ' '))); }
     if (q.max || q.min) { const n = rel((c) => { c.max = 0; c.min = 0; }); if (n) h.push(cb('rmpall', m.id, tr('nearNoPrice', { n }))); }
     if (!q.any) h.push(cb('allm', m.id, tr('nearAll')));
-    h.push('</div></div>');
-    return h.join('');
+    return '<div class="empty"><b>' + esc(tr('empty')) + '</b>' + (h.length ? '<div class="mut">' + esc(tr('near')) + '</div>' + chipsOf(h) : '<div class="mut">' + esc(tr('nearNone')) + '</div>') + '</div>';
   }
   function cmpHtml(m) {
     const pr = m.list.filter((p) => p.price > 0).slice().sort((x, y) => x.price - y.price || (x.id < y.id ? -1 : 1));
@@ -629,6 +660,12 @@
     h += '<div class="mut">' + esc(tr('cmpCheap')) + '</div><div class="list">' + pr.slice(0, 5).map(card).join('') + '</div>';
     return h;
   }
+  // перед объявлениями без города и «на всю страну» — подпись с числом
+  function cityCard(m) {
+    const q = m.q; if (!q.city || q.cityObl) return card;
+    const n = [0, 0, 0]; m.list.forEach((p) => n[cityTier(q, p)]++);
+    return (p, i) => { const t = cityTier(q, p); return (t && (!i || cityTier(q, m.list[i - 1]) !== t) ? '<div class="ncity">' + esc(tr(t === 1 ? 'noCityT' : 'allCountry')) + ' · ' + n[t] + '</div>' : '') + card(p); };
+  }
   function resHtml(m) {
     let body = '';
     if (m.loading) body = '<div class="load" role="status"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>' + esc(tr('loading')) + '</span></div><div class="skl" aria-hidden="true"><div class="skc"></div><div class="skc"></div></div>';
@@ -639,7 +676,7 @@
       else if (!m.list.length) body += emptyHtml(m);
       else {
         const k = Math.min(m.shown, m.list.length);
-        body += '<div class="mut cnt">' + esc(m.list.length > k ? tr('foundMore', { n: m.list.length, k }) : tr('found', { n: m.list.length })) + '</div><div class="list">' + m.list.slice(0, k).map(card).join('') + '</div>';
+        body += '<div class="mut cnt">' + esc(m.list.length > k ? tr('foundMore', { n: m.list.length, k }) : tr('found', { n: m.list.length })) + '</div><div class="list">' + m.list.slice(0, k).map(cityCard(m)).join('') + '</div>';
         if (m.list.length > k) body += '<button type="button" class="btn sec" data-act="more" data-id="' + m.id + '">' + esc(tr('more')) + '</button>';
       }
       body += olxHtml(m);
@@ -705,6 +742,7 @@
     }
     m.loading = false; m.partial = failed(ids);
     if (m.partial.length === ids.length) { m.fail = true; m.list = []; } else m.list = search(m.q, pool());
+    if (m.soft && !m.fail && !softOk(m.q, pool())) { const i = msgs.indexOf(m); if (i >= 0) msgs.splice(i, 1); return answer({ t: 'fallback' }); }
     m.shown = 12;
     if (m.wid) markSeen(m.wid, m.list);
     if (m.autoWatch && !m.fail) { m.autoWatch = false; addWatch(m); }
@@ -739,7 +777,7 @@
       case 'apps': return botFn('apps', appsHtml);
       case 'faqmenu': return botFn('faqmenu', () => '<p>' + esc(tr('faqMenu')) + '</p>' + faqChips(''));
       case 'faq': return botFn('faq', () => faqHtml(faqById(it.id)));
-      case 'search': return startSearch(it.text, 'search', { corr: it.corr });
+      case 'search': return startSearch(it.text, 'search', { corr: it.corr, soft: it.soft });
       case 'unknown': return botFn('unknown', () => '<p>' + esc(tr('faqUnknown')) + '</p><div class="acts2">' + a('btn', ADMIN_URL, tr('faqAdmin')) + '</div><div class="mut">' + esc(tr('faqMore')) + '</div>' + faqChips(''));
       default: return botFn('fallback', () => '<p>' + esc(tr('fallback')) + '</p>' + chipsOf(['search', 'compare', 'watch', 'apps', 'help'].map((k) => cb('quick', null, tr('q_' + k), k))));
     }
@@ -831,6 +869,6 @@
     const it = intent(text), q = parse(it.text != null ? it.text : text);
     return { t: it.t, text: it.text != null ? it.text : '', corr: (it.corr || []).map((c) => c.from + '>' + c.to), groups: q.groups.map((g) => g.label), generic: q.groups.filter((g) => g.generic).map((g) => g.label), keywords: q.keywords, max: q.max, min: q.min, city: q.city, markets: marketsOf(q) };
   }
-  window.AG = { intent, parse, search, norm, mapProduct, marketsOf, MARKETS, FAQ_IDS: FAQ.map((f) => f.id), STORE, correct, analyze, undoText, olxUrl: (t) => olxUrl({ q: parse(t), text: t }) };
+  window.AG = { intent, parse, search, norm, mapProduct, marketsOf, MARKETS, softOk, FAQ_IDS: FAQ.map((f) => f.id), STORE, correct, analyze, undoText, olxUrl: (t) => olxUrl({ q: parse(t), text: t }) };
   if (root) init();
 })();

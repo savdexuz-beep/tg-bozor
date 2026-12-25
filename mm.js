@@ -72,6 +72,54 @@ window.BOZOR_MM = function (E) {
     if (XG) X[l].reqHint = XG[l].hint + x[1];
     X[l].perfHint = x[2]; X[l].krequestL = x[5];
   });
+  // инструкция продавца: те же названия кнопок, что на этом базаре
+  const HS = {
+    uz: {
+      open: ['Do‘kon oching', '«Profil» → «Sotuvchi bo‘lish». Nomi, shahar, kategoriya va aloqa uchun @username yoki telefonni yozing. Do‘kon tekshiruvdan o‘tadi.'],
+      cart: ['Yetkazib berish va kartani sozlang', '«Mening do‘konim» → ⚙️. Shaharlar va yetkazib berish narxini qo‘shing, xohlasangiz karta raqamini ham yozing.'],
+      add: ['E’lon qo‘shing', '«E’lon qo‘shish» tugmasini bosing. Rasm, 30 soniyagacha video, nom va narxni kiriting. Yangi e’lon tekshiriladi, keyin bot sizga yozadi.'],
+      link: ['Havolani tarqating', 'Do‘kon havolasini Instagram profiliga va kanalingizga qo‘ying. Tekshiruvdan o‘tgan e’londagi «Guruhlar uchun matn» tugmasi tayyor post beradi.'],
+      orders: ['Buyurtmani qabul qiling', 'Buyurtma «Mening do‘konim»da chiqadi. «Qabul qilish»ni bosing va xaridorga yozing.'],
+      talk: ['Xaridorlarga javob bering', 'Xaridor sizga to‘g‘ridan-to‘g‘ri yozadi. Ilova ichidagi xabarlar «Xabarlar»da turadi.'],
+      sold: ['Sotdingizmi — belgilang', 'E’lonni oching va «Sotildi»ni bosing. «Sotuvga qaytarish» bilan yana chiqarish mumkin.'],
+      lead: 'Do‘kon ochishdan birinchi sotuvgacha.'
+    },
+    ru: {
+      open: ['Откройте магазин', '«Профиль» → «Стать продавцом». Напишите название, город, категорию и контакт: @username или телефон. Магазин проходит проверку.'],
+      cart: ['Настройте доставку и карту', '«Мой магазин» → ⚙️. Добавьте города и цену доставки, по желанию — номер карты.'],
+      add: ['Добавьте объявление', 'Нажмите «Добавить объявление». Фото, видео до 30 секунд, название и цена. Новое объявление проходит проверку, после неё бот напишет вам.'],
+      link: ['Поделитесь ссылкой', 'Ссылку на магазин поставьте в профиль Instagram и в свой канал. Кнопка «Текст для групп» в проверенном объявлении даёт готовый пост.'],
+      orders: ['Принимайте заказы', 'Заказ появится в «Мой магазин». Нажмите «Принять» и напишите покупателю.'],
+      talk: ['Отвечайте покупателям', 'Покупатель пишет вам напрямую. Сообщения из приложения лежат в «Сообщениях».'],
+      sold: ['Продали — отметьте', 'Откройте объявление и нажмите «Продано». Кнопка «Вернуть в продажу» покажет его снова.'],
+      lead: 'От открытия магазина до первой продажи.'
+    }
+  };
+  // площадка услуг: без доставки, заказов и чека
+  const HSP = {
+    uz: {
+      open: ['Profil oching', '«Profil» → «Ijrochi bo‘lish». Ism yoki studiya nomi, shahar, kategoriya va aloqani yozing. Profil tekshiruvdan o‘tadi.'],
+      add: ['Xizmatingizni qo‘shing', '«Mening profilim» → «E’lon qo‘shish». Nima qilishingizni va narxni yozing, ishlaringizni rasm yoki havola bilan ko‘rsating. Yangi e’lon tekshiriladi, keyin bot sizga yozadi.'],
+      link: ['Havolani tarqating', 'Profil havolasini Instagram va kanalingizga qo‘ying. Tekshiruvdan o‘tgan e’londagi «Guruhlar uchun matn» tugmasi tayyor post beradi.'],
+      talk: ['Mijozlarga javob bering', 'Mijoz sizga to‘g‘ridan-to‘g‘ri yozadi. Ilova ichidagi xabarlar «Xabarlar»da turadi. Mijozlar so‘rovlariga ham javob bering.'],
+      sold: ['Xizmatni vaqtincha to‘xtatish', 'E’londagi «Sotuvdan olish» uni yashiradi, «Ko‘rsatish» qaytaradi.'],
+      lead: 'Profil ochishdan birinchi mijozgacha.'
+    },
+    ru: {
+      open: ['Создайте профиль', '«Профиль» → «Стать исполнителем». Напишите имя или название студии, город, категорию и контакт. Профиль проходит проверку.'],
+      add: ['Добавьте услугу', '«Мой профиль» → «Добавить объявление». Напишите, что делаете и сколько стоит, покажите работы фото или ссылками. Новое объявление проходит проверку, после неё бот напишет вам.'],
+      link: ['Поделитесь ссылкой', 'Ссылку на профиль поставьте в Instagram и в свой канал. Кнопка «Текст для групп» в проверенном объявлении даёт готовый пост.'],
+      talk: ['Отвечайте клиентам', 'Клиент пишет вам напрямую. Сообщения из приложения лежат в «Сообщениях». Откликайтесь и на заявки клиентов.'],
+      sold: ['Пауза в услуге', 'Кнопка «Снять с продажи» в объявлении прячет его, «Показать» возвращает.'],
+      lead: 'От создания профиля до первого клиента.'
+    }
+  };
+  ['uz', 'ru'].forEach((l) => {
+    const h = goods ? HS[l] : HSP[l];
+    X[l].helpS = (goods ? [h.open].concat(CART ? [h.cart] : [], [h.add, h.link, CART ? h.orders : h.talk, h.sold]) : [h.open, h.add, h.link, h.talk, h.sold]);
+    X[l].helpLead = h.lead;
+  });
+  if (!goods) { XP.uz.pendingShop = 'Profilingiz tekshiruvda. Hozirdan xizmat qo‘shishingiz mumkin: u ham tekshiriladi.'; XP.ru.pendingShop = 'Профиль на проверке. Услуги можно добавлять уже сейчас: они тоже проходят проверку.'; }
   ['uz', 'ru'].forEach((l) => { Object.keys(T[l]).forEach((k) => { T[l][k] = rep(T[l][k], NAME[l]); }); Object.assign(T[l], X[l], KINDS.request && !goods ? XP[l] : {}); T[l].reqHint += l === 'uz' ? ' Matnga telefon raqamini yozmang.' : ' Не пишите телефон в тексте.'; });
   const de = document.documentElement.style; de.setProperty('--accent', MK.theme.accent); de.setProperty('--accent2', MK.theme.accent2); de.setProperty('--accent-soft', MK.theme.accent_soft);
 
@@ -85,6 +133,8 @@ window.BOZOR_MM = function (E) {
   const has = (v) => v !== undefined && v !== null && v !== '' && !(Array.isArray(v) && !v.length);
   const num = (n) => (Math.abs(n) >= 10000 ? Number(n).toLocaleString('ru-RU').replace(/[ ,]/g, ' ') : String(n).replace('.', ','));
   const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+  // на кнопке ссылки — адрес, а не только домен: t.me/имя
+  const short = (u) => { try { const s = host(u) + new URL(u).pathname.replace(/\/$/, ''); return s.length > 24 ? s.slice(0, 23) + '…' : s; } catch (e) { return ''; } };
   function show(f, v) { // значение поля текстом (без HTML)
     if (f.type === 'enum') return optL(f, v);
     if (f.type === 'multi') return (Array.isArray(v) ? v : []).map((x) => optL(f, x)).filter(Boolean).join(', ');
@@ -184,6 +234,7 @@ window.BOZOR_MM = function (E) {
   const H = {
     kind: kind,
     fields: formParts,
+    edit: (id) => { fk = ''; nLinks = {}; fpId = id; ask = null; preKind = ''; }, // форму открывает app.js сам («Показать» без обязательных полей)
     state: (v) => { if (v === undefined) return { fk: fk, nl: nLinks }; fk = v.fk || ''; nLinks = v.nl || {}; return null; }, // для черновика
     pm: (o, p) => { o.kind = p.kind || ''; o.attrs = p.attrs && typeof p.attrs === 'object' && !Array.isArray(p.attrs) ? p.attrs : {}; o.exp = p.expires_at || null; o.src = p.src || ''; o.client = !!p.client; return o; },
     isS: (p) => !!p && !(kind(p) === 'product' && CART),
@@ -217,6 +268,7 @@ window.BOZOR_MM = function (E) {
       // req: 1 — this client can show buyer requests; without it the server leaves them out of the bazaars of goods
       if (action === 'catalog' || (action === 'view' && body && body.full)) return Object.assign({ req: 1 }, body);
       if (action !== 'saveProduct' || !body) return body;
+      if (body.hidden && body.title_uz === undefined && body.title_ru === undefined) return body; // только снять с продажи: форму не читаем
       if (formOpen() && !body.renew) return Object.assign({}, body, formData(body));
       const p = body.id && D.myProducts.find((x) => x.id === body.id); // «скрыть/показать»: вид и поля — те, что уже сохранены
       return p ? Object.assign({ kind: kind(p), attrs: p.attrs || {} }, body) : body;
@@ -357,8 +409,9 @@ window.BOZOR_MM = function (E) {
   V.p = (id) => {
     let h = o.p(id); const p = E.prodById(id); if (!p) return h;
     const k = kind(p), a = p.attrs || {}, rows = fieldsOf(k, p.cat).filter((f) => has(a[f.key])).map((f) => {
-      const v = f.type === 'links' ? '<span class="mmlinks">' + a[f.key].filter(okUrl).map((u) => '<button class="chip" data-mmlink="' + esc(u) + '">' + I('🔗') + ' ' + esc(host(u)) + '</button>').join('') + '</span>' : esc(show(f, a[f.key]));
-      return v ? '<div><dt>' + esc(LL(f).replace(/\s*\((?:например|masalan)[^)]*\)/i, '')) + '</dt><dd>' + v + '</dd></div>' : '';
+      const v = f.type === 'links' ? '<span class="mmlinks">' + a[f.key].filter(okUrl).map((u) => '<button class="chip" data-mmlink="' + esc(u) + '">' + I('🔗') + ' ' + esc(short(u)) + '</button>').join('') + '</span>' : esc(show(f, a[f.key]));
+      // у ссылок скобки — подсказка тому, кто заполняет: покупателю не нужна
+      return v ? '<div><dt>' + esc(LL(f).replace(f.type === 'links' ? /\s*\([^)]*\)/ : /\s*\((?:например|masalan)[^)]*\)/i, '')) + '</dt><dd>' + v + '</dd></div>' : '';
     }).join('');
     const sp = (k === 'request' ? '<div style="margin:-4px 0 10px"><span class="mmrq">' + t('mmReq') + '</span></div>' : '') + (rows ? '<div class="mmspecs"><div class="h2">' + t('specs') + '</div><dl>' + rows + '</dl></div>' : '');
     if (sp) h = h.replace('<!--specs-->', () => sp);

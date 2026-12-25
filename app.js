@@ -37,7 +37,7 @@
       fav: 'Saralanganlar', becomeSeller: 'Sotuvchi bo‘lish', myShop: 'Mening do‘konim', admin: 'Moderatsiya', lang: 'Til',
       sellerForm: 'Do‘kon ochish', shopEdit: 'Do‘kon sozlamalari', shopName: 'Do‘kon nomi', city: 'Shahar', shopCat: 'Kategoriya', about: 'Do‘kon haqida', logo: 'Belgi',
       contact: 'Xaridorlar uchun aloqa (@username yoki telefon)', offer: 'Qoidalarga roziman: taqiqlangan mahsulotlar yo‘q, ma’lumotlar to‘g‘ri', send: 'Yuborish', save: 'Saqlash',
-      pendingShop: 'Do‘koningiz tekshiruvda (odatda 24 soatgacha). Hozirdan mahsulot qo‘shishingiz mumkin — tasdiqlangach ko‘rinadi.',
+      pendingShop: 'Do‘koningiz tekshiruvda. Hozirdan mahsulot qo‘shishingiz mumkin: har biri ham tekshiriladi.',
       addProduct: 'Mahsulot qo‘shish', editProduct: 'Mahsulotni tahrirlash', pTitleUz: 'Nomi (o‘zbekcha)', pTitleRu: 'Nomi (ruscha)', price: 'Narx, so‘m', oldPrice: 'Eski narx (chegirma)', qty: 'Soni', variants: 'Variantlar (vergul bilan: S, M, L)',
       photos: 'Rasmlar (6 tagacha)', addPhoto: '+ Rasm', descr: 'Tavsif', icon: 'Rasm bo‘lmasa — belgi',
       myProducts: 'Mahsulotlarim', incoming: 'Kelgan buyurtmalar', views: 'ko‘rish', revenue: 'tushum', shopLink: 'Do‘kon havolasi (Instagram va kanal uchun)', copy: 'Nusxa', share: 'Ulashish', buyHint: 'Qanday xarid qilinadi: mahsulotni tanlang → sotuvchiga yozing', shareBz: 'Ulashish', shareAd: 'E’lonni ulashish', shSent: 'Yuborildi', moreMain: 'Ko‘proq e’lonlar asosiy TG-Bozorda', moreMainS: 'Barcha do‘konlar va mahsulotlar — bir joyda',
@@ -81,7 +81,7 @@
       chatNotFound: 'Yozishma topilmadi', chatToList: 'Xabarlarga', chatOffline: 'Internet yo‘q — aloqa tiklanganda xabar yuboriladi', chatBlock: 'Bloklash',
       chatUnblock: 'Blokdan chiqarish', chatYouBlocked: 'Siz bu suhbatdoshni blokladingiz', chatBlocked: 'Yozishma mavjud emas', chatShopClosed: 'Do‘kon yopilgan — yozishma faqat o‘qish uchun',
       chatSilent: 'Sotuvchi hali javob bermadi. Unga to‘g‘ridan-to‘g‘ri yozishingiz mumkin', chatSilentNo: 'Sotuvchi hali javob bermadi', chatSaved: 'Xabar saqlandi. Tez javob kerak bo‘lsa — to‘g‘ridan-to‘g‘ri yozing', chatReport: 'Shikoyat qilish', chatReported: 'Shikoyat yuborildi', chatReportWhy: 'Nima bo‘lganini qisqa yozing',
-      chatHide: 'O‘zimda o‘chirish', chatGone: 'Mahsulot endi sotilmayapti', chatWarnPay: '⚠️ TG-Bozor pul qabul qilmaydi va qaytarmaydi. Faqat qabul qilingan buyurtma bo‘yicha («Mening buyurtmalarim») yoki olganda to‘lang', chatWarnLink: '⚠️ Xabarda havola bor. Notanish saytlarda karta ma’lumoti va SMS-kodni kiritmang',
+      chatHide: 'O‘zimda o‘chirish', chatGone: 'Mahsulot endi sotilmayapti', goneT: 'E’lon olib tashlangan yoki mavjud emas', usdNote: 'Sotuvchi narxni y.e.da ko‘rsatgan, so‘mdagi summa taxminiy', zoomOpen: 'Rasmni kattalashtirish', zoomClose: 'Yopish', zoomT: 'Rasm', chatWarnPay: '⚠️ TG-Bozor pul qabul qilmaydi va qaytarmaydi. Faqat qabul qilingan buyurtma bo‘yicha («Mening buyurtmalarim») yoki olganda to‘lang', chatWarnLink: '⚠️ Xabarda havola bor. Notanish saytlarda karta ma’lumoti va SMS-kodni kiritmang',
       chatOff: 'Chat vaqtincha o‘chirilgan', chatSelf: 'Bu sizning do‘koningiz', chatLimit: 'Juda tez. Birozdan keyin yozing', chatBanned: 'Sizga yozish cheklangan. @savdex_admin ga yozing',
       chatOffSaved: 'Xabar hali sotuvchiga yetib bormadi', chatOffPass: 'Telegramda yuboring — javob shu yerga keladi', chatOffSend: 'Sotuvchi hali bozorga kirmagan. Xabar yozing, keyin uni sotuvchiga Telegramda yuboring — u shu yerda javob beradi', chatOffRow: 'Sotuvchi hali ko‘rmadi',
 
@@ -121,7 +121,7 @@
       fav: 'Избранное', becomeSeller: 'Стать продавцом', myShop: 'Мой магазин', admin: 'Модерация', lang: 'Язык',
       sellerForm: 'Открыть магазин', shopEdit: 'Настройки магазина', shopName: 'Название магазина', city: 'Город', shopCat: 'Категория', about: 'О магазине', logo: 'Значок',
       contact: 'Контакт: @username или телефон', offer: 'Согласен с правилами: нет запрещённых товаров, данные верны', send: 'Отправить', save: 'Сохранить',
-      pendingShop: 'Магазин на проверке (обычно до 24 часов). Товары можно добавлять уже сейчас — они появятся после одобрения.',
+      pendingShop: 'Магазин на проверке. Товары можно добавлять уже сейчас: каждый тоже проходит проверку.',
       addProduct: 'Добавить товар', editProduct: 'Изменить товар', pTitleUz: 'Название (узбекский)', pTitleRu: 'Название (русский)', price: 'Цена, сум', oldPrice: 'Старая цена (скидка)', qty: 'Количество', variants: 'Варианты (через запятую: S, M, L)',
       photos: 'Фото (до 6)', addPhoto: '+ Фото', descr: 'Описание', icon: 'Если нет фото — значок',
       myProducts: 'Мои товары', incoming: 'Входящие заказы', views: 'просмотров', revenue: 'выручка', shopLink: 'Ссылка на магазин (для Instagram и канала)', copy: 'Копировать', share: 'Поделиться', buyHint: 'Как купить: выберите товар → напишите продавцу', shareBz: 'Поделиться', shareAd: 'Поделиться объявлением', shSent: 'Отправлено', moreMain: 'Больше объявлений в основном TG-Bozor', moreMainS: 'Все магазины и товары в одном месте',
@@ -165,7 +165,7 @@
       chatNotFound: 'Переписка не найдена', chatToList: 'К сообщениям', chatOffline: 'Нет интернета — сообщение уйдёт, когда появится связь', chatBlock: 'Заблокировать',
       chatUnblock: 'Разблокировать', chatYouBlocked: 'Вы заблокировали собеседника', chatBlocked: 'Переписка недоступна', chatShopClosed: 'Магазин закрыт — переписка только для чтения',
       chatSilent: 'Продавец пока не ответил. Можно написать ему напрямую', chatSilentNo: 'Продавец пока не ответил', chatSaved: 'Сообщение сохранено. Нужен быстрый ответ — напишите напрямую', chatReport: 'Пожаловаться', chatReported: 'Жалоба отправлена', chatReportWhy: 'Напишите коротко, что случилось',
-      chatHide: 'Удалить у себя', chatGone: 'Товар больше не продаётся', chatWarnPay: '⚠️ TG-Bozor не принимает деньги и не возвращает их. Платите только по принятому заказу («Мои заказы») или при получении', chatWarnLink: '⚠️ В сообщении ссылка. Не вводите данные карты и коды из SMS на незнакомых сайтах',
+      chatHide: 'Удалить у себя', chatGone: 'Товар больше не продаётся', goneT: 'Объявление снято или недоступно', usdNote: 'Продавец указал цену в у.е., сумма примерная', zoomOpen: 'Увеличить фото', zoomClose: 'Закрыть', zoomT: 'Фото', chatWarnPay: '⚠️ TG-Bozor не принимает деньги и не возвращает их. Платите только по принятому заказу («Мои заказы») или при получении', chatWarnLink: '⚠️ В сообщении ссылка. Не вводите данные карты и коды из SMS на незнакомых сайтах',
       chatOffSaved: 'Продавец ещё не получил сообщение', chatOffPass: 'Перешлите в Telegram — ответ придёт сюда', chatOffSend: 'Продавец ещё не подключён. Напишите сообщение, потом отправьте его продавцу в Telegram — он ответит здесь', chatOffRow: 'Продавец ещё не видел',
 
       claimQ: 'Это ваш магазин «{name}»?', claimLead: 'Подтвердите номер, чтобы прочитать сообщение и ответить', claimBtn: 'Подтвердить номер', claimWait: 'Проверяем…', claimNote: 'Номер нужен только для проверки, что магазин ваш',
@@ -197,12 +197,14 @@
     drNote: 'Avval yozganlaringiz qaytarildi', drClear: 'Tozalash', fMore: 'Qo‘shimcha', titleL: 'Nomi', wTitle: 'Nomini yozing', wPrice: 'Narxni yozing', wShop: 'Do‘kon nomini yozing', wOffer: 'Qoidalarga rozilik belgisini qo‘ying', wContact: 'Aloqa uchun telefon yoki @username yozing',
     newShopSent: 'Tekshiruvga yuborildi. Tasdiqlangach bot sizga yozadi', botWill: 'Botga sizga yozishga ruxsat bering: tasdiqlangach xabar beradi.', asBuyer: 'Xaridor ko‘zi bilan ko‘rish', chg: 'O‘zgartirish', offBtn: 'Sotuvdan olish', prevNote: 'Buni hozircha faqat siz ko‘rasiz', shopNamePh: 'Do‘koningiz nomi',
     claimFree: 'Bu bepul', claimAdded: 'Do‘koningizni ochiq Telegram guruhi yoki kanalidan olib qo‘shdik', claimAddedUs: 'Do‘koningizni bazarga biz qo‘shdik', claimWhy: 'Raqam faqat do‘kon sizniki ekanini tekshirish uchun so‘raladi', claimNoSms: 'SMS-kod ham, karta ham kerak emas', claimAdm: '@savdex_admin’ga yozish',
+    saveBack: 'Saqlash va sotuvga qaytarish', backOn: 'Saqlandi. E’lon yana sotuvda', soldBtn: 'Sotildi', unsold: 'Sotuvga qaytarish', soldDone: 'Sotilgan deb belgilandi. Xaridorlar uni ko‘rmaydi', noStock: 'Tugagan', linkLater: 'Havola tekshiruvdan keyin ishlaydi', rejFix: 'Tuzating va «Saqlash»ni bosing: qayta tekshiramiz.', pendSent: 'Tekshiruvga yuborildi. Tekshirib bo‘lgach, bot sizga yozadi', netSave: 'Aloqa yo‘q. Yozganlaringiz yo‘qolmaydi: internet chiqqach, yana bosing', netPhoto: 'Rasm yuklanmadi: aloqa yo‘q. Uni yana qo‘shing', upWait: 'Biroz kuting, rasmlar hali yuklanmoqda', upN: 'Yuklanmoqda {i} / {n}', cBad: 'Telefon yoki @username yozing, masalan +998 90 123 45 67', myAd: 'Bu sizning e’loningizmi? Egallash yoki olib tashlash',
     claimTxtNo: 'Assalomu alaykum! {app}da «{name}» do‘konini tasdiqlay olmayapman: raqam mos kelmadi. Suhbat: {id}', claimTxtHas: 'Assalomu alaykum! {app}da menda allaqachon do‘kon bor, «{name}» do‘koni ham meniki. Suhbat: {id}'
   });
   Object.assign(T.ru, {
     priceAsk: 'Напишите цену в сумах, например 3 500 000', priceUsd: 'Это цена в долларах. Напишите цену в сумах', offSale: 'Снято с продажи. Покупатели его не видят',
     drNote: 'Вернули то, что вы уже заполнили', drClear: 'Очистить', fMore: 'Дополнительно', titleL: 'Название', wTitle: 'Напишите название', wPrice: 'Укажите цену', wShop: 'Напишите название магазина', wOffer: 'Отметьте согласие с правилами', wContact: 'Напишите контакт: телефон или @username',
     newShopSent: 'Отправлено на проверку. Когда одобрят, бот напишет вам', botWill: 'Разрешите боту писать вам: он сообщит об одобрении.', asBuyer: 'Посмотреть как покупатель', chg: 'Изменить', offBtn: 'Снять с продажи', prevNote: 'Пока это видите только вы', shopNamePh: 'Название вашего магазина',
+    saveBack: 'Сохранить и вернуть в продажу', backOn: 'Сохранено. Объявление снова в продаже', soldBtn: 'Продано', unsold: 'Вернуть в продажу', soldDone: 'Отмечено: продано. Покупатели объявление не видят', noStock: 'Нет в наличии', linkLater: 'Ссылка заработает после проверки', rejFix: 'Исправьте и нажмите «Сохранить»: проверим ещё раз.', pendSent: 'Отправлено на проверку. Когда проверим, бот напишет вам', netSave: 'Нет связи. Заполненное не пропадёт: нажмите ещё раз, когда появится интернет', netPhoto: 'Фото не загрузилось: нет связи. Добавьте его ещё раз', upWait: 'Подождите, фото ещё загружаются', upN: 'Загружаю {i} из {n}', cBad: 'Напишите телефон или @username, например +998 90 123 45 67', myAd: 'Это ваше объявление? Забрать или убрать',
     claimFree: 'Это бесплатно', claimAdded: 'Мы добавили ваш магазин из открытой Telegram-группы или канала', claimAddedUs: 'Мы сами добавили ваш магазин на базар', claimWhy: 'Номер спрашиваем только, чтобы убедиться, что магазин ваш', claimNoSms: 'Ни SMS-код, ни карта не нужны', claimAdm: 'Написать @savdex_admin',
     claimTxtNo: 'Здравствуйте! Не получается подтвердить магазин «{name}» в {app}: номер не совпал. Диалог: {id}', claimTxtHas: 'Здравствуйте! У меня в {app} уже есть магазин, а «{name}» тоже мой. Диалог: {id}'
   });
@@ -259,7 +261,7 @@
   const D = { shops: [], products: [], loaded: false, me: null, myProducts: [], shopOrders: null, myOrders: null, admin: null, gst: {} };
 
   const pmap = (p) => (MM ? MM.pm(pmap0(p), p) : pmap0(p));
-  const pmap0 = (p) => ({ id: p.id, shop: p.shop, cat: p.cat, uz: p.title_uz, ru: p.title_ru, descr: p.descr || '', price: +p.price, old: +p.old_price || 0, e: p.emoji || '📦', vars: p.vars || [], q: p.q || '', stock: p.stock, sold: p.sold || 0, views: p.views || 0, photos: p.photos || [], video: p.video || '', vlink: p.video_link || '', top: p.top_until ? Date.parse(p.top_until) || 0 : 0, status: p.status || 'ok', recheck: !!p.recheck, reason: p.reject_reason, created: Date.parse(p.created_at) || 0, lite: !!p.lite, tr: !!p.tr, orig: p.orig || '', pn: p.lite ? +p.photos_n || 0 : (p.photos || []).length });
+  const pmap0 = (p) => ({ id: p.id, shop: p.shop, cat: p.cat, uz: p.title_uz, ru: p.title_ru, descr: p.descr || '', price: +p.price, old: +p.old_price || 0, e: p.emoji || '📦', vars: p.vars || [], q: p.q || '', stock: p.stock, sold: p.sold || 0, views: p.views || 0, photos: p.photos || [], video: p.video || '', vlink: p.video_link || '', top: p.top_until ? Date.parse(p.top_until) || 0 : 0, status: p.status || 'ok', recheck: !!p.recheck, reason: p.reject_reason, so: !!p.sold_out, created: Date.parse(p.created_at) || 0, usd: p.usd === 1, lite: !!p.lite, tr: !!p.tr, orig: p.orig || '', pn: p.lite ? +p.photos_n || 0 : (p.photos || []).length });
   // каталог приходит кратким (lite: начало описания и первое фото); полные описание и фото товара догружает loadFull при открытии.
   // FULL — полные ответы по id, FS — ход догрузки (load | ok | err | no — сервер полного не отдал | gone — не продаётся), XP/XS — открытые по ссылке товар и магазин, которых ещё нет в каталоге.
   // Форма продавца, «скрыть» и копия берут данные только из D.myProducts (ответ me, он всегда полный).
@@ -280,7 +282,7 @@
     }
     return up.concat(rest);
   }
-  const fill = (p, x) => { p.descr = x.descr || ''; p.photos = x.photos || []; p.pn = p.photos.length; p.lite = false; p.tr = !!x.tr; p.orig = x.orig || ''; p.lg = S.lang; p._n = undefined; };
+  const fill = (p, x) => { p.descr = x.descr || ''; p.photos = x.photos || []; p.pn = p.photos.length; p.lite = false; p.tr = !!x.tr; p.orig = x.orig || ''; p.lg = S.lang; p._n = undefined; if (+x.price === p.price) p.usd = x.usd === 1; };
   const sameAs = (p, x) => (x.descr || '').startsWith(p.descr) && (x.photos || []).length === p.pn && (x.photos || [])[0] === p.photos[0]; // товар с тех пор не меняли
   // индексы каталога: id→магазин/товар, число карточек у магазина, магазины с карточками, города; строятся один раз после загрузки
   const NOCITY = CITIES[CITIES.length - 1];
@@ -310,7 +312,9 @@
   const isJ = (p) => (MM ? MM.isJ(p) : !!p && p.cat === JOB);
   const K = (p, k) => MM ? MM.K(p, k) : t((isJ(p) || p === JOB ? 'job' : 'svc') + k); // ключ текста для услуги или вакансии
   // у услуги цена «от»: 50 000 so‘mdan / от 50 000 сум
-  const pr = (p) => isJ(p) && !(p.price > 0) ? t('salary') : MM ? MM.pr(p) : (!isS(p) ? (p.price > 0 ? money(p.price) : t('negot')) : !(p.price > 0) ? t('negot') : S.lang === 'uz' ? money(p.price) + t('svcFrom') : t('svcFrom') + ' ' + money(p.price));
+  // usd — сумму пересчитали из цены продавца в у.е.: показываем как примерную
+  const pr = (p) => (p.usd && p.price > 0 ? '≈\u00a0' : '') + pr0(p);
+  const pr0 = (p) => isJ(p) && !(p.price > 0) ? t('salary') : MM ? MM.pr(p) : (!isS(p) ? (p.price > 0 ? money(p.price) : t('negot')) : !(p.price > 0) ? t('negot') : S.lang === 'uz' ? money(p.price) + t('svcFrom') : t('svcFrom') + ' ' + money(p.price));
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // сердечко «избранное»: SVG вместо эмодзи (на разных системах эмодзи разного цвета)
   const heart = (on, sz) => '<svg class="hrt' + (on ? ' on' : '') + '" viewBox="0 0 24 24" width="' + (sz || 18) + '" height="' + (sz || 18) + '" aria-hidden="true"><path d="M12 20.3s-7.4-4.5-9.2-9.1C1.6 8 3.6 4.6 7 4.6c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.4 0 5.4 3.4 4.2 6.6-1.8 4.6-9.2 9.1-9.2 9.1z"/></svg>';
@@ -347,7 +351,7 @@
   const canCard = () => { try { return !!tg && !!tg.shareMessage && tg.isVersionAtLeast('8.0'); } catch (x) { return false; } };
   function shareLink(kind, id) {
     let link, text;
-    if (kind === 'p') { const p = prodById(id) || {}; link = prodLink(id); text = (p.e || '🛍️') + ' ' + L(p) + ' — ' + money(p.price); }
+    if (kind === 'p') { const p = prodById(id) || D.myProducts.find((x) => x.id === id); link = prodLink(id); text = p ? (p.e || '🛍️') + ' ' + L(p) + ' — ' + pr(p) : '🛍️ ' + (V2 ? MK.name[S.lang] || MK.name.ru : 'TG-Bozor'); } // цена — та же, что на странице
     else { const sh = shopById(id) || {}; link = shopLink(id); text = '🛍️ ' + (snm(sh) || 'TG-Bozor'); }
     const url = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(text);
     if (tg) tg.openTelegramLink(url);
@@ -428,8 +432,71 @@
     ['haydovchi voditel shofyor shofer', 'haydovchi voditel shofyor'], ['sotuvchi prodavets', 'sotuvchi prodavets'], ['deraza okno', 'deraza! okno okna'],
     ['gisht kirpich', 'gisht kirpich'], ['sement tsement', 'sement tsement'], ['qum pesok', 'qum! pesok'], ['asal myod med!', 'asal! myod med!'],
     ['tovuq kuritsa kuri!', 'tovuq kuritsa kuri!'], ['dasturchi programmist razrabotchik', 'dasturchi programmist razrabotchik'], ['koylak platye plate', 'koylak plate'],
-    ['uglov ugolok ugolak ugalok ugolk burchak', 'uglov ugolok ugolak ugalok ugolk burchak']
+    ['uglov ugolok ugolak ugalok ugolk burchak', 'uglov ugolok ugolak ugalok ugolk burchak'],
+    // частые написания: находят то же, что правильное слово
+    ['holodilnik halodilnik', 'muzlatgich xolodilnik holodilnik'], ['santehnik', 'santexnik santehnik'], ['kondyor konder kanditsaner konditsaner', 'konditsioner kondisioner kondicioner'],
+    ['syaomi ksiaomi ksiomi', 'xiaomi syaomi ksiaomi'], ['notbuk notebuk', 'noutbuk laptop notebook'], ['tilifon telfon', 'telefon smartfon iphone redmi'], ['aifon aiphone', 'iphone ayfon'], ['yasash yaratish', 'yasash yaratish']
   ];
+  // цена, город, «дешёвый» и служебные слова в запросе — это условия поиска, а не слова объявления
+  const FILL = /^(kerak|narx|narxi|narxlari|tsena|tseni|nujen|nujna|nujno|nuzhen|nuzhna|ishu|ishchu|kuplyu|kupit|mne|menga|srochno|bormi)$/;
+  const CHEAPW = /^(arzon|arzonroq|arzonlari|arzonidan|deshev[a-z]*|podeshevle|nedorog[a-z]*)$/;
+  const CITYW = [['Toshkent', 'toshkent|tashkent'], ['Samarqand', 'samarqand|samarkand'], ['Buxoro', 'buxoro|buxara|bukhara|buhar'], ['Andijon', 'andijon|andijan'], ['Namangan', 'namangan'], ['Farg‘ona', 'fargona|fergan'], ['Nukus', 'nukus'], ['Qarshi', 'qarshi|karshi'], ['Termiz', 'termiz|termez'], ['Jizzax', 'jizzax|jizak|djizak'], ['Guliston', 'guliston|gulistan'], ['Navoiy', 'navoiy|navoi'], ['Urganch', 'urganch|urgench'], ['Xiva', 'xiva|hiva']].map((x) => [x[0], new RegExp('^(?:' + x[1] + ')[a-z]{0,6}$')]);
+  const DISTR = /^(chilonzor|chilanzar|yunusobod|yunusabad|sergeli|olmazor|almazar|yakkasaroy|mirobod|uchtepa|shayxontohur|yashnobod|bektemir)[a-z]{0,4}$/;
+  const AMOUNT = '(\\d{1,3}(?:[ .,]\\d{3})+|\\d+(?:[.,]\\d+)?) ?(mln|milion|million[a-z]*|ming|tis[a-z]*|tys[a-z]*)?\\.?(?: ?(?:som|sum)(?:ov|a|lik)?(?=(?:ta)?gacha|dan|[^a-z]|$))?'; // «сумка» — не валюта
+  const NOUSD = '(?! ?(?:\\$|dollar|usd))';
+  // [выражение, это потолок?, нужна единица «mln»?]; порядок важен: сначала явные «до», потом «от», последним голое «3 mln»
+  const PRICES = [['(^| )(?:do|ne doroje|ne dorozhe) ' + AMOUNT + NOUSD, 1], ['(^| )' + AMOUNT + ' ?(?:(?:tagacha|gacha|gach)(?![a-z])|dan (?:arzon[a-z]*|oshmagan))', 1],
+    ['(^| )(?:ot|ne deshevle) ' + AMOUNT + NOUSD, 0], ['(^| )' + AMOUNT + ' ?dan(?![a-z])', 0], ['(^| )' + AMOUNT + NOUSD + '(?= |$)', 1, 1]];
+  const MODELW = /^(iphone|ayfon|aifon|redmi|samsung|galaxy|xiaomi|poco|honor|note|realme|tecno|infinix|[a-z])$/;
+  let qOff = null, smKey, smVal; // qOff — запрос, который человек велел искать как написано
+  function smart(raw) {
+    const off = String(raw).trim() === qOff, key = raw + '\n' + off; // пробел в конце набранного — тот же запрос
+    if (key === smKey) return smVal;
+    smKey = key;
+    const low = String(raw).toLowerCase().trim(), r = { q: low, lo: 0, hi: 0, city: '', cheap: false, hints: [], whole: null };
+    if (off || !low) return (smVal = r);
+    const words = low.split(/\s+/), n = words.map((w) => norm(w).replace(/^[.,;:!?()«»"]+|[.,;:!?()«»"]+$/g, '')), gone = words.map(() => false);
+    const text = () => n.map((w, i) => (gone[i] ? '|' : w)).join(' ');
+    const cut = (from, to) => { let at = 0; n.forEach((w, i) => { const len = gone[i] ? 1 : w.length; if (at < to && at + len > from) gone[i] = true; at += len + 1; }); };
+    const val = (d, unit) => Math.round(parseFloat(d.replace(/[ .,](?=\d{3}(?!\d))/g, '').replace(',', '.')) * (/^(mln|mil)/.test(unit) ? 1e6 : unit ? 1e3 : 1));
+    // «от 2 до 5 млн», «2-5 mln», «2 dan 5 mln gacha»: единица в конце относится к обоим числам
+    const rg = new RegExp('(^| )(?:(ot) )?' + AMOUNT + ' ?(do|dan|-|–) ?' + AMOUNT + NOUSD + '(?: ?(?:ta)?gach?a?)?(?= |$)').exec(text());
+    if (rg && (rg[5] !== 'do' || rg[2]) && rg[7]) {
+      const a = val(rg[3], rg[4] || rg[7]), b = val(rg[6], rg[7]);
+      if (a >= 10000 && a < b) { r.lo = a; r.hi = b; cut(rg.index + rg[1].length, rg.index + rg[0].length); }
+    }
+    PRICES.forEach((x) => {
+      const m = new RegExp(x[0]).exec(text()); if (!m) return;
+      const unit = m[3] || '', md = unit && MODELW.test(text().slice(0, m.index + m[1].length).trim().split(' ').pop()) && /^\d{1,2} (?=\d{3})/.exec(m[2]); // «redmi 9 800 ming» — модель 9 и цена 800 ming
+      const v = val(md ? m[2].slice(md[0].length) : m[2], unit);
+      if (v < 10000 || (x[2] && !/^(mln|mil)/.test(unit)) || (x[1] ? r.hi : r.lo)) return; // меньше 10 000 — модель, размер или объём, не цена
+      r[x[1] ? 'hi' : 'lo'] = v; cut(m.index + m[1].length + (md ? md[0].length : 0), m.index + m[0].length);
+    });
+    n.forEach((w, i) => {
+      if (gone[i] || !w) return;
+      const c = CITYW.find((x) => x[1].test(w));
+      if (c && !(w === 'qarshi' && /(ga|qa|ka)$/.test(n[i - 1] || ''))) { // «chivinga qarshi» — «против», не город
+        r.city = c[0]; gone[i] = true;
+        if (/^(v|vo|iz|po)$/.test(n[i - 1] || '')) gone[i - 1] = true; // «диван в Самарканде»
+        [i - 1, i + 1].forEach((j) => { if (/^(shahar|shahr|shaxar|shaxr|gorod)[a-z]{0,4}$/.test(n[j] || '')) gone[j] = true; });
+        if (/^(v|vo|iz)$/.test(n[i - 2] || '') && gone[i - 1]) gone[i - 2] = true;
+        if (/^(viloyat|oblast|obl)/.test(n[i + 1] || '')) { gone[i + 1] = true; if (c[0] === 'Toshkent') r.city = 'Toshkent viloyati'; }
+      } else if (DISTR.test(w)) { r.city = r.city || 'Toshkent'; r.hints.push(w); gone[i] = true; }
+      else if (CHEAPW.test(w)) { r.cheap = true; gone[i] = true; }
+      else if ((r.hi || r.lo) && /^(atrofida|okolo|byudjet[a-z]*|budjet[a-z]*)$/.test(w)) gone[i] = true;
+    });
+    const real = () => n.some((w, i) => !gone[i] && w && !FILL.test(w));
+    if (real() || r.hi || r.lo || r.city || r.cheap) n.forEach((w, i) => {
+      if (!gone[i] && FILL.test(w)) { r.hints.push(w); gone[i] = true; }
+      if (w === 'na' && n[i + 1] === 'dom' && !gone[i] && n.some((v, j) => j !== i && j !== i + 1 && !gone[j] && !FILL.test(v))) gone[i] = gone[i + 1] = true;
+    });
+    // «iphone13pro» → «iphone 13 pro»; слитное написание из названия тоже находится
+    let glued = false;
+    const rest = words.map((w, i) => (gone[i] ? '' : /^[a-z]{3,}\d/.test(n[i]) ? (glued = true, n[i].replace(/^([a-z]+)(\d)/, '$1 $2').replace(/(\d)(pro|max|plus|mini)/g, '$1 $2')) : w)).filter(Boolean);
+    if (glued) r.whole = n.filter((w, i) => !gone[i] && w);
+    r.q = rest.join(' ');
+    return (smVal = r);
+  }
   const wre = (w) => { const ex = w.slice(-1) === '!', x = (ex ? w.slice(0, -1) : w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return '(?:^|[^a-z0-9])' + x + (ex ? '(?:lar|i|a|y)?(?![a-z0-9])' : ''); };
   let mq = [null, []];
   const reEsc = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -439,7 +506,7 @@
   // дешёвое приведение русских окончаний к основе: «угловые», «углового» → «углов»; «диваны», «дивана» → «диван»
   const stem = (w) => { if (!/^[а-яё]{5,}$/.test(w)) return w; const s = w.replace(/(?:ыми|ими|ами|ями|ого|его|ому|ему|ая|яя|ое|ее|ые|ие|ый|ий|ой|ую|юю|ов|ев|ам|ям|ах|ях|ы|и|а|я|у|ю|е|о|ь)$/, ''); return s.length >= 4 ? s : w; };
   // запрос → по одной проверке на слово; все слова должны найтись
-  const qTerms = (q) => { if (mq[0] !== q) mq = [q, String(q).toLowerCase().trim().split(/\s+/).map((raw) => ({ w: norm(raw), s: norm(stem(raw)) })).filter((x) => x.w).map((term) => {
+  const qTerms = (q) => { const k = smart(q).q; if (mq[0] !== k) mq = [k, k.split(/\s+/).map((raw) => ({ w: norm(raw), s: norm(stem(raw)) })).filter((x) => x.w).map((term) => {
     const w = term.w, s = term.s, cut = s !== w;
     const find = (v) => SYN.find((x) => x[0].split(' ').some((k) => (k.slice(-1) === '!' ? v === k.slice(0, -1) : v === k || (k.length > 4 && v.startsWith(k)))));
     const g = find(w) || (cut ? find(s) : undefined);
@@ -448,12 +515,18 @@
     const wh = words.map(whole).concat(cut ? ['(?:^|[^a-z0-9])' + reEsc(s) + '[a-z]{0,3}(?![a-z0-9])'] : []);
     return { first: new RegExp('^(?:' + [cut ? s : w].concat(syn).map((x) => reEsc(x.replace('!', ''))).join('|') + ')'), re: new RegExp([own].concat(alt).join('|')), whole: new RegExp(wh.join('|')), head: new RegExp((w.length > 3 ? [head(cut ? s : w)] : [whole(w)]).concat(alt).join('|')), job: !!g && g[1].indexOf('vakansiya') >= 0, svc: /^(usta|master|tamir|remont)/.test(w) };
   })]; return mq[1]; };
-  const match = (p, q) => { const l = qTerms(q); if (!l.length) return true; sText(p); return l.every((x) => x.re.test(p._t) || x.re.test(p._n)); };
+  let qNP = false, qNC = false; // временно не учитывать цену / город из слов запроса
+  const match = (p, q) => {
+    const s = smart(q);
+    if (!qNP && (s.hi || s.lo) && !(p.price > 0 && p.price >= s.lo && (!s.hi || p.price <= s.hi))) return false;
+    const l = qTerms(q); if (!l.length) return true; sText(p);
+    return l.every((x) => x.re.test(p._t) || x.re.test(p._n)) || (!!s.whole && s.whole.every((w) => p._t.indexOf(w) >= 0));
+  };
   // вес слова: вакансии по «ish» > целое слово в названии > начало слова в названии > то же в описании > середина слова;
   // совпадение с названием раздела — только добавка меньше шага; по «usta», «ta’mir», «remont» выше услуги
   const isSvc = (p) => (MM ? MM.kind(p) === 'service' : p.cat === SVC);
   const score = (p, x) => (x.job && isJ(p) ? 9 : x.whole.test(p._t) ? 6 : x.head.test(p._t) ? 5 : x.whole.test(p._n) ? 4 : x.head.test(p._n) ? 3 : x.re.test(p._t) ? 2 : 1) + (p._f.some((v) => x.first.test(v)) ? 2 : 0) + (x.head.test(p._c) ? 0.5 : 0) + (x.svc && isSvc(p) ? 4.5 : 0);
-  const rank = (p, q) => { const l = qTerms(q); if (!l.length) return 0; sText(p); return l.reduce((a, x) => a + score(p, x), 0); };
+  const rank = (p, q) => { const l = qTerms(q), h = smart(q).hints; if (!l.length) return 0; sText(p); return l.reduce((a, x) => a + score(p, x), 0) + (h.some((w) => p._t.indexOf(w) >= 0) ? 3 : 0); }; // «kerak», район: такие названия выше
   const idle = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 800 }) : setTimeout(f, 40));
   // строки поиска досчитываем в простое порциями по ~8 мс, чтобы первый ввод в поиск не тормозил
   function warmSearch() { const l = D.products; let i = 0; const run = () => { const end = Date.now() + 8; while (i < l.length && Date.now() < end) sText(l[i++]); if (i < l.length && l === D.products) idle(run); }; idle(run); }
@@ -564,7 +637,7 @@
   function fullDraw(id) {
     const [r, a] = route().split('/'); if (r !== 'p' || a !== id) return;
     const p = prodById(id), ds = document.getElementById('pdesc'), g = document.querySelector('#app .gallery'), im = g && g.querySelector('img'), ph = g ? [...g.querySelectorAll('.gph')] : [];
-    const same = p && ds && (g ? !!im && im.getAttribute('src') === p.photos[0] && ph.length === p.pn - 1 : !p.pn);
+    const same = p && ds && !!document.querySelector('#app .usdn') === !!(p.usd && p.price > 0) && (g ? !!im && im.getAttribute('src') === p.photos[0] && ph.length === p.pn - 1 : !p.pn);
     if (!same) { stay(rerender); return; }
     stay(() => { ds.innerHTML = descHtml(p); ph.forEach((x, i) => { x.outerHTML = p.lite ? gph(p) : gimg(p.photos[i + 1]); }); });
   }
@@ -993,7 +1066,10 @@
   document.addEventListener('click', (e) => { const a = e.target.closest('[data-find]'); if (a && tg) { e.preventDefault(); tg.openTelegramLink(a.href); } });
   const cityP = (p) => (MM && MM.city(p)) || (shopById(p.shop) || {}).city;
   const noCity = (p) => !cityP(p);
-  const inCity = (p) => !cityF || cityP(p) === cityF || noCity(p) || (!!MM && MM.anywhere(p)); // заявка «весь Узбекистан» видна в любом городе
+  const qCity = () => (!qNC && smart((V._q || '').trim()).city) || '';
+  const atCity = (p, c) => { sText(p); const k = norm(c); return cityP(p) === c || p._t.indexOf(k) >= 0 || p._n.indexOf(k) >= 0; };
+  const cityNow = () => qCity() || cityF; // город, названный в запросе, важнее выбранного в фильтре
+  const inCity = (p) => { const c = cityNow(); return !c || cityP(p) === c || noCity(p) || (!!MM && MM.anywhere(p)) || (c === qCity() && atCity(p, c)); }; // заявка «весь Узбекистан» видна в любом городе
   // товары раздела под поиском и фильтрами, без сортировки (по ним же mm.js считает, какие чипы свойств показать)
   const pickList = (cat) => { const q = (V._q || '').trim(); return D.products.filter((p) => !p.dup && (cat ? p.cat === cat : MM ? MM.inAll(p, q) : q || !isS(p)) && inCity(p) && fits(p) && match(p, V._q || '')); };
   // не больше двух карточек подряд одного магазина с одним названием: лишние уходят ниже, ничего не прячем
@@ -1010,9 +1086,10 @@
   // при фильтре по цене товары без цены не в выдаче, а свёрнутым блоком под ней
   let npOpen = false;
   function noPriceBlock(cat) {
-    if (!(F.lo || F.hi)) return '';
+    const s = smart((V._q || '').trim());
+    if (!(F.lo || F.hi || s.lo || s.hi)) return '';
     const lo = F.lo, hi = F.hi; let l;
-    F.lo = 0; F.hi = 0; try { l = pickList(cat).filter((p) => !(p.price > 0)); } finally { F.lo = lo; F.hi = hi; }
+    F.lo = 0; F.hi = 0; qNP = true; try { l = pickList(cat).filter((p) => !(p.price > 0)); } finally { F.lo = lo; F.hi = hi; qNP = false; }
     return !l.length ? '' : '<div class="nopr"><button class="chip" data-noprice="1" aria-expanded="' + npOpen + '">' + t('noPriceN') + ': ' + l.length + (npOpen ? ' ▴' : ' ▾') + '</button>' + (npOpen ? grid(l.slice(0, 100)) : '') + '</div>';
   }
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-noprice]'); if (!b) return; npOpen = !npOpen; const r = document.getElementById('res'); if (r) { r.innerHTML = catList(route().split('/')[1]); pgWire(); } });
@@ -1022,19 +1099,35 @@
   const backQ = KEY + '_backq';
   document.addEventListener('click', (e) => { if (e.target.closest('a[href*="agent/?from="]')) try { sessionStorage.setItem(backQ, (V._q || '').slice(0, 200)); } catch (x) {} });
   try { const b = sessionStorage.getItem(backQ); if (b !== null) { sessionStorage.removeItem(backQ); if (/^#catalog/.test(location.hash)) V._q = b; } } catch (x) {}
+  // что понято из слов запроса — видно над выдачей, одним нажатием отменяется
+  function qLine(s) {
+    const uz = S.lang === 'uz', city = !s.city ? '' : !uz && s.city === 'Xiva' ? 'Хива' : cityName(s.city), sum = (v, from) => (uz ? money(v) + (from ? 'dan' : 'gacha') : (from ? 'от ' : 'до ') + money(v));
+    const parts = [s.lo ? sum(s.lo, 1) : '', s.hi ? sum(s.hi) : '', qNC ? '' : city, s.cheap && sortMode === 'new' ? (uz ? 'avval arzonlari' : 'сначала дешёвые') : ''].filter(Boolean);
+    if (!parts.length && !qNC) return '';
+    const miss = !qNC ? '' : uz ? city + ' bo‘yicha e’lon topilmadi — ' + (cityF ? 'filtrdagi shahar ko‘rsatildi: ' + cityName(cityF) : 'barcha shaharlar ko‘rsatildi') + '. ' : 'В городе ' + city + ' ничего нет — ' + (cityF ? 'показан город из фильтра: ' + cityName(cityF) : 'показаны все города') + '. ';
+    return '<div class="small" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px"><span>' + esc(miss) + (parts.length ? (uz ? 'So‘rovdan: ' : 'Из запроса: ') + '<b>' + esc(parts.join(' · ')) + '</b>' : '') + '</span><button class="chip" data-asis="1">✕ ' + (uz ? 'Yozilganidek qidirish' : 'Искать как написано') + '</button></div>';
+  }
+  document.addEventListener('click', (e) => { if (!e.target.closest('[data-asis]')) return; qOff = (V._q || '').trim(); const r = document.getElementById('res'), c = route().split('/')[1]; if (r) { r.innerHTML = catList(c); if (MM) MM.chips(c); pgWire(); } });
   function catList(cat) {
-    const q = (V._q || '').trim();
+    const q = (V._q || '').trim(), s = smart(q);
+    qNC = false;
+    // в названном городе пусто — город не прячет всё остальное
+    if (s.city && !pickList(cat).some((p) => atCity(p, s.city))) { qNC = true; if (!pickList(cat).length) qNC = false; }
+    return qLine(s) + catRes(cat, q, s);
+  }
+  function catRes(cat, q, s) {
     let list = pickList(cat);
-    if (q && !D.wait) ST.search(q, list.length || (cat || cityF || fOn() ? 1 : 0)); // пусто из-за фильтра — не «нет товара»
+    if (q && !D.wait) ST.search(q, list.length || (cat || cityF || fOn() || s.hi || s.lo || s.city ? 1 : 0)); // пусто из-за фильтра — не «нет товара»
     // без цены — в конце сортировки «дешевле»
     const low = (p) => (p.price > 0 ? p.price : 1e15);
     list.sort(sortMode === 'cheap' ? (a, b) => low(a) - low(b) : sortMode === 'exp' ? (a, b) => b.price - a.price : sortMode === 'pop' ? mediaFirst((a, b) => b.sold - a.sold) : mediaFirst((a, b) => b.created - a.created));
     if (q && sortMode !== 'cheap' && sortMode !== 'exp') list.sort((a, b) => rank(b, q) - rank(a, q)); // сортировка устойчивая: внутри ранга порядок прежний
+    if (s.cheap && sortMode === 'new') { const top = (p) => (!qTerms(q).length || rank(p, q) >= 5 ? 1 : 0); list.sort((a, b) => top(b) - top(a) || low(a) - low(b)); } // «arzon»: сначала совпавшие по названию, по цене
     if (sortMode !== 'cheap' && sortMode !== 'exp') list = topFirst(list); // по цене порядок не трогаем
     const np = noPriceBlock(cat), few = list.length < 5 && !D.part && D.loaded ? everywhere(q) : '';
     // выбран город: сначала его объявления, потом отдельным блоком те, где город не указан
     const byPrice = sortMode === 'cheap' || sortMode === 'exp', even = byPrice ? (l) => l : spread;
-    const rest = even(cityF ? list.filter(noCity) : []), own = even(rest.length ? list.filter((p) => !noCity(p)) : list);
+    const rest = even(cityNow() ? list.filter(noCity) : []), own = even(rest.length ? list.filter((p) => !noCity(p)) : list);
     const all = rest.length ? own.concat(rest) : own, cardC = rest.length ? (p) => (p === rest[0] ? '<div class="nocity">' + t('noCity') + ' · ' + rest.length + '</div>' : '') + card(p) : card;
     if (!list.length && D.wait) return loading(); // показан сохранённый каталог, свежий ещё в пути
     const ask = MM ? MM.askBtn(q, cat, !list.length) : ''; // «Оставить заявку»: там, где ничего не нашлось, и над списком заявок
@@ -1062,7 +1155,7 @@
   const sel = {}; const viewed = {};
   // «просмотрено»: id в начало списка, не больше 200; на сервер не уходит (viewed — другое: счётчик просмотров на сервере за сеанс)
   const seenAdd = (id) => { if (S.seen[0] === id) return; S.seen = [id].concat(S.seen.filter((x) => x !== id)).slice(0, 200); save(); };
-  const gimg = (u) => '<img class="fd' + (LD.has(u) ? ' ld' : '') + '" src="' + esc(u) + '" alt="">';
+  const gimg = (u) => '<img class="fd' + (LD.has(u) ? ' ld' : '') + '" src="' + esc(u) + '" alt="" tabindex="0" role="button" aria-label="' + t('zoomOpen') + '">';
   // точки под галереей, как у баннеров: по одной на слайд (видео и места недогруженных фото тоже); больше 10 — «3 / 12»
   const gdots = (n) => (n < 2 ? '' : n > 10 ? '<div class="gcnt small muted" aria-hidden="true">1 / ' + n + '</div>' : '<div class="dots gdots" aria-hidden="true"><i class="on"></i>' + '<i></i>'.repeat(n - 1) + '</div>');
   const gph = (p) => '<div class="gph">' + (FS[p.id] === 'load' ? '<span class="shm"></span>' : '<span aria-hidden="true">' + I('📷') + '</span>') + '</div>'; // место фото, которое ещё не догрузилось
@@ -1092,11 +1185,13 @@
     return body + line + (!p.lite && !stale && !(o && p.tr && !p.orig) ? '' :
       st === 'gone' ? '<div class="note fnote" role="status">' + t('chatGone') + '</div>' : bad ? '<div class="note fnote" role="status">' + t('fullErr') + ' <button class="link" data-full="' + esc(p.id) + '">' + t('retry') + '</button></div>' : '<div class="small muted" role="status">' + t('loading') + '</div>');
   };
+  // ссылка на снятое объявление: что случилось, выход в каталог и свежие объявления
+  const goneBlock = () => { const l = D.products.filter((x) => !x.dup).sort(mediaFirst((a, b) => b.created - a.created)).slice(0, 4); return '<div class="empty gone">' + art('search', '🔎') + '<b>' + t('goneT') + '</b><br><br><button class="btn" data-go="#catalog">' + t('toCatalog') + '</button></div>' + (l.length ? '<div class="sec"><div class="h2">' + t('newest') + '</div>' + grid(l) + '</div>' : '') + tabbar('catalog'); };
   V.p = (id) => {
     const p = prodById(id);
     // полное описание: краткая карточка, другой язык или перевод без оригинала
     if (!p || p.lite || oldLang(p) || (p.tr && !p.orig)) { if (!FS[id]) loadFull(id, viewed[id] || !!(p && ownShop(p.shop) && !p.lite)); viewed[id] = 1; }
-    if (!p) return header({ back: true, title: '' }) + (!D.loaded || D.wait || FS[id] === 'load' ? loading() : D.loadErr || FS[id] === 'err' ? errBlock() : '<div class="empty">' + art('search', '🔎') + t('nothing') + '</div>');
+    if (!p) return header({ back: true, title: '' }) + (!D.loaded || D.wait || FS[id] === 'load' ? loading() : D.loadErr || FS[id] === 'err' ? errBlock() : goneBlock());
     const sh = shopById(p.shop) || {};
     seenAdd(id);
     if (S.recent[0] !== id) { S.recent = [id].concat(S.recent.filter((x) => x !== id)).slice(0, 10); save(); }
@@ -1110,18 +1205,23 @@
     // продавец не подключён: вместо остатка на складе (его никто не проверял) — одна строка «город · дата · объявление из Telegram»
     const joined = sh.chat === true || ownShop(sh.id);
     const meta = joined ? (p.created ? '<div class="small muted">' + Is('🕒') + when(p) + '</div>' : '') + (isS(p) ? '' : '<div class="small muted">' + t('stock') + ': ' + p.stock + ' ' + t('pcs') + (p.sold ? ' · ' + p.sold + ' ' + t('sold') : '') + '</div>')
-      : '<div class="small muted pmeta">' + [cityAt(p, sh), when(p), t('notJoined')].filter(Boolean).map(esc).join(' · ') + '</div>';
-    return header({ back: true, title: L(catById(p.cat)) }) + gallery + '<div class="pp">' + (mine && mine.status !== 'ok' ? '<div class="note">' + Is('👁') + t('prevNote') + ' · ' + esc(t('st')[mine.status] || '') + '</div>' : '') +
-      '<div class="row"><div class="price">' + pr(p) + '</div>' + (p.old ? '<span class="old">' + money(p.old) + '</span>' : '') + favBtn(p.id, 'pfav', 24) + '</div>' +
+      : '<div class="small muted pmeta">' + [cityAt(p, sh), when(p), t('notJoined')].filter(Boolean).map(esc).join(' · ') + '</div>' +
+        (fromTg(sh) && sh.chat !== true ? '<a class="link small myad" data-cl="1" href="https://t.me/savdex_admin?text=' + encodeURIComponent(p.id) + '" target="_blank" rel="noopener">' + t('myAd') + '</a>' : ''); // только у собранных карточек
+    return header({ back: true, title: L(catById(p.cat)) }) + gallery + '<div class="pp">' + (mine && mine.status !== 'ok' ? '<div class="note">' + Is('👁') + t('prevNote') + ' · ' + esc(stLbl(mine)) + '</div>' : '') +
+      '<div class="row"><div class="price">' + pr(p) + '</div>' + (p.old ? '<span class="old">' + money(p.old) + '</span>' : '') + favBtn(p.id, 'pfav', 24) + '</div>' + (p.usd && p.price > 0 ? '<div class="small muted usdn">' + t('usdNote') + '</div>' : '') +
       '<h1>' + esc(h1Name(p, sh)) + '</h1>' + meta + '<div style="height:10px"></div>' + (p.vlink ? '<div style="margin-bottom:12px">' + vbtn(p) + '</div>' : '') + vars + topBox(p) +
       '<div class="h2">' + t('desc') + '</div><div class="desc" id="pdesc">' + descHtml(p) + '</div><!--specs-->' + (isS(p) ? '' : terms(sh)) +
       askBlock(p, sh) +
       '<button class="shopbox" data-go="#shop/' + sh.id + '"><div class="slogo" style="background:' + color(sh) + '">' + I(sh.emoji || '🏪') + '</div><div style="flex:1"><b>' + esc(snm(sh)) + '</b><div class="small muted">' + Is('📍') + esc(cityAt(p, sh)) + rateTxt(sh) + '</div></div>›</button>' + shopGeo(sh) + extNote(sh) +
-      '<div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap">' + (p.status === 'ok' && !(mine && D.me.shop.status !== 'ok') ? '<button class="chip" data-sharep="' + p.id + '">' + Is('🔗') + t('share') + '</button>' : '') + (D.me && D.me.shop && D.me.shop.id === p.shop ? '<button class="chip" data-post="' + p.id + '">' + th(t('postBtn')) + '</button>' : '') + (mine ? '' : '<button class="link small" style="margin-left:auto" data-report="' + p.id + '">' + Is('⚑') + t('report') + '</button>') + '</div>' +
+      '<div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap">' + (p.status === 'ok' && !(mine && D.me.shop.status !== 'ok') ? '<button class="chip" data-sharep="' + p.id + '">' + Is('🔗') + t('share') + '</button>' : '') + (D.me && D.me.shop && D.me.shop.id === p.shop && p.status === 'ok' && D.me.shop.status === 'ok' ? '<button class="chip" data-post="' + p.id + '">' + th(t('postBtn')) + '</button>' : '') + (mine ? '' : '<button class="link small" style="margin-left:auto" data-report="' + p.id + '">' + Is('⚑') + t('report') + '</button>') + '</div>' +
       (more.length ? '<div class="h2" style="margin-top:18px"><span class="clamp2">' + esc(snm(sh)) + '</span></div>' + grid(more) : '') +
       (simil.length ? '<div class="h2" style="margin-top:18px">' + t('similar') + '</div>' + grid(simil) : '') + '<div class="pspace"></div></div>' +
-      '<div class="action nob"><div class="in' + (!mine && prodAlt(sh, p) ? ' walt' : '') + '">' + (mine ? '<button class="btn" data-editp="' + mine.id + '">' + Is('✏') + t('chg') + '</button><button class="btn ghost" data-hidep="' + mine.id + '"' + (busy ? ' disabled' : '') + '>' + (mine.status === 'hidden' ? Is('👁') + t('show') : Is('🙈') + t('offBtn')) + '</button>' : prodIcon(sh, p) + prodMain(sh, p) + prodAlt(sh, p)) + '</div></div>';
+      '<div class="action nob"><div class="in' + (!mine && prodAlt(sh, p) ? ' walt' : '') + '">' + (mine ? '<button class="btn" data-editp="' + mine.id + '">' + Is('✏') + t('chg') + '</button><button class="btn ghost" data-hidep="' + mine.id + '"' + (busy ? ' disabled' : '') + '>' + hideLbl(mine) + '</button>' : prodIcon(sh, p) + prodMain(sh, p) + prodAlt(sh, p)) + '</div></div>';
   };
+  // «Продано» — только у товаров; услугу, вакансию и заявку просто снимают
+  const goods = (p) => (MM ? MM.kind(p) === 'product' : !NOC.includes(p.cat));
+  const hideLbl = (p) => (p.status === 'hidden' ? Is('👁') + t(p.so ? 'unsold' : 'show') : goods(p) && p.status === 'ok' ? Is('✅') + t('soldBtn') : Is('🙈') + t('offBtn')); // «Продано» — только для прошедшего проверку
+  const stLbl = (p) => (p.status === 'hidden' && p.so ? t('soldBtn') : t('st')[p.status] || '');
   const isReq = (p) => !!MM && MM.kind(p) === 'request'; // заявка клиента: отклик идёт через правила mm.js, прямых ссылок нет
   const writeLbl = (p) => ((MM ? MM.kind(p) === 'vacancy' : p.cat === JOB) ? t('wrJob') : (MM ? MM.kind(p) === 'service' : p.cat === SVC) ? t('wrMaster') : t('writeSeller'));
   function prodMain(sh, p) {
@@ -1129,7 +1229,7 @@
     if (p.status !== 'ok') return '<button class="btn" disabled>' + label + '</button>';
     if (isS(p)) return '<button class="btn" data-svc="' + p.id + '">' + (isReq(p) ? K(p, 'Order') : writeLbl(p)) + '</button>';
     if (!own && (!linked(sh) || !(p.price > 0))) return '<button class="btn" data-svc="' + p.id + '">' + writeLbl(p) + '</button>';
-    return p.stock > 0 && p.price > 0 ? '<button class="btn" data-buy="' + p.id + '">' + t('buyNow') + '</button>' : '<button class="btn" disabled>—</button>';
+    return p.stock > 0 && p.price > 0 ? '<button class="btn" data-buy="' + p.id + '">' + t('buyNow') + '</button>' : '<button class="btn" disabled>' + (p.price > 0 ? t('noStock') : '—') + '</button>';
   }
   const prodAlt = (sh, p) => (sh.id && !ownShop(sh.id) && !isReq(p) ? icons(sh.contact, prodText(p), sh) : '');
   function msgIco(p, sh) {
@@ -1273,6 +1373,7 @@
       (favs.length || fw ? '<div class="h2" style="margin-top:18px"><span>' + Is('❤') + t('fav') + '</span></div>' + (favs.length ? grid(favs) : '') + (!fw ? '' : D.loaded ? errBlock() : loading()) : '') + '</div>' + tabbar('profile');
   };
   let shopEmoji = '', prodEmoji = '', photos = [], editId = null, colorPick = '';
+  const upl = {}, RID = {}; // по ключу черновика: фото в пути; метка отправки нового объявления (повторное нажатие не создаёт второе)
   let video = '', vstat = '', vjob = 0; // ролик в форме, ход загрузки, номер загрузки (чтобы не попал в другой товар)
   const setVideo = (p) => { vjob++; vstat = ''; video = (p && p.video) || ''; };
   const SEMO = ['🏪', '👗', '👜', '💄', '💐', '🧁', '🍯', '🛠️', '💎', '🌿', '🎀', '🧸', '📱', '🛋️', '🪡', '👟'];
@@ -1362,7 +1463,7 @@
     restoreForm(); render(); formCache = d.f; restoreForm();
   }
   function draftClear() {
-    draftDrop(DR.key);
+    delete RID[DR.key]; draftDrop(DR.key);
     const p = route() === 'seller/edit-p' ? D.myProducts.find((x) => x.id === editId) : null;
     photos = p ? p.photos.slice() : []; setVideo(p); prodEmoji = p ? p.e : ''; shopEmoji = ''; colorPick = ''; dl = null; geoF = null; moreOpen = null; ferr = null; if (MM) MM.state({});
     DR.skip = DR.key; DR.key = ''; $app.innerHTML = ''; render();
@@ -1427,7 +1528,7 @@
       const sk = drKey('shop', sh ? sh.id : '');
       return header({ back: true, title: sh ? t('shopEdit') : t('sellerForm') }) + '<div class="sec" data-dk="' + sk + '">' + drNote(sk) + (sh ? '' : '<div class="note">' + Is('🏪') + t('banner2s') + '<br>' + t('rules') + '<br><button class="link" style="margin-top:6px" data-go="#help">' + Is('📘') + t('help') + ' ›</button></div>') + shopForm(sh) +
         (sh ? '' : '<label class="row small" style="margin:6px 0 14px;align-items:flex-start"><input type="checkbox" id="s_offer" style="width:auto;margin-top:2px"> ' + t('offer') + '</label>') + '<div style="height:60px"></div></div>' +
-        '<div class="action"><div class="in"><button class="btn" data-saveshop="1"' + (busy ? ' disabled' : '') + '>' + (sh ? t('save') : t('send')) + '</button></div></div>' + tabbar('profile');
+        '<div class="action"><div class="in"><button class="btn" data-saveshop="1"' + (busy ? ' disabled' : '') + '>' + (busy ? t('chatSending') : sh ? t('save') : t('send')) + '</button></div></div>' + tabbar('profile');
     }
     if (sub === 'add' || sub === 'edit-p') {
       const p = sub === 'edit-p' ? D.myProducts.find((x) => x.id === editId) : null;
@@ -1446,10 +1547,12 @@
       const inp = (id, v, ph) => '<input id="' + id + '" maxlength="120" value="' + esc(v) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + '>';
       const price = (id, v, ph) => '<input id="' + id + '" type="text" inputmode="numeric" autocomplete="off" maxlength="24" value="' + fmtPrice(v) + '" placeholder="' + ph + '">';
       return header({ back: true, title: p ? t('editProduct') : rq ? t('reqAdd') : t('addProduct') }) + '<div class="sec"' + (sub === 'add' || p ? ' data-dk="' + k + '"' : '') + '>' + drNote(k) +
+        (p && p.status === 'rejected' ? '<div class="note rej">' + Is('⚠') + '<b>' + t('st').rejected + (p.reason ? ':' : '') + '</b> ' + esc(p.reason || '') + '<br>' + t('rejFix') + '</div>' : '') +
         (p && p.status === 'ok' && !trusted ? '<div class="note">' + Is('🔁') + t(rq ? 'reqReHint' : 'reHint') + '</div>' : '') +
         (sv ? '<div class="note">' + Is(pc === JOB ? '💼' : rq ? '📝' : m.product ? 'ℹ' : '🛠') + K(pc, 'Hint') + '</div>' : '') + m.seg +
         '<div class="field"><label>' + t('photos') + '</label><div class="phs">' + photos.map((u, i) => '<div class="ph"><img src="' + esc(u) + '" alt=""><button data-rmph="' + i + '">✕</button></div>').join('') +
-        (photos.length < 6 ? '<label class="ph add">' + t('addPhoto') + '<input id="n_file" type="file" accept="image/*" multiple hidden></label>' : '') + '</div></div>' +
+        (upl[k] ? '<div class="ph add upl" role="status"><span>' + t('upN').replace('{i}', upl[k].done + 1).replace('{n}', upl[k].n) + '</span></div>' : '') +
+        (photos.length + (upl[k] ? upl[k].n - upl[k].done : 0) < 6 ? '<label class="ph add">' + t('addPhoto') + '<input id="n_file" type="file" accept="image/*" multiple hidden></label>' : '') + '</div></div>' +
         '<div class="field"><label for="n_' + main + '">' + (rq ? t('reqWhat') : t('titleL')) + ' *</label>' + inp('n_' + main, p ? p[main] : ask ? ask.title : '', rq ? m.ph : m.product ? ex[uzl ? 0 : 1] : '') + '</div>' +
         '<div class="field"><label for="n_price">' + (sv ? K(pc, 'Price') : t('price')) + (sv ? '' : ' *') + '</label>' + price('n_price', p ? p.price : '', ex[2]) + '</div>' +
         (m.req ? '<div id="mmfields">' + m.req + '</div>' : '') +
@@ -1470,10 +1573,10 @@
         '</div>') +
         (p && !rq ? topBox(p) : '') +
         (p ? '<button class="btn ghost asb" data-go="#p/' + p.id + '">' + Is('👁') + t('asBuyer') + '</button>' : '') +
-        (p ? '<div class="row" style="gap:8px;margin-bottom:8px"><button class="btn ghost" data-post="' + p.id + '">' + th(t('postBtn')) + '</button><button class="btn ghost" data-dupp="' + p.id + '">' + th(t('dupBtn')) + '</button></div>' : '') +
+        (p ? '<div class="row" style="gap:8px;margin-bottom:8px">' + (p.status === 'ok' && sh.status === 'ok' ? '<button class="btn ghost" data-post="' + p.id + '">' + th(t('postBtn')) + '</button>' : '') + '<button class="btn ghost" data-dupp="' + p.id + '">' + th(t('dupBtn')) + '</button></div>' + (p.status !== 'pending' && sh.status === 'ok' ? '' : '<div class="small muted linklater">' + t('linkLater') + '</div>') : '') +
         (p && p.status === 'ok' && sh.status === 'ok' ? '<button class="btn ghost asb" data-sharep="' + p.id + '">' + Is('🔗') + t('shareAd') + '</button>' : '') +
-        (p ? '<div class="row" style="gap:8px;margin-bottom:12px"><button class="btn ghost" data-hidep="' + p.id + '">' + (p.status === 'hidden' ? Is('👁') + t('show') : Is('🙈') + t('hide')) + '</button><button class="btn danger" data-delp="' + p.id + '">' + Is('🗑') + t('del') + '</button></div>' : '') +
-        '<div style="height:60px"></div></div><div class="action"><div class="in"><button class="btn" data-saveprod="' + (p ? p.id : '') + '"' + (busy ? ' disabled' : '') + '>' + (rq && !p ? t('reqSend') : t('save')) + '</button></div></div>' + tabbar('profile');
+        (p ? '<div class="row" style="gap:8px;margin-bottom:12px"><button class="btn ghost" data-hidep="' + p.id + '">' + hideLbl(p) + '</button><button class="btn danger" data-delp="' + p.id + '">' + Is('🗑') + t('del') + '</button></div>' : '') +
+        '<div style="height:60px"></div></div><div class="action"><div class="in"><button class="btn" data-saveprod="' + (p ? p.id : '') + '"' + (busy ? ' disabled' : '') + '>' + (busy ? t('chatSending') : rq && !p ? t('reqSend') : t(p && p.status === 'hidden' ? 'saveBack' : 'save')) + '</button></div></div>' + tabbar('profile');
     }
     if (!D.shopOrders) { api('shopOrders').then((d) => { D.shopOrders = d.orders || []; render(); }).catch(fail); }
     const prods = D.myProducts, inc = D.shopOrders || [];
@@ -1482,7 +1585,7 @@
     const link = shopLink(sh.id);
     const shOk = (p) => sh.status === 'ok' && p.status === 'ok';
     const fresh = prods.find((p) => p.id === justSaved && shOk(p));
-    const prow = (p) => { const row = '<button class="prow" data-editp="' + p.id + '"><div class="mini" style="background:' + color(sh) + '">' + pic(p, 'im') + '</div><div class="cn"><b>' + esc(L(p)) + '</b><div class="small muted">' + pr(p) + (isS(p) ? '' : ' · ' + p.stock + ' ' + t('pcs')) + ' · ' + Is('👁') + (p.views || 0) + '</div>' + (p.status === 'rejected' && p.reason ? '<div class="small" style="color:var(--danger)">' + esc(p.reason) + '</div>' : '') + '</div><span class="st ' + p.status + '">' + t('st')[p.status] + '</span></button>';
+    const prow = (p) => { const row = '<button class="prow" data-editp="' + p.id + '"><div class="mini" style="background:' + color(sh) + '">' + pic(p, 'im') + '</div><div class="cn"><b>' + esc(L(p)) + '</b><div class="small muted">' + pr(p) + (isS(p) ? '' : ' · ' + p.stock + ' ' + t('pcs')) + ' · ' + Is('👁') + (p.views || 0) + '</div>' + (p.status === 'rejected' && p.reason ? '<div class="small" style="color:var(--danger)">' + esc(p.reason) + '</div>' : '') + '</div><span class="st ' + p.status + '">' + stLbl(p) + '</span></button>';
       return shOk(p) ? '<div class="prowr">' + row + '<button class="pshare" data-sharep="' + p.id + '" aria-label="' + esc(t('shareAd') + ': ' + L(p)) + '" title="' + esc(t('shareAd')) + '">' + Io('🔗') + '</button></div>' : row; };
     const ro = !!(MM && MM.reqOnly(sh)); // buyer's profile: no shop numbers, link or incoming orders
     return header({ back: true, title: t(ro ? 'mmMyReq' : 'myShop') }) + '<div class="sec">' +
@@ -1585,6 +1688,37 @@
     }, 5000);
   }
   window.addEventListener('pagehide', stopBn);
+  // фото на весь экран: те же картинки, что в галерее; увеличение двумя пальцами (на это время снимаем maximum-scale)
+  let Z = null;
+  const zoomOff = () => {
+    if (!Z) return false;
+    const z = Z; Z = null;
+    const n = z.wd.idx(); z.el.remove(); $app.inert = false; document.documentElement.style.overflow = '';
+    if (z.meta) z.meta.content = z.vp;
+    const g = document.querySelector('#app .gallery'), im = g && g.querySelectorAll('img')[n];
+    if (im) { g.scrollLeft += im.getBoundingClientRect().left - g.getBoundingClientRect().left; try { im.focus({ preventScroll: true }); } catch (x) {} }
+    return true;
+  };
+  // «назад», крестик и Esc — одно и то же: убираем слой и свою запись истории
+  const zoomClose = () => { if (!zoomOff()) return false; if (history.state && history.state.zoom) history.back(); return true; };
+  function zoomOpen(im) {
+    const all = [...im.parentNode.querySelectorAll('img')], el = document.createElement('div');
+    if (Z) return;
+    el.id = 'zoom'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', t('zoomT'));
+    el.innerHTML = '<div class="zs">' + all.map((x) => '<div><img src="' + esc(x.currentSrc || x.src) + '" alt="' + t('zoomT') + '"></div>').join('') + '</div>' + (all.length > 1 ? '<div class="zn" aria-hidden="true"></div>' : '') + '<button class="zx" aria-label="' + t('zoomClose') + '">✕</button>';
+    document.body.appendChild(el);
+    const sc = el.firstChild, meta = document.querySelector('meta[name="viewport"]'), vp = meta ? meta.content : '';
+    sc.scrollLeft = all.indexOf(im) * sc.clientWidth;
+    const n = el.querySelector('.zn'); if (n) n.classList.add('gcnt');
+    Z = { el: el, meta: meta, vp: vp, wd: wireDots(sc, n) };
+    if (meta) meta.content = vp.replace(/,\s*maximum-scale=[\d.]+/, '');
+    $app.inert = true; document.documentElement.style.overflow = 'hidden';
+    history.pushState(Object.assign({}, history.state, { zoom: 1 }), '');
+    const x = el.querySelector('.zx'); x.onclick = zoomClose; x.focus({ preventScroll: true });
+  }
+  document.addEventListener('click', (e) => { if (e.target.matches && e.target.matches('#app .gallery img')) zoomOpen(e.target); });
+  document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('#app .gallery img')) { e.preventDefault(); zoomOpen(e.target); } });
+  window.addEventListener('popstate', zoomOff); // и после перезагрузки с открытым фото
   // короткие отклики на действие
   const bump = (els, cls) => { els.forEach((x) => { x.classList.remove(cls); void x.offsetWidth; x.classList.add(cls); }); };
   const byData = (attr, id) => [...document.querySelectorAll('#app [data-' + attr + ']')].filter((x) => x.dataset[attr] === id);
@@ -1650,7 +1784,7 @@
     if (navId) NAV[navId] = { y: window.scrollY, k: PG.k, n: PG.n };
     const old = navEnter(); fsClear();
     if (old) { PG.k = old.k; PG.n = Math.min(old.n, PGMAX); } else { PG.k = ''; PG.n = 0; }
-    window.scrollTo(0, 0); dl = null; geoF = null; ferr = null; moreOpen = null; sheetClose(); render(); refresh();
+    window.scrollTo(0, 0); dl = null; geoF = null; ferr = null; moreOpen = null; zoomOff(); sheetClose(); render(); refresh();
     if (old && old.y && PG.k === old.k) pgFill(old.n, old.y);
   });
   function pgFill(target, y) {
@@ -2421,7 +2555,7 @@
   document.addEventListener('change', (e) => { if (e.target.id !== 'g_ap' || !G) return; G.ap = e.target.checked; G.lab = val('g_lab'); sheetDraw(); const x = $id('g_ap'); if (x) x.focus(); });
   const menuHide = () => { const m = $id('cmn'), b = document.querySelector('#cv .cmb'); if (!m || m.hidden) return; m.hidden = true; b.setAttribute('aria-expanded', 'false'); };
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { if (!sheetClose()) menuHide(); return; }
+    if (e.key === 'Escape') { if (!zoomClose() && !sheetClose()) menuHide(); return; }
     if (e.key !== 'Enter' || e.isComposing) return;
     if (e.target.id === 'g_in') { e.preventDefault(); geoNext(); } else if (e.target.id === 'chat_in' && !e.shiftKey && enterSends()) { e.preventDefault(); sendText(); }
   });
@@ -2578,13 +2712,18 @@
     const files = Array.from(e.target.files || []).slice(0, 6 - photos.length);
     if (!files.length) return;
     toast(t('uploading'), '⏳');
-    const k = DR.key;
-    for (const f of files) {
+    const k = DR.key, u = upl[k] || (upl[k] = { n: 0, done: 0 });
+    const list = files.slice(0, 6 - photos.length - (u.n - u.done));
+    u.n += list.length; draftTouch(); draftFlush(); // черновик помнит уже прикреплённое, если из формы уйдут
+    if (!u.n) delete upl[k]; else rerender();
+    for (const f of list) {
       try {
-        const data = await compress(f); const r = await api('upload', MM && MM.reqForm() ? { data: data, kind: 'request' } : { data: data });
-        if (DR.key === k && formBox()) { photos.push(r.url); rerender(); draftTouch(); }
+        const data = await compress(f); const r = await api('upload', MM && MM.reqForm() ? { data: data, kind: 'request' } : { data: data }, 60000);
+        if (DR.key === k && formBox()) { photos.push(r.url); draftTouch(); }
         else if (k) { const d = drLoad(k) || { f: {}, ph: [] }; d.ph = (d.ph || []).concat(r.url).slice(0, 6); drStore(k, d); }
-      } catch (x) { fail(x); }
+      } catch (x) { netFail(x, 'netPhoto'); }
+      if (++u.done >= u.n) delete upl[k];
+      if (DR.key === k && formBox()) rerender();
     }
   });
   // ---------- видео товара: сжимаем прямо в телефоне (до 960 px, 30 секунд), потом грузим в хранилище ----------
@@ -2702,11 +2841,24 @@
       if (x.message === 'nodeliv' || x.message === 'nopickup') { fail(x); loadCatalog(1); } else if (x.code === 409) { const g = /^gone:(.+)$/.exec(x.message || ''); if (g) GONE.add(g[1]); toast(t('gone'), '⚠️'); await loadCatalog(); location.hash = '#cart'; } else fail(x);
     } finally { busy = false; if (route() === 'checkout') rerender(); }
   }
+  // нет связи или ответ не дождались: говорим про интернет, а не «Ошибка»
+  const netFail = (x, key) => { if (x && !x.code && /^timeout$|failed to fetch|load failed|networkerror/i.test(x.message)) toast(t(key || 'netSave'), '⚠️'); else fail(x); };
+  // «Показать», а обязательное поле пустое: открываем форму и подсвечиваем его
+  function openFix(id, x) {
+    const p = D.myProducts.find((y) => y.id === id); if (!p) { fail(x); return; }
+    if (MM) MM.edit(id);
+    editId = id; photos = p.photos.slice(); setVideo(p); prodEmoji = p.e;
+    window.addEventListener('hashchange', () => setTimeout(() => { if (!(MM && MM.fail(x))) fieldErr('n_price', t('wPrice')); }, 0), { once: true });
+    location.hash = '#seller/edit-p';
+  }
   async function saveShop() {
     if (busy) return;
     const isNew = !(D.me && D.me.shop);
     if (val('s_name').length < 2) { fieldErr('s_name', t('wShop')); return; }
     if (!(tgUser && tgUser.username) && !val('s_contact')) { fieldErr('s_contact', t('wContact')); return; }
+    // мягкая проверка только нового значения: телефон, @имя или Instagram; старые записи сохраняются как были
+    const ct = val('s_contact');
+    if (ct && ct !== ((D.me && D.me.shop && D.me.shop.contact) || '')) { const c = parseContact(ct); if (!c.user && !c.phone && !TGNAME.test(ct) && ct.search(IGPART) < 0) { fieldErr('s_contact', t('cBad')); return; } }
     if (isNew && !(document.getElementById('s_offer') || {}).checked) { fieldErr('s_offer', t('wOffer')); return; }
     readDl(); if (dl && dl.some((x) => String(x.p).trim() === '')) { toast(t('dNoPrice'), '🚚'); return; }
     const card = val('s_card').replace(/\D/g, ''), pk = document.getElementById('s_pickup');
@@ -2716,18 +2868,22 @@
     const dk = DR.key;
     busy = true; rerender();
     try {
-      const r = await api('saveShop', Object.assign(extra, { name: val('s_name'), city: val('s_city'), cat: val('s_cat'), about: val('s_about'), contact: val('s_contact'), emoji: shopEmoji, color: colorPick }));
+      const r = await api('saveShop', Object.assign(extra, { name: val('s_name'), city: val('s_city'), cat: val('s_cat'), about: val('s_about'), contact: val('s_contact'), emoji: shopEmoji, color: colorPick }), 60000);
       const sent = isNew && r.shop.status === 'pending';
       D.me.shop = r.shop; draftDrop(dk); toast(sent ? t('newShopSent') : t('saved')); location.hash = '#seller'; loadCatalog(1);
       if (sent) askWrite(); // об одобрении напишет бот
-    } catch (x) { fail(x); } finally { busy = false; if (route().startsWith('seller')) rerender(); }
+    } catch (x) { netFail(x); } finally { busy = false; if (route().startsWith('seller')) rerender(); }
   }
   async function saveProduct(id, hidden) {
     if (busy) return;
     const src = id && D.myProducts.find((x) => x.id === id); if (src && src.lite) { fail({}); return; } // обрезанное описание и одно фото не сохраняем никогда
     let body;
-    const form = route() === 'seller/add' || route() === 'seller/edit-p';
-    if (form) {
+    // снять с продажи — только сам признак, без формы и проверок (иначе карточку без цены или состояния не снять)
+    const off = !!(id && hidden && src && src.status !== 'hidden');
+    const form = !off && (route() === 'seller/add' || route() === 'seller/edit-p');
+    if (off) { draftFlush(); body = { id: id, hidden: true }; if (goods(src) && src.status === 'ok') body.sold = 1; } // несохранённые правки остаются в черновике
+    else if (form) {
+      if (formBox() && upl[DR.key]) { toast(t('upWait'), '⏳'); return; }
       body = { title_uz: val('n_uz'), title_ru: val('n_ru'), price: '', old_price: '', stock: val('n_qty'), cat: val('n_cat'), vars: val('n_vars').split(',').map((s) => s.trim()).filter(Boolean), descr: val('n_descr'), photos: photos, video: video, video_link: val('n_vlink'), emoji: prodEmoji || '📦' };
       if (vstat) { toast(t('vWait'), '⏳'); return; }
       if (!body.title_uz && !body.title_ru) { fieldErr(S.lang === 'uz' ? 'n_uz' : 'n_ru', t('wTitle')); return; }
@@ -2738,16 +2894,21 @@
       if (ov.err) { fieldErr('n_old', t(ov.err === 'usd' ? 'priceUsd' : 'priceAsk')); return; }
       body.old_price = ov.v;
     } else { const p = D.myProducts.find((x) => x.id === id); body = { title_uz: p.uz, title_ru: p.ru, price: p.price, old_price: p.old, stock: p.stock, cat: p.cat, vars: p.vars, descr: p.descr, photos: p.photos, video: p.video, video_link: p.vlink, emoji: p.e }; }
-    if (id) { body.id = id; body.hidden = !!hidden; }
+    if (id && !off) { body.id = id; body.hidden = !!hidden; }
     const dk = (formBox() && DR.key) || drKey('p', id || ''), isReq = !!MM && MM.reqForm();
+    if (!id) body.rid = RID[dk] || (RID[dk] = Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
     busy = true; ferr = null; rerender();
     try {
-      const r = await api('saveProduct', body);
+      const r = await api('saveProduct', body, 60000);
       const was = id && D.myProducts.find((x) => x.id === id), np = pmap(r.product); const i = D.myProducts.findIndex((x) => x.id === np.id); if (i >= 0) D.myProducts[i] = np; else D.myProducts.unshift(np);
       FULL.delete(np.id); delete FS[np.id];
-      draftDrop(dk);
-      toast(hidden && np.status === 'hidden' ? t('offSale') : np.status === 'pending' ? (was && was.status === 'ok' ? t('rePend') : isReq && !id ? t('reqSent') : t('st').pending) : t('saved')); photos = []; setVideo(null); location.hash = '#seller'; if (form && np.status === 'ok') justSaved = np.id; loadCatalog(1);
-    } catch (x) { fail(x); } finally { busy = false; if (route().startsWith('seller')) rerender(); }
+      if (!off) { draftDrop(dk); delete RID[dk]; }
+      toast(hidden && np.status === 'hidden' ? t(np.so ? 'soldDone' : 'offSale') : np.status === 'pending' ? (was && was.status === 'ok' ? t('rePend') : isReq && !id ? t('reqSent') : t('pendSent')) : t(was && was.status === 'hidden' && np.status === 'ok' ? 'backOn' : 'saved'));
+      if (np.status === 'pending' && !(was && was.status === 'ok')) askWrite(); // о проверке напишет бот
+      photos = []; setVideo(null); location.hash = '#seller'; if (form && np.status === 'ok') justSaved = np.id; loadCatalog(1);
+    } catch (x) {
+      if (!form && !hidden && id && /^(price$|attr:)/.test(x.message)) openFix(id, x); else netFail(x);
+    } finally { busy = false; if (route().startsWith('seller')) rerender(); }
   }
 
   // другой базар: тексты, виды объявлений, поля, «скоро» — в mm.js; для TG-Bozor MM = null и ни один хук не срабатывает
@@ -2770,7 +2931,7 @@
   applyChrome();
   // тема рынка ставится стилем/классом на <html> позже запуска: цвет шапки Telegram и theme-color догоняют её сами
   try { new MutationObserver(() => applyChrome()).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class', 'data-market'] }); } catch (x) {}
-  if (tg) { document.body.classList.add('tg'); tg.BackButton.onClick(() => (sheetClose() ? 0 : goBack())); try { tg.disableVerticalSwipes(); } catch (x) {} }
+  if (tg) { document.body.classList.add('tg'); tg.BackButton.onClick(() => (zoomClose() || sheetClose() ? 0 : goBack())); try { tg.disableVerticalSwipes(); } catch (x) {} }
   const sp = (tg && tg.initDataUnsafe.start_param) || new URLSearchParams(location.search).get('startapp') || '';
   const go = new URLSearchParams(location.search).get('go') || '';
   if (sp.startsWith('s_')) location.hash = '#shop/' + sp.slice(2);
