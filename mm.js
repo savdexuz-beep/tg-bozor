@@ -23,7 +23,7 @@ window.BOZOR_MM = function (E) {
       banner1: NAME.uz, banner1s: MK.tagline.uz,
       kproduct: 'Mahsulotlar', kservice: 'Xizmatlar', krequest: 'So‘rovlar', kvacancy: 'Vakansiyalar',
       kproductL: 'Yangi va ishlatilgan', kserviceL: 'Ustalar va mutaxassislar', krequestL: 'Mijozlar topshiriqlari', kvacancyL: 'Ish beruvchilardan bo‘sh o‘rinlar',
-      mmAllK: 'Barcha turlar', mmReq: 'So‘rov', reqOrder: 'Taklif yuborish', reqHi: 'Assalomu alaykum! ' + NAME.uz + 'dagi so‘rovingiz bo‘yicha taklifim bor:', reqAdd: 'So‘rov qo‘shish',
+      mmAllK: 'Barcha turlar', mmAllL: 'Barcha e’lonlar', mmMyReq: 'So‘rovlarim', reqPost: 'Javob berish', reqReHint: 'Matn yoki rasm o‘zgarsa, so‘rov qayta tekshiriladi.', mmReq: 'So‘rov', reqOrder: 'Taklif yuborish', reqHi: 'Assalomu alaykum! ' + NAME.uz + 'dagi so‘rovingiz bo‘yicha taklifim bor:', reqAdd: 'So‘rov qo‘shish',
       reqHint: 'So‘rov: nima kerakligini, muddat va byudjetni yozing. Aloqangiz ko‘rsatilmaydi — ijrochilar sizga ilova ichida yozadi. So‘rov 30 kun turadi.', reqVars: 'Qo‘shimcha (vergul bilan)',
       perfHint: 'Javob berish uchun xizmatingizni qo‘shing', reqLimit: 'Bir vaqtda 5 tagacha faol so‘rov bo‘lishi mumkin',
       mmUnitHint: 'Narx bitta birlik uchun — pastda o‘lchov birligini tanlang. Xaridor sizga to‘g‘ridan-to‘g‘ri yozadi, savat ishlatilmaydi.',
@@ -41,7 +41,7 @@ window.BOZOR_MM = function (E) {
       banner1: NAME.ru, banner1s: MK.tagline.ru,
       kproduct: 'Товары', kservice: 'Услуги', krequest: 'Заявки', kvacancy: 'Вакансии',
       kproductL: 'Новое и б/у', kserviceL: 'Мастера и специалисты', krequestL: 'Задачи от клиентов', kvacancyL: 'Свободные места от работодателей',
-      mmAllK: 'Все типы', mmReq: 'Заявка', reqOrder: 'Откликнуться', reqHi: 'Здравствуйте! Откликаюсь на вашу заявку в ' + NAME.ru + ':', reqAdd: 'Добавить заявку',
+      mmAllK: 'Все типы', mmAllL: 'Все объявления', mmMyReq: 'Мои заявки', reqPost: 'Откликнуться', reqReHint: 'Если изменить текст или фото, заявка снова пройдёт проверку.', mmReq: 'Заявка', reqOrder: 'Откликнуться', reqHi: 'Здравствуйте! Откликаюсь на вашу заявку в ' + NAME.ru + ':', reqAdd: 'Добавить заявку',
       reqHint: 'Заявка: напишите, что нужно, срок и бюджет. Ваш контакт не показывается — исполнители напишут вам внутри приложения. Заявка живёт 30 дней.', reqVars: 'Дополнительно (через запятую)',
       perfHint: 'Чтобы ответить, добавьте свою услугу', reqLimit: 'Одновременно можно держать до 5 активных заявок',
       mmUnitHint: 'Цена за одну единицу — ниже выберите единицу измерения. Покупатель пишет вам напрямую, корзины нет.',
@@ -72,7 +72,7 @@ window.BOZOR_MM = function (E) {
     if (XG) X[l].reqHint = XG[l].hint + x[1];
     X[l].perfHint = x[2]; X[l].krequestL = x[5];
   });
-  ['uz', 'ru'].forEach((l) => { Object.keys(T[l]).forEach((k) => { T[l][k] = rep(T[l][k], NAME[l]); }); Object.assign(T[l], X[l], KINDS.request && !goods ? XP[l] : {}); });
+  ['uz', 'ru'].forEach((l) => { Object.keys(T[l]).forEach((k) => { T[l][k] = rep(T[l][k], NAME[l]); }); Object.assign(T[l], X[l], KINDS.request && !goods ? XP[l] : {}); T[l].reqHint += l === 'uz' ? ' Matnga telefon raqamini yozmang.' : ' Не пишите телефон в тексте.'; });
   const de = document.documentElement.style; de.setProperty('--accent', MK.theme.accent); de.setProperty('--accent2', MK.theme.accent2); de.setProperty('--accent-soft', MK.theme.accent_soft);
 
   // ---------- вид объявления, поля ----------
@@ -214,6 +214,8 @@ window.BOZOR_MM = function (E) {
     link: link,
     invite: (s) => 'Assalomu alaykum! ' + NAME.uz + 'da «' + s.name + '» do‘koningizni ochdik va e’lonlaringizni qo‘ydik. Havolani oching, do‘kon sizniki bo‘ladi.\n\nЗдравствуйте! Мы открыли ваш магазин «' + s.name + '» в ' + NAME.ru + ' и добавили объявления. Откройте ссылку, и магазин станет вашим:\n' + link('c_' + s.claim),
     req: (action, body) => {
+      // req: 1 — this client can show buyer requests; without it the server leaves them out of the bazaars of goods
+      if (action === 'catalog' || (action === 'view' && body && body.full)) return Object.assign({ req: 1 }, body);
       if (action !== 'saveProduct' || !body) return body;
       if (formOpen() && !body.renew) return Object.assign({}, body, formData(body));
       const p = body.id && D.myProducts.find((x) => x.id === body.id); // «скрыть/показать»: вид и поля — те, что уже сохранены
@@ -277,6 +279,7 @@ window.BOZOR_MM = function (E) {
     anywhere: (p) => kind(p) === 'request' && !!p.attrs && p.attrs.city === 'Butun O‘zbekiston',
     key: () => '|' + F.kind + '|' + F.mk + '|' + JSON.stringify(F.at || {}),
     reqList: () => F.kind === 'request',
+    reqOnly: (sh) => goods && !!(sh && sh.client), // a buyer's profile: requests only, no shop
     reqEmpty: () => LL(MK.texts.empty.requests) || t('nothing'),
     // кнопка «Оставить заявку»: на пустом результате и над списком заявок
     askBtn: (q, cat, empty) => {
@@ -309,6 +312,8 @@ window.BOZOR_MM = function (E) {
   const MAIN = KINDS.product ? 'product' : 'service';
   const kindBtns = () => { const l = KL.filter((k) => k !== MAIN); if (!l.length) return ''; const ico = { service: '🛠️', request: '📝', vacancy: '💼' }; return '<div class="sec" style="padding-top:0;padding-bottom:0"><div class="svcrow' + (l.length > 2 ? ' mm3' : '') + '"' + (l.length === 1 ? ' style="grid-template-columns:1fr"' : '') + '>' + l.map((k) => '<button class="svcb" data-mmgo="' + k + '"><i>' + I(ico[k]) + '</i><div><b>' + t('k' + k) + '</b><small>' + t('k' + k + 'L') + '</small></div></button>').join('') + '</div></div>'; };
   V.home = () => {
+    // the type picked by a home tile must not outlive the list: from the home page everything is searched again
+    if (F.kind) { F.kind = ''; F.at = {}; }
     const hd = E.header({ search: true }) + E.partBar(), top = E.homeBanners() + kindBtns(), cats = homeCats();
     // разделы сразу под поиском, под ними баннер, потом новые объявления (решение владельца 25.12)
     if (!D.loaded && !D.part) return hd + cats + top + '<div class="sec newest" aria-busy="true"><div class="h2">' + t('newest') + '</div>' + E.skelGrid(4) + '</div>' + E.rulesFoot() + E.tabbar('home');
@@ -379,9 +384,9 @@ window.BOZOR_MM = function (E) {
     } else h = o.seller(a);
     if (!a && D.me.shop) {
       const now = Date.now(), ex = D.myProducts.filter((p) => kind(p) === 'request' && p.exp && Date.parse(p.exp) <= now);
-      if (ex.length) h = h.replace('<div class="h2">' + t('incoming') + '</div>', '<div class="h2"><span>' + I('⌛') + ' ' + t('expT') + '</span></div>' + ex.map((p) => '<div class="ocard"><div class="oh"><b>' + esc(L(p)) + '</b><span class="st rejected">' + t('expired') + '</span></div><button class="btn ghost" style="margin-top:8px" data-mmrenew="' + esc(p.id) + '">' + t('renew') + '</button></div>').join('') + '<div class="h2">' + t('incoming') + '</div>');
+      const at = goods && D.me.shop.client ? '<div class="h2" style="margin-top:18px">' : '<div class="h2">' + t('incoming') + '</div>';
+      if (ex.length) h = h.replace(at, '<div class="h2"><span>' + I('⌛') + ' ' + t('expT') + '</span></div>' + ex.map((p) => '<div class="ocard"><div class="oh"><b>' + esc(L(p)) + '</b><span class="st rejected">' + t('expired') + '</span></div><button class="btn ghost" style="margin-top:8px" data-mmrenew="' + esc(p.id) + '">' + t('renew') + '</button></div>').join('') + at);
     }
-    if (goods && !a && D.me.shop && D.me.shop.client) h = h.replace('<div class="stats">', '<div class="note">' + I('ℹ') + ' ' + t('mmClient') + '</div><div class="stats">');
     if (!D.me.shop && (!a || a === 'edit')) h = h.replace('<div class="sec">', '<div class="sec"><div class="note">' + I('ℹ') + ' ' + t('mmTgSeller') + '<br><a class="link" href="https://t.me/tgbozor_uz_bot" target="_blank" rel="noopener">' + t('mmTgBtn') + ' ›</a></div>');
     return h;
   };
