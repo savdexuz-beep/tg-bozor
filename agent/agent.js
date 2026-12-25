@@ -513,6 +513,9 @@
   // ---------- состояние ----------
   let lang = 'ru';
   try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); if (s.lang === 'uz' || s.lang === 'ru') lang = s.lang; else if ((navigator.language || '').toLowerCase().startsWith('uz')) lang = 'uz'; } catch (e) {}
+  // пришли из базара кнопкой «Искать во всех базарах»: язык оттуда, «назад» ведёт туда же
+  const QS = new URLSearchParams(location.search), FROM = ['tg', 'mebel', 'material', 'texnika', 'dizayn', 'it'].includes(QS.get('from')) ? QS.get('from') : '';
+  if (QS.get('lang') === 'uz' || QS.get('lang') === 'ru') lang = QS.get('lang');
   const tr = (k, o) => { let s = (T[lang] && T[lang][k]) || T.ru[k] || k; if (o) Object.keys(o).forEach((x) => { s = s.split('{' + x + '}').join(o[x]); }); return s; };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const num = (n) => Number(n).toLocaleString('ru-RU').replace(/[\s\u00a0,]/g, ' ');
@@ -682,12 +685,12 @@
     }
     document.documentElement.lang = lang;
     $('in').placeholder = tr('ph'); $('sendl').textContent = tr('send'); $('ttl').textContent = tr('title'); $('subt').textContent = tr('sub');
-    $('skip').textContent = tr('skip'); $('back').setAttribute('aria-label', tr('back')); $('back').hidden = !msgs.length; document.body.classList.toggle('chat', msgs.length > 0); $('lab').textContent = tr('inLabel');
+    $('skip').textContent = tr('skip'); $('back').setAttribute('aria-label', FROM ? (lang === 'uz' ? 'Bozorga qaytish' : 'Назад в базар') : tr('back')); $('back').hidden = !msgs.length && !FROM; document.body.classList.toggle('chat', msgs.length > 0); $('lab').textContent = tr('inLabel');
     $('quick').setAttribute('aria-label', tr('quick'));
     $('quick').innerHTML = ['search', 'compare', 'watch', 'apps', 'help'].map((k) => '<button type="button" class="qc" data-act="quick" data-v="' + k + '"><span aria-hidden="true">' + QE[k] + '</span> ' + esc(tr('q_' + k)) + '</button>').join('');
     document.querySelectorAll('.lang button').forEach((b) => { b.classList.toggle('on', b.dataset.lang === lang); b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'); });
     document.title = tr('title');
-    if (tg) { try { if (msgs.length) W.BackButton.show(); else W.BackButton.hide(); } catch (e) {} }
+    if (tg) { try { if (msgs.length || FROM) W.BackButton.show(); else W.BackButton.hide(); } catch (e) {} }
   }
 
   // ---------- логика ----------
@@ -749,6 +752,7 @@
   const byId = (id) => msgs.find((x) => x.role === 'b' && x.id === +id);
   function mutate(id, f) { const m = byId(id); if (!m) return; m.mutated = true; f(m.q); run(m); }
   function reset() { seq++; msgs.length = 0; render(); }
+  const goBack = () => { if (!FROM) reset(); else if (history.length > 1) history.back(); else location.href = FROM === 'tg' ? '../' : '../' + FROM + '/'; };
 
   function onClick(e) {
     const el = e.target.closest('[data-act]'); if (!el) return;
@@ -808,11 +812,11 @@
       lang = b.dataset.lang; try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); s.lang = lang; localStorage.setItem(KEY, JSON.stringify(s)); } catch (x) {}
       render(true);
     }));
-    $('back').addEventListener('click', reset);
+    $('back').addEventListener('click', goBack);
     $('in').addEventListener('focus', () => { ensure(ALL); }, { once: true }); // каталоги подгружаем, пока человек печатает: слова из них помогают исправлять опечатки
     if (tg) {
       document.body.classList.add('tg');
-      try { W.ready(); W.expand(); W.BackButton.onClick(reset); } catch (x) {}
+      try { W.ready(); W.expand(); W.BackButton.onClick(goBack); } catch (x) {}
       // Светлая белая тема всегда (брендбук): цвета Telegram-темы не используем, шапку, фон и нижнюю панель красим в белый
       ['setHeaderColor', 'setBackgroundColor', 'setBottomBarColor'].forEach((f) => { try { W[f]('#ffffff'); } catch (x) {} });
       const vh = () => { try { if (W.viewportStableHeight) document.documentElement.style.setProperty('--vh', W.viewportStableHeight + 'px'); } catch (x) {} };
@@ -820,7 +824,7 @@
     }
     render();
     checkWatches();
-    const qs = new URLSearchParams(location.search).get('q'); if (qs) ask(qs);
+    const qs = (QS.get('q') || '').slice(0, 300); if (qs) ask(qs);
   }
   // для тестов: что понял помощник после исправления опечаток
   function analyze(text) {

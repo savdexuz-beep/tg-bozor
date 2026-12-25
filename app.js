@@ -215,13 +215,13 @@
   Object.assign(T.uz, { noCity: 'Shahar ko‘rsatilmagan' });
   Object.assign(T.ru, { noCity: 'Город не указан' });
   Object.assign(T.uz, {
-    searchPh: 'Mahsulot qidirish', favTab: 'Saralangan', btnWrite: 'Yozish', btnMore: 'Batafsil', slowNet: 'Internet sekin, yuklanmoqda…', noPriceN: 'Narxi yozilmagan', otherMk: '{m}da qidirib ko‘ring', cityT: 'Shahar', favEmpty: 'Hozircha hech narsa saqlanmagan. Mahsulotdagi yurakchani bosing', notJoined: 'Telegramdagi e’lon, sotuvchi hali bozorga kirmagan',
+    searchPh: 'Mahsulot qidirish', favTab: 'Saralangan', btnWrite: 'Yozish', btnMore: 'Batafsil', slowNet: 'Internet sekin, yuklanmoqda…', noPriceN: 'Narxi yozilmagan', allMk: 'Barcha bozorlardan qidirish', cityT: 'Shahar', favEmpty: 'Hozircha hech narsa saqlanmagan. Mahsulotdagi yurakchani bosing', notJoined: 'Telegramdagi e’lon, sotuvchi hali bozorga kirmagan',
     salary: 'Maosh kelishiladi', askTJ: 'Ish beruvchidan so‘rang', askTS: 'Ustadan so‘rang', askHJ: 'Savolni bosing: ish beruvchi bilan yozishma ochiladi, matn tayyor. Yuborishni o‘zingiz bosasiz.', askHS: 'Savolni bosing: usta bilan yozishma ochiladi, matn tayyor. Yuborishni o‘zingiz bosasiz.',
     tgAbout: 'Telegramdan olingan e’lon. Sizniki bo‘lsa, yozing:', offSend: 'Sotuvchiga Telegramda yuborish', offWa: 'WhatsApp', offCall: 'Qo‘ng‘iroq',
     offAbout: '«{t}»{p} bo‘yicha ', offMsg: 'Assalomu alaykum! {about}savolim bor{q}. E’loningiz Telegramdagi bepul {app}da turibdi. Javob berish: {link}', mln: 'mln', th: 'ming'
   });
   Object.assign(T.ru, {
-    searchPh: 'Найти товар', favTab: 'Избранное', btnWrite: 'Написать', btnMore: 'Подробнее', slowNet: 'Интернет медленный, загружаем…', noPriceN: 'Цена не указана', otherMk: 'Поищите в {m}', cityT: 'Город', favEmpty: 'В избранном пусто. Нажмите сердечко на товаре', notJoined: 'объявление из Telegram, продавца ещё нет в TG-Bozor',
+    searchPh: 'Найти товар', favTab: 'Избранное', btnWrite: 'Написать', btnMore: 'Подробнее', slowNet: 'Интернет медленный, загружаем…', noPriceN: 'Цена не указана', allMk: 'Искать во всех базарах', cityT: 'Город', favEmpty: 'В избранном пусто. Нажмите сердечко на товаре', notJoined: 'объявление из Telegram, продавца ещё нет в TG-Bozor',
     salary: 'Зарплата по договорённости', askTJ: 'Спросить работодателя', askTS: 'Спросить мастера', askHJ: 'Нажмите на вопрос: откроется чат с работодателем, текст уже готов. Отправляете вы сами.', askHS: 'Нажмите на вопрос: откроется чат с мастером, текст уже готов. Отправляете вы сами.',
     tgAbout: 'Объявление из Telegram. Ваше? Напишите', offSend: 'Отправить продавцу в Telegram', offWa: 'WhatsApp', offCall: 'Позвонить',
     offAbout: ' про «{t}»{p}', offMsg: 'Здравствуйте! Хочу спросить{about}{q}. Ваше объявление есть в бесплатном базаре {app} в Telegram. Ответить: {link}', mln: 'млн', th: 'тыс.'
@@ -1016,17 +1016,8 @@
     return !l.length ? '' : '<div class="nopr"><button class="chip" data-noprice="1" aria-expanded="' + npOpen + '">' + t('noPriceN') + ': ' + l.length + (npOpen ? ' ▴' : ' ▾') + '</button>' + (npOpen ? grid(l.slice(0, 100)) : '') + '</div>';
   }
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-noprice]'); if (!b) return; npOpen = !npOpen; const r = document.getElementById('res'); if (r) { r.innerHTML = catList(route().split('/')[1]); pgWire(); } });
-  // мало результатов — подсказываем соседний базар (слова уже после norm())
-  const SIS = [['mebel', /(^| )(mebel|divan|krovat|shkaf|stol|stul|kuxn|oshxona|spaln|yotoq|komod|matras)/, 'tg_mebel_bot', 'Mebel Bozor', 'Мебель Бозор'],
-    ['texnika', /(^| )(telefon|iphone|ayfon|samsung|redmi|televizor|xolodilnik|muzlatgich|konditsioner|noutbuk|stiral)/, 'texnikabozoruz_bot', 'Texnika Bozor', 'Техника Бозор'],
-    ['material', /(^| )(sement|tsement|gisht|kirpich|plitka|eshik|dver|armatura|qum|pesok|deraza|okno|kraska|boyoq)/, 'materialbozor_bot', 'Material Bozor', 'Материал Бозор'],
-    ['dizayn', /(^| )(dizayn|design|logo|interer|polygraf|poligraf|pechat|banner)/, 'dizaynbozor_bot', 'Dizayn Bozor', 'Дизайн Бозор'],
-    ['it', /(^| )(sayt|bot( |$)|dastur|programm|ilova|prilojen|prilozhen|smm)/, 'itbozor_bot', 'IT Bozor', 'IT Бозор']];
-  function sister(q) {
-    const w = norm(q), here = V2 ? MK.id : 'tg', s = SIS.find((x) => x[1].test(w)) || ['tg', null, 'tgbozor_uz_bot', 'TG-Bozor', 'TG-Bozor'];
-    if (!w || s[0] === here) return '';
-    return '<div class="find"><button class="btn ghost" data-tgl="https://t.me/' + s[2] + '?startapp=home">' + t('otherMk').replace('{m}', s[S.lang === 'uz' ? 3 : 4]) + ' ›</button></div>';
-  }
+  // мало результатов — тот же запрос сразу по всем базарам; «назад» там возвращает сюда
+  const everywhere = (q) => !q ? '' : '<div class="find"><a class="btn ghost" href="' + (V2 ? '../' : '') + 'agent/?from=' + (V2 ? MK.id : 'tg') + '&amp;lang=' + S.lang + '&amp;q=' + encodeURIComponent([...q].slice(0, 100).join('')) + '">' + Is('🔎') + t('allMk') + '</a></div>';
   function catList(cat) {
     const q = (V._q || '').trim();
     let list = pickList(cat);
@@ -1036,7 +1027,7 @@
     list.sort(sortMode === 'cheap' ? (a, b) => low(a) - low(b) : sortMode === 'exp' ? (a, b) => b.price - a.price : sortMode === 'pop' ? mediaFirst((a, b) => b.sold - a.sold) : mediaFirst((a, b) => b.created - a.created));
     if (q && sortMode !== 'cheap' && sortMode !== 'exp') list.sort((a, b) => rank(b, q) - rank(a, q)); // сортировка устойчивая: внутри ранга порядок прежний
     if (sortMode !== 'cheap' && sortMode !== 'exp') list = topFirst(list); // по цене порядок не трогаем
-    const np = noPriceBlock(cat), few = list.length < 5 && !D.part && D.loaded ? sister(q) : '';
+    const np = noPriceBlock(cat), few = list.length < 5 && !D.part && D.loaded ? everywhere(q) : '';
     // выбран город: сначала его объявления, потом отдельным блоком те, где город не указан
     const byPrice = sortMode === 'cheap' || sortMode === 'exp', even = byPrice ? (l) => l : spread;
     const rest = even(cityF ? list.filter(noCity) : []), own = even(rest.length ? list.filter((p) => !noCity(p)) : list);
