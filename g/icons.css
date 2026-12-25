@@ -3,14 +3,25 @@
 .tab .ic{width:24px;height:24px}
 .chip .ic{width:18px;height:18px;margin-right:6px;color:var(--accent)}
 .chip.on .ic{color:#fff}
-.cat i .ic{width:34px;height:34px;stroke-width:1.5;color:var(--accent2)}
+.cat i .ic{width:34px;height:34px;stroke-width:1.9;color:var(--accent2)}
 .cat.wide i .ic{width:24px;height:24px}
 .svcb i .ic,.menu button i .ic{width:22px;height:22px;color:var(--accent2)}
 .search span .ic{width:20px;height:20px;display:block;color:var(--text)}
 .mmlogo .mk{flex:none;width:34px;height:34px;border-radius:10px;background:#fff;color:var(--accent2);display:flex;align-items:center;justify-content:center}
 .mmlogo .mk .ic{width:22px;height:22px}
+@media (max-width:340px){.mmlogo{gap:6px}.mmlogo .mk{width:30px;height:30px}}
 .empty .art{display:block;width:160px;height:128px;margin:0 auto 14px}
 .empty .art svg{display:block}
 .slogo .ic,.se .ic,.cav .ic,.mini .ic,.cpi .ic{width:55%;height:55%}
 .ppic{position:relative}
 .ppic.noimg{aspect-ratio:auto;height:180px;overflow:hidden}
+/* плитки категорий: свой цвет у каждой, чтобы различать с одного взгляда */
+.cat:not(.wide):nth-child(8n+1) i{background:#e4eeff;border-color:#e4eeff}.cat:not(.wide):nth-child(8n+1) i .ic{color:#1d4ed8}
+.cat:not(.wide):nth-child(8n+2) i{background:#e0f5e7;border-color:#e0f5e7}.cat:not(.wide):nth-child(8n+2) i .ic{color:#0e7a43}
+.cat:not(.wide):nth-child(8n+3) i{background:#ffecdb;border-color:#ffecdb}.cat:not(.wide):nth-child(8n+3) i .ic{color:#b4480b}
+.cat:not(.wide):nth-child(8n+4) i{background:#ede7fe;border-color:#ede7fe}.cat:not(.wide):nth-child(8n+4) i .ic{color:#5b35c9}
+.cat:not(.wide):nth-child(8n+5) i{background:#dcf3f4;border-color:#dcf3f4}.cat:not(.wide):nth-child(8n+5) i .ic{color:#0b6e74}
+.cat:not(.wide):nth-child(8n+6) i{background:#fde6ef;border-color:#fde6ef}.cat:not(.wide):nth-child(8n+6) i .ic{color:#b81f5f}
+.cat:not(.wide):nth-child(8n+7) i{background:#fff2c9;border-color:#fff2c9}.cat:not(.wide):nth-child(8n+7) i .ic{color:#855700}
+.cat:not(.wide):nth-child(8n+8) i{background:#fde6e3;border-color:#fde6e3}.cat:not(.wide):nth-child(8n+8) i .ic{color:#b3261e}
+.homecats .cat i .ic{width:31px;height:31px;stroke-width:2}

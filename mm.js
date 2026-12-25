@@ -231,7 +231,18 @@ window.BOZOR_MM = function (E) {
     },
     logo: () => { const n = LL(NAME), i = n.lastIndexOf(' '), mk = { mebel: 'i-sofa', dizayn: 'i-palette', texnika: 'i-device-mobile', material: 'i-wall', it: 'i-device-laptop' }[MK.id]; return '<div class="logo mmlogo">' + (window.bzIco && mk ? '<i class="mk" aria-hidden="true">' + I(mk) + '</i>' : '') + '<span>' + (i > 0 ? esc(n.slice(0, i)) + ' <b>' + esc(n.slice(i + 1)) + '</b>' : esc(n)) + '</span></div>'; },
     tab: (id) => id !== 'cart' || CART,
-    cline: (p) => (kind(p) === 'request' && ((p.photos && p.photos[0]) || p.pn > 0) ? '<div class="mmcl"><span class="mmrq">' + t('mmReq') + '</span></div>' : ''),
+    cline: (p) => {
+      const k = kind(p), a = p.attrs || {}, parts = [];
+      fieldsOf(k, p.cat).forEach((f) => {
+        if (!f.card || f.key === 'unit' || f.key === 'price_unit' || !has(a[f.key]) || parts.length >= 3) return;
+        if (f.type === 'bool') { if (a[f.key] === true) parts.push(LL(f)); return; }
+        const s = show(f, a[f.key]); if (!s) return;
+        parts.push(f.type === 'number' ? (unitOf(f) ? s + ' ' + unitOf(f) : LL(f) + ': ' + s) : s);
+      });
+      // заявку без фото называет сама заглушка, второй раз не пишем
+      const rq = k === 'request' && ((p.photos && p.photos[0]) || p.pn > 0) ? '<span class="mmrq">' + t('mmReq') + '</span>' : '';
+      return rq || parts.length ? '<div class="mmcl">' + rq + esc(parts.join(' · ')) + '</div>' : '';
+    },
     fits: (p) => {
       if (F.kind && kind(p) !== F.kind) return false;
       return fitsAt(p, F.at || {});
@@ -328,7 +339,7 @@ window.BOZOR_MM = function (E) {
     return h;
   };
   V.help = () => E.header({ back: true, title: t('help') }) + '<div class="sec"><div class="muted" style="margin-bottom:14px">' + t('helpLead') + '</div>' +
-    t('helpS').map((x, i) => '<div class="hstep"><div class="hn">' + (i + 1) + '</div><div><b>' + x[0] + '</b><p>' + x[1] + '</p></div></div>').join('') +
+    t('helpS').map((x, i) => '<div class="hstep"><div class="hn">' + (i + 1) + '</div><div><b>' + x[0] + '</b><p>' + E.th(x[1]) + '</p></div></div>').join('') +
     '<div class="h2">' + t('helpRules') + '</div><ul class="hrules">' + t('helpR').map((x) => '<li>' + x + '</li>').join('') + '<li>' + t('rules') + '</li></ul>' +
     '<div class="row" style="gap:8px;margin-top:14px"><button class="btn" data-go="#seller">' + (D.me && D.me.shop ? t('myShop') : t('becomeSeller')) + '</button><button class="btn sec2" data-shareh="1" aria-label="' + t('helpShare') + '">' + '<span class="io" data-g="🔗">' + I('🔗') + '</span></button></div></div>' + E.tabbar('profile');
 

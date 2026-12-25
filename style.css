@@ -40,7 +40,7 @@ a{color:var(--accent);text-decoration:none}
 /* header: тёмно-зелёный блок; главная — большой (приветствие + поиск), остальные — компактный липкий */
 .top{position:sticky;top:0;z-index:20;color:var(--on-dark);background:linear-gradient(180deg,transparent,var(--brand-glow)),var(--brand-dark);padding:calc(10px + env(safe-area-inset-top)) 14px 12px;border-radius:0 0 22px 22px;box-shadow:var(--shadow-hdr)}
 .top.hero{position:relative;padding:calc(14px + env(safe-area-inset-top)) 18px 0;border-radius:0;box-shadow:none}
-.hsearch{position:sticky;top:0;z-index:20;background:linear-gradient(var(--brand-glow),var(--brand-glow)),var(--brand-dark);padding:14px 18px 20px;border-radius:0 0 var(--r-hdr) var(--r-hdr);box-shadow:var(--shadow-hdr)}
+.hsearch{position:sticky;top:0;z-index:20;background:linear-gradient(var(--brand-glow),var(--brand-glow)),var(--brand-dark);margin-top:-1px;padding:15px 18px 20px;border-radius:0 0 var(--r-hdr) var(--r-hdr);box-shadow:var(--shadow-hdr)}
 .toprow{display:flex;align-items:center;gap:10px;min-height:40px}
 .logo{font-weight:800;font-size:22px;letter-spacing:-.3px;display:flex;align-items:center;gap:8px;color:var(--on-dark)}
 .logo b{color:var(--lime-text)}
@@ -73,7 +73,7 @@ a{color:var(--accent);text-decoration:none}
 .small{font-size:12px}
 
 /* баннеры: первый яркий (покупателю), второй тёмный, третий светлый; рисунок справа */
-.banners{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;padding:8px 16px 0;scrollbar-width:none}
+.banners{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;padding:8px 16px 0;scrollbar-width:none}
 .banners::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
 .banner{flex:0 0 100%;scroll-snap-align:start;border-radius:18px;padding:10px 14px;min-height:132px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;position:relative;overflow:hidden;color:var(--on-lime);background:linear-gradient(120deg,var(--lime-hi),var(--lime-lo))}
 .banner b{font-size:16px;line-height:1.2;font-weight:800;max-width:calc(100% - 80px);text-wrap:balance}
@@ -137,7 +137,8 @@ a{color:var(--accent);text-decoration:none}
 .pfav{margin-left:auto;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--bg2);border:1px solid var(--line);cursor:pointer}
 .card .ci{padding:9px 4px 2px;display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
 .price{font-weight:800;font-size:15.5px;color:var(--accent)}
-.old{color:var(--muted);text-decoration:line-through;font-size:12px;margin-left:4px;font-weight:600}
+.old{color:var(--muted);text-decoration:line-through;font-size:12px;margin-left:4px;font-weight:600;white-space:nowrap}
+.pp>.row{flex-wrap:wrap}
 .pname{font-size:14px;font-weight:600;color:var(--text);line-height:18px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .pshop{font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
 .cfoot{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:auto;padding-top:6px}
@@ -290,6 +291,7 @@ button.prow{width:100%;text-align:left}
 .mini{overflow:hidden;position:relative}
 .amini{width:64px;height:64px;border-radius:var(--r-sm);font-size:30px;display:flex;align-items:center;justify-content:center;background:var(--bg2);flex:0 0 auto}
 .oi a{color:var(--accent);font-weight:700;cursor:pointer}
+.oi a.ib{color:#fff}
 .btn[disabled]{opacity:.55;pointer-events:none}
 
 /* 09.12: WhatsApp-кнопка, оценка заказа, отзывы */
@@ -563,7 +565,7 @@ em.cnt{font-style:normal}
 
 @supports (color:color-mix(in srgb,red 50%,blue)){:root{--brand-glow:color-mix(in srgb,var(--accent) 24%,transparent);}.pic{background:linear-gradient(180deg,color-mix(in srgb,var(--shop,var(--pic-top)) 70%,var(--pic-top)),color-mix(in srgb,var(--shop,var(--pic-bot)) 30%,var(--pic-bot)))}.ppic{background:linear-gradient(180deg,color-mix(in srgb,var(--shop,var(--pic-top)) 70%,var(--pic-top)),color-mix(in srgb,var(--shop,var(--pic-bot)) 30%,var(--pic-bot)))}.citem .mini{background:linear-gradient(180deg,color-mix(in srgb,var(--shop,var(--pic-top)) 70%,var(--pic-top)),color-mix(in srgb,var(--shop,var(--pic-bot)) 30%,var(--pic-bot)))}}
 
-.bhint{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 16px 0;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.bhint{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 16px 10px;font-size:12.5px;line-height:1.4;color:var(--muted)}
 .bhint .chip{flex:none;min-height:36px}
 :root{--chg:#B91C1C;--chg2:#991B1B;--chg-soft:#FEE2E2;--chg-line:#FCA5A5}
 .chgsec{padding-top:10px;padding-bottom:0}
@@ -577,7 +579,7 @@ em.cnt{font-style:normal}
 .pshop,.mmcl,.tab,.svcb small,.svcrow .svcb small,.adtag,.seen{font-size:12px}
 .tab{letter-spacing:-.2px}
 .tabbar .in{padding:6px 2px;gap:0}.tab{padding:6px 0;letter-spacing:-.35px}
-@media (max-width:340px){.tab{font-size:12px;letter-spacing:-.6px;padding:6px 0}}
+@media (max-width:340px){.tab{font-size:11.5px;letter-spacing:-.6px;padding:6px 0}}
 @media (max-width:380px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.cat{font-size:12px;letter-spacing:0;margin:0}.cat.wide{grid-column:span 1!important;flex-direction:column}}
 .toprow .title,.shead h1,.shopbox b,.srow .sn b,.pshop,.clamp2,.ocard .oh b,.cgroup .gh{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;overflow-wrap:anywhere}
 .cgroup .gh{display:flex;max-height:3.2em}
@@ -597,7 +599,7 @@ em.cnt{font-style:normal}
 .citygrid .wide{grid-column:1/-1}
 #mmf:empty{display:none}
 /* карточки: цена своей строкой, под ней кнопка — ряд ровный */
-@media (max-width:400px){.cfoot{flex-direction:column;flex-wrap:nowrap;align-items:stretch}.cfoot>.addbtn{flex:0 0 44px;width:100%;margin:0;border-radius:12px}.cfoot>.small{margin:0;min-height:44px;line-height:44px}}
+@media (max-width:480px){.cfoot{flex-direction:column;flex-wrap:nowrap;align-items:stretch}.cfoot>.addbtn{flex:0 0 44px;width:100%;margin:0;border-radius:12px}.cfoot>.small{margin:0;min-height:44px;line-height:44px}}
 /* страница товара: фото не выталкивает цену и название, нижних вкладок нет, кнопка и значки в один ряд */
 .gallery img,.gallery video,.gallery .gph{aspect-ratio:auto;height:min(calc(100vw - 32px),38vh)}
 .ppic{aspect-ratio:auto;height:min(calc(100vw - 32px),32vh);font-size:110px}
@@ -624,7 +626,7 @@ em.cnt{font-style:normal}
 .btn.cladm{display:block;width:100%;max-width:360px;min-height:44px;flex:0 0 auto}
 /* слова на кнопке карточки — только там, где кнопка во всю ширину */
 .abl{display:none}
-@media (max-width:400px){.cfoot>.addbtn .abl{display:inline;font-size:14px;margin-left:6px}}
+@media (max-width:480px){.cfoot>.addbtn .abl{display:inline;font-size:14px;margin-left:6px}}
 /* палец: зона нажатия 44 px, вид прежний */
 .emojis button[data-color]{position:relative}.emojis button[data-color]::after{content:"";position:absolute;inset:-7px}
 .note .link,.rfoot .link{position:relative}.note .link::after{content:"";position:absolute;inset:-13px -6px}.rfoot .link::after{content:"";position:absolute;inset:-4px 0}

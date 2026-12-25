@@ -13,7 +13,7 @@
   const BZ = V2 ? MK.id : 'tg';
   const I = (x, cls) => (window.bzIco ? window.bzIco(x, cls) : esc(x));
   const Is = (x) => I(x) + ' '; // значок перед словом
-  const Io = (x) => '<span class="io" data-g="' + x + '">' + I(x) + '</span>'; // кнопка из одного значка: спрайт не загрузился — виден знак
+  const Io = (x, cls) => '<span class="io" data-g="' + x + '">' + I(x, cls) + '</span>'; // кнопка из одного значка: спрайт не загрузился — виден знак
   // эмодзи внутри НАШИХ строк перевода -> значок; к тексту продавца и покупателя не применять
   const th = (s) => String(s).replace(/(\p{Extended_Pictographic})\uFE0F?/gu, (m) => I(m));
   const CI = (c) => (window.bzCat ? I(window.bzCat(BZ, c.id)) : esc(c.e)); // значок категории по id
@@ -325,7 +325,7 @@
   // магазин из Telegram: автоматическое двуязычное описание заменяет одна строка на языке интерфейса
   const fromTg = (sh) => !!sh.about_tg || (/olindi\.[\s\S]*@savdex_admin/.test(sh.about || '') && /Объявление взято/.test(sh.about));
   const aboutHtml = (sh) => (fromTg(sh) ? (sh.chat === true ? '' : '<div class="small muted tgab">' + t('tgAbout') + ' <a href="https://t.me/savdex_admin" data-cl="1" target="_blank" rel="noopener">@savdex_admin</a></div>') : sh.about ? '<div class="small tgab">' + esc(sh.about) + '</div>' : '');
-  const rateTxt = (sh) => (hasRev(sh) ? ' · ' + I('★', 'st-ic') + ' ' + r1(sh) + ' · ' + revs(+sh.reviews) : '');
+  const rateTxt = (sh) => (hasRev(sh) ? ' · ' + Io('★', 'st-ic') + ' ' + r1(sh) + ' · ' + revs(+sh.reviews) : '');
   const shopLink = (id) => MM ? MM.link('s_' + id) : 'https://t.me/' + BOT + '?startapp=s_' + id;
   const inviteText = (s) => MM ? MM.invite(s) : 'Assalomu alaykum! TG-Bozorda «' + s.name + '» do‘koningizni ochdik va mahsulotlaringizni qo‘ydik. Havolani oching, do‘kon sizniki bo‘ladi.\n\nЗдравствуйте! Мы открыли ваш магазин «' + s.name + '» в TG-Bozor и добавили товары. Откройте ссылку, и магазин станет вашим:\nhttps://t.me/' + BOT + '?startapp=c_' + s.claim;
   const prodLink = (id) => MM ? MM.link('p_' + id) : 'https://t.me/' + BOT + '?startapp=p_' + id;
@@ -859,11 +859,12 @@
   const V = {};
   // баннеры и категории не зависят от ответа сервера: показываем сразу, чтобы экран не прыгал
   const bnImg = (k, lazy) => '<span class="be" aria-hidden="true"><img src="' + (V2 ? '../g/' : 'g/') + 'banners/' + BZ + '-' + k + '.svg" width="72" height="72" alt=""' + (lazy ? ' loading="lazy"' : '') + '></span>';
-  const homeBanners = () => '<div class="bhint"><span>' + t('buyHint') + '</span><button class="chip" data-sharehome="1">' + Is('🔗') + t('shareBz') + '</button></div><div class="banners">' +
+  const homeBanners = () => '<div class="banners">' +
     '<div class="banner b1" data-go="#catalog"><span class="bnew">' + t('bNew') + '</span><b>' + t('banner1') + '</b><small>' + t('banner1s') + '</small><span class="bgo">' + t('bGo1') + ' →</span>' + bnImg('buy') + '</div>' +
     '<div class="banner b2" data-go="#seller"><b>' + t('banner2') + '</b><small>' + t('banner2s') + '</small><span class="bgo">' + t('bGo2') + ' →</span>' + bnImg('seller', 1) + '</div>' +
     '<div class="banner b3" data-go="#seller"><b>' + t('banner3') + '</b><small>' + t('banner3s') + '</small><span class="bgo">' + t('bGo3') + ' →</span>' + bnImg('share', 1) + '</div></div>' +
-    '<div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>';
+    '<div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>' +
+    '<div class="bhint"><span>' + t('buyHint') + '</span><button class="chip" data-sharehome="1">' + Is('🔗') + t('shareBz') + '</button></div>';
   // как в макете: первые 8 категорий (2 ряда по 4); все остальные — по ссылке «Barchasi →» и в каталоге
   // категории всегда сразу под поиском: крупные значки в два ряда, вбок листаются (владелец, 25.12)
   const catTop = (l) => '<div class="cattop"><div class="h2">' + t('cats') + '<a href="#catalog">' + t('seeAll') + ' →</a></div><div class="chips homecats">' + l.map((c) => '<button class="cat" data-go="#catalog/' + esc(c.id) + '"><i>' + CI(c) + '</i>' + esc(L(c)) + '</button>').join('') + '</div></div>';
@@ -895,7 +896,7 @@
       (IX.shops.length && !D.part ? '<div class="sec"><div class="h2">' + t('shops') + '</div><div class="chips" style="padding:0">' + IX.shops.slice(0, 20).map((s) => '<button class="chip" data-go="#shop/' + esc(s.id) + '">' + I(s.emoji || '🏪') + ' ' + esc(s.name) + '</button>').join('') + (IX.shops.length > 20 ? '<button class="chip on" data-go="#shops">' + t('allShops') + ' ›</button>' : '') + '</div></div>' : '') +
       (pop.length && !D.part ? '<div class="sec"><div class="h2">' + t('popular') + '</div>' + grid(pop) + '</div>' : '') + rulesFoot() + tabbar('home');
   };
-  const shopRow = (s) => '<button class="srow" data-go="#shop/' + esc(s.id) + '"><span class="se" style="background:' + color(s) + '">' + I(s.emoji || '🏪') + '</span><span class="sn"><b>' + esc(s.name) + '</b><small>' + esc(cityLbl(s)) + (hasRev(s) ? ' · ' + I('★', 'st-ic') + ' ' + r1(s) + ' (' + +s.reviews + ')' : '') + ' · ' + plural(IX.cnt.get(s.id) || 0) + '</small></span><i aria-hidden="true">›</i></button>';
+  const shopRow = (s) => '<button class="srow" data-go="#shop/' + esc(s.id) + '"><span class="se" style="background:' + color(s) + '">' + I(s.emoji || '🏪') + '</span><span class="sn"><b>' + esc(s.name) + '</b><small>' + esc(cityLbl(s)) + (hasRev(s) ? ' · ' + Io('★', 'st-ic') + ' ' + r1(s) + ' (' + +s.reviews + ')' : '') + ' · ' + plural(IX.cnt.get(s.id) || 0) + '</small></span><i aria-hidden="true">›</i></button>';
   V.shops = () => {
     const h = header({ back: true, title: t('allShops') });
     if (!D.loaded) return h + loading() + tabbar('home');
@@ -1086,7 +1087,7 @@
     if (!hasRev(sh)) return '';
     if (!REV[sh.id]) { REV[sh.id] = 'loading'; api('shopReviews', { shop: sh.id }).then((d) => { REV[sh.id] = d.reviews || []; if (route() === 'shop/' + sh.id) render(); }).catch(() => { REV[sh.id] = []; }); }
     const r = Array.isArray(REV[sh.id]) ? REV[sh.id] : [];
-    return '<div class="h2" style="margin-top:18px"><span>' + Is('⭐') + t('reviewsT') + ' · ' + r1(sh) + '</span></div>' + (r.length ? r.map((x) => '<div class="rev"><b>' + I('★').repeat(x.stars) + '<span class="muted">' + I('★').repeat(5 - x.stars) + '</span></b> <span class="small muted">' + esc(x.name || '') + ' · ' + new Date(x.at).toLocaleDateString('ru-RU') + '</span>' + (x.text ? '<div>' + esc(x.text) + '</div>' : '') + '</div>').join('') : '<div class="muted small">' + (REV[sh.id] === 'loading' ? t('loading') : t('noReviews')) + '</div>');
+    return '<div class="h2" style="margin-top:18px"><span>' + Is('⭐') + t('reviewsT') + ' · ' + r1(sh) + '</span></div>' + (r.length ? r.map((x) => '<div class="rev"><b>' + Io('★').repeat(x.stars) + '<span class="muted">' + Io('★').repeat(5 - x.stars) + '</span></b> <span class="small muted">' + esc(x.name || '') + ' · ' + new Date(x.at).toLocaleDateString('ru-RU') + '</span>' + (x.text ? '<div>' + esc(x.text) + '</div>' : '') + '</div>').join('') : '<div class="muted small">' + (REV[sh.id] === 'loading' ? t('loading') : t('noReviews')) + '</div>');
   }
   V.shop = (id) => {
     const sh = shopById(id);
@@ -1170,7 +1171,7 @@
       else if (o.status === 'accepted') btns = '<button class="btn" data-os="' + o.id + ':shipped">' + t('ship') + '</button><button class="btn danger" data-os="' + o.id + ':cancel">' + t('decline') + '</button>';
       else if (o.status === 'shipped') btns = '<button class="btn" data-os="' + o.id + ':done">' + t('finish') + '</button>';
     } else if (o.status === 'new') btns = '<button class="btn danger" data-os="' + o.id + ':cancel">' + t('cancelOrder') + '</button>';
-    else if (o.status === 'done' && !o.rated) btns = '<div class="rate"><span class="small muted">' + t('rate') + ':</span>' + [1, 2, 3, 4, 5].map((n) => '<button data-rate="' + o.id + ':' + n + '" aria-label="' + n + '">' + I('⭐') + '</button>').join('') + '</div>';
+    else if (o.status === 'done' && !o.rated) btns = '<div class="rate"><span class="small muted">' + t('rate') + ':</span>' + [1, 2, 3, 4, 5].map((n) => '<button data-rate="' + o.id + ':' + n + '" aria-label="' + n + '">' + Io('⭐') + '</button>').join('') + '</div>';
     const sh = o.bz_shops || {};
     let who;
     if (mode === 'buyer') who = Is(sh.emoji || '🏪') + esc(sh.name || '') + orderContact(o, sh);
@@ -1470,9 +1471,9 @@
   };
 
   // ---------- инструкция для продавцов ----------
-  const HH = { uz: [616, 687, 781, 349, 228, 610], ru: [598, 704, 815, 370, 228, 610] }; // высота картинок шагов при ширине 390
+  const HH = { uz: [657, 712, 687, 421, 232, 686], ru: [638, 729, 704, 442, 232, 686] }; // высота картинок шагов при ширине 390
   V.help = () => header({ back: true, title: t('help') }) + '<div class="sec"><div class="muted" style="margin-bottom:14px">' + t('helpLead') + '</div>' +
-    t('helpS').map((x, i) => '<div class="hstep"><div class="hn">' + (i + 1) + '</div><div><b>' + x[0] + '</b><p>' + x[1] + '</p><img loading="lazy" width="390" height="' + HH[S.lang][i] + '" src="help/' + (i + 1) + '-' + S.lang + '.webp" alt="' + esc(x[0]) + '"></div></div>').join('') +
+    t('helpS').map((x, i) => '<div class="hstep"><div class="hn">' + (i + 1) + '</div><div><b>' + x[0] + '</b><p>' + th(x[1]) + '</p><img loading="lazy" width="390" height="' + HH[S.lang][i] + '" src="help/' + (i + 1) + '-' + S.lang + '.webp" alt="' + esc(x[0]) + '"></div></div>').join('') +
     '<div class="h2">' + t('helpRules') + '</div><ul class="hrules">' + t('helpR').map((x) => '<li>' + x + '</li>').join('') + '<li>' + t('rules') + '</li></ul>' +
     '<div class="row" style="gap:8px;margin-top:14px"><button class="btn" data-go="#seller">' + (D.me && D.me.shop ? t('myShop') : t('becomeSeller')) + '</button><button class="btn sec2" data-shareh="1" aria-label="' + t('helpShare') + '">' + Io('🔗') + '</button></div></div>' + tabbar('profile');
 
@@ -2673,7 +2674,7 @@
   }
 
   // другой базар: тексты, виды объявлений, поля, «скоро» — в mm.js; для TG-Bozor MM = null и ни один хук не срабатывает
-  const MM = V2 && window.BOZOR_MM ? window.BOZOR_MM({ fieldErr: fieldErr, pickList: pickList, isS: isS, MK: MK, T: T, S: S, D: D, F: F, V: V, IX: IX, topFirst: topFirst, CATS: CATS, NOC: NOC, tg: tg, W: W, BOT: BOT, esc: esc, t: t, L: L, money: money, catById: catById, shopById: shopById, prodById: prodById, api: api, toast: toast, render: render, rerender: rerender, save: save, header: header, tabbar: tabbar, catTop: catTop, homeBanners: homeBanners, grid: grid, pgrid: pgrid, skelGrid: skelGrid, errBlock: errBlock, noData: noData, partBar: partBar, rulesFoot: rulesFoot, loading: loading, route: route, haptic: haptic, color: color, cityOf: cityOf }) : null;
+  const MM = V2 && window.BOZOR_MM ? window.BOZOR_MM({ fieldErr: fieldErr, pickList: pickList, isS: isS, MK: MK, T: T, S: S, D: D, F: F, V: V, IX: IX, topFirst: topFirst, CATS: CATS, NOC: NOC, tg: tg, W: W, BOT: BOT, esc: esc, t: t, L: L, money: money, catById: catById, shopById: shopById, prodById: prodById, th: th, api: api, toast: toast, render: render, rerender: rerender, save: save, header: header, tabbar: tabbar, catTop: catTop, homeBanners: homeBanners, grid: grid, pgrid: pgrid, skelGrid: skelGrid, errBlock: errBlock, noData: noData, partBar: partBar, rulesFoot: rulesFoot, loading: loading, route: route, haptic: haptic, color: color, cityOf: cityOf }) : null;
   // ---------- запуск ----------
   const cssv = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const hex = (v) => (/^#[0-9a-f]{6}$/i.test(v) ? v : '');
