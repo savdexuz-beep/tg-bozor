@@ -353,7 +353,7 @@ window.BOZOR_MM = function (E) {
     let h = o.p(id); const p = E.prodById(id); if (!p) return h;
     const k = kind(p), a = p.attrs || {}, rows = fieldsOf(k, p.cat).filter((f) => has(a[f.key])).map((f) => {
       const v = f.type === 'links' ? '<span class="mmlinks">' + a[f.key].filter(okUrl).map((u) => '<button class="chip" data-mmlink="' + esc(u) + '">' + I('🔗') + ' ' + esc(host(u)) + '</button>').join('') + '</span>' : esc(show(f, a[f.key]));
-      return v ? '<div><dt>' + esc(LL(f)) + '</dt><dd>' + v + '</dd></div>' : '';
+      return v ? '<div><dt>' + esc(LL(f).replace(/\s*\((?:например|masalan)[^)]*\)/i, '')) + '</dt><dd>' + v + '</dd></div>' : '';
     }).join('');
     const sp = (k === 'request' ? '<div style="margin:-4px 0 10px"><span class="mmrq">' + t('mmReq') + '</span></div>' : '') + (rows ? '<div class="mmspecs"><div class="h2">' + t('specs') + '</div><dl>' + rows + '</dl></div>' : '');
     if (sp) h = h.replace('<!--specs-->', () => sp);
