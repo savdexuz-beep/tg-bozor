@@ -91,8 +91,8 @@ window.BOZOR_MM = function (E) {
     if (f.type === 'bool') return v === true ? t('yes') : v === false ? t('no') : '';
     if (f.type === 'number') return Number.isFinite(+v) ? num(+v) : '';
     if (f.type === 'dims') return Array.isArray(v) && v.length === 3 ? v.map((x) => num(+x)).join(' × ') : '';
-    if (f.type === 'tags') return (Array.isArray(v) ? v : []).join(', ');
-    return typeof v === 'string' ? v : '';
+    if (f.type === 'tags') return (Array.isArray(v) ? v : []).map(E.bi).join(', ');
+    return typeof v === 'string' ? E.bi(v) : '';
   }
   const unitOf = (f) => { const m = /,\s*([^,]{1,12})$/.exec(LL(f)); return m ? m[1] : ''; }; // «Qalinligi, mm» → «mm»
 
@@ -325,7 +325,7 @@ window.BOZOR_MM = function (E) {
     const pop = MAIN === 'product' && main.length > 6 && main.some((p) => p.sold > 0) && !D.part ? '<div class="sec"><div class="h2">' + t('popular') + '</div>' + E.grid(main.slice().sort((a, b) => b.sold - a.sold).slice(0, 10)) + '</div>' : '';
     const shops = E.IX.shops.filter((s) => !s.client);
     return hd + cats + top + (main.length ? '<div class="sec newest"><div class="h2">' + t('newest') + more(MAIN) + '</div>' + E.grid(main.slice(0, 6)) + '</div>' : '') + secs +
-      (shops.length && !D.part ? '<div class="sec"><div class="h2">' + t('shops') + '</div><div class="chips" style="padding:0">' + shops.slice(0, 20).map((s) => '<button class="chip" data-go="#shop/' + esc(s.id) + '">' + I(s.emoji || '🏪') + ' ' + esc(s.name) + '</button>').join('') + (shops.length > 20 ? '<button class="chip on" data-go="#shops">' + t('allShops') + ' ›</button>' : '') + '</div></div>' : '') + pop + (D.products.length < 20 && !D.part ? mainCard() : '') + E.rulesFoot() + E.tabbar('home');
+      (shops.length && !D.part ? '<div class="sec"><div class="h2">' + t('shops') + '</div><div class="chips" style="padding:0">' + shops.slice(0, 20).map((s) => '<button class="chip" data-go="#shop/' + esc(s.id) + '">' + I(s.emoji || '🏪') + ' ' + esc(E.snm(s)) + '</button>').join('') + (shops.length > 20 ? '<button class="chip on" data-go="#shops">' + t('allShops') + ' ›</button>' : '') + '</div></div>' : '') + pop + (D.products.length < 20 && !D.part ? mainCard() : '') + E.rulesFoot() + E.tabbar('home');
   };
   const fitsAt = (p, at) => Object.keys(at).every((key) => { const v = (p.attrs || {})[key], w = at[key]; return w === true ? v === true : Array.isArray(v) ? v.includes(w) : v === w; });
   function attrChips(c) { // null — у раздела нет полей-фильтров

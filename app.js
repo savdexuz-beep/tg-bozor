@@ -22,6 +22,7 @@
   // ---------- тексты ----------
   const T = {
     uz: {
+      trAuto: 'Avtomatik tarjima', trOrig: 'Asl matnni ko‘rsatish', trShow: 'Tarjimani ko‘rsatish',
       search: 'Mahsulot yoki do‘kon qidirish', home: 'Bosh sahifa', catalog: 'Katalog', cart: 'Savat', orders: 'Buyurtmalar', profile: 'Profil',
       cats: 'Kategoriyalar', newest: 'Yangi mahsulotlar', popular: 'Ommabop', all: 'Hammasi', shops: 'Do‘konlar',
       add: 'Savatga', inCart: 'Savatda ✓', buyNow: 'Savatga qo‘shish', variant: 'Variantni tanlang',
@@ -105,6 +106,7 @@
       catOther: 'Boshqa', rules: 'Taqiqlangan: qurol, dori-darmon (retsept bo‘yicha), alkogol va tamaki, qalbaki mahsulotlar, kattalar uchun mahsulotlar.'
     },
     ru: {
+      trAuto: 'Переведено автоматически', trOrig: 'Показать оригинал', trShow: 'Показать перевод',
       search: 'Поиск товаров и магазинов', home: 'Главная', catalog: 'Каталог', cart: 'Корзина', orders: 'Заказы', profile: 'Профиль',
       cats: 'Категории', newest: 'Новинки', popular: 'Популярное', all: 'Все', shops: 'Магазины',
       add: 'В корзину', inCart: 'В корзине ✓', buyNow: 'Добавить в корзину', variant: 'Выберите вариант',
@@ -250,15 +252,20 @@
   const KEYC = V2 ? 'bozor_' + MK.id + '_cat_v1' : 'tgbozor_cat_v1';
   const save = () => { const v = JSON.stringify(S); try { localStorage.setItem(KEY, v); } catch (e) { try { localStorage.removeItem(KEYC); localStorage.setItem(KEY, v); } catch (x) {} } };
   const t = (k) => T[S.lang][k] || T.ru[k] || k;
-  const L = (o) => (o && (o[S.lang] || o.ru)) || '';
+  const L = (o) => (o && (o[S.lang] || o.ru || o.uz)) || '';
+  // «Sariq / жёлтый», «Toshkent. / Ташкент.»: one side Latin, the other Cyrillic — show the part of the UI language; data and orders keep the whole string
+  const scr = (x) => { const c = (x.match(/[а-яё]/gi) || []).length, l = (x.match(/[a-z]/gi) || []).length; return c > 1 && c > l * 2 ? 'ru' : l > 1 && l > c * 2 ? 'uz' : ''; };
+  const bi = (s) => { const v = String(s == null ? '' : s), a = v.split(/\s+\/\s+/); if (a.length !== 2) return v; const k = a.map(scr); return k[0] && k[1] && k[0] !== k[1] && a[0].replace(/\D/g, '') === a[1].replace(/\D/g, '') ? a[k.indexOf(S.lang)] : v; };
   const D = { shops: [], products: [], loaded: false, me: null, myProducts: [], shopOrders: null, myOrders: null, admin: null, gst: {} };
 
   const pmap = (p) => (MM ? MM.pm(pmap0(p), p) : pmap0(p));
-  const pmap0 = (p) => ({ id: p.id, shop: p.shop, cat: p.cat, uz: p.title_uz, ru: p.title_ru, descr: p.descr || '', price: +p.price, old: +p.old_price || 0, e: p.emoji || '📦', vars: p.vars || [], q: p.q || '', stock: p.stock, sold: p.sold || 0, views: p.views || 0, photos: p.photos || [], video: p.video || '', vlink: p.video_link || '', top: p.top_until ? Date.parse(p.top_until) || 0 : 0, status: p.status || 'ok', recheck: !!p.recheck, reason: p.reject_reason, created: Date.parse(p.created_at) || 0, lite: !!p.lite, pn: p.lite ? +p.photos_n || 0 : (p.photos || []).length });
+  const pmap0 = (p) => ({ id: p.id, shop: p.shop, cat: p.cat, uz: p.title_uz, ru: p.title_ru, descr: p.descr || '', price: +p.price, old: +p.old_price || 0, e: p.emoji || '📦', vars: p.vars || [], q: p.q || '', stock: p.stock, sold: p.sold || 0, views: p.views || 0, photos: p.photos || [], video: p.video || '', vlink: p.video_link || '', top: p.top_until ? Date.parse(p.top_until) || 0 : 0, status: p.status || 'ok', recheck: !!p.recheck, reason: p.reject_reason, created: Date.parse(p.created_at) || 0, lite: !!p.lite, tr: !!p.tr, orig: p.orig || '', pn: p.lite ? +p.photos_n || 0 : (p.photos || []).length });
   // каталог приходит кратким (lite: начало описания и первое фото); полные описание и фото товара догружает loadFull при открытии.
   // FULL — полные ответы по id, FS — ход догрузки (load | ok | err | no — сервер полного не отдал | gone — не продаётся), XP/XS — открытые по ссылке товар и магазин, которых ещё нет в каталоге.
   // Форма продавца, «скрыть» и копия берут данные только из D.myProducts (ответ me, он всегда полный).
   const FULL = new Map(), XP = new Map(), XS = new Map(), FS = {};
+  // p.lg — на каком языке пришло описание (сервер переводит по lang); ORIG — у кого сейчас открыт оригинал вместо перевода
+  const ORIG = new Set(), oldLang = (p) => p.lg !== undefined && p.lg !== S.lang;
   const LDESC = 160, TOP = 60; // длина краткого описания на сервере; сколько новых товаров просим для первого показа
   const hasMedia = (p) => (p.pn > 0 || !!p.video) ? 1 : 0; // объявления с фото/видео выше (владелец 18.12)
   const mediaFirst = (cmp) => (a, b) => (hasMedia(b) - hasMedia(a)) || cmp(a, b);
@@ -273,7 +280,7 @@
     }
     return up.concat(rest);
   }
-  const fill = (p, x) => { p.descr = x.descr || ''; p.photos = x.photos || []; p.pn = p.photos.length; p.lite = false; p._n = undefined; };
+  const fill = (p, x) => { p.descr = x.descr || ''; p.photos = x.photos || []; p.pn = p.photos.length; p.lite = false; p.tr = !!x.tr; p.orig = x.orig || ''; p.lg = S.lang; p._n = undefined; };
   const sameAs = (p, x) => (x.descr || '').startsWith(p.descr) && (x.photos || []).length === p.pn && (x.photos || [])[0] === p.photos[0]; // товар с тех пор не меняли
   // индексы каталога: id→магазин/товар, число карточек у магазина, магазины с карточками, города; строятся один раз после загрузки
   const NOCITY = CITIES[CITIES.length - 1];
@@ -320,16 +327,16 @@
   const r1 = (sh) => (+sh.rating).toFixed(1).replace('.', ',');
   // город по-русски в русском интерфейсе; в данных и формах — узбекское имя
   const CITY_RU = { Toshkent: 'Ташкент', 'Toshkent viloyati': 'Ташкентская область', Samarqand: 'Самарканд', Buxoro: 'Бухара', Namangan: 'Наманган', Andijon: 'Андижан', 'Farg‘ona': 'Фергана', Nukus: 'Нукус', Qarshi: 'Карши', Termiz: 'Термез', Jizzax: 'Джизак', Guliston: 'Гулистан', Navoiy: 'Навои', Urganch: 'Ургенч', 'Butun O‘zbekiston': 'Весь Узбекистан' };
-  const cityName = (c) => (S.lang === 'ru' && CITY_RU[c]) || c;
+  const cityName = (c) => (S.lang === 'ru' ? CITY_RU[c] : Object.keys(CITY_RU).find((k) => CITY_RU[k] === c)) || c;
   // имена, которые мы сами дали собранным объявлениям («Texnika sotuvchi 0110»), показываем на языке страницы
-  const AUTOSH = /^\s*(?:(?:mebel|texnika|material|dizayn|it)\s+)?(sotuvchi|usta|ish beruvchi|продавец|мастер|работодатель)(?:\s*#?\s*(\d+))?\s*$/i;
-  const snm = (sh) => { const n = String((sh && sh.name) || ''), m = AUTOSH.exec(n); if (!m) return n; const k = /^(u|м)/i.test(m[1]) ? ['Usta', 'Мастер'] : /^(i|р)/i.test(m[1]) ? ['Ish beruvchi', 'Работодатель'] : ['Sotuvchi', 'Продавец']; return k[S.lang === 'ru' ? 1 : 0] + (m[2] ? ' ' + m[2] : ''); };
+  const AUTOSH = /^\s*(?:(?:mebel|texnika|material|dizayn|it)\s+)?(sotuvchi|usta|ish beruvchi|ijrochi|продавец|мастер|работодатель|исполнитель)(?:\s*#?\s*(\d+|@\w+))?\s*$/i;
+  const snm = (sh) => { const n = bi((sh && sh.name) || ''), m = AUTOSH.exec(n); if (!m) return n; const k = /^(ij|исп)/i.test(m[1]) ? ['Ijrochi', 'Исполнитель'] : /^(u|м)/i.test(m[1]) ? ['Usta', 'Мастер'] : /^(i|р)/i.test(m[1]) ? ['Ish beruvchi', 'Работодатель'] : ['Sotuvchi', 'Продавец']; return k[S.lang === 'ru' ? 1 : 0] + (m[2] ? ' ' + m[2] : ''); };
   const cityLbl = (sh) => (sh && sh.city ? cityName(sh.city) : t('noCity')); // город не известен — не пишем «вся страна»
   // у заявки — город, который написал покупатель
   const cityAt = (p, sh) => (MM && MM.city(p) ? cityName(MM.city(p)) : cityLbl(sh));
   // магазин из Telegram: автоматическое двуязычное описание заменяет одна строка на языке интерфейса
   const fromTg = (sh) => !!sh.about_tg || (/olindi\.[\s\S]*@savdex_admin/.test(sh.about || '') && /Объявление взято/.test(sh.about));
-  const aboutHtml = (sh) => (fromTg(sh) ? (sh.chat === true ? '' : '<div class="small muted tgab">' + t('tgAbout') + ' <a href="https://t.me/savdex_admin" data-cl="1" target="_blank" rel="noopener">@savdex_admin</a></div>') : sh.about ? '<div class="small tgab">' + esc(sh.about) + '</div>' : '');
+  const aboutHtml = (sh) => (fromTg(sh) ? (sh.chat === true ? '' : '<div class="small muted tgab">' + t('tgAbout') + ' <a href="https://t.me/savdex_admin" data-cl="1" target="_blank" rel="noopener">@savdex_admin</a></div>') : sh.about ? '<div class="small tgab">' + esc(bi(sh.about)) + '</div>' : '');
   const rateTxt = (sh) => (hasRev(sh) ? ' · ' + Io('★', 'st-ic') + ' ' + r1(sh) + ' · ' + revs(+sh.reviews) : '');
   const shopLink = (id) => MM ? MM.link('s_' + id) : 'https://t.me/' + BOT + '?startapp=s_' + id;
   const inviteText = (s) => MM ? MM.invite(s) : 'Assalomu alaykum! TG-Bozorda «' + s.name + '» do‘koningizni ochdik va mahsulotlaringizni qo‘ydik. Havolani oching, do‘kon sizniki bo‘ladi.\n\nЗдравствуйте! Мы открыли ваш магазин «' + s.name + '» в TG-Bozor и добавили товары. Откройте ссылку, и магазин станет вашим:\nhttps://t.me/' + BOT + '?startapp=c_' + s.claim;
@@ -371,8 +378,8 @@
   // готовый текст объявления для Telegram-групп (формат, к которому привыкли в барахолках)
   function postText(p) {
     const sh = shopById(p.shop) || (D.me && D.me.shop) || {};
-    return (p.e || '📦') + ' ' + L(p) + '\n' + (p.descr ? p.descr.slice(0, 300) + '\n' : '') + (p.vars.length ? '📐 ' + p.vars.join(', ') + '\n' : '') +
-      '💰 ' + pr(p) + (p.old ? ' (' + money(p.old) + ' ❌)' : '') + '\n' + (sh.city ? '📍 ' + sh.city + '\n' : '') +
+    return (p.e || '📦') + ' ' + L(p) + '\n' + (p.descr ? (p.orig || p.descr).slice(0, 300) + '\n' : '') + (p.vars.length ? '📐 ' + p.vars.map(bi).join(', ') + '\n' : '') +
+      '💰 ' + pr(p) + (p.old ? ' (' + money(p.old) + ' ❌)' : '') + '\n' + (sh.city ? '📍 ' + cityName(sh.city) + '\n' : '') +
       (isReq(p) ? '👉 ' + t('reqPost') : '🛒 ' + t('order')) + ': ' + prodLink(p.id) + (sh.contact ? '\n💬 ' + sh.contact : '');
   }
   // разбор вставленного объявления: название, цена, старая цена, варианты, описание
@@ -459,6 +466,7 @@
     const ac = ms && window.AbortController ? new AbortController() : null, tm = ac ? setTimeout(() => ac.abort(), ms) : 0;
     try {
       if (MM) body = MM.req(action, body);
+      if (action !== 'view' || (body && body.full)) body = Object.assign({ lang: S.lang }, body); // the server keeps it: bot notices come in this language
       const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', 'x-init-data': tg ? tg.initData : '' }, body: JSON.stringify(Object.assign({ action: action }, body || {}, V2 ? { market: MK.id } : null)), signal: ac ? ac.signal : undefined });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) { const e = new Error(j.error || 'http ' + r.status); e.code = r.status; e.data = j; throw e; }
@@ -471,7 +479,7 @@
     D.shops.forEach((x) => sm.set(x.id, x)); D.products.forEach((p) => pm.set(p.id, p));
     // повтор «магазин + название + цена + описание» в списках показываем один раз (остаётся с фото и новее); по ссылке и в корзине открывается любой
     const one = new Set();
-    D.products.slice().sort((a, b) => (isTop(b) - isTop(a)) || mediaFirst((x, y) => y.created - x.created)(a, b)).forEach((p) => { const k = [p.shop, String(p.uz || '').trim().toLowerCase(), String(p.ru || '').trim().toLowerCase(), p.price, String(p.descr || '').replace(/\s+/g, ' ').trim().toLowerCase(), p.q || ''].join('|'); p.dup = one.has(k); one.add(k); if (!p.dup) cnt.set(p.shop, (cnt.get(p.shop) || 0) + 1); });
+    D.products.slice().sort((a, b) => (isTop(b) - isTop(a)) || mediaFirst((x, y) => y.created - x.created)(a, b)).forEach((p) => { const k = [p.shop, String(p.uz || '').trim().toLowerCase(), String(p.ru || '').trim().toLowerCase(), p.price, p.tr ? String(p.descr || '').replace(/\D/g, '') : String(p.descr || '').replace(/\s+/g, ' ').trim().toLowerCase(), p.tr ? '' : p.q || ''].join('|'); p.dup = one.has(k); one.add(k); if (!p.dup) cnt.set(p.shop, (cnt.get(p.shop) || 0) + 1); });
     IX.s = sm; IX.p = pm; IX.cnt = cnt; IX.home = null;
     IX.shops = D.shops.filter((x) => cnt.get(x.id) > 0).sort((a, b) => cnt.get(b.id) - cnt.get(a.id)); // магазины без карточек не показываем
     const cs = new Set(IX.shops.map((x) => x.city).filter(Boolean)); if (MM) D.products.forEach((p) => { if (MM.city(p)) cs.add(MM.city(p)); }); IX.cities = CITIES.filter((c) => cs.delete(c)).concat([...cs].sort());
@@ -481,24 +489,24 @@
   const PDEF = { title_uz: '', title_ru: '', descr: '', price: 0, old_price: 0, stock: 0, vars: [], photos: [], video: '', video_link: '', sold: 0, views: 0, status: 'ok', q: '' };
   const SDEF = { name: '', city: '', contact: '', about: '', emoji: '', color: '', delivery: [], chat: false, reviews: 0 };
   const fullShape = (d) => (!d.slim ? d : { products: d.products.map((p) => p && Object.assign({}, PDEF, p)), shops: d.shops.map((s) => s && Object.assign({}, SDEF, s)) });
-  let VER = ''; // версия полного каталога, что сейчас на экране: с ней сервер может ответить «не изменился»
+  let VER = '', VERL = ''; // версия и язык полного каталога, что сейчас на экране: с ними сервер может ответить «не изменился»
   // ответ catalog: products/shops обязаны быть массивами (products:null = ошибка); дубли по id убираем
-  function applyCat(d, part) {
+  function applyCat(d, part, lg) {
     if (!d || !Array.isArray(d.products) || !Array.isArray(d.shops)) throw new Error('bad catalog');
     d = fullShape(d);
     const sm = new Map(), pm = new Map();
     d.shops.forEach((x) => { if (x && x.id != null && !sm.has(x.id)) sm.set(x.id, x); });
-    d.products.forEach((p) => { if (p && p.id != null && !pm.has(p.id)) pm.set(p.id, pmap(p)); });
-    pm.forEach((p, id) => { const x = p.lite && FULL.get(id); if (!x) return; if (sameAs(p, x)) fill(p, x); else { FULL.delete(id); if (FS[id] !== 'load') delete FS[id]; } });
+    d.products.forEach((p) => { if (p && p.id != null && !pm.has(p.id)) { const x = pmap(p); x.lg = lg; pm.set(p.id, x); } });
+    pm.forEach((p, id) => { const x = (p.lite || p.tr) && lg === S.lang && FULL.get(id); if (!x) return; if (p.lite ? sameAs(p, x) : x.descr === p.descr) fill(p, x); else { FULL.delete(id); if (FS[id] !== 'load') delete FS[id]; } });
     if (!part) { XP.forEach((x, id) => { if (!pm.has(id)) delete FS[id]; }); XP.clear(); XS.clear(); } // открыт по ссылке, а в каталоге его нет — спросим сервер ещё раз, а не скажем «не найдено»
     D.part = !!part; D.shops = [...sm.values()]; D.products = [...pm.values()]; reindex();
   }
   // последний удачный каталог — в localStorage; не помещается — пропускаем молча
-  function saveCat(d) {
-    idle(() => { try { const v = JSON.stringify({ at: Date.now(), slim: d.slim, ver: d.ver, shops: d.shops, products: d.products }); if (v.length > (d.slim ? 4.5e6 : 3e6)) throw new Error('big'); localStorage.setItem(KEYC, v); } catch (e) { try { localStorage.removeItem(KEYC); } catch (x) {} } });
+  function saveCat(d, lg) {
+    idle(() => { try { const v = JSON.stringify({ at: Date.now(), slim: d.slim, ver: d.ver, lang: lg, shops: d.shops, products: d.products }); if (v.length > (d.slim ? 4.5e6 : 3e6)) throw new Error('big'); localStorage.setItem(KEYC, v); } catch (e) { try { localStorage.removeItem(KEYC); } catch (x) {} } });
   }
   function loadCached() {
-    try { const c = JSON.parse(localStorage.getItem(KEYC) || 'null'); if (c && Array.isArray(c.products) && c.products.length) { applyCat(c); D.loaded = true; D.firstShown = true; VER = c.slim && c.ver ? c.ver : ''; } } catch (e) {}
+    try { const c = JSON.parse(localStorage.getItem(KEYC) || 'null'); if (c && Array.isArray(c.products) && c.products.length) { applyCat(c, false, c.lang || ''); D.loaded = true; D.firstShown = true; VER = c.slim && c.ver ? c.ver : ''; VERL = c.lang || ''; } } catch (e) {}
   }
   let catSeq = 0, catRun = null, catAgain = false;
   // D.part — показана только первая порция, весь каталог ещё в пути; D.wait — запрос каталога идёт; D.loaded — каталог целиком (или сбой)
@@ -512,23 +520,23 @@
     return run;
   }
   async function loadCat() {
-    const my = ++catSeq; D.wait = true; // устаревший ответ не затирает свежий
+    const my = ++catSeq, lg = S.lang; D.wait = true; // устаревший ответ не затирает свежий
     try {
       let d = null;
       if (!D.products.length) { // показать нечего: сначала самые новые товары, потом весь каталог
         try { d = await api('catalog', { top: TOP, lite: 1, slim: 1 }, 20000); } catch (e) { if (!e.code) throw e; }
         if (my !== catSeq) return;
         // нет top в ответе — старый сервер прислал всё сразу; товаров меньше, чем просили, — это и есть весь каталог
-        if (d && d.top && Array.isArray(d.products) && Array.isArray(d.shops) && d.products.length >= d.top) { applyCat(d, 1); animNext = !D.firstShown; D.firstShown = true; stay(rerender); d = null; }
+        if (d && d.top && Array.isArray(d.products) && Array.isArray(d.shops) && d.products.length >= d.top) { applyCat(d, 1, lg); animNext = !D.firstShown; D.firstShown = true; stay(rerender); d = null; }
       }
       // весь каталог — полностью (без lite): поиск идёт по всему описанию, а в кеше лежат те же данные, что у прежних версий
-      if (!d) d = await api('catalog', Object.assign({ slim: 1 }, VER ? { have: VER } : null), 60000);
+      if (!d) d = await api('catalog', Object.assign({ slim: 1 }, VER && VERL === lg ? { have: VER } : null), 60000);
       if (my !== catSeq) return;
       if (d && d.same) { D.loaded = true; D.loadErr = false; D.stale = false; }
       else {
-        applyCat(d); D.loaded = true; D.loadErr = false; D.stale = false; animNext = !D.firstShown; D.firstShown = true;
-        VER = d.slim && d.ver ? d.ver : '';
-        saveCat(d);
+        applyCat(d, false, lg); D.loaded = true; D.loadErr = false; D.stale = false; animNext = !D.firstShown; D.firstShown = true;
+        VER = d.slim && d.ver ? d.ver : ''; VERL = lg;
+        saveCat(d, lg);
       }
       loadExtra();
     } catch (e) {
@@ -539,15 +547,16 @@
   }
   // полная карточка открытого товара; again — повтор, просмотр второй раз не считаем
   async function loadFull(id, again) {
-    FS[id] = 'load';
+    const lg = S.lang; FS[id] = 'load';
     try {
       const r = await api('view', again ? { pid: id, full: 1, nocount: 1 } : { pid: id, full: 1 }, 30000), x = r.product, p = IX.p.get(id);
+      if (lg !== S.lang) return; // язык уже сменили — ответ на старом языке не нужен
       if (!r.ok) throw new Error('bad');
       if (x && x.id === id && Array.isArray(x.photos)) {
         FULL.set(id, x); FS[id] = 'ok';
-        if (p) fill(p, x); else { XP.set(id, pmap(x)); if (r.shop && r.shop.id) XS.set(r.shop.id, r.shop); }
+        if (p) fill(p, x); else { const n = pmap(x); n.lg = lg; XP.set(id, n); if (r.shop && r.shop.id) XS.set(r.shop.id, r.shop); }
       } else FS[id] = 'no';
-    } catch (e) { FS[id] = e.code === 404 ? 'gone' : 'err'; }
+    } catch (e) { if (lg !== S.lang) return; FS[id] = e.code === 404 ? 'gone' : 'err'; }
     fullDraw(id);
   }
   const fsClear = () => Object.keys(FS).forEach((k) => { if (FS[k] === 'err' || FS[k] === 'no') delete FS[k]; }); // новый вход на экран — новая попытка
@@ -558,6 +567,10 @@
     const same = p && ds && (g ? !!im && im.getAttribute('src') === p.photos[0] && ph.length === p.pn - 1 : !p.pn);
     if (!same) { stay(rerender); return; }
     stay(() => { ds.innerHTML = descHtml(p); ph.forEach((x, i) => { x.outerHTML = p.lite ? gph(p) : gimg(p.photos[i + 1]); }); });
+  }
+  function setLang(l) {
+    S.lang = l; save(); FULL.clear(); ORIG.clear(); Object.keys(FS).forEach((k) => delete FS[k]);
+    catSeq++; catRun = null; catAgain = false; D.slow = false; loadCatalog(); stay(rerender);
   }
   const noData = () => D.loadErr && !D.products.length; // есть что показать — показываем
   const errBlock = () => '<div class="empty">' + art('offline', '📡') + '<b>' + t('loadFail') + '</b><br>' + t('loadFailS') + '<br><br><button class="btn" style="padding:12px 22px" data-retry="1">' + t('retry') + '</button></div>';
@@ -589,7 +602,7 @@
   // ---------- общие куски ----------
   function header(o) {
     o = o || {};
-    const back = o.back ? '<button class="back" data-act="back" aria-label="back">‹</button>' : '';
+    const back = o.back ? '<button class="back" data-act="back" aria-label="' + t('chatBack') + '">‹</button>' : '';
     const title = o.title ? '<div class="title">' + esc(o.title) + '</div>' : MM ? MM.logo() : '<div class="logo"><img src="logo.svg" alt="" width="43" height="33"><span>TG-<b>Bozor</b></span></div>';
     const lang = '<div class="lang"><button data-lang="uz" class="' + (S.lang === 'uz' ? 'on' : '') + '">UZ</button><button data-lang="ru" class="' + (S.lang === 'ru' ? 'on' : '') + '">RU</button></div>';
     // кнопка фильтров в поиске — только в большой шапке главной: обычная ссылка в каталог (там своя кнопка фильтров #fbtn)
@@ -709,7 +722,7 @@
 
   // ---------- доставка и оплата ----------
   const DC = CITIES.slice(0, -1);
-  const dcName = (c) => (c === '*' ? t('dOther') : c);
+  const dcName = (c) => (c === '*' ? t('dOther') : cityName(c));
   // цена доставки магазина: число, null — по договорённости, -1 — так получить нельзя (сервер считает заново)
   function dprice(sh, goods) {
     const l = sh.delivery || [];
@@ -1056,8 +1069,8 @@
   // точки под галереей, как у баннеров: по одной на слайд (видео и места недогруженных фото тоже); больше 10 — «3 / 12»
   const gdots = (n) => (n < 2 ? '' : n > 10 ? '<div class="gcnt small muted" aria-hidden="true">1 / ' + n + '</div>' : '<div class="dots gdots" aria-hidden="true"><i class="on"></i>' + '<i></i>'.repeat(n - 1) + '</div>');
   const gph = (p) => '<div class="gph">' + (FS[p.id] === 'load' ? '<span class="shm"></span>' : '<span aria-hidden="true">' + I('📷') + '</span>') + '</div>'; // место фото, которое ещё не догрузилось
-  function linkify(p) {
-    const s = p.descr, txt = prodText(p), re = /(^|[^\w@.\/])(?:@([a-z]\w{3,31})(?!\w|\.\w)|(\+?\d[\d ()-]{7,}\d))(?![\d])/gi;
+  function linkify(p, s) {
+    const txt = prodText(p), re = /(^|[^\w@.\/])(?:@([a-z]\w{3,31})(?!\w|\.\w)|(\+?\d[\d ()-]{7,}\d))(?![\d])/gi;
     let out = '', last = 0, m;
     while ((m = re.exec(s))) {
       const at = m.index + m[1].length, raw = m[0].slice(m[1].length);
@@ -1074,11 +1087,18 @@
     }
     return out + esc(s.slice(last));
   }
-  const descHtml = (p) => (p.descr ? linkify(p).replace(/\n/g, '<br>') + (p.lite && Array.from(p.descr).length >= LDESC ? '…' : '') : isS(p) ? '' : t('noDesc')) + (!p.lite ? '' :
-    FS[p.id] === 'gone' ? '<div class="note fnote" role="status">' + t('chatGone') + '</div>' : FS[p.id] === 'err' || FS[p.id] === 'no' ? '<div class="note fnote" role="status">' + t('fullErr') + ' <button class="link" data-full="' + esc(p.id) + '">' + t('retry') + '</button></div>' : '<div class="small muted" role="status">' + t('loading') + '</div>');
+  const descHtml = (p) => {
+    const st = FS[p.id], bad = st === 'gone' || st === 'err' || st === 'no', stale = oldLang(p), o = ORIG.has(p.id), own = o && !!p.orig;
+    const s = stale && !bad ? '' : own ? p.orig : p.descr; // пока едет перевод, текст на прежнем языке не показываем
+    const body = s ? linkify(p, s).replace(/\n/g, '<br>') + (p.lite && !own && Array.from(s).length >= LDESC ? '…' : '') : stale || isS(p) ? '' : t('noDesc');
+    const line = p.tr && !stale ? '<button type="button" class="link trline" data-tr="' + esc(p.id) + '" aria-pressed="' + o + '">' + (o ? t('trShow') : t('trAuto') + ' · ' + t('trOrig')) + '</button>' : '';
+    return body + line + (!p.lite && !stale && !(o && p.tr && !p.orig) ? '' :
+      st === 'gone' ? '<div class="note fnote" role="status">' + t('chatGone') + '</div>' : bad ? '<div class="note fnote" role="status">' + t('fullErr') + ' <button class="link" data-full="' + esc(p.id) + '">' + t('retry') + '</button></div>' : '<div class="small muted" role="status">' + t('loading') + '</div>');
+  };
   V.p = (id) => {
     const p = prodById(id);
-    if (!p || p.lite) { if (!FS[id]) loadFull(id, viewed[id]); viewed[id] = 1; }
+    // полное описание: краткая карточка, другой язык или перевод без оригинала
+    if (!p || p.lite || oldLang(p) || (p.tr && !p.orig)) { if (!FS[id]) loadFull(id, viewed[id] || !!(p && ownShop(p.shop) && !p.lite)); viewed[id] = 1; }
     if (!p) return header({ back: true, title: '' }) + (!D.loaded || D.wait || FS[id] === 'load' ? loading() : D.loadErr || FS[id] === 'err' ? errBlock() : '<div class="empty">' + art('search', '🔎') + t('nothing') + '</div>');
     const sh = shopById(p.shop) || {};
     seenAdd(id);
@@ -1087,7 +1107,7 @@
     if (!mine && !stSeen[id]) { stSeen[id] = 1; ST.ev('view', p.cat); }
     if (!viewed[id] && !mine) { viewed[id] = 1; api('view', { pid: id }).catch(() => {}); }
     const gallery = p.photos.length || p.video ? '<div class="gallery">' + (p.video ? vtag(p) : '') + p.photos.map(gimg).join('') + gph(p).repeat(Math.max(0, p.pn - p.photos.length)) + '</div>' + gdots(Math.max(p.pn, p.photos.length) + (p.video ? 1 : 0)) : '<div class="ppic noimg"' + tint(sh) + '>' + noPhoto(p) + '</div>';
-    const vars = p.vars.length ? '<div class="small muted" style="font-weight:700">' + t('variant') + '</div><div class="vars">' + p.vars.map((v) => '<button class="var ' + (sel[id] === v ? 'on' : '') + '" data-var="' + esc(v) + '">' + esc(v) + '</button>').join('') + '</div>' : '';
+    const vars = p.vars.length ? '<div class="small muted" style="font-weight:700">' + t('variant') + '</div><div class="vars">' + p.vars.map((v) => '<button class="var ' + (sel[id] === v ? 'on' : '') + '" data-var="' + esc(v) + '">' + esc(bi(v)) + '</button>').join('') + '</div>' : '';
     const more = D.products.filter((x) => x.shop === p.shop && x.id !== p.id && !x.dup).slice(0, 4);
     const simil = D.products.filter((x) => x.cat === p.cat && x.shop !== p.shop && !x.dup).sort((a, b) => Math.abs(a.price - p.price) - Math.abs(b.price - p.price)).slice(0, 4);
     // продавец не подключён: вместо остатка на складе (его никто не проверял) — одна строка «город · дата · объявление из Telegram»
@@ -1147,7 +1167,7 @@
   const offRow = (c) => {
     const p = !GONE.has(c.pid) && prodById(c.pid), sh = p ? shopById(p.shop) || {} : {};
     const ways = p ? icons(sh.contact, t('askHi') + '\n«' + L(p) + '»' + (c.v ? ' (' + c.v + ')' : '') + ' — ' + pr(p) + '\n' + prodLink(p.id), sh) : '';
-    return '<div class="citem off"><div class="mini" aria-hidden="true">' + I('📦') + '</div><div class="cn"><div class="' + (p ? '' : 'nm') + '">' + esc(p ? L(p) : cName(c)) + (c.q > 1 ? ' × ' + c.q : '') + '</div>' + (c.v ? '<div class="small muted">' + esc(c.v) + '</div>' : '') + (p ? '<button class="link small offgo" data-go="#p/' + esc(c.pid) + '">' + t('cartOff') + ' ›</button>' + ways : '<div class="na">' + t('noStock') + '</div>') + '</div><button class="chip rm" data-rm="' + c.i + '">' + t('rmItem') + '</button></div>';
+    return '<div class="citem off"><div class="mini" aria-hidden="true">' + I('📦') + '</div><div class="cn"><div class="' + (p ? '' : 'nm') + '">' + esc(p ? L(p) : cName(c)) + (c.q > 1 ? ' × ' + c.q : '') + '</div>' + (c.v ? '<div class="small muted">' + esc(bi(c.v)) + '</div>' : '') + (p ? '<button class="link small offgo" data-go="#p/' + esc(c.pid) + '">' + t('cartOff') + ' ›</button>' + ways : '<div class="na">' + t('noStock') + '</div>') + '</div><button class="chip rm" data-rm="' + c.i + '">' + t('rmItem') + '</button></div>';
   };
   const offBlock = () => { const l = S.cart.map((c, i) => Object.assign({ i: i }, c)).filter((c) => !avail(c)); return l.length ? '<div class="cgroup">' + l.map(offRow).join('') + '</div>' : ''; };
   // корзину без каталога не показываем «пустой» и не помечаем всё недоступным
@@ -1167,7 +1187,7 @@
       const sh = shopById(sid) || {};
       return '<div class="cgroup"><div class="gh">' + Is(sh.emoji || '🏪') + esc(snm(sh)) + '<span class="muted small" style="margin-left:auto">' + esc(cityName(sh.city || '')) + '</span></div>' + by[sid].map((c) => {
         const i = S.cart.findIndex((x) => x.pid === c.pid && x.v === c.v);
-        return '<div class="citem"><div class="mini"' + tint(shopById(c.p.shop)) + '>' + pic(c.p, 'im') + '</div><div class="cn"><div>' + esc(L(c.p)) + '</div>' + (c.v ? '<div class="small muted">' + esc(c.v) + '</div>' : '') + '<b>' + money(c.p.price * c.q) + '</b></div>' +
+        return '<div class="citem"><div class="mini"' + tint(shopById(c.p.shop)) + '>' + pic(c.p, 'im') + '</div><div class="cn"><div>' + esc(L(c.p)) + '</div>' + (c.v ? '<div class="small muted">' + esc(bi(c.v)) + '</div>' : '') + '<b>' + money(c.p.price * c.q) + '</b></div>' +
           '<div class="qty"><button data-q="' + i + ':-1">−</button><span>' + c.q + '</span><button data-q="' + i + ':1">+</button></div></div>';
       }).join('') + '</div>';
     }).join('') + off +
@@ -1196,11 +1216,11 @@
       (tg ? '<button class="btn ghost" style="width:100%;margin:-4px 0 6px" data-contact="1">' + Is('📱') + t('shareContact') + '</button>' : '') +
       '<div class="small muted" style="margin:0 0 12px">' + t(tg ? 'youPhone' : 'youPhoneG') + '</div>' +
       '<div class="field"><label>' + t('way') + '</label><div class="seg"><button data-way="courier" class="' + (way === 'courier' ? 'on' : '') + '">' + Is('🚚') + t('courier') + '</button><button data-way="pickup" class="' + (way === 'pickup' ? 'on' : '') + '">' + Is('🏪') + t('pickup') + '</button></div></div>' +
-      (way === 'courier' ? '<div class="field"><label>' + t('cityBuy') + '</label><select id="f_city"><option value="">' + t('cityPick') + '</option>' + DC.map((c) => '<option' + (c === S.user.city ? ' selected' : '') + '>' + c + '</option>').join('') + '</select></div><div class="field"><label>' + t('address') + '</label><input id="f_addr" autocomplete="street-address" value="' + esc(S.user.addr || '') + '" placeholder="Chilonzor 5, 12-uy"></div>' : '') +
+      (way === 'courier' ? '<div class="field"><label>' + t('cityBuy') + '</label><select id="f_city"><option value="">' + t('cityPick') + '</option>' + DC.map((c) => '<option value="' + esc(c) + '"' + (c === S.user.city ? ' selected' : '') + '>' + esc(cityName(c)) + '</option>').join('') + '</select></div><div class="field"><label>' + t('address') + '</label><input id="f_addr" autocomplete="street-address" value="' + esc(S.user.addr || '') + '" placeholder="' + (S.lang === 'ru' ? 'Чиланзар, 5, дом 12' : 'Chilonzor 5, 12-uy') + '"></div>' : '') +
       '<div class="field"><label>' + t('comment') + '</label><textarea id="f_com" rows="2"></textarea></div>' +
       '<div class="field"><label>' + t('pay') + '</label><div class="note">' + Is('💵') + t(cards ? 'payNoteCard' : 'payNote') + '</div></div>' +
       '<div class="sum"><span>' + t('goods') + '</span><span>' + money(goods) + '</span></div>' +
-      (way === 'pickup' && !bad ? '' : ds.map((x) => '<div class="sum"><span>' + (way === 'pickup' ? Is('🏪') : Is('🚚')) + (ds.length > 1 || way === 'pickup' ? esc(x.sh.name || '') : t('delivery')) + '</span><span class="' + (x.v === -1 ? 'bad' : x.v === null ? 'muted' : '') + '">' + (needCity && (x.sh.delivery || []).length ? t('cityPick') : dtext(x.v)) + '</span></div>').join('')) +
+      (way === 'pickup' && !bad ? '' : ds.map((x) => '<div class="sum"><span>' + (way === 'pickup' ? Is('🏪') : Is('🚚')) + (ds.length > 1 || way === 'pickup' ? esc(snm(x.sh)) : t('delivery')) + '</span><span class="' + (x.v === -1 ? 'bad' : x.v === null ? 'muted' : '') + '">' + (needCity && (x.sh.delivery || []).length ? t('cityPick') : dtext(x.v)) + '</span></div>').join('')) +
       '<div class="sum total"><span>' + t('total') + '</span><span>' + money(total) + '</span></div>' + (ask && !needCity ? '<div class="small muted" style="text-align:right">' + t('plusDel') + '</div>' : '') + '<div style="height:70px"></div></div>' +
       '<div class="action"><div class="in"><button class="btn" data-place="1"' + (busy || bad ? ' disabled' : '') + '>' + t('place') + '</button></div></div>' + tabbar('cart');
   };
@@ -1221,11 +1241,11 @@
     const sh = o.bz_shops || {};
     let who;
     if (mode === 'buyer') who = Is(sh.emoji || '🏪') + esc(snm(sh)) + orderContact(o, sh);
-    else if (mode === 'admin') who = Is('🏪') + esc(sh.name || '') + ' · ' + Is('👤') + esc(o.name) + (sh.managed ? (o.phone ? ' · <a href="tel:' + esc(o.phone.replace(/[^\d+]/g, '')) + '">' + esc(o.phone) + '</a>' : '') + '<br>' + (o.way === 'pickup' ? Is('🏪') + t('pickup') : Is('📍') + esc((o.city ? o.city + ', ' : '') + o.addr)) + (o.comment ? '<br>' + Is('💬') + esc(o.comment) : '') + (sh.contact ? '<br>' + Is('🤝') + '<a' + extAttr(sh.contact, { plain: 1, tg: sh.tg }) + '>' + t('writeSeller') + ': ' + esc(sh.contact) + '</a>' : '') : '');
-    else who = (o.source === 'web' ? '<span class="st new">' + Is('🌐') + t('webOrder') + '</span> ' : '') + Is('👤') + esc(o.name) + (o.phone ? ' · <a href="tel:' + esc(o.phone.replace(/[^\d+]/g, '')) + '">' + esc(o.phone) + '</a>' : '') + '<br>' + (o.way === 'pickup' ? Is('🏪') + t('pickup') : Is('📍') + esc((o.city ? o.city + ', ' : '') + o.addr)) + (o.comment ? '<br>' + Is('💬') + esc(o.comment) : '') + icons(o.phone, t('buyerHi') + o.no, { tg: o.username || o.tg }, true);
+    else if (mode === 'admin') who = Is('🏪') + esc(sh.name || '') + ' · ' + Is('👤') + esc(o.name) + (sh.managed ? (o.phone ? ' · <a href="tel:' + esc(o.phone.replace(/[^\d+]/g, '')) + '">' + esc(o.phone) + '</a>' : '') + '<br>' + (o.way === 'pickup' ? Is('🏪') + t('pickup') : Is('📍') + esc((o.city ? cityName(o.city) + ', ' : '') + o.addr)) + (o.comment ? '<br>' + Is('💬') + esc(o.comment) : '') + (sh.contact ? '<br>' + Is('🤝') + '<a' + extAttr(sh.contact, { plain: 1, tg: sh.tg }) + '>' + t('writeSeller') + ': ' + esc(sh.contact) + '</a>' : '') : '');
+    else who = (o.source === 'web' ? '<span class="st new">' + Is('🌐') + t('webOrder') + '</span> ' : '') + Is('👤') + esc(o.name) + (o.phone ? ' · <a href="tel:' + esc(o.phone.replace(/[^\d+]/g, '')) + '">' + esc(o.phone) + '</a>' : '') + '<br>' + (o.way === 'pickup' ? Is('🏪') + t('pickup') : Is('📍') + esc((o.city ? cityName(o.city) + ', ' : '') + o.addr)) + (o.comment ? '<br>' + Is('💬') + esc(o.comment) : '') + icons(o.phone, t('buyerHi') + o.no, { tg: o.username || o.tg }, true);
     const date = new Date(o.created_at).toLocaleString(S.lang === 'uz' ? 'uz-UZ' : 'ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
     return '<div class="ocard"><div class="oh"><b>№' + o.no + ' <span class="small muted" style="font-weight:500">' + date + '</span></b><span class="st ' + o.status + '">' + t('st')[o.status] + '</span></div>' +
-      '<div class="oi">' + who + (mode === 'buyer' ? '' : '<br>') + (o.items || []).map((i) => (i.emoji ? Is(i.emoji) : '') + esc(S.lang === 'uz' ? i.title_uz : i.title_ru) + (i.v ? ' (' + esc(i.v) + ')' : '') + ' × ' + i.q).join('<br>') + '<br>' + delRow(o) + '<b>' + t('total') + ': ' + money(o.total) + '</b></div>' + steps + (mode === 'buyer' ? payBlock(o, 'id:' + o.id) : mode === 'seller' ? paySeller(o) : '') +
+      '<div class="oi">' + who + (mode === 'buyer' ? '' : '<br>') + (o.items || []).map((i) => (i.emoji ? Is(i.emoji) : '') + esc(L({ uz: i.title_uz, ru: i.title_ru })) + (i.v ? ' (' + esc(bi(i.v)) + ')' : '') + ' × ' + i.q).join('<br>') + '<br>' + delRow(o) + '<b>' + t('total') + ': ' + money(o.total) + '</b></div>' + steps + (mode === 'buyer' ? payBlock(o, 'id:' + o.id) : mode === 'seller' ? paySeller(o) : '') +
       (btns ? '<div class="obtns">' + btns + '</div>' : '') + '</div>';
   }
   function guestCard(o) {
@@ -1469,7 +1489,7 @@
       return shOk(p) ? '<div class="prowr">' + row + '<button class="pshare" data-sharep="' + p.id + '" aria-label="' + esc(t('shareAd') + ': ' + L(p)) + '" title="' + esc(t('shareAd')) + '">' + Io('🔗') + '</button></div>' : row; };
     const ro = !!(MM && MM.reqOnly(sh)); // buyer's profile: no shop numbers, link or incoming orders
     return header({ back: true, title: t(ro ? 'mmMyReq' : 'myShop') }) + '<div class="sec">' +
-      '<div class="hello"><div class="slogo" style="background:' + color(sh) + ';width:52px;height:52px">' + I(sh.emoji || '🏪') + '</div><div style="flex:1"><b>' + esc(sh.name) + '</b><div class="small muted">' + esc(sh.city) + ' · <span class="st ' + sh.status + '">' + t('st')[sh.status] + '</span></div></div><button class="chip gear" data-go="#seller/edit" aria-label="' + t('shopEdit') + '">' + Io('⚙') + '</button></div>' +
+      '<div class="hello"><div class="slogo" style="background:' + color(sh) + ';width:52px;height:52px">' + I(sh.emoji || '🏪') + '</div><div style="flex:1"><b>' + esc(sh.name) + '</b><div class="small muted">' + esc(cityName(sh.city)) + ' · <span class="st ' + sh.status + '">' + t('st')[sh.status] + '</span></div></div><button class="chip gear" data-go="#seller/edit" aria-label="' + t('shopEdit') + '">' + Io('⚙') + '</button></div>' +
       (fresh ? '<div class="note shfresh">' + Is('✅') + '<b>' + esc(L(fresh)) + '</b><button class="btn" data-sharep="' + fresh.id + '">' + Is('🔗') + t('shareAd') + '</button></div>' : '') +
       (D.joined ? '<div class="note">' + Is('🎉') + '<b>' + t('joinedT') + '</b><br>' + th(t('joinedS')) + '<br><span class="small muted">' + t('rules') + '</span></div>' : '') +
       (sh.status === 'pending' ? '<div class="note">' + Is('⏳') + t('pendingShop') + ' ' + t('botWill') + '</div>' : '') + (sh.status === 'rejected' && sh.reject_reason ? '<div class="note">' + Is('⚠') + esc(sh.reject_reason) + '</div>' : '') +
@@ -1511,17 +1531,17 @@
     if (!D.admin) { api('adminData').then((d) => { D.admin = d; render(); }).catch(fail); return header({ back: true, title: t('admin') }) + loading() + tabbar('profile'); }
     const a = D.admin;
     if (D.stat === undefined) { D.stat = null; api('adminStats', { days: 14 }).then((d) => { D.stat = d; if (route() === 'admin') stay(render); }).catch(() => {}); } // старый сервер: блока нет
-    const shopQ = (a.shops || []).map((s) => '<div class="ocard"><div class="oh"><b>' + Is(s.emoji) + esc(s.name) + '</b><span class="st pending">' + t('st').pending + '</span></div><div class="oi">' + Is('📍') + esc(s.city) + ' · ' + esc(L(catById(s.cat))) + '<br>' + esc(s.about) + '<br>' + Is('💬') + esc(s.contact) + '</div><div class="obtns"><button class="btn" data-mod="shop:' + s.id + ':ok">' + t('approve') + '</button><button class="btn danger" data-mod="shop:' + s.id + ':rejected">' + t('reject') + '</button></div></div>').join('');
+    const shopQ = (a.shops || []).map((s) => '<div class="ocard"><div class="oh"><b>' + Is(s.emoji) + esc(s.name) + '</b><span class="st pending">' + t('st').pending + '</span></div><div class="oi">' + Is('📍') + esc(cityName(s.city)) + ' · ' + esc(L(catById(s.cat))) + '<br>' + esc(s.about) + '<br>' + Is('💬') + esc(s.contact) + '</div><div class="obtns"><button class="btn" data-mod="shop:' + s.id + ':ok">' + t('approve') + '</button><button class="btn danger" data-mod="shop:' + s.id + ':rejected">' + t('reject') + '</button></div></div>').join('');
     const prodQ = (a.products || []).map((p0) => { const p = pmap(p0); return '<div class="ocard"><div class="row" style="align-items:flex-start"><div class="mini amini">' + pic(p, 'im') + '</div><div class="oi" style="flex:1"><b>' + esc(p.ru) + '</b> / ' + esc(p.uz) + '<br>' + money(p.price) + ' · ' + p.stock + ' ' + t('pcs') + '<br>' + Is('🏪') + esc((p0.bz_shops || {}).name || '') + (p.status === 'ok' ? '<br><span class="st accepted">' + t('reBadge') + '</span>' : '') + (p.descr ? '<br><span class="small muted">' + esc(p.descr.slice(0, 160)) + '</span>' : '') + '</div></div>' + (p.video ? '<div class="avid">' + vtag(p) + '</div>' : '') + (p.vlink ? '<div style="margin-top:8px">' + vbtn(p) + '</div>' : '') + (p.photos.length > 1 ? '<div class="phs" style="margin-top:8px">' + p.photos.slice(1).map((u) => '<div class="ph"><img src="' + esc(u) + '" alt=""></div>').join('') + '</div>' : '') + '<div class="obtns"><button class="btn" data-mod="product:' + p.id + ':ok">' + t('approve') + '</button><button class="btn danger" data-mod="product:' + p.id + ':rejected">' + t('reject') + '</button></div></div>'; }).join('');
     const reps = a.chat_reports || [], names = a.recheck_shops || []; // старый сервер их не присылает
-    const nameQ = names.map((s) => '<div class="ocard arep"><div class="oh"><b>' + Is(s.emoji) + esc(s.name) + '</b><span class="st accepted">' + t('reBadge') + '</span></div><div class="oi">' + Is('📍') + esc(s.city) + ' · ' + esc(L(catById(s.cat))) + '<br>' + Is('💬') + esc(s.contact) + '</div><div class="obtns"><button class="btn" data-mod="shop:' + esc(s.id) + ':ok">' + t('approve') + '</button><button class="btn danger" data-mod="shop:' + esc(s.id) + ':rejected:all">' + t('reject') + '</button></div></div>').join('');
+    const nameQ = names.map((s) => '<div class="ocard arep"><div class="oh"><b>' + Is(s.emoji) + esc(s.name) + '</b><span class="st accepted">' + t('reBadge') + '</span></div><div class="oi">' + Is('📍') + esc(cityName(s.city)) + ' · ' + esc(L(catById(s.cat))) + '<br>' + Is('💬') + esc(s.contact) + '</div><div class="obtns"><button class="btn" data-mod="shop:' + esc(s.id) + ':ok">' + t('approve') + '</button><button class="btn danger" data-mod="shop:' + esc(s.id) + ':rejected:all">' + t('reject') + '</button></div></div>').join('');
     return header({ back: true, title: t('admin') }) + '<div class="sec">' +
       '<div class="stats"><div class="stat"><b>' + a.stats.shops + '</b><span>' + t('shops') + '</span></div><div class="stat"><b>' + a.stats.products + '</b><span>' + t('products') + '</span></div><div class="stat"><b>' + a.stats.orders + '</b><span>' + t('orders') + '</span></div></div>' +
       (reps.length ? '<div class="h2">' + t('admRep') + ' (' + reps.length + ')</div><div class="small muted fh">' + t('admLog') + '</div>' + reps.map(reportCard).join('') : '') +
       (names.length ? '<div class="h2" style="margin-top:16px">' + t('admNames') + ' (' + names.length + ')</div><div class="small muted fh">' + t('admNamesH') + '</div>' + nameQ : '') +
       '<div class="h2" style="margin-top:16px">' + t('queueShops') + ' (' + (a.shops || []).length + ')</div>' + (shopQ || '<div class="muted small">' + t('queueEmpty') + '</div>') +
       '<div class="h2" style="margin-top:16px">' + t('queueProducts') + ' (' + (a.products || []).length + ')</div>' + (prodQ || '<div class="muted small">' + t('queueEmpty') + '</div>') +
-      ((a.managed || []).length ? '<div class="h2" style="margin-top:16px">' + t('managedT') + ' (' + a.managed.length + ')</div><div class="note">' + t('managedHint') + '</div>' + a.managed.map((s) => '<div class="ocard"><div class="oh"><b>' + Is(s.emoji) + esc(s.name) + '</b><span class="small muted">' + s.count + ' ' + t('pcs') + '</span></div><div class="oi">' + Is('📍') + esc(s.city) + '<br>' + Is('💬') + '<a' + extAttr(s.contact, { plain: 1, tg: s.tg }) + '>' + esc(s.contact) + '</a></div><div class="obtns"><button class="btn" data-copy="' + esc(inviteText(s)) + '">' + Is('🔗') + t('invite') + '</button><button class="btn ghost" data-go="#shop/' + s.id + '">' + Is('👀') + t('openShop') + '</button></div></div>').join('') : '') +
+      ((a.managed || []).length ? '<div class="h2" style="margin-top:16px">' + t('managedT') + ' (' + a.managed.length + ')</div><div class="note">' + t('managedHint') + '</div>' + a.managed.map((s) => '<div class="ocard"><div class="oh"><b>' + Is(s.emoji) + esc(s.name) + '</b><span class="small muted">' + s.count + ' ' + t('pcs') + '</span></div><div class="oi">' + Is('📍') + esc(cityName(s.city)) + '<br>' + Is('💬') + '<a' + extAttr(s.contact, { plain: 1, tg: s.tg }) + '>' + esc(s.contact) + '</a></div><div class="obtns"><button class="btn" data-copy="' + esc(inviteText(s)) + '">' + Is('🔗') + t('invite') + '</button><button class="btn ghost" data-go="#shop/' + s.id + '">' + Is('👀') + t('openShop') + '</button></div></div>').join('') : '') +
       ST.box(D.stat, { uz: S.lang === 'uz', esc: esc, cat: (k) => L(catById(k)) || k }) +
       paysHtml() +
       '<div class="h2" style="margin-top:16px">' + t('allOrders') + '</div>' + ((a.orders || []).length ? '<div class="olist">' + a.orders.map((o) => orderCard(o, 'admin')).join('') + '</div>' : '<div class="muted small">' + t('noOrders') + '</div>') +
@@ -2435,7 +2455,7 @@
 
   // ---------- действия ----------
   document.addEventListener('click', async (e) => {
-    const el = e.target.closest('[data-more],[data-act],[data-go],[data-lang],[data-add],[data-fav],[data-var],[data-buy],[data-q],[data-way],[data-place],[data-contact],[data-sort],[data-semo],[data-pemo],[data-color],[data-saveshop],[data-saveprod],[data-newp],[data-editp],[data-hidep],[data-delp],[data-rmph],[data-copy],[data-share],[data-sharehome],[data-tgl],[data-os],[data-mod],[data-contact-seller],[data-cl],[data-report],[data-sharep],[data-post],[data-parse],[data-dupp],[data-city],[data-cityopen],[data-rate],[data-msg],[data-vlink],[data-rmvid],[data-dadd],[data-ddel],[data-paychk],[data-shareh],[data-ask],[data-flt],[data-fpanel],[data-fpr],[data-svc],[data-walink],[data-retry],[data-rm],[data-full],[data-adm]');
+    const el = e.target.closest('[data-more],[data-act],[data-go],[data-lang],[data-tr],[data-add],[data-fav],[data-var],[data-buy],[data-q],[data-way],[data-place],[data-contact],[data-sort],[data-semo],[data-pemo],[data-color],[data-saveshop],[data-saveprod],[data-newp],[data-editp],[data-hidep],[data-delp],[data-rmph],[data-copy],[data-share],[data-sharehome],[data-tgl],[data-os],[data-mod],[data-contact-seller],[data-cl],[data-report],[data-sharep],[data-post],[data-parse],[data-dupp],[data-city],[data-cityopen],[data-rate],[data-msg],[data-vlink],[data-rmvid],[data-dadd],[data-ddel],[data-paychk],[data-shareh],[data-ask],[data-flt],[data-fpanel],[data-fpr],[data-svc],[data-walink],[data-retry],[data-rm],[data-full],[data-adm]');
     if (!el) return;
     const inner = e.target.closest('[data-ch]'); if (inner && inner !== el && el.contains(inner)) return; // свою кнопку внутри карточки обрабатывает XA
     const d = el.dataset;
@@ -2449,7 +2469,8 @@
     if (d.adm) { adminAct(d.adm); return; }
     if (d.rm !== undefined) { S.cart.splice(+d.rm, 1); save(); render(); return; }
     if (d.act === 'back') { goBack(); return; }
-    if (d.lang) { S.lang = d.lang; save(); rerender(); return; }
+    if (d.lang) { if (d.lang !== S.lang) setLang(d.lang); return; }
+    if (d.tr) { const p = prodById(d.tr); if (!p) return; if (!ORIG.delete(p.id)) ORIG.add(p.id); if (ORIG.has(p.id) && !p.orig && FS[p.id] !== 'load') loadFull(p.id, true); const ds = document.getElementById('pdesc'); ds.innerHTML = descHtml(p); ds.querySelector('.trline').focus({ preventScroll: true }); return; }
     if (d.var) { sel[route().split('/')[1]] = d.var; render(); return; }
     if (d.buy) { const p = prodById(d.buy); if (p.vars.length && !sel[p.id]) { toast(t('variant'), '👆'); return; } addToCart(p.id, sel[p.id] || ''); return; }
     if (d.q) { const [i, k] = d.q.split(':').map(Number); const c = S.cart[i]; if (!c) return; const p = prodById(c.pid); c.q += k; if (p && c.q > p.stock) c.q = p.stock; if (c.q <= 0) S.cart.splice(i, 1); save(); render(); return; }
@@ -2733,7 +2754,7 @@
   }
 
   // другой базар: тексты, виды объявлений, поля, «скоро» — в mm.js; для TG-Bozor MM = null и ни один хук не срабатывает
-  const MM = V2 && window.BOZOR_MM ? window.BOZOR_MM({ fieldErr: fieldErr, pickList: pickList, isS: isS, MK: MK, T: T, S: S, D: D, F: F, V: V, IX: IX, topFirst: topFirst, CATS: CATS, NOC: NOC, tg: tg, W: W, BOT: BOT, esc: esc, t: t, L: L, money: money, catById: catById, shopById: shopById, prodById: prodById, th: th, api: api, toast: toast, render: render, rerender: rerender, save: save, header: header, tabbar: tabbar, catTop: catTop, homeBanners: homeBanners, grid: grid, pgrid: pgrid, skelGrid: skelGrid, errBlock: errBlock, noData: noData, partBar: partBar, rulesFoot: rulesFoot, loading: loading, route: route, haptic: haptic, color: color, cityOf: cityOf }) : null;
+  const MM = V2 && window.BOZOR_MM ? window.BOZOR_MM({ fieldErr: fieldErr, pickList: pickList, isS: isS, bi: bi, snm: snm, MK: MK, T: T, S: S, D: D, F: F, V: V, IX: IX, topFirst: topFirst, CATS: CATS, NOC: NOC, tg: tg, W: W, BOT: BOT, esc: esc, t: t, L: L, money: money, catById: catById, shopById: shopById, prodById: prodById, th: th, api: api, toast: toast, render: render, rerender: rerender, save: save, header: header, tabbar: tabbar, catTop: catTop, homeBanners: homeBanners, grid: grid, pgrid: pgrid, skelGrid: skelGrid, errBlock: errBlock, noData: noData, partBar: partBar, rulesFoot: rulesFoot, loading: loading, route: route, haptic: haptic, color: color, cityOf: cityOf }) : null;
   // ---------- запуск ----------
   const cssv = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const hex = (v) => (/^#[0-9a-f]{6}$/i.test(v) ? v : '');

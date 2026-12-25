@@ -287,6 +287,12 @@
   };
   const reqLink = (q) => { const m = marketsOf(q)[0] || 'tgbozor'; return 'https://t.me/' + MARKETS[m].bot + '?startapp=home'; };
 
+  // город и придуманные нами имена продавцов — на языке страницы (как cityName и snm в app.js)
+  const CITY_RU = { Toshkent: 'Ташкент', 'Toshkent viloyati': 'Ташкентская область', Samarqand: 'Самарканд', Buxoro: 'Бухара', Namangan: 'Наманган', Andijon: 'Андижан', 'Farg‘ona': 'Фергана', Nukus: 'Нукус', Qarshi: 'Карши', Termiz: 'Термез', Jizzax: 'Джизак', Guliston: 'Гулистан', Navoiy: 'Навои', Urganch: 'Ургенч', Xiva: 'Хива', 'Butun O‘zbekiston': 'Весь Узбекистан' };
+  const cityName = (c) => (lang === 'ru' && CITY_RU[c]) || c;
+  const AUTOSH = /^\s*(?:(?:mebel|texnika|material|dizayn|it)\s+)?(sotuvchi|usta|ish beruvchi|ijrochi|продавец|мастер|работодатель|исполнитель)(?:\s*#?\s*(\d+|@\w+))?\s*$/i;
+  const snm = (n) => { const m = AUTOSH.exec(n || ''); if (!m) return n; const k = /^(ij|исп)/i.test(m[1]) ? ['Ijrochi', 'Исполнитель'] : /^(u|м)/i.test(m[1]) ? ['Usta', 'Мастер'] : /^(i|р)/i.test(m[1]) ? ['Ish beruvchi', 'Работодатель'] : ['Sotuvchi', 'Продавец']; return k[lang === 'ru' ? 1 : 0] + (m[2] ? ' ' + m[2] : ''); };
+
   // ---------- рендер ----------
   const chip = (cls, label, data, rm) => '<span class="ydchip ' + cls + '"><button type="button" class="ydc-l" ' + data + '>' + esc(label) + '</button>' + (rm ? '<button type="button" class="ydc-x" ' + rm + ' aria-label="' + esc(tr('rm') + ': ' + label) + '">×</button>' : '') + '</span>';
   function understood(q) {
@@ -295,7 +301,7 @@
     else parts.push(ms.length === 1 ? tr('mOne', { m: mName(ms[0]) }) : tr('mMany', { m: ms.map(mName).join(', ') }));
     if (q.min) parts.push(limit(q.min, 'min'));
     if (q.max) parts.push(limit(q.max, 'max'));
-    if (q.city) parts.push(q.city + (q.cityObl ? ' ' + (lang === 'uz' ? 'viloyati' : 'обл.') : ''));
+    if (q.city) parts.push(cityName(q.city) + (q.cityObl ? ' ' + (lang === 'uz' ? 'viloyati' : 'обл.') : ''));
     if (q.cheap) parts.push(tr('cheap').toLowerCase());
     const kw = q.groups.filter((g) => !g.generic).map((g) => g.label).concat(q.keywords);
     return { text: parts.join(', '), kw };
@@ -307,7 +313,7 @@
     if (!q.any) marketsOf(q).forEach((x) => h.push(chip('mk', MARKETS[x].e + ' ' + mName(x), 'data-act="noop"', 'data-act="rmm" data-id="' + id + '" data-v="' + x + '"')));
     if (q.max) h.push(chip('pr', limit(q.max, 'max'), 'data-act="editp" data-id="' + id + '" data-v="max" aria-label="' + esc(tr('setP')) + '"', 'data-act="rmp" data-id="' + id + '" data-v="max"'));
     if (q.min) h.push(chip('pr', limit(q.min, 'min'), 'data-act="editp" data-id="' + id + '" data-v="min" aria-label="' + esc(tr('setP')) + '"', 'data-act="rmp" data-id="' + id + '" data-v="min"'));
-    if (q.city) h.push(chip('ct', '📍 ' + q.city, 'data-act="noop"', 'data-act="rmc" data-id="' + id + '"'));
+    if (q.city) h.push(chip('ct', '📍 ' + cityName(q.city), 'data-act="noop"', 'data-act="rmc" data-id="' + id + '"'));
     if (q.cheap) h.push(chip('ch', tr('cheap'), 'data-act="noop"', 'data-act="rmch" data-id="' + id + '"'));
     return h.join('');
   }
@@ -317,7 +323,7 @@
     const pr = p.price > 0 ? '<b class="ydp">' + esc(money(p.price)) + '</b>' + (p.old > p.price ? ' <s class="ydo" title="' + esc(tr('sold')) + '">' + esc(money(p.old)) + '</s>' : '') : '<b class="ydp ydn">' + esc(tr('negot')) + '</b>';
     return '<article class="ydcard"><div class="ydpic">' + (p.photo ? '<img src="' + esc(p.photo) + '" width="96" height="96" loading="lazy" decoding="async" alt="">' : '<span aria-hidden="true">' + mk.e + '</span>') + '</div>' +
       '<div class="ydbody"><span class="ydbadge">' + esc(mk.e + ' ' + mk[lang]) + '</span><h3 class="ydt">' + esc(title) + '</h3><div>' + pr + '</div>' +
-      '<div class="ydmeta">' + esc([p.city, p.shop].filter(Boolean).join(' · ')) + '</div>' +
+      '<div class="ydmeta">' + esc([cityName(p.city), snm(p.shop)].filter(Boolean).join(' · ')) + '</div>' +
       '<div class="ydacts"><a class="ydbtn" href="' + esc(link) + '" data-act="open" data-url="' + esc(link) + '" rel="noopener" target="_blank">' + esc(tr('view')) + '</a>' +
       (sl ? '<a class="ydbtn sec" href="' + esc(sl) + '" data-act="open" data-url="' + esc(sl) + '" rel="noopener" target="_blank">' + esc(tr('write')) + '</a>' : '') + '</div></div></article>';
   }
@@ -325,7 +331,7 @@
     const q = m.q, h = ['<div class="ydempty"><b>' + esc(tr('empty')) + '</b><div class="ydnear"><div class="ydmeta">' + esc(tr('near')) + '</div>'];
     const pl = pool(), btn = (a, label) => '<button type="button" class="ydchip near" data-act="' + a + '" data-id="' + m.id + '">' + esc(label) + '</button>';
     const rel = (f) => { const c = JSON.parse(JSON.stringify(q)); f(c); return search(c, pl).length; };
-    if (q.city) { const n = rel((c) => { c.city = ''; }); if (n) h.push(btn('rmc', tr('nearCity', { c: q.city, n }))); else h.push(btn('rmc', tr('nearNoCity'))); }
+    if (q.city) { const n = rel((c) => { c.city = ''; }); if (n) h.push(btn('rmc', tr('nearCity', { c: cityName(q.city), n }))); else h.push(btn('rmc', tr('nearNoCity'))); }
     if (q.max) { const hi = Math.ceil(q.max * 1.3 / 1e5) * 1e5, n = rel((c) => { c.max = hi; }); if (n) h.push(btn('raise', tr('nearPrice', { p: limit(hi, 'max').replace(tr('upto'), '').trim(), n }).replace(/\s+/g, ' '))); }
     if (q.max || q.min) { const n = rel((c) => { c.max = 0; c.min = 0; }); if (n) h.push(btn('rmpall', tr('nearNoPrice', { n }))); }
     if (!q.any) { const n = rel((c) => { c.any = true; }); h.push(btn('allm', pl.length && ALL.every((x) => CACHE[x] && CACHE[x].list) ? tr('nearAllN', { n }) : tr('nearAll'))); }

@@ -204,7 +204,7 @@
   const knownWord = (t) => /\d/.test(t) || STOP.has(t) || CHEAP.has(t) || dirW.has(t) || unitRe.test(t) || KNOWN_EXTRA.has(t) || LEXSET.has(t) || cityKnown(t) || dictKnown(t) || (catIndex() && catIndex().has(t));
   const dispOf = (it) => {
     if (it.kind === 'dict') { const raw = DICT[it.gid][0].split('|')[0]; return { uz: raw, ru: G[it.gid].ru || raw }; }
-    if (it.kind === 'city') return { uz: it.city, ru: it.city };
+    if (it.kind === 'city') return { uz: it.city, ru: { Toshkent: 'Ташкент', 'Toshkent viloyati': 'Ташкентская область', Samarqand: 'Самарканд', Buxoro: 'Бухара', Namangan: 'Наманган', Andijon: 'Андижан', 'Farg‘ona': 'Фергана', Nukus: 'Нукус', Qarshi: 'Карши', Termiz: 'Термез', Jizzax: 'Джизак', Guliston: 'Гулистан', Navoiy: 'Навои', Urganch: 'Ургенч', Xiva: 'Хива' }[it.city] || it.city };
     return { uz: it.out, ru: it.out };
   };
   const numLike = (s) => /^\d[\d.,]*$/.test(s);
@@ -534,6 +534,12 @@
   const pkey = (p) => p.market + ':' + p.id;
   const wnorm = (s) => norm(s).replace(/ /g, '');
 
+  // город и придуманные нами имена продавцов — на языке страницы (как cityName и snm в app.js)
+  const CITY_RU = { Toshkent: 'Ташкент', 'Toshkent viloyati': 'Ташкентская область', Samarqand: 'Самарканд', Buxoro: 'Бухара', Namangan: 'Наманган', Andijon: 'Андижан', 'Farg‘ona': 'Фергана', Nukus: 'Нукус', Qarshi: 'Карши', Termiz: 'Термез', Jizzax: 'Джизак', Guliston: 'Гулистан', Navoiy: 'Навои', Urganch: 'Ургенч', Xiva: 'Хива', 'Butun O‘zbekiston': 'Весь Узбекистан' };
+  const cityName = (c) => (lang === 'ru' && CITY_RU[c]) || c;
+  const AUTOSH = /^\s*(?:(?:mebel|texnika|material|dizayn|it)\s+)?(sotuvchi|usta|ish beruvchi|ijrochi|продавец|мастер|работодатель|исполнитель)(?:\s*#?\s*(\d+|@\w+))?\s*$/i;
+  const snm = (n) => { const m = AUTOSH.exec(n || ''); if (!m) return n; const k = /^(ij|исп)/i.test(m[1]) ? ['Ijrochi', 'Исполнитель'] : /^(u|м)/i.test(m[1]) ? ['Usta', 'Мастер'] : /^(i|р)/i.test(m[1]) ? ['Ish beruvchi', 'Работодатель'] : ['Sotuvchi', 'Продавец']; return k[lang === 'ru' ? 1 : 0] + (m[2] ? ' ' + m[2] : ''); };
+
   // ---------- ссылки ----------
   const deepLink = (p) => 'https://t.me/' + MARKETS[p.market].bot + '?startapp=p_' + encodeURIComponent(p.id);
   const appLink = (id) => id === 'crm' ? CRM_URL : 'https://t.me/' + MARKETS[id].bot + '?startapp=home';
@@ -566,7 +572,7 @@
     if (q.any) parts.push(tr('any')); else parts.push(ms.length === 1 ? tr('mOne', { m: mName(ms[0]) }) : tr('mMany', { m: ms.map(mName).join(', ') }));
     const kw = q.groups.filter((g) => !g.generic).map((g) => (lang === 'ru' && g.ru) || g.label).concat(q.keywords); if (kw.length) parts.push(kw.join(' '));
     if (q.min) parts.push(limit(q.min, 'min')); if (q.max) parts.push(limit(q.max, 'max'));
-    if (q.city) parts.push(q.city + (q.cityObl ? ' ' + (lang === 'uz' ? 'viloyati' : 'обл.') : ''));
+    if (q.city) parts.push(cityName(q.city) + (q.cityObl ? ' ' + (lang === 'uz' ? 'viloyati' : 'обл.') : ''));
     if (q.cheap) parts.push(tr('cheap'));
     return parts.join(' · ');
   }
@@ -576,7 +582,7 @@
     const pr = p.price > 0 ? '<b class="p">' + moneyH(p.price) + '</b>' + (p.old > p.price ? ' <s class="o" title="' + esc(tr('sold')) + '">' + esc(money(p.old)) + '</s>' : '') : '<b class="p n">' + esc(tr('negot')) + '</b>';
     return '<article class="card"><div class="pic">' + (p.photo ? '<img src="' + esc(p.photo) + '" width="320" height="240" loading="lazy" decoding="async" alt="">' : '<span class="ph" aria-hidden="true">' + mk.e + '</span>') +
       '<span class="badge m-' + esc(p.market) + '">' + esc(mk.e + ' ' + mk[lang]) + '</span></div>' +
-      '<div class="cb"><h3>' + esc(title) + '</h3><div class="pr">' + pr + '</div><div class="mut loc">' + esc([p.city, p.shop].filter(Boolean).join(' · ')) + '</div>' +
+      '<div class="cb"><h3>' + esc(title) + '</h3><div class="pr">' + pr + '</div><div class="mut loc">' + esc([cityName(p.city), snm(p.shop)].filter(Boolean).join(' · ')) + '</div>' +
       '<div class="acts">' + a('btn', link, tr('view')) + (sl ? '<a class="btn sec ic" href="' + esc(sl) + '" data-act="open" data-url="' + esc(sl) + '" data-copy="' + esc(sellerText(p)) + '" target="_blank" rel="noopener" aria-label="' + esc(tr('write')) + '" title="' + esc(tr('write')) + '">' + SVG_CHAT + '</a>' : '') + '</div>' + altRow(p) + '</div></article>';
   }
   // OLX: только ссылка на поиск (скрапинга нет). Формат https://www.olx.uz/list/q-<запрос>/ — единственный, который видно в открытых ссылках OLX;
