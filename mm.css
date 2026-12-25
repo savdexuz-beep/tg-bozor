@@ -28,3 +28,4 @@
 .mmdims{display:flex;gap:6px;align-items:center}
 .mmdims input{min-width:0}
 .banners .banner:first-child .bnew{background:rgba(255,255,255,.22);color:#fff}
+.homecats .cat i{background:var(--accent-soft);border-color:var(--accent-soft)}

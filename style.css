@@ -635,3 +635,11 @@ em.cnt{font-style:normal}
 html.kbd .tabbar{display:none}
 html.fq .catchips,html.fq .citybar,html.fq .mmk,html.fq #frow .chip:not(.fbtn){display:none}
 @media (max-height:500px){.tab i{display:none}.tab{padding-top:4px;padding-bottom:4px}}
+/* категории под поиском: два ряда, листаются вбок */
+.cattop{padding:12px 0 2px}.cattop .h2{padding:0 16px;margin-bottom:8px}
+.homecats{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:92px;gap:10px 2px;padding:0 12px 8px!important;scroll-padding:0 12px}
+.homecats .cat{justify-content:flex-start;margin:0;gap:5px;font-size:12px;letter-spacing:-.25px;min-height:78px}
+.homecats .cat i{width:52px;height:52px;font-size:26px;flex:none}
+/* у края всегда видна половина следующей плитки: понятно, что ряд листается */
+@media (max-width:389px){.homecats{grid-auto-columns:calc((100vw - 12px)/3.5)}}
+@media (min-width:390px) and (max-width:480px){.homecats{grid-auto-columns:calc((100vw - 12px)/4.5)}}
