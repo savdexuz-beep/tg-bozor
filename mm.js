@@ -260,8 +260,8 @@ window.BOZOR_MM = function (E) {
   const kindBtns = () => { const l = KL.filter((k) => k !== MAIN); if (!l.length) return ''; const ico = { service: '🛠️', request: '📝', vacancy: '💼' }; return '<div class="sec" style="padding-top:0;padding-bottom:0"><div class="svcrow"' + (l.length === 1 ? ' style="grid-template-columns:1fr"' : '') + '>' + l.slice(0, 2).map((k) => '<button class="svcb" data-mmgo="' + k + '"><i>' + ico[k] + '</i><div><b>' + t('k' + k) + '</b><small>' + t('k' + k + 'L') + '</small></div></button>').join('') + '</div></div>'; };
   V.home = () => {
     const hd = E.header({ search: true }) + E.partBar(), top = E.homeBanners().replace('<span class="be">🛍️</span>', '<span class="be">' + esc(MK.emoji) + '</span>') + kindBtns(), cats = homeCats();
-    // разделы сразу под поиском, потом новые объявления, потом баннер
-    if (!D.loaded && !D.part) return hd + cats + '<div class="sec newest" aria-busy="true"><div class="h2">' + t('newest') + '</div>' + E.skelGrid(4) + '</div>' + top + E.rulesFoot() + E.tabbar('home');
+    // разделы сразу под поиском, под ними баннер, потом новые объявления (решение владельца 25.12)
+    if (!D.loaded && !D.part) return hd + cats + top + '<div class="sec newest" aria-busy="true"><div class="h2">' + t('newest') + '</div>' + E.skelGrid(4) + '</div>' + E.rulesFoot() + E.tabbar('home');
     if (E.noData()) return hd + E.errBlock() + cats + top + E.rulesFoot() + E.tabbar('home');
     const by = byKind(), main = by[MAIN] || [];
     if (!D.products.length && !D.part) return hd + cats + top + '<div class="empty"><div>' + esc(MK.emoji) + '</div>' + esc(LL(MK.texts.empty.home)) + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + t('becomeSeller') + '</button></div>' + mainCard() + E.rulesFoot() + E.tabbar('home');
@@ -269,7 +269,7 @@ window.BOZOR_MM = function (E) {
     const secs = KL.filter((k) => k !== MAIN && (by[k] || []).length).map((k) => '<div class="sec" style="padding-top:4px"><div class="h2">' + t('k' + k) + more(k) + '</div>' + E.grid(by[k].slice(0, 4)) + '</div>').join('');
     const pop = MAIN === 'product' && main.length > 6 && main.some((p) => p.sold > 0) && !D.part ? '<div class="sec"><div class="h2">' + t('popular') + '</div>' + E.grid(main.slice().sort((a, b) => b.sold - a.sold).slice(0, 10)) + '</div>' : '';
     const shops = E.IX.shops.filter((s) => !s.client);
-    return hd + cats + (main.length ? '<div class="sec newest"><div class="h2">' + t('newest') + more(MAIN) + '</div>' + E.grid(main.slice(0, 6)) + '</div>' : '') + top + secs +
+    return hd + cats + top + (main.length ? '<div class="sec newest"><div class="h2">' + t('newest') + more(MAIN) + '</div>' + E.grid(main.slice(0, 6)) + '</div>' : '') + secs +
       (shops.length && !D.part ? '<div class="sec"><div class="h2">' + t('shops') + '</div><div class="chips" style="padding:0">' + shops.slice(0, 20).map((s) => '<button class="chip" data-go="#shop/' + esc(s.id) + '">' + esc(s.emoji || '🏪') + ' ' + esc(s.name) + '</button>').join('') + (shops.length > 20 ? '<button class="chip on" data-go="#shops">' + t('allShops') + ' ›</button>' : '') + '</div></div>' : '') + pop + (D.products.length < 20 && !D.part ? mainCard() : '') + E.rulesFoot() + E.tabbar('home');
   };
   const fitsAt = (p, at) => Object.keys(at).every((key) => { const v = (p.attrs || {})[key], w = at[key]; return w === true ? v === true : Array.isArray(v) ? v.includes(w) : v === w; });
