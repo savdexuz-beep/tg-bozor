@@ -128,6 +128,8 @@ window.BOZOR_MM = function (E) {
   const $ = (id) => document.getElementById(id);
   function formKinds(cat) { const c = CAT.get(cat) || MK.categories[0]; return D.me && !(D.me.shop && D.me.shop.id && !D.me.shop.client) ? c.kinds.filter((k) => k === 'request') : c.kinds; }
   const reqForm = () => formOpen() && !!$('n_cat') && formKind($('n_cat').value, curP()) === 'request';
+  // раздел заявки, если его не подсказали: в базаре товаров «на заказ» или «другое», а не первый по списку
+  const defCat = () => ((goods && ['buyurtma', 'boshqa'].map((id) => CAT.get(id)).find((c) => c && c.kinds.includes('request'))) || MK.categories.find((c) => c.kinds.includes('request'))).id;
   // заявка из поиска: что искали и где; живёт, пока открыта форма
   let ask = null;
   window.addEventListener('hashchange', () => { if (route() !== 'seller/add') { ask = null; preKind = ''; } });
@@ -256,7 +258,7 @@ window.BOZOR_MM = function (E) {
     cline: (p) => {
       const k = kind(p), a = p.attrs || {}, parts = [];
       fieldsOf(k, p.cat).forEach((f) => {
-        if (!f.card || f.key === 'unit' || f.key === 'price_unit' || !has(a[f.key]) || parts.length >= 3) return;
+        if (!f.card || (k === 'request' && f.key === 'city') || f.key === 'unit' || f.key === 'price_unit' || !has(a[f.key]) || parts.length >= 3) return;
         if (f.type === 'bool') { if (a[f.key] === true) parts.push(LL(f)); return; }
         const s = show(f, a[f.key]); if (!s) return;
         parts.push(f.type === 'number' ? (unitOf(f) ? s + ' ' + unitOf(f) : LL(f) + ': ' + s) : s);
@@ -269,7 +271,7 @@ window.BOZOR_MM = function (E) {
     ask: () => { // раздел: из списка, иначе раздел магазина, если в нём бывают заявки, иначе первый такой
       if (!ask) return null;
       const can = (id) => { const c = CAT.get(id); return !!c && c.kinds.includes('request'); }, sh = D.me && D.me.shop;
-      return { title: ask.title, cat: ask.cat || (sh && can(sh.cat) ? sh.cat : MK.categories.find((c) => c.kinds.includes('request')).id) };
+      return { title: ask.title, cat: ask.cat || (sh && can(sh.cat) ? sh.cat : defCat()) };
     },
     city: (p) => (kind(p) === 'request' && p.attrs && p.attrs.city) || '',
     anywhere: (p) => kind(p) === 'request' && !!p.attrs && p.attrs.city === 'Butun O‘zbekiston',
@@ -288,7 +290,7 @@ window.BOZOR_MM = function (E) {
       // в базарах товаров заявки не смешиваются с товарами: своя плитка и свой тип в фильтрах (поиск их находит)
       if (goods && !F.kind && !(E.V._q || '').trim() && kind(p) === 'request') return false;
       // мебель: «на заказ» — раздел «Buyurtma asosida» и карточки услуг; «готовая» — остальные товары
-      if (F.mk) { const k = kind(p), order = p.cat === 'buyurtma' || k === 'service'; if (F.mk === 'order' ? !order : order || k !== 'product') return false; }
+      if (F.mk) { const k = kind(p), order = p.cat === 'buyurtma' || k === 'service'; if (k === 'request' || F.mk === 'order' ? !order : order || k !== 'product') return false; }
       return fitsAt(p, F.at || {});
     },
     fN: () => Object.keys(F.at || {}).length + (F.mk ? 1 : 0),
@@ -371,7 +373,7 @@ window.BOZOR_MM = function (E) {
     if (!E.tg || !D.me || D.me.error) return o.seller(a);
     let h;
     if ((a === 'add') && !D.me.shop && KINDS.request) { // заявка без магазина: профиль клиента создаст сервер (DESIGN §4.6)
-      const first = (ask && CAT.get(ask.cat)) || MK.categories.find((c) => c.kinds.includes('request'));
+      const first = (ask && CAT.get(ask.cat)) || CAT.get(defCat());
       D.me.shop = { id: '', cat: first.id, status: 'ok', name: '' }; fk = 'request';
       try { h = o.seller(a); } finally { D.me.shop = null; }
     } else h = o.seller(a);

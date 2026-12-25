@@ -903,7 +903,7 @@
     const h = header({ back: true, title: t('allShops') });
     if (!D.loaded) return h + loading() + tabbar('home');
     if (noData()) return h + errBlock() + tabbar('home');
-    return h + '<div class="sec"><div class="muted small" style="margin-bottom:8px">' + t('shopsN').replace('{n}', IX.shops.length) + '</div>' + pgrid(IX.shops, shopRow, 'slist') + '</div>' + tabbar('home');
+    return h + '<div class="sec"><div class="muted small" style="margin-bottom:8px">' + t('shopsN').replace('{n}', IX.shops.filter((s) => !s.client).length) + '</div>' + pgrid(IX.shops.filter((s) => !s.client), shopRow, 'slist') + '</div>' + tabbar('home');
   };
   let sortMode = 'new', cityF = typeof S.fcity === 'string' ? S.fcity : '', cityOpen = false;
   const setCity = (c) => { cityF = c; cityOpen = false; if (c) S.fcity = c; else delete S.fcity; save(); };
@@ -1392,7 +1392,7 @@
       const price = (id, v, ph) => '<input id="' + id + '" type="text" inputmode="numeric" autocomplete="off" maxlength="24" value="' + fmtPrice(v) + '" placeholder="' + ph + '">';
       return header({ back: true, title: p ? t('editProduct') : rq ? t('reqAdd') : t('addProduct') }) + '<div class="sec"' + (sub === 'add' || p ? ' data-dk="' + k + '"' : '') + '>' + drNote(k) +
         (p && p.status === 'ok' && !trusted ? '<div class="note">' + Is('🔁') + t('reHint') + '</div>' : '') +
-        (sv ? '<div class="note">' + Is(pc === JOB ? '💼' : m.product ? 'ℹ' : '🛠') + K(pc, 'Hint') + '</div>' : '') + m.seg +
+        (sv ? '<div class="note">' + Is(pc === JOB ? '💼' : rq ? '📝' : m.product ? 'ℹ' : '🛠') + K(pc, 'Hint') + '</div>' : '') + m.seg +
         '<div class="field"><label>' + t('photos') + '</label><div class="phs">' + photos.map((u, i) => '<div class="ph"><img src="' + esc(u) + '" alt=""><button data-rmph="' + i + '">✕</button></div>').join('') +
         (photos.length < 6 ? '<label class="ph add">' + t('addPhoto') + '<input id="n_file" type="file" accept="image/*" multiple hidden></label>' : '') + '</div></div>' +
         '<div class="field"><label for="n_' + main + '">' + (rq ? t('reqWhat') : t('titleL')) + ' *</label>' + inp('n_' + main, p ? p[main] : ask ? ask.title : '', rq ? m.ph : m.product ? ex[uzl ? 0 : 1] : '') + '</div>' +
@@ -1688,7 +1688,7 @@
     return l;
   }
   function askBlock(p, sh) {
-    const inn = chatOn(sh); if ((D.me && D.me.shop && D.me.shop.id === p.shop) || (!inn && !chatLink(sh.contact, '', sh))) return '';
+    const inn = chatOn(sh); if (isReq(p) || (D.me && D.me.shop && D.me.shop.id === p.shop) || (!inn && !chatLink(sh.contact, '', sh))) return '';
     const who = isJ(p) ? 'J' : isSvc(p) ? 'S' : '';
     return '<div class="h2">' + t('askT' + who) + '</div><div class="asks">' + askList(p).map((x) => '<button class="chip" data-ask="' + x[0] + '">' + esc(x[1]) + '</button>').join('') + '</div><div class="small muted" style="margin:8px 0 16px">' + t(inn ? 'askHIn' : 'askH' + who) + '</div>';
   }
