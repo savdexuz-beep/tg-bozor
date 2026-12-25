@@ -339,7 +339,7 @@
     const sh = shopById(p.shop) || (D.me && D.me.shop) || {};
     return (p.e || '📦') + ' ' + L(p) + '\n' + (p.descr ? p.descr.slice(0, 300) + '\n' : '') + (p.vars.length ? '📐 ' + p.vars.join(', ') + '\n' : '') +
       '💰 ' + pr(p) + (p.old ? ' (' + money(p.old) + ' ❌)' : '') + '\n' + (sh.city ? '📍 ' + sh.city + '\n' : '') +
-      '🛒 ' + t('order') + ': ' + prodLink(p.id) + (sh.contact ? '\n💬 ' + sh.contact : '');
+      (isReq(p) ? '👉 ' + t('reqPost') : '🛒 ' + t('order')) + ': ' + prodLink(p.id) + (sh.contact ? '\n💬 ' + sh.contact : '');
   }
   // разбор вставленного объявления: название, цена, старая цена, варианты, описание
   function parseAd(txt) {
@@ -994,7 +994,7 @@
     const all = rest.length ? own.concat(rest) : own, cardC = rest.length ? (p) => (p === rest[0] ? '<div class="nocity">' + t('noCity') + ' · ' + rest.length + '</div>' : '') + card(p) : card;
     if (!list.length && D.wait) return loading(); // показан сохранённый каталог, свежий ещё в пути
     const ask = MM ? MM.askBtn(q, cat, !list.length) : ''; // «Оставить заявку»: там, где ничего не нашлось, и над списком заявок
-    if (!list.length && MM && MM.reqList()) return '<div class="empty mmnone">' + art('search', '🔎') + esc(MM.reqEmpty()) + '<br><br>' + ask + (fOn() ? '<br><button class="link" data-flt="reset">' + t('fReset') + '</button>' : '') + '</div>';
+    if (!list.length && MM && MM.reqList()) return '<div class="empty mmnone">' + art('search', '🔎') + esc(MM.reqEmpty()) + '<br><br>' + ask + (fOn() ? '<br><button class="link" data-flt="reset">' + t('fReset') + '</button>' : '') + '<br><button class="link" data-mmkind="">' + t('mmAllL') + '</button></div>';
     if (!list.length && fOn()) return '<div class="empty' + (ask ? ' mmnone' : '') + '">' + art('search', '🔎') + t('fEmpty') + '<br><br><button class="btn ghost" style="padding:12px 22px" data-flt="reset">' + t('fReset') + '</button>' + (ask ? '<br><br>' + ask : '') + '</div>' + np + few + findBlock(q);
     if (!list.length && NOC.includes(cat) && !q) return '<div class="empty">' + art('shop', cat === JOB ? '💼' : '🛠️') + K(cat, 'Empty') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + K(cat, 'Add') + '</button>' + (ask ? '<br><br>' + ask : '') + '</div>';
     return '<div class="muted small" style="margin-bottom:8px">' + (NOC.includes(cat) ? K(cat, 'T') + ': ' + own.length : plural(own.length)) + '</div>' +
@@ -1008,8 +1008,8 @@
     if (cityF && !cities.includes(cityF) && !D.part) cityF = ''; // в этом каталоге такого города нет; выбор в памяти остаётся
     const chips = '<div class="chips catchips" style="padding-top:8px"><button class="chip ' + (!cat ? 'on' : '') + '" data-go="#catalog">' + t('all') + '</button>' + CATS.filter((c) => NOC.includes(c.id)).concat(CATS.filter((c) => !NOC.includes(c.id))).map((c) => '<button class="chip ' + (cat === c.id ? 'on' : '') + '" data-go="#catalog/' + c.id + '">' + CI(c) + ' ' + esc(L(c)) + '</button>').join('') + '</div>';
     const cityOn = cities.length || cityF;
-    const cityChip = cityOn ? '<button class="chip citych' + (cityF ? ' on' : MM && MM.sw() ? ' mmpin' : '') + '" data-cityopen="1" aria-expanded="' + cityOpen + '">' + Is('📍') + (cityF ? esc(cityName(cityF)) : MM && MM.sw() ? '<span class="vh">' + t('cityT') + '</span>' : esc(t('cityT'))) + '</button>' + (cityF ? '<button class="chip on cityx" data-city="" aria-label="' + t('fReset') + '">✕</button>' : '') : '';
-    const sorts = '<div class="chips" id="frow">' + fBtn() + (MM ? cityChip + MM.sw() : '') + weekChip() + [['new', t('sNew')], ['pop', t('sPop')], ['cheap', t('sCheap')], ['exp', t('sExp')]].map((x) => '<button class="chip ' + (sortMode === x[0] ? 'on' : '') + '" data-sort="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
+    const cityChip = cityOn ? '<button class="chip citych' + (cityF ? ' on' : '') + (MM && MM.sw() ? ' mmpin' : '') + '" data-cityopen="1" aria-expanded="' + cityOpen + '">' + Is('📍') + (cityF ? '<span class="ctn">' + esc(cityName(cityF)) + '</span>' : MM && MM.sw() ? '<span class="vh">' + t('cityT') + '</span>' : esc(t('cityT'))) + '</button>' + (cityF ? '<button class="chip on cityx" data-city="" aria-label="' + t('fReset') + '">✕</button>' : '') : '';
+    const sorts = '<div class="chips' + (MM && cityF ? ' mmcity' : '') + '" id="frow">' + fBtn() + (MM ? (cityF ? MM.sw() + cityChip : cityChip + MM.sw()) : '') + weekChip() + [['new', t('sNew')], ['pop', t('sPop')], ['cheap', t('sCheap')], ['exp', t('sExp')]].map((x) => '<button class="chip ' + (sortMode === x[0] ? 'on' : '') + '" data-sort="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
     const cbtn = (c, txt, cls) => '<button class="chip ' + (cityF === c ? 'on' : '') + (cls || '') + '" data-city="' + esc(c) + '">' + txt + '</button>';
     const cityGrid = cityOn && cityOpen ? '<div class="citygrid" role="group" aria-label="' + t('cityT') + '">' + cbtn('', t('allCities'), ' wide') + cities.map((c) => cbtn(c, esc(cityName(c)))).join('') + '</div>' : '';
     const cityBar = !MM && cityOn ? '<div class="citybar">' + cityChip + '</div>' + cityGrid : '';
@@ -1394,7 +1394,7 @@
       const inp = (id, v, ph) => '<input id="' + id + '" maxlength="120" value="' + esc(v) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + '>';
       const price = (id, v, ph) => '<input id="' + id + '" type="text" inputmode="numeric" autocomplete="off" maxlength="24" value="' + fmtPrice(v) + '" placeholder="' + ph + '">';
       return header({ back: true, title: p ? t('editProduct') : rq ? t('reqAdd') : t('addProduct') }) + '<div class="sec"' + (sub === 'add' || p ? ' data-dk="' + k + '"' : '') + '>' + drNote(k) +
-        (p && p.status === 'ok' && !trusted ? '<div class="note">' + Is('🔁') + t('reHint') + '</div>' : '') +
+        (p && p.status === 'ok' && !trusted ? '<div class="note">' + Is('🔁') + t(rq ? 'reqReHint' : 'reHint') + '</div>' : '') +
         (sv ? '<div class="note">' + Is(pc === JOB ? '💼' : rq ? '📝' : m.product ? 'ℹ' : '🛠') + K(pc, 'Hint') + '</div>' : '') + m.seg +
         '<div class="field"><label>' + t('photos') + '</label><div class="phs">' + photos.map((u, i) => '<div class="ph"><img src="' + esc(u) + '" alt=""><button data-rmph="' + i + '">✕</button></div>').join('') +
         (photos.length < 6 ? '<label class="ph add">' + t('addPhoto') + '<input id="n_file" type="file" accept="image/*" multiple hidden></label>' : '') + '</div></div>' +
@@ -1427,18 +1427,19 @@
     const rev = inc.filter((o) => o.status === 'done').reduce((a, o) => a + +o.total - (+o.delivery || 0), 0);
     const views = prods.reduce((a, p) => a + (p.views || 0), 0);
     const link = shopLink(sh.id);
-    return header({ back: true, title: t('myShop') }) + '<div class="sec">' +
+    const ro = !!(MM && MM.reqOnly(sh)); // buyer's profile: no shop numbers, link or incoming orders
+    return header({ back: true, title: t(ro ? 'mmMyReq' : 'myShop') }) + '<div class="sec">' +
       '<div class="hello"><div class="slogo" style="background:' + color(sh) + ';width:52px;height:52px">' + I(sh.emoji || '🏪') + '</div><div style="flex:1"><b>' + esc(sh.name) + '</b><div class="small muted">' + esc(sh.city) + ' · <span class="st ' + sh.status + '">' + t('st')[sh.status] + '</span></div></div><button class="chip gear" data-go="#seller/edit" aria-label="' + t('shopEdit') + '">' + Io('⚙') + '</button></div>' +
       (D.joined ? '<div class="note">' + Is('🎉') + '<b>' + t('joinedT') + '</b><br>' + th(t('joinedS')) + '<br><span class="small muted">' + t('rules') + '</span></div>' : '') +
       (sh.status === 'pending' ? '<div class="note">' + Is('⏳') + t('pendingShop') + ' ' + t('botWill') + '</div>' : '') + (sh.status === 'rejected' && sh.reject_reason ? '<div class="note">' + Is('⚠') + esc(sh.reject_reason) + '</div>' : '') +
-      '<div class="stats"><div class="stat"><b>' + views + '</b><span>' + t('views') + '</span></div><div class="stat"><b>' + inc.length + '</b><span>' + t('orders') + '</span></div><div class="stat"><b>' + (rev >= 1e6 ? (rev / 1e6).toFixed(1) + 'M' : rev ? Math.round(rev / 1000) + 'k' : '0') + '</b><span>' + t('revenue') + '</span></div></div>' +
-      (sh.status === 'ok' ? '<div class="field"><label>' + t('shopLink') + '</label><div class="linkbox"><code>' + link + '</code><button class="chip on" data-copy="' + link + '">' + t('copy') + '</button></div></div><div class="row" style="gap:8px;margin-bottom:14px"><button class="btn ghost" data-share="' + sh.id + '">' + Is('🔗') + t('share') + '</button><button class="btn ghost" data-go="#shop/' + sh.id + '">' + Is('👀') + t('openShop') + '</button></div>' : '') +
+      (ro ? '<div class="note">' + Is('ℹ') + t('mmClient') + '</div>' : '<div class="stats"><div class="stat"><b>' + views + '</b><span>' + t('views') + '</span></div><div class="stat"><b>' + inc.length + '</b><span>' + t('orders') + '</span></div><div class="stat"><b>' + (rev >= 1e6 ? (rev / 1e6).toFixed(1) + 'M' : rev ? Math.round(rev / 1000) + 'k' : '0') + '</b><span>' + t('revenue') + '</span></div></div>') +
+      (sh.status === 'ok' && !ro ? '<div class="field"><label>' + t('shopLink') + '</label><div class="linkbox"><code>' + link + '</code><button class="chip on" data-copy="' + link + '">' + t('copy') + '</button></div></div><div class="row" style="gap:8px;margin-bottom:14px"><button class="btn ghost" data-share="' + sh.id + '">' + Is('🔗') + t('share') + '</button><button class="btn ghost" data-go="#shop/' + sh.id + '">' + Is('👀') + t('openShop') + '</button></div>' : '') +
       (chatSys() ? '<button class="row helpl" data-go="#chats/s">' + Is('💬') + t('chats') + '<span id="chus">' + cntHtml(CH.unread.s) + '</span></button>' : '') +
       '<button class="row helpl" data-go="#help">' + Is('📘') + t('help') + '<span>›</span></button>' +
-      '<div class="h2">' + t('incoming') + '</div>' + (D.shopOrders ? (inc.length ? '<div class="olist">' + inc.map((o) => orderCard(o, 'seller')).join('') + '</div>' : '<div class="muted small">' + t('noOrders') + '</div>') : loading()) +
-      '<div class="h2" style="margin-top:18px">' + t('myProducts') + ' (' + prods.length + ')</div>' +
-      (prods.length ? prods.map((p) => '<button class="prow" data-editp="' + p.id + '"><div class="mini" style="background:' + color(sh) + '">' + pic(p, 'im') + '</div><div class="cn"><b>' + esc(L(p)) + '</b><div class="small muted">' + pr(p) + (isS(p) ? '' : ' · ' + p.stock + ' ' + t('pcs')) + ' · ' + Is('👁') + (p.views || 0) + '</div>' + (p.status === 'rejected' && p.reason ? '<div class="small" style="color:var(--danger)">' + esc(p.reason) + '</div>' : '') + '</div><span class="st ' + p.status + '">' + t('st')[p.status] + '</span></button>').join('') : '<div class="muted small">' + t('addFirst') + '</div>') +
-      '<div style="height:70px"></div></div><div class="action"><div class="in"><button class="btn" data-newp="1">＋ ' + t('addProduct') + '</button></div></div>' + tabbar('profile');
+      (ro ? '' : '<div class="h2">' + t('incoming') + '</div>' + (D.shopOrders ? (inc.length ? '<div class="olist">' + inc.map((o) => orderCard(o, 'seller')).join('') + '</div>' : '<div class="muted small">' + t('noOrders') + '</div>') : loading())) +
+      '<div class="h2" style="margin-top:18px">' + t(ro ? 'mmMyReq' : 'myProducts') + ' (' + prods.length + ')</div>' +
+      (prods.length ? prods.map((p) => '<button class="prow" data-editp="' + p.id + '"><div class="mini" style="background:' + color(sh) + '">' + pic(p, 'im') + '</div><div class="cn"><b>' + esc(L(p)) + '</b><div class="small muted">' + pr(p) + (isS(p) ? '' : ' · ' + p.stock + ' ' + t('pcs')) + ' · ' + Is('👁') + (p.views || 0) + '</div>' + (p.status === 'rejected' && p.reason ? '<div class="small" style="color:var(--danger)">' + esc(p.reason) + '</div>' : '') + '</div><span class="st ' + p.status + '">' + t('st')[p.status] + '</span></button>').join('') : '<div class="muted small">' + (ro ? MM.reqEmpty() : t('addFirst')) + '</div>') +
+      '<div style="height:70px"></div></div><div class="action"><div class="in"><button class="btn" data-newp="1">＋ ' + t(ro ? 'reqBtn' : 'addProduct') + '</button></div></div>' + tabbar('profile');
   };
   // жалобы на переписку: AV — открытые переписки по id жалобы; повторно не запрашиваем, сервер пишет в журнал каждое открытие
   const AV = {};
