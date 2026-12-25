@@ -1,7 +1,4 @@
 /* Мульти-базар: только страницы /<id>/ (корень TG-Bozor этот файл не грузит). Цвета — из --accent* (их ставит mm.js из markets/<id>.js). */
-.banners .banner:first-child{color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2))!important}
-.banners .banner:first-child small{color:rgba(255,255,255,.9);opacity:1}
-.banners .banner:first-child .bgo{background:#fff;color:var(--accent2)}
 .svcb{background:linear-gradient(135deg,var(--accent-soft),#fff)}
 .mmlogo{font-size:19px;white-space:nowrap;min-width:0}
 .mmlogo span{overflow:hidden;text-overflow:ellipsis}
@@ -27,4 +24,5 @@
 .mmbool{gap:8px;margin:0 0 12px;min-height:40px}
 .mmdims{display:flex;gap:6px;align-items:center}
 .mmdims input{min-width:0}
-.banners .banner:first-child .bnew{background:rgba(255,255,255,.22);color:#fff}
+:root{--lime-soft:var(--accent-soft);--lime-line:color-mix(in srgb,var(--accent) 18%,#fff);
+ --pic-top:#F4F5F4;--pic-bot:#EEF0EE;--ring:var(--accent);--ring-soft:color-mix(in srgb,var(--accent) 22%,transparent);--dot:color-mix(in srgb,var(--accent) 24%,#fff)}

@@ -9,6 +9,16 @@
   const KEY = V2 ? 'bozor_' + MK.id + '_app_v1' : 'tgbozor_app_v1';
   const $app = document.getElementById('app');
 
+  // ---------- значки (g/icons.js, g/placeholder.js, g/empty.js); файл не пришёл — остаётся прежний эмодзи ----------
+  const BZ = V2 ? MK.id : 'tg';
+  const I = (x, cls) => (window.bzIco ? window.bzIco(x, cls) : x);
+  const Is = (x) => I(x) + ' '; // значок перед словом
+  const Io = (x) => '<span class="io" data-g="' + x + '">' + I(x) + '</span>'; // кнопка из одного значка: спрайт не загрузился — виден знак
+  // эмодзи внутри НАШИХ строк перевода -> значок; к тексту продавца и покупателя не применять
+  const th = (s) => String(s).replace(/(\p{Extended_Pictographic})\uFE0F?/gu, (m) => I(m));
+  const CI = (c) => (window.bzCat ? I(window.bzCat(BZ, c.id)) : c.e); // значок категории по id
+  const art = (k, e) => (window.bzEmpty ? '<span class="art">' + window.bzEmpty(k) + '</span>' : '<div>' + e + '</div>'); // рисунок пустого экрана
+
   // ---------- тексты ----------
   const T = {
     uz: {
@@ -315,7 +325,7 @@
   // магазин из Telegram: автоматическое двуязычное описание заменяет одна строка на языке интерфейса
   const fromTg = (sh) => !!sh.about_tg || (/olindi\.[\s\S]*@savdex_admin/.test(sh.about || '') && /Объявление взято/.test(sh.about));
   const aboutHtml = (sh) => (fromTg(sh) ? (sh.chat === true ? '' : '<div class="small muted tgab">' + t('tgAbout') + ' <a href="https://t.me/savdex_admin" data-cl="1" target="_blank" rel="noopener">@savdex_admin</a></div>') : sh.about ? '<div class="small tgab">' + esc(sh.about) + '</div>' : '');
-  const rateTxt = (sh) => (hasRev(sh) ? ' · ⭐ ' + r1(sh) + ' · ' + revs(+sh.reviews) : '');
+  const rateTxt = (sh) => (hasRev(sh) ? ' · ' + I('★', 'st-ic') + ' ' + r1(sh) + ' · ' + revs(+sh.reviews) : '');
   const shopLink = (id) => MM ? MM.link('s_' + id) : 'https://t.me/' + BOT + '?startapp=s_' + id;
   const inviteText = (s) => MM ? MM.invite(s) : 'Assalomu alaykum! TG-Bozorda «' + s.name + '» do‘koningizni ochdik va mahsulotlaringizni qo‘ydik. Havolani oching, do‘kon sizniki bo‘ladi.\n\nЗдравствуйте! Мы открыли ваш магазин «' + s.name + '» в TG-Bozor и добавили товары. Откройте ссылку, и магазин станет вашим:\nhttps://t.me/' + BOT + '?startapp=c_' + s.claim;
   const prodLink = (id) => MM ? MM.link('p_' + id) : 'https://t.me/' + BOT + '?startapp=p_' + id;
@@ -511,7 +521,7 @@
     stay(() => { ds.innerHTML = descHtml(p); ph.forEach((x, i) => { x.outerHTML = p.lite ? gph(p) : gimg(p.photos[i + 1]); }); });
   }
   const noData = () => D.loadErr && !D.products.length; // есть что показать — показываем
-  const errBlock = () => '<div class="empty"><div>📡</div><b>' + t('loadFail') + '</b><br>' + t('loadFailS') + '<br><br><button class="btn" style="padding:12px 22px" data-retry="1">' + t('retry') + '</button></div>';
+  const errBlock = () => '<div class="empty">' + art('offline', '📡') + '<b>' + t('loadFail') + '</b><br>' + t('loadFailS') + '<br><br><button class="btn" style="padding:12px 22px" data-retry="1">' + t('retry') + '</button></div>';
   const staleBar = () => (D.stale || D.slow ? '<div class="stale" role="status"><span>' + t(D.stale ? 'staleNote' : 'slowNet') + '</span><button class="link small" data-retry="1">' + t('retry') + '</button></div>' : '');
   const partBar = () => (D.part && D.loadErr ? '<div class="stale" role="status"><span>' + t('partNote') + '</span><button class="link small" data-retry="1">' + t('retry') + '</button></div>' : '');
   let claimCode = '';
@@ -524,15 +534,15 @@
     if (D.joined) D.shopOrders = null; // заказы, пришедшие до входа продавца
     rerender(); chatMe();
   }
-  const needTg = (x) => MM && !MM.ready() ? MM.soon(x) : '<div class="empty"><div>📱</div>' + t('openTg') + '<br><br><a class="btn" style="display:inline-block;padding:12px 22px" href="https://t.me/' + BOT + '?startapp=home">' + t('openTgBtn') + '</a>' + (x ? '<br><br>' + x : '') + '</div>';
-  const ordBtn = () => '<button class="btn ghost cbtn" data-go="#orders">📦 ' + t('myOrders') + '</button>';
+  const needTg = (x) => MM && !MM.ready() ? MM.soon(x) : '<div class="empty">' + art('telegram', '📱') + t('openTg') + '<br><br><a class="btn" style="display:inline-block;padding:12px 22px" href="https://t.me/' + BOT + '?startapp=home">' + t('openTgBtn') + '</a>' + (x ? '<br><br>' + x : '') + '</div>';
+  const ordBtn = () => '<button class="btn ghost cbtn" data-go="#orders">' + Is('📦') + t('myOrders') + '</button>';
 
   // ---------- уведомления ----------
   let toastTimer;
   function toast(text, icon) {
     let el = document.querySelector('.toast');
     if (!el) { el = document.createElement('div'); el.className = 'toast'; document.body.appendChild(el); }
-    el.innerHTML = '<i>' + (icon || '✅') + '</i><div>' + esc(text) + '</div>';
+    el.innerHTML = '<i>' + I(icon || '✅') + '</i><div>' + esc(text) + '</div>';
     el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
   }
   const fail = (e) => { if (MM && MM.fail(e)) return; toast(t({ fill: 'fill', link: 'badLink', video: 'vBad', 'too big': 'vBig', 'storage full': 'vFull', card: 'badCard', cardname: 'badCardName', nodeliv: 'noDelivT', nopickup: 'noPickT', state: 'stateErr', image: 'badImg', claim: 'eClaim', hasshop: 'eHas', claimadmin: 'eAdm', limit: 'chatLimit', text: 'chatTooLong', geo: 'geoBad', addr: 'geoAddrBad', chatoff: 'chatOff', name: 'badName', auth: 'chatReopen', user: 'admNoOwner' }[e && e.message] || 'err'), '⚠️'); try { tg && tg.HapticFeedback.notificationOccurred('error'); } catch (x) {} };
@@ -545,8 +555,8 @@
     const lang = '<div class="lang"><button data-lang="uz" class="' + (S.lang === 'uz' ? 'on' : '') + '">UZ</button><button data-lang="ru" class="' + (S.lang === 'ru' ? 'on' : '') + '">RU</button></div>';
     // кнопка фильтров в поиске — только в большой шапке главной: обычная ссылка в каталог (там своя кнопка фильтров #fbtn)
     const fb = !o.hero ? '' : '<a class="sfb" href="#catalog" aria-label="' + t('catalog') + '"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></a>';
-    const search = o.search ? '<div class="search' + (fb ? ' hasf' : '') + '"><span aria-hidden="true">🔍</span><input id="q" type="search" enterkeyhint="search" aria-label="' + t('search') + '" placeholder="' + t('searchPh') + '" value="' + esc(o.q || '') + '">' + fb + '</div>' : '';
-    const greet = o.hero ? '<div class="greet"><span>' + t('greet') + ' 👋</span><b>' + t('greetQ') + '</b></div>' : '';
+    const search = o.search ? '<div class="search' + (fb ? ' hasf' : '') + '"><span aria-hidden="true">' + I('🔍') + '</span><input id="q" type="search" enterkeyhint="search" aria-label="' + t('search') + '" placeholder="' + t('searchPh') + '" value="' + esc(o.q || '') + '">' + fb + '</div>' : '';
+    const greet = o.hero ? '<div class="greet"><span>' + t('greet') + '</span><b>' + t('greetQ') + '</b></div>' : '';
     if (o.hero) return '<div class="top hero"><div class="toprow">' + title + lang + '</div>' + greet + '</div><div class="hsearch">' + search + '</div>' + staleBar();
     return '<div class="top"><div class="toprow">' + back + title + lang + '</div>' + search + '</div>' + staleBar();
   }
@@ -555,20 +565,20 @@
     // пока корзина пуста — вместо неё «Избранное»; корзина появляется, когда в ней есть товар
     const withCart = cartCount() > 0;
     const tabs = [['home', '🏠', t('home')], ['catalog', '🔍', t('catalog')], withCart ? ['cart', '🛒', t('cart')] : ['favs', '❤️', t('favTab')], ['chats', '💬', t('chats')], ['profile', '👤', t('profile')]].filter((x) => !MM || x[0] === 'favs' || MM.tab(x[0]));
-    return '<nav class="tabbar"><div class="in">' + tabs.map((x) => '<button class="tab ' + (active === x[0] ? 'on' : '') + '" data-go="#' + x[0] + '"' + (active === x[0] ? ' aria-current="page"' : '') + '><i aria-hidden="true">' + x[1] + '</i><span class="tl">' + x[2] + '</span>' + (x[0] === 'cart' && cartCount() ? '<em>' + cartCount() + '</em>' : x[0] === 'chats' ? chatTab() : '') + '</button>').join('') + '</div></nav>';
+    return '<nav class="tabbar"><div class="in">' + tabs.map((x) => '<button class="tab ' + (active === x[0] ? 'on' : '') + '" data-go="#' + x[0] + '"' + (active === x[0] ? ' aria-current="page"' : '') + '><i aria-hidden="true">' + I(x[1]) + '</i><span class="tl">' + x[2] + '</span>' + (x[0] === 'cart' && cartCount() ? '<em>' + cartCount() + '</em>' : x[0] === 'chats' ? chatTab() : '') + '</button>').join('') + '</div></nav>';
   }
   // картинка проявляется после загрузки; пока грузится — перелив (.shm). Уже загруженные адреса не мигают при повторном render()
   const LD = new Set();
   // в списках — маленькая копия фото с нашего сервера; нет её ещё (свежее фото) — один раз берём оригинал
   const thumb = (u) => (typeof u === 'string' && u.indexOf(API.split('/functions/')[0] + '/') === 0 ? u.replace(/\/files\/photos\/([^?#]+)\.[a-zA-Z0-9]+(?=$|[?#])/, '/files/thumbs/$1.webp') : u);
   const imgSrc = (u) => { const s = thumb(u); return ' src="' + esc(s) + '"' + (s !== u ? ' data-orig="' + esc(u) + '"' : ''); };
-  const pic = (p, cls) => { const u = p.photos && p.photos[0]; if (!u) return p.e; const ld = LD.has(u) || LD.has(thumb(u)); return (ld ? '' : '<span class="shm"></span>') + '<img class="' + (cls || 'im') + ' fd' + (ld ? ' ld' : '') + '" loading="lazy"' + imgSrc(u) + ' alt="">'; };
+  const pic = (p, cls) => { const u = p.photos && p.photos[0]; if (!u) return I(p.e); const ld = LD.has(u) || LD.has(thumb(u)); return (ld ? '' : '<span class="shm"></span>') + '<img class="' + (cls || 'im') + ' fd' + (ld ? ' ld' : '') + '" loading="lazy"' + imgSrc(u) + ' alt="">'; };
   const imgDone = (e) => { const im = e.target; if (!im || im.tagName !== 'IMG') return; const orig = e.type === 'error' && im.getAttribute('data-orig'); if (orig) { im.removeAttribute('data-orig'); im.src = orig; return; } if (!im.classList.contains('fd')) return; if (e.type === 'load') LD.add(im.getAttribute('src')); im.classList.add('ld'); const s = im.previousElementSibling; if (s && s.classList.contains('shm')) s.remove(); };
   document.addEventListener('load', imgDone, true); document.addEventListener('error', imgDone, true);
   // ролик не качается, пока покупатель не нажал ▶ (бережём трафик)
   const vtag = (p) => '<video class="pv" src="' + esc(p.video) + '"' + (p.photos[0] ? ' poster="' + esc(p.photos[0]) + '" preload="none"' : ' preload="metadata"') + ' controls playsinline></video>';
   const VHOST = [['youtu', 'YouTube'], ['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['t.me', 'Telegram']];
-  const vbtn = (p) => p.vlink ? '<button class="chip" data-vlink="' + esc(p.vlink) + '">▶️ ' + t('watch') + ' · ' + (VHOST.find((h) => p.vlink.indexOf(h[0]) > 0) || ['', ''])[1] + '</button>' : '';
+  const vbtn = (p) => p.vlink ? '<button class="chip" data-vlink="' + esc(p.vlink) + '">' + Is('▶') + t('watch') + ' · ' + (VHOST.find((h) => p.vlink.indexOf(h[0]) > 0) || ['', ''])[1] + '</button>' : '';
   // дата объявления из created_at каталога; нет даты — нет строки. Месяцы uz свои: Chrome отдаёт «2026 M12 11»
   const UZM = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
   const dayNo = (d) => Math.round(new Date(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
@@ -588,17 +598,23 @@
   const noTel = (s) => String(s).replace(TELRE, '$1').replace(/\(\s*\)/g, '').replace(/\s{2,}/g, ' ').replace(/^[\s,.;:|\/-]+|[\s,;:|\/(-]+$/g, '') || String(s);
   // на странице убираем номер, только если он есть в контакте магазина (кнопки связи), иначе он бы пропал совсем
   const h1Name = (p, sh) => { const c = String(sh.contact || '').replace(/\D/g, ''); return String(L(p)).match(TELRE) && L(p).match(TELRE).every((x) => c.includes(x.replace(/\D/g, '').slice(-9))) ? noTel(L(p)) : L(p); };
+  // заглушка вместо фото: значок категории в цветах базара
+  const noPhoto = (p) => (window.bzNoPhoto ? window.bzNoPhoto({ icon: window.bzCat ? window.bzCat(BZ, p.cat) : 'i-package', kind: MM ? MM.kind(p) : isJ(p) ? 'job' : isS(p) ? 'svc' : 'goods', lang: S.lang }) : I(p.e));
+  // в списке: фото, цена, название, одна строка «город · когда» (нет города — продавец вместо него), кнопка
   function card(p) {
     const sh = shopById(p.shop) || {};
     const inCart = S.cart.some((c) => c.pid === p.id);
     const sale = p.old ? '<span class="badge">−' + Math.round((1 - p.price / p.old) * 100) + '%</span>' : '';
     const seen = S.seen.includes(p.id);
-    return '<div class="card" data-go="#p/' + p.id + '"><div class="pic"' + tint(sh) + '>' + pic(p) + sale + (p.video || p.vlink ? '<span class="vb">▶</span>' : '') + (seen ? '<span class="seen" aria-hidden="true">' + t('seen') + '</span>' : '') + favBtn(p.id, 'fav') + '</div><div class="ci">' + (isTop(p) ? '<div class="adtag">' + t('adMark') + '</div>' : '') +
-      '<div class="pname">' + esc(noTel(L(p))) + (seen ? '<span class="vh"> · ' + t('seen') + '</span>' : '') + '</div>' + (MM ? MM.cline(p) : '') + '<div class="pshop">' + esc(sh.name || '') + (sh.city ? ' · ' + esc(cityName(sh.city)) : '') + '</div>' + (p.created ? '<div class="pshop">' + when(p) + '</div>' : '') +
-      (p.old ? '<div class="old">' + money(p.old) + '</div>' : '') + '<div class="cfoot"><div class="cpr"><div class="price">' + pr(p) + '</div></div>' +
+    const who = sh.city ? cityName(sh.city) : sh.name || '', date = when(p); // длинное имя сокращается, дата видна целиком
+    const line = who || date ? '<div class="pshop">' + (who ? '<span>' + esc(who) + '</span>' : '') + (date ? '<b>' + (who ? ' · ' : '') + date + '</b>' : '') + '</div>' : '';
+    return '<div class="card" data-go="#p/' + p.id + '"><div class="pic"' + tint(sh) + '>' + ((p.photos && p.photos[0]) || p.pn > 0 ? pic(p) : noPhoto(p)) + sale + (p.video || p.vlink ? '<span class="vb">' + I('▶') + '</span>' : '') + (seen ? '<span class="seen" aria-hidden="true">' + t('seen') + '</span>' : '') + favBtn(p.id, 'fav') + '</div><div class="ci">' +
+      '<div class="price' + (p.price > 0 ? '' : ' neg') + '">' + pr(p) + '</div>' + (p.old ? '<div class="old">' + money(p.old) + '</div>' : '') +
+      '<div class="pname">' + esc(noTel(L(p))) + (seen ? '<span class="vh"> · ' + t('seen') + '</span>' : '') + '</div>' + (MM ? MM.cline(p) : '') + line + (isTop(p) ? '<div class="adtag">' + t('adMark') + '</div>' : '') +
+      '<div class="cfoot">' +
       (isS(p) || !(p.price > 0) ? '<button class="addbtn in" data-go="#p/' + p.id + '" aria-label="' + t('svcMore') + '"><span aria-hidden="true">→</span><span class="abl" aria-hidden="true">' + t('btnMore') + '</span></button>' : !linked(sh) ? msgIco(p, sh) : p.stock > 0 ? '<button class="addbtn ' + (inCart ? 'in' : '') + '" data-add="' + p.id + '" aria-label="' + (inCart ? t('inCart') : t('add')) + '"><span aria-hidden="true">' + (inCart ? '✓' : '+') + '</span></button>' : '<div class="small muted">—</div>') + '</div></div></div>';
   }
-  const grid = (list) => list.length ? '<div class="grid">' + list.map(card).join('') + '</div>' : '<div class="empty"><div>🔎</div>' + t('nothing') + '</div>';
+  const grid = (list) => list.length ? '<div class="grid">' + list.map(card).join('') + '</div>' : '<div class="empty">' + art('search', '🔎') + t('nothing') + '</div>';
   // постепенная отрисовка длинного списка: первые PGN карточек, остальные порциями при прокрутке
   const PGN = 40, PGMAX = 120, PG = { k: '', n: 0, list: [], fn: null };
   const pgMoreTxt = () => t('more') + ' (' + (PG.list.length - PG.n) + ')';
@@ -666,25 +682,25 @@
   const dtext = (v) => (v === null ? t('byShop') : v === -1 ? t(way === 'pickup' ? 'noPick' : 'noDeliv') : v ? money(v) : t('free'));
   function terms(sh) {
     const l = sh.delivery || []; if (!l.length && !sh.pay_card) return '';
-    return '<div class="terms"><b>' + t('dTerms') + '</b>' + (l.length ? l.map((d) => '<div>🚚 ' + esc(dcName(d.c)) + '<span>' + (+d.p ? money(d.p) : t('free')) + '</span></div>').join('') + (sh.free_from > 0 ? '<div>🎁 ' + t('freeFrom').replace('%', money(sh.free_from)) + '</div>' : '') + (sh.pickup === false ? '' : '<div>🏪 ' + t('pickup') + '<span>✓</span></div>') : '<div>🚚 ' + t('delivery') + '<span>' + t('byShop') + '</span></div>') + (sh.pay_card ? '<div>💳 ' + t('canCard') + '</div>' : '') + '</div>';
+    return '<div class="terms"><b>' + t('dTerms') + '</b>' + (l.length ? l.map((d) => '<div>' + Is('🚚') + esc(dcName(d.c)) + '<span>' + (+d.p ? money(d.p) : t('free')) + '</span></div>').join('') + (sh.free_from > 0 ? '<div>' + Is('🎁') + t('freeFrom').replace('%', money(sh.free_from)) + '</div>' : '') + (sh.pickup === false ? '' : '<div>' + Is('🏪') + t('pickup') + '<span>✓</span></div>') : '<div>' + Is('🚚') + t('delivery') + '<span>' + t('byShop') + '</span></div>') + (sh.pay_card ? '<div>' + Is('💳') + t('canCard') + '</div>' : '') + '</div>';
   }
-  const delRow = (o) => (o.way === 'pickup' || o.delivery === undefined ? '' : '🚚 ' + t('delivery') + ': ' + (o.delivery === null ? t('byShop') : +o.delivery ? money(o.delivery) : t('free')) + '<br>');
+  const delRow = (o) => (o.way === 'pickup' || o.delivery === undefined ? '' : Is('🚚') + t('delivery') + ': ' + (o.delivery === null ? t('byShop') : +o.delivery ? money(o.delivery) : t('free')) + '<br>');
   const card4 = (n) => String(n).replace(/(\d{4})(?=\d)/g, '$1 ');
   // ref: 'id:<заказ>' в Telegram или 'key:<ключ>' для заказа с сайта
   function payBlock(o, ref) {
-    if (o.status === 'cancel') return o.pay && o.pay !== 'none' ? '<div class="note" style="margin:10px 0 0">💳 ' + t('payCancel') + '</div>' : '';
-    if (o.pay === 'ok') return '<div class="payok">✅ ' + t('rcOk') + '</div>';
-    const sent = o.pay === 'sent' ? '<div class="payok wait">🧾 ' + t('rcSent') + '</div>' : '';
+    if (o.status === 'cancel') return o.pay && o.pay !== 'none' ? '<div class="note" style="margin:10px 0 0">' + Is('💳') + t('payCancel') + '</div>' : '';
+    if (o.pay === 'ok') return '<div class="payok">' + Is('✅') + t('rcOk') + '</div>';
+    const sent = o.pay === 'sent' ? '<div class="payok wait">' + Is('🧾') + t('rcSent') + '</div>' : '';
     if (!o.card) return sent;
     const inp = '<input type="file" accept="image/*" data-rc="' + esc(ref) + '" hidden>';
-    if (sent) return sent + '<label class="link small" style="display:inline-block;margin-top:6px">' + t('againRc') + inp + '</label>';
-    return '<div class="paybox"><b>💳 ' + t('payTo') + ' · ' + money(o.total) + '</b><div class="linkbox"><code>' + card4(esc(o.card.n)) + '<br><span class="small muted">' + esc(o.card.name) + '</span></code><button class="chip on" data-copy="' + esc(o.card.n) + '" data-cp="cardCopied">' + t('copy') + '</button></div><div class="small muted">' + (o.way !== 'pickup' && o.delivery === null ? '🚚 ' + t('payAsk') + '<br>' : '') + t('payWarn') + '</div><label class="btn" style="display:block;margin-top:10px;padding:11px">' + t('sendRc') + inp + '</label></div>';
+    if (sent) return sent + '<label class="link small" style="display:inline-block;margin-top:6px">' + th(t('againRc')) + inp + '</label>';
+    return '<div class="paybox"><b>' + Is('💳') + t('payTo') + ' · ' + money(o.total) + '</b><div class="linkbox"><code>' + card4(esc(o.card.n)) + '<br><span class="small muted">' + esc(o.card.name) + '</span></code><button class="chip on" data-copy="' + esc(o.card.n) + '" data-cp="cardCopied">' + t('copy') + '</button></div><div class="small muted">' + (o.way !== 'pickup' && o.delivery === null ? Is('🚚') + t('payAsk') + '<br>' : '') + t('payWarn') + '</div><label class="btn" style="display:block;margin-top:10px;padding:11px">' + th(t('sendRc')) + inp + '</label></div>';
   }
   const rcView = (o) => (o.receipt_url ? '<details class="rc"><summary>' + t('rcCheck') + '</summary><img loading="lazy" src="' + esc(o.receipt_url) + '" alt=""></details>' : '');
   function paySeller(o) {
-    if (o.pay === 'ok') return '<div class="payok">✅ ' + t('rcOk') + '</div>' + rcView(o);
+    if (o.pay === 'ok') return '<div class="payok">' + Is('✅') + t('rcOk') + '</div>' + rcView(o);
     if (o.pay !== 'sent') return '';
-    return '<div class="paybox">🧾 ' + t('rcWarn') + rcView(o) + '<div class="obtns"><button class="btn" data-paychk="' + o.id + ':1">' + t('rcYes') + '</button><button class="btn danger" data-paychk="' + o.id + ':0">' + t('rcNo') + '</button></div></div>';
+    return '<div class="paybox">' + Is('🧾') + t('rcWarn') + rcView(o) + '<div class="obtns"><button class="btn" data-paychk="' + o.id + ':1">' + t('rcYes') + '</button><button class="btn danger" data-paychk="' + o.id + ':0">' + t('rcNo') + '</button></div></div>';
   }
   async function sendReceipt(inp) {
     const f = (inp.files || [])[0]; if (!f) return;
@@ -743,7 +759,7 @@
     if (own || D.me.admin) { // админ видит оплату на любом товаре только в пробном режиме
       if (!TOPP[p.id]) loadTop(p.id);
       const x = TOPP[p.id];
-      if (x.mode === 'test' || (own && x.mode !== 'off')) { const u = Date.parse(x.top_until) || 0; shown = u > Date.now(); h += (shown ? '<div class="topu">⭐ ' + untilTxt(u) + '</div>' : '') + '<button class="btn" data-tp="open:' + p.id + '">⭐ ' + t('topBtn') + '</button>'; }
+      if (x.mode === 'test' || (own && x.mode !== 'off')) { const u = Date.parse(x.top_until) || 0; shown = u > Date.now(); h += (shown ? '<div class="topu">' + Is('⭐') + untilTxt(u) + '</div>' : '') + '<button class="btn" data-tp="open:' + p.id + '">' + Is('⭐') + t('topBtn') + '</button>'; }
     }
     if (D.me.admin) {
       const c = IX.p.get(p.id) || p;
@@ -763,13 +779,13 @@
     $app.inert = true;
     const info = TOPP[x.pid], p = prodById(x.pid), plan = info.plans.find((y) => y.id === x.plan) || info.plans[0];
     const close = (k) => '<button class="btn ghost" data-ch="gclose">' + t(k) + '</button>';
-    let h = '<b class="sht">⭐ ' + t('topName') + '</b><div class="small muted shn">' + esc(p ? noTel(L(p)) : '') + '</div>';
+    let h = '<b class="sht">' + Is('⭐') + t('topName') + '</b><div class="small muted shn">' + esc(p ? noTel(L(p)) : '') + '</div>';
     if (x.step === 'wait') h += '<div class="empty shw" role="status"><div class="spin"></div>' + t('topWait') + '</div><div class="shb">' + close('topClose') + '</div>';
     else if (x.step) h += '<div class="note topmsg" role="alert">' + t(x.step === 'bad' ? 'topBad' : 'topLate') + '</div><div class="shb">' + close('topClose') + '</div>';
     else h += (info.mode === 'test' ? '<div class="note topmsg">' + t('topTest') + '</div>' : '') +
-      '<div class="topplans">' + info.plans.map((y) => '<button data-tp="plan:' + esc(y.id) + '" aria-pressed="' + (y === plan) + '"' + (x.busy ? ' disabled' : '') + '><span>' + daysTxt(y.days) + '</span><b>' + +y.stars + ' ⭐' + (y.uzs > 0 ? '<small>≈ ' + money(y.uzs) + '</small>' : '') + '</b></button>').join('') + '</div>' +
+      '<div class="topplans">' + info.plans.map((y) => '<button data-tp="plan:' + esc(y.id) + '" aria-pressed="' + (y === plan) + '"' + (x.busy ? ' disabled' : '') + '><span>' + daysTxt(y.days) + '</span><b>' + +y.stars + ' ' + I('⭐') + (y.uzs > 0 ? '<small>≈ ' + money(y.uzs) + '</small>' : '') + '</b></button>').join('') + '</div>' +
       '<p class="topnote">' + t('topNote').replace('{n}', daysTxt(plan.days)) + '.</p><p class="small muted">' + t('topMark') + ' ' + t('topTerms') + '.' + (Date.parse(info.top_until) > Date.now() ? ' ' + t('topAdds') : '') + '</p>' +
-      '<div class="shb">' + close('chatCancel') + '<button class="btn" data-tp="pay"' + (x.busy ? ' disabled' : '') + '>' + (x.busy ? t('topOpen') : t('topPay').replace('{n}', +plan.stars)) + '</button></div>';
+      '<div class="shb">' + close('chatCancel') + '<button class="btn" data-tp="pay"' + (x.busy ? ' disabled' : '') + '>' + (x.busy ? t('topOpen') : th(t('topPay').replace('{n}', +plan.stars))) + '</button></div>';
     s.innerHTML = '<div class="shbg" data-ch="gclose"></div><div class="shp" role="dialog" aria-modal="true" aria-label="' + t('topName') + '">' + h + '</div>';
     const f = s.querySelector('[aria-pressed=true]:not([disabled]),.shb button:not([disabled])'); if (f) try { f.focus({ preventScroll: true }); } catch (e) {}
   }
@@ -819,7 +835,7 @@
     const l = Array.isArray(PAYS) ? PAYS : null;
     return '<div class="h2" style="margin-top:16px">' + t('paysT') + (l ? ' (' + l.length + ')' : '') + '</div>' +
       (PAYS === 'err' ? '<div class="small muted">' + t('loadFail') + ' <button class="link" data-tp="pays">' + t('retry') + '</button></div>' : !l ? loading() : !l.length ? '<div class="muted small">' + t('paysNo') + '</div>' :
-        '<div class="olist">' + l.map((x) => '<div class="ocard pay"><div class="oh"><b>' + payAmt(x) + ' · ' + daysTxt(x.days) + '</b><span class="st ' + ({ paid: 'done', new: 'new', mismatch: 'accepted' }[x.status] || 'cancel') + '">' + (t('paysSt')[x.status] || esc(x.status)) + '</span></div><div class="oi">' + esc((S.lang === 'uz' ? x.product_title_uz || x.product_title_ru : x.product_title_ru || x.product_title_uz) || '—') + '<br>🏪 ' + esc(x.shop_name || '') + '<br><span class="muted">' + admAt(x.paid_at || x.created_at) + ' · ' + esc(x.provider) + '</span></div>' +
+        '<div class="olist">' + l.map((x) => '<div class="ocard pay"><div class="oh"><b>' + th(payAmt(x)) + ' · ' + daysTxt(x.days) + '</b><span class="st ' + ({ paid: 'done', new: 'new', mismatch: 'accepted' }[x.status] || 'cancel') + '">' + (t('paysSt')[x.status] || esc(x.status)) + '</span></div><div class="oi">' + esc((S.lang === 'uz' ? x.product_title_uz || x.product_title_ru : x.product_title_ru || x.product_title_uz) || '—') + '<br>' + Is('🏪') + esc(x.shop_name || '') + '<br><span class="muted">' + admAt(x.paid_at || x.created_at) + ' · ' + esc(x.provider) + '</span></div>' +
           (x.status === 'paid' || x.status === 'mismatch' ? '<div class="obtns"><button class="btn danger" data-tp="back:' + esc(x.id) + '">' + t('paysBack') + '</button></div>' : '') + '</div>').join('') + '</div>');
   }
   async function payBack(id, el) {
@@ -842,13 +858,10 @@
   // ---------- экраны ----------
   const V = {};
   // баннеры и категории не зависят от ответа сервера: показываем сразу, чтобы экран не прыгал
-  const homeBanners = () => '<div class="bhint"><span>' + t('buyHint') + '</span><button class="chip" data-sharehome="1">🔗 ' + t('shareBz') + '</button></div><div class="banners">' +
-    '<div class="banner b1" data-go="#catalog"><span class="bnew">' + t('bNew') + '</span><b>' + t('banner1') + '</b><small>' + t('banner1s') + '</small><span class="bgo">' + t('bGo1') + ' →</span><span class="be" aria-hidden="true"><i>🛍️</i></span></div>' +
-    '<div class="banner b2" data-go="#seller"><b>' + t('banner2') + '</b><small>' + t('banner2s') + '</small><span class="bgo">' + t('bGo2') + ' →</span><span class="be" aria-hidden="true"><i>🏪</i></span></div>' +
-    '<div class="banner b3" data-go="#seller"><b>' + t('banner3') + '</b><small>' + t('banner3s') + '</small><span class="bgo">' + t('bGo3') + ' →</span><span class="be" aria-hidden="true"><i>🔗</i></span></div></div>' +
-    '<div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>';
+  const homeBanners = () => '<div class="bhint"><span>' + t('buyHint') + '</span><button class="chip" data-sharehome="1">' + Is('🔗') + t('shareBz') + '</button></div><div class="banners">' +
+    '<div class="banner b2" data-go="#seller"><b>' + t('banner2') + '</b><small>' + t('banner2s') + '</small><span class="bgo">' + t('bGo2') + ' →</span><span class="be" aria-hidden="true"><img src="' + (V2 ? '../g/' : 'g/') + 'banners/' + BZ + '-seller.svg" width="88" height="88" alt="" loading="lazy"></span></div></div>';
   // как в макете: первые 8 категорий (2 ряда по 4); все остальные — по ссылке «Barchasi →» и в каталоге
-  const homeCats = () => { const l = CATS.filter((c) => !NOC.includes(c.id) && c.id !== 'boshqa'); return '<div class="sec"><div class="h2">' + t('cats') + '<a href="#catalog">' + t('seeAll') + ' →</a></div><div class="cats">' + l.map((c) => '<button class="cat" data-go="#catalog/' + c.id + '"><i>' + c.e + '</i>' + esc(L(c)) + '</button>').join('') + '</div></div>'; };
+  const homeCats = () => { const l = CATS.filter((c) => !NOC.includes(c.id) && c.id !== 'boshqa'); return '<div class="sec"><div class="h2">' + t('cats') + '<a href="#catalog">' + t('seeAll') + ' →</a></div><div class="cats">' + l.map((c) => '<button class="cat" data-go="#catalog/' + c.id + '"><i>' + CI(c) + '</i>' + esc(L(c)) + '</button>').join('') + '</div></div>'; };
   // «Популярное»: по просмотрам (или продажам), без того, что уже стоит в «Новинках»; меньше 4 таких — блока нет
   const popular = (list) => { const skip = new Set(topFirst(list.slice().sort(mediaFirst((a, b) => b.created - a.created))).slice(0, 6)), w = (p) => p.views || p.sold; const l = list.filter((p) => w(p) > 0 && !skip.has(p)).sort((a, b) => w(b) - w(a)).slice(0, 6); return l.length < 4 ? [] : l; };
   const recentBlock = () => { const l = S.recent.map(prodById).filter(Boolean); return l.length ? '<div class="sec"><div class="h2">' + t('recentT') + '<button class="link small" data-rclear="1">' + t('recentClear') + '</button></div><div class="rstrip">' + l.map(card).join('') + '</div></div>' : ''; };
@@ -863,21 +876,21 @@
       return { list: list, jobs: topFirst(svc.filter(isJ)), srv: topFirst(svc.filter((p) => !isJ(p))), newest: topFirst(list.slice().sort(mediaFirst((a, b) => b.created - a.created))).slice(0, 10), pop: popular(list) };
     })());
     const list = H.list, jobs = H.jobs, srv = H.srv;
-    const sb = (id, ico) => '<button class="svcb" data-go="#catalog/' + id + '"><i>' + ico + '</i><div><b>' + K(id, 'T') + '</b><small>' + K(id, 'Lead') + '</small></div></button>';
+    const sb = (id, ico) => '<button class="svcb" data-go="#catalog/' + id + '"><i>' + I(ico) + '</i><div><b>' + K(id, 'T') + '</b><small>' + K(id, 'Lead') + '</small></div></button>';
     const tiles = '<div class="sec tilesec"><div class="svcrow tiles">' + sb(SVC, '🛠️') + sb(JOB, '💼') + '</div></div>';
     const svcBlock = '<div class="sec" style="padding-top:0">' +
       (srv.length ? '<div class="h2">' + t('svcT') + '<a href="#catalog/' + SVC + '">' + t('seeAll') + ' →</a></div>' + grid(srv.slice(0, 4)) : '') +
       (jobs.length ? '<div class="h2" style="margin-top:14px">' + t('jobT') + '<a href="#catalog/' + JOB + '">' + t('seeAll') + ' →</a></div>' + grid(jobs.slice(0, 4)) : '') + '</div>';
     const newest = H.newest, pop = H.pop;
     // магазины и «Популярное» по первой порции не считаем: список целиком другой
-    if (!list.length && !D.part) return header({ search: true, hero: true }) + tiles + banners + cats + svcBlock + '<div class="empty"><div>🏪</div><b>' + t('empty') + '</b><br>' + t('emptyS') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + t('becomeSeller') + '</button></div>' + rulesFoot() + tabbar('home');
-    const catRow = '<div class="chips homecats" style="padding-top:10px">' + CATS.map((c) => '<button class="chip" data-go="#catalog/' + c.id + '">' + c.e + ' ' + esc(L(c)) + '</button>').join('') + '</div>';
+    if (!list.length && !D.part) return header({ search: true, hero: true }) + tiles + banners + cats + svcBlock + '<div class="empty">' + art('shop', '🏪') + '<b>' + t('empty') + '</b><br>' + t('emptyS') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + t('becomeSeller') + '</button></div>' + rulesFoot() + tabbar('home');
+    const catRow = '<div class="chips homecats" style="padding-top:10px">' + CATS.map((c) => '<button class="chip" data-go="#catalog/' + c.id + '">' + CI(c) + ' ' + esc(L(c)) + '</button>').join('') + '</div>';
     return header({ search: true, hero: true }) + partBar() + (!list.length ? '' : catRow) + tiles +
       (!list.length ? '' : '<div class="sec newest"><div class="h2">' + t('newest') + '<a href="#catalog">' + t('seeAll') + ' →</a></div>' + grid(newest.slice(0, 6)) + '</div>') + recentBlock() + banners + cats + svcBlock +
-      (IX.shops.length && !D.part ? '<div class="sec"><div class="h2">' + t('shops') + '</div><div class="chips" style="padding:0">' + IX.shops.slice(0, 20).map((s) => '<button class="chip" data-go="#shop/' + esc(s.id) + '">' + esc(s.emoji || '🏪') + ' ' + esc(s.name) + '</button>').join('') + (IX.shops.length > 20 ? '<button class="chip on" data-go="#shops">' + t('allShops') + ' ›</button>' : '') + '</div></div>' : '') +
+      (IX.shops.length && !D.part ? '<div class="sec"><div class="h2">' + t('shops') + '</div><div class="chips" style="padding:0">' + IX.shops.slice(0, 20).map((s) => '<button class="chip" data-go="#shop/' + esc(s.id) + '">' + I(s.emoji || '🏪') + ' ' + esc(s.name) + '</button>').join('') + (IX.shops.length > 20 ? '<button class="chip on" data-go="#shops">' + t('allShops') + ' ›</button>' : '') + '</div></div>' : '') +
       (pop.length && !D.part ? '<div class="sec"><div class="h2">' + t('popular') + '</div>' + grid(pop) + '</div>' : '') + rulesFoot() + tabbar('home');
   };
-  const shopRow = (s) => '<button class="srow" data-go="#shop/' + esc(s.id) + '"><span class="se" style="background:' + color(s) + '">' + esc(s.emoji || '🏪') + '</span><span class="sn"><b>' + esc(s.name) + '</b><small>' + esc(cityLbl(s)) + (hasRev(s) ? ' · ⭐ ' + r1(s) + ' (' + +s.reviews + ')' : '') + ' · ' + plural(IX.cnt.get(s.id) || 0) + '</small></span><i aria-hidden="true">›</i></button>';
+  const shopRow = (s) => '<button class="srow" data-go="#shop/' + esc(s.id) + '"><span class="se" style="background:' + color(s) + '">' + I(s.emoji || '🏪') + '</span><span class="sn"><b>' + esc(s.name) + '</b><small>' + esc(cityLbl(s)) + (hasRev(s) ? ' · ' + I('★', 'st-ic') + ' ' + r1(s) + ' (' + +s.reviews + ')' : '') + ' · ' + plural(IX.cnt.get(s.id) || 0) + '</small></span><i aria-hidden="true">›</i></button>';
   V.shops = () => {
     const h = header({ back: true, title: t('allShops') });
     if (!D.loaded) return h + loading() + tabbar('home');
@@ -910,12 +923,12 @@
   function filterBar() {
     const uz = S.lang === 'uz', a = F.lo ? (uz ? n3(F.lo) + ' ' + t('fFrom') : t('fFrom') + ' ' + n3(F.lo)) : '', b = F.hi ? (uz ? n3(F.hi) + ' ' + t('fTo') : t('fTo') + ' ' + n3(F.hi)) : '';
     const c = (k, on, txt) => '<button class="chip ' + (on ? 'on' : '') + '" data-flt="' + k + '">' + txt + '</button>';
-    return c('sale', F.sale, '🔥 ' + t('fSale')) + c('video', F.video, '🎬 ' + t('fVideo')) + c('price', F.lo || F.hi, '💰 ' + (F.lo && F.hi ? n3(F.lo) + ' – ' + n3(F.hi) : a || b || t('fPrice')) + (F.open ? ' ▴' : ' ▾')) + (fOn() ? c('reset', false, '✕ ' + t('fReset')) : '');
+    return c('sale', F.sale, Is('🔥') + t('fSale')) + c('video', F.video, Is('🎬') + t('fVideo')) + c('price', F.lo || F.hi, Is('💰') + (F.lo && F.hi ? n3(F.lo) + ' – ' + n3(F.hi) : a || b || t('fPrice')) + (F.open ? ' ▴' : ' ▾')) + (fOn() ? c('reset', false, '✕ ' + t('fReset')) : '');
   }
   const pricePanel = () => !F.open ? '' : '<div class="fprice"><div class="row"><input id="f_lo" inputmode="numeric" maxlength="13" aria-label="' + t('fPrice') + ' ' + t('fFrom') + '" placeholder="' + t('fFrom') + '" value="' + (F.lo ? n3(F.lo) : '') + '"><span>—</span><input id="f_hi" inputmode="numeric" maxlength="13" aria-label="' + t('fPrice') + ' ' + t('fTo') + '" placeholder="' + t('fTo') + '" value="' + (F.hi ? n3(F.hi) : '') + '"></div><div class="asks">' + PR.map((x, i) => '<button class="chip ' + (F.lo === x[0] && F.hi === x[1] ? 'on' : '') + '" data-fpr="' + i + '">' + prLabel(x, i) + '</button>').join('') + '</div></div>';
   function findBlock(q) {
     const m = V2 ? L(MK.name) : 'TG-Bozor', url = 'https://t.me/savdex_admin?text=' + encodeURIComponent(t('findText').replace('{m}', m) + ' ' + q.slice(0, 100));
-    return '<div class="find"><b>' + t('findQ') + '</b><a class="btn ghost" data-find="1" href="' + esc(url) + '" target="_blank" rel="noopener">✈️ ' + t('findBtn') + '</a></div>';
+    return '<div class="find"><b>' + t('findQ') + '</b><a class="btn ghost" data-find="1" href="' + esc(url) + '" target="_blank" rel="noopener">' + Is('✈') + t('findBtn') + '</a></div>';
   }
   document.addEventListener('click', (e) => { const a = e.target.closest('[data-find]'); if (a && tg) { e.preventDefault(); tg.openTelegramLink(a.href); } });
   const noCity = (p) => !(shopById(p.shop) || {}).city;
@@ -967,8 +980,8 @@
     const rest = even(cityF ? list.filter(noCity) : []), own = even(rest.length ? list.filter((p) => !noCity(p)) : list);
     const all = rest.length ? own.concat(rest) : own, cardC = rest.length ? (p) => (p === rest[0] ? '<div class="nocity">' + t('noCity') + ' · ' + rest.length + '</div>' : '') + card(p) : card;
     if (!list.length && D.wait) return loading(); // показан сохранённый каталог, свежий ещё в пути
-    if (!list.length && fOn()) return '<div class="empty"><div>🔎</div>' + t('fEmpty') + '<br><br><button class="btn ghost" style="padding:12px 22px" data-flt="reset">' + t('fReset') + '</button></div>' + np + few + findBlock(q);
-    if (!list.length && NOC.includes(cat) && !q) return '<div class="empty"><div>' + (cat === JOB ? '💼' : '🛠️') + '</div>' + K(cat, 'Empty') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + K(cat, 'Add') + '</button></div>';
+    if (!list.length && fOn()) return '<div class="empty">' + art('search', '🔎') + t('fEmpty') + '<br><br><button class="btn ghost" style="padding:12px 22px" data-flt="reset">' + t('fReset') + '</button></div>' + np + few + findBlock(q);
+    if (!list.length && NOC.includes(cat) && !q) return '<div class="empty">' + art('shop', cat === JOB ? '💼' : '🛠️') + K(cat, 'Empty') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + K(cat, 'Add') + '</button></div>';
     return '<div class="muted small" style="margin-bottom:8px">' + (NOC.includes(cat) ? K(cat, 'T') + ': ' + own.length : plural(own.length)) + '</div>' + pgrid(all, cardC) + np + few + findBlock(q);
   }
   V.catalog = (cat) => {
@@ -977,10 +990,10 @@
     const q = V._q || '';
     const cities = IX.cities;
     if (cityF && !cities.includes(cityF) && !D.part) cityF = ''; // в этом каталоге такого города нет; выбор в памяти остаётся
-    const chips = '<div class="chips catchips" style="padding-top:8px"><button class="chip ' + (!cat ? 'on' : '') + '" data-go="#catalog">' + t('all') + '</button>' + CATS.filter((c) => NOC.includes(c.id)).concat(CATS.filter((c) => !NOC.includes(c.id))).map((c) => '<button class="chip ' + (cat === c.id ? 'on' : '') + '" data-go="#catalog/' + c.id + '">' + c.e + ' ' + esc(L(c)) + '</button>').join('') + '</div>';
+    const chips = '<div class="chips catchips" style="padding-top:8px"><button class="chip ' + (!cat ? 'on' : '') + '" data-go="#catalog">' + t('all') + '</button>' + CATS.filter((c) => NOC.includes(c.id)).concat(CATS.filter((c) => !NOC.includes(c.id))).map((c) => '<button class="chip ' + (cat === c.id ? 'on' : '') + '" data-go="#catalog/' + c.id + '">' + CI(c) + ' ' + esc(L(c)) + '</button>').join('') + '</div>';
     const sorts = '<div class="chips" id="frow">' + fBtn() + weekChip() + [['new', t('sNew')], ['pop', t('sPop')], ['cheap', t('sCheap')], ['exp', t('sExp')]].map((x) => '<button class="chip ' + (sortMode === x[0] ? 'on' : '') + '" data-sort="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
     const cbtn = (c, txt, cls) => '<button class="chip ' + (cityF === c ? 'on' : '') + (cls || '') + '" data-city="' + esc(c) + '">' + txt + '</button>';
-    const cityBar = cities.length || cityF ? '<div class="citybar"><button class="chip citych' + (cityF ? ' on' : '') + '" data-cityopen="1" aria-expanded="' + cityOpen + '">📍 ' + esc(cityF ? cityName(cityF) : t('cityT')) + '</button>' + (cityF ? '<button class="chip on cityx" data-city="" aria-label="' + t('fReset') + '">✕</button>' : '') + '</div>' +
+    const cityBar = cities.length || cityF ? '<div class="citybar"><button class="chip citych' + (cityF ? ' on' : '') + '" data-cityopen="1" aria-expanded="' + cityOpen + '">' + Is('📍') + esc(cityF ? cityName(cityF) : t('cityT')) + '</button>' + (cityF ? '<button class="chip on cityx" data-city="" aria-label="' + t('fReset') + '">✕</button>' : '') + '</div>' +
       (cityOpen ? '<div class="citygrid" role="group" aria-label="' + t('cityT') + '">' + cbtn('', t('allCities'), ' wide') + cities.map((c) => cbtn(c, esc(cityName(c)))).join('') + '</div>' : '') : '';
     return header({ search: true, q: q }) + partBar() + cityBar + chips + sorts + '<div id="fpanel"' + (F.panel ? '' : ' hidden') + '><div class="chips" id="fbar">' + filterBar() + '</div>' + pricePanel() + '</div><div class="sec" id="res" style="padding-top:0">' + catList(cat) + '</div>' + tabbar('catalog');
   };
@@ -990,7 +1003,7 @@
   const gimg = (u) => '<img class="fd' + (LD.has(u) ? ' ld' : '') + '" src="' + esc(u) + '" alt="">';
   // точки под галереей, как у баннеров: по одной на слайд (видео и места недогруженных фото тоже); больше 10 — «3 / 12»
   const gdots = (n) => (n < 2 ? '' : n > 10 ? '<div class="gcnt small muted" aria-hidden="true">1 / ' + n + '</div>' : '<div class="dots gdots" aria-hidden="true"><i class="on"></i>' + '<i></i>'.repeat(n - 1) + '</div>');
-  const gph = (p) => '<div class="gph">' + (FS[p.id] === 'load' ? '<span class="shm"></span>' : '<span aria-hidden="true">📷</span>') + '</div>'; // место фото, которое ещё не догрузилось
+  const gph = (p) => '<div class="gph">' + (FS[p.id] === 'load' ? '<span class="shm"></span>' : '<span aria-hidden="true">' + I('📷') + '</span>') + '</div>'; // место фото, которое ещё не догрузилось
   function linkify(p) {
     const s = p.descr, txt = prodText(p), re = /(^|[^\w@.\/])(?:@([a-z]\w{3,31})(?!\w|\.\w)|(\+?\d[\d ()-]{7,}\d))(?![\d])/gi;
     let out = '', last = 0, m;
@@ -1014,31 +1027,31 @@
   V.p = (id) => {
     const p = prodById(id);
     if (!p || p.lite) { if (!FS[id]) loadFull(id, viewed[id]); viewed[id] = 1; }
-    if (!p) return header({ back: true, title: '' }) + (!D.loaded || D.wait || FS[id] === 'load' ? loading() : D.loadErr || FS[id] === 'err' ? errBlock() : '<div class="empty"><div>🔎</div>' + t('nothing') + '</div>');
+    if (!p) return header({ back: true, title: '' }) + (!D.loaded || D.wait || FS[id] === 'load' ? loading() : D.loadErr || FS[id] === 'err' ? errBlock() : '<div class="empty">' + art('search', '🔎') + t('nothing') + '</div>');
     const sh = shopById(p.shop) || {};
     seenAdd(id);
     if (S.recent[0] !== id) { S.recent = [id].concat(S.recent.filter((x) => x !== id)).slice(0, 10); save(); }
     const mine = ownShop(p.shop) ? D.myProducts.find((x) => x.id === p.id) : null; // свой товар: «Изменить» и «Снять с продажи» вместо корзины
     if (!mine && !stSeen[id]) { stSeen[id] = 1; ST.ev('view', p.cat); }
     if (!viewed[id] && !mine) { viewed[id] = 1; api('view', { pid: id }).catch(() => {}); }
-    const gallery = p.photos.length || p.video ? '<div class="gallery">' + (p.video ? vtag(p) : '') + p.photos.map(gimg).join('') + gph(p).repeat(Math.max(0, p.pn - p.photos.length)) + '</div>' + gdots(Math.max(p.pn, p.photos.length) + (p.video ? 1 : 0)) : '<div class="ppic"' + tint(sh) + '>' + p.e + '</div>';
+    const gallery = p.photos.length || p.video ? '<div class="gallery">' + (p.video ? vtag(p) : '') + p.photos.map(gimg).join('') + gph(p).repeat(Math.max(0, p.pn - p.photos.length)) + '</div>' + gdots(Math.max(p.pn, p.photos.length) + (p.video ? 1 : 0)) : '<div class="ppic noimg"' + tint(sh) + '>' + noPhoto(p) + '</div>';
     const vars = p.vars.length ? '<div class="small muted" style="font-weight:700">' + t('variant') + '</div><div class="vars">' + p.vars.map((v) => '<button class="var ' + (sel[id] === v ? 'on' : '') + '" data-var="' + esc(v) + '">' + esc(v) + '</button>').join('') + '</div>' : '';
     const more = D.products.filter((x) => x.shop === p.shop && x.id !== p.id && !x.dup).slice(0, 4);
     const simil = D.products.filter((x) => x.cat === p.cat && x.shop !== p.shop && !x.dup).sort((a, b) => Math.abs(a.price - p.price) - Math.abs(b.price - p.price)).slice(0, 4);
     // продавец не подключён: вместо остатка на складе (его никто не проверял) — одна строка «город · дата · объявление из Telegram»
     const joined = sh.chat === true || ownShop(sh.id);
-    const meta = joined ? (p.created ? '<div class="small muted">🕒 ' + when(p) + '</div>' : '') + (isS(p) ? '' : '<div class="small muted">' + t('stock') + ': ' + p.stock + ' ' + t('pcs') + (p.sold ? ' · ' + p.sold + ' ' + t('sold') : '') + '</div>')
+    const meta = joined ? (p.created ? '<div class="small muted">' + Is('🕒') + when(p) + '</div>' : '') + (isS(p) ? '' : '<div class="small muted">' + t('stock') + ': ' + p.stock + ' ' + t('pcs') + (p.sold ? ' · ' + p.sold + ' ' + t('sold') : '') + '</div>')
       : '<div class="small muted pmeta">' + [cityLbl(sh), when(p), t('notJoined')].filter(Boolean).map(esc).join(' · ') + '</div>';
-    return header({ back: true, title: L(catById(p.cat)) }) + gallery + '<div class="pp">' + (mine && mine.status !== 'ok' ? '<div class="note">👁 ' + t('prevNote') + ' · ' + esc(t('st')[mine.status] || '') + '</div>' : '') +
+    return header({ back: true, title: L(catById(p.cat)) }) + gallery + '<div class="pp">' + (mine && mine.status !== 'ok' ? '<div class="note">' + Is('👁') + t('prevNote') + ' · ' + esc(t('st')[mine.status] || '') + '</div>' : '') +
       '<div class="row"><div class="price">' + pr(p) + '</div>' + (p.old ? '<span class="old">' + money(p.old) + '</span>' : '') + favBtn(p.id, 'pfav', 24) + '</div>' +
       '<h1>' + esc(h1Name(p, sh)) + '</h1>' + meta + '<div style="height:10px"></div>' + (p.vlink ? '<div style="margin-bottom:12px">' + vbtn(p) + '</div>' : '') + vars + topBox(p) +
       '<div class="h2">' + t('desc') + '</div><div class="desc" id="pdesc">' + descHtml(p) + '</div><!--specs-->' + (isS(p) ? '' : terms(sh)) +
       askBlock(p, sh) +
-      '<button class="shopbox" data-go="#shop/' + sh.id + '"><div class="slogo" style="background:' + color(sh) + '">' + esc(sh.emoji || '🏪') + '</div><div style="flex:1"><b>' + esc(sh.name || '') + '</b><div class="small muted">📍 ' + esc(cityLbl(sh)) + rateTxt(sh) + '</div></div>›</button>' + shopGeo(sh) + extNote(sh) +
-      '<div class="row" style="gap:8px;margin-top:14px"><button class="chip" data-sharep="' + p.id + '">🔗 ' + t('share') + '</button>' + (D.me && D.me.shop && D.me.shop.id === p.shop ? '<button class="chip" data-post="' + p.id + '">' + t('postBtn') + '</button>' : '') + (mine ? '' : '<button class="link small" style="margin-left:auto" data-report="' + p.id + '">⚑ ' + t('report') + '</button>') + '</div>' +
+      '<button class="shopbox" data-go="#shop/' + sh.id + '"><div class="slogo" style="background:' + color(sh) + '">' + I(sh.emoji || '🏪') + '</div><div style="flex:1"><b>' + esc(sh.name || '') + '</b><div class="small muted">' + Is('📍') + esc(cityLbl(sh)) + rateTxt(sh) + '</div></div>›</button>' + shopGeo(sh) + extNote(sh) +
+      '<div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap"><button class="chip" data-sharep="' + p.id + '">' + Is('🔗') + t('share') + '</button>' + (D.me && D.me.shop && D.me.shop.id === p.shop ? '<button class="chip" data-post="' + p.id + '">' + th(t('postBtn')) + '</button>' : '') + (mine ? '' : '<button class="link small" style="margin-left:auto" data-report="' + p.id + '">' + Is('⚑') + t('report') + '</button>') + '</div>' +
       (more.length ? '<div class="h2" style="margin-top:18px"><span class="clamp2">' + esc(sh.name || '') + '</span></div>' + grid(more) : '') +
       (simil.length ? '<div class="h2" style="margin-top:18px">' + t('similar') + '</div>' + grid(simil) : '') + '<div class="pspace"></div></div>' +
-      '<div class="action nob"><div class="in' + (!mine && prodAlt(sh, p) ? ' walt' : '') + '">' + (mine ? '<button class="btn" data-editp="' + mine.id + '">✏️ ' + t('chg') + '</button><button class="btn ghost" data-hidep="' + mine.id + '"' + (busy ? ' disabled' : '') + '>' + (mine.status === 'hidden' ? '👁 ' + t('show') : '🙈 ' + t('offBtn')) + '</button>' : prodIcon(sh, p) + prodMain(sh, p) + prodAlt(sh, p)) + '</div></div>';
+      '<div class="action nob"><div class="in' + (!mine && prodAlt(sh, p) ? ' walt' : '') + '">' + (mine ? '<button class="btn" data-editp="' + mine.id + '">' + Is('✏') + t('chg') + '</button><button class="btn ghost" data-hidep="' + mine.id + '"' + (busy ? ' disabled' : '') + '>' + (mine.status === 'hidden' ? Is('👁') + t('show') : Is('🙈') + t('offBtn')) + '</button>' : prodIcon(sh, p) + prodMain(sh, p) + prodAlt(sh, p)) + '</div></div>';
   };
   const isReq = (p) => !!MM && MM.kind(p) === 'request'; // заявка клиента: отклик идёт через правила mm.js, прямых ссылок нет
   const writeLbl = (p) => ((MM ? MM.kind(p) === 'vacancy' : p.cat === JOB) ? t('wrJob') : (MM ? MM.kind(p) === 'service' : p.cat === SVC) ? t('wrMaster') : t('writeSeller'));
@@ -1068,21 +1081,21 @@
     if (!hasRev(sh)) return '';
     if (!REV[sh.id]) { REV[sh.id] = 'loading'; api('shopReviews', { shop: sh.id }).then((d) => { REV[sh.id] = d.reviews || []; if (route() === 'shop/' + sh.id) render(); }).catch(() => { REV[sh.id] = []; }); }
     const r = Array.isArray(REV[sh.id]) ? REV[sh.id] : [];
-    return '<div class="h2" style="margin-top:18px">⭐ ' + t('reviewsT') + ' · ' + r1(sh) + '</div>' + (r.length ? r.map((x) => '<div class="rev"><b>' + '★'.repeat(x.stars) + '<span class="muted">' + '★'.repeat(5 - x.stars) + '</span></b> <span class="small muted">' + esc(x.name || '') + ' · ' + new Date(x.at).toLocaleDateString('ru-RU') + '</span>' + (x.text ? '<div>' + esc(x.text) + '</div>' : '') + '</div>').join('') : '<div class="muted small">' + (REV[sh.id] === 'loading' ? t('loading') : t('noReviews')) + '</div>');
+    return '<div class="h2" style="margin-top:18px"><span>' + Is('⭐') + t('reviewsT') + ' · ' + r1(sh) + '</span></div>' + (r.length ? r.map((x) => '<div class="rev"><b>' + I('★').repeat(x.stars) + '<span class="muted">' + I('★').repeat(5 - x.stars) + '</span></b> <span class="small muted">' + esc(x.name || '') + ' · ' + new Date(x.at).toLocaleDateString('ru-RU') + '</span>' + (x.text ? '<div>' + esc(x.text) + '</div>' : '') + '</div>').join('') : '<div class="muted small">' + (REV[sh.id] === 'loading' ? t('loading') : t('noReviews')) + '</div>');
   }
   V.shop = (id) => {
     const sh = shopById(id);
-    if (!sh) return header({ back: true, title: '' }) + (!D.loaded || D.wait ? loading() : D.loadErr ? errBlock() : '<div class="empty"><div>🏪</div>' + t('nothing') + '</div>') + tabbar('catalog');
+    if (!sh) return header({ back: true, title: '' }) + (!D.loaded || D.wait ? loading() : D.loadErr ? errBlock() : '<div class="empty">' + art('shop', '🏪') + t('nothing') + '</div>') + tabbar('catalog');
     const list = D.products.concat([...XP.values()].filter((p) => !IX.p.has(p.id))).filter((p) => p.shop === id && !p.dup).sort(mediaFirst((a, b) => b.created - a.created)), part = !D.loaded || noData(); // part — известны не все товары магазина
     return header({ back: true, title: sh.name }) +
-      '<div class="shead"><div class="slogo" style="background:' + color(sh) + '">' + esc(sh.emoji || '🏪') + '</div><div style="flex:1"><h1>' + esc(sh.name) + '</h1><div class="small muted">📍 ' + esc(cityLbl(sh)) + rateTxt(sh) + '</div></div></div>' +
-      '<div class="sec" style="padding-top:0">' + aboutHtml(sh) + shopGeo(sh) + '<div class="row shrow"><div class="muted small">' + (part ? '' : plural(list.length)) + '</div>' + shopContact(sh) + '<button class="chip" data-share="' + sh.id + '">🔗 ' + t('share') + '</button></div>' + shopBar(sh) + extNote(sh) + (part && !list.length ? '' : pgrid(list)) + (!part ? '' : D.loaded ? errBlock() : loading()) + terms(sh) + reviewsBlock(sh) + '</div>' + tabbar('catalog');
+      '<div class="shead"><div class="slogo" style="background:' + color(sh) + '">' + I(sh.emoji || '🏪') + '</div><div style="flex:1"><h1>' + esc(sh.name) + '</h1><div class="small muted">' + Is('📍') + esc(cityLbl(sh)) + rateTxt(sh) + '</div></div></div>' +
+      '<div class="sec" style="padding-top:0">' + aboutHtml(sh) + shopGeo(sh) + '<div class="row shrow"><div class="muted small">' + (part ? '' : plural(list.length)) + '</div>' + shopContact(sh) + '<button class="chip" data-share="' + sh.id + '">' + Is('🔗') + t('share') + '</button></div>' + shopBar(sh) + extNote(sh) + (part && !list.length ? '' : pgrid(list)) + (!part ? '' : D.loaded ? errBlock() : loading()) + terms(sh) + reviewsBlock(sh) + '</div>' + tabbar('catalog');
   };
   const cName = (c) => (c.nm ? (S.lang === 'uz' ? c.nm[0] || c.nm[1] : c.nm[1] || c.nm[0]) : '') || '—';
   const offRow = (c) => {
     const p = !GONE.has(c.pid) && prodById(c.pid), sh = p ? shopById(p.shop) || {} : {};
     const ways = p ? icons(sh.contact, t('askHi') + '\n«' + L(p) + '»' + (c.v ? ' (' + c.v + ')' : '') + ' — ' + pr(p) + '\n' + prodLink(p.id), sh) : '';
-    return '<div class="citem off"><div class="mini" aria-hidden="true">📦</div><div class="cn"><div class="' + (p ? '' : 'nm') + '">' + esc(p ? L(p) : cName(c)) + (c.q > 1 ? ' × ' + c.q : '') + '</div>' + (c.v ? '<div class="small muted">' + esc(c.v) + '</div>' : '') + (p ? '<button class="link small offgo" data-go="#p/' + esc(c.pid) + '">' + t('cartOff') + ' ›</button>' + ways : '<div class="na">' + t('noStock') + '</div>') + '</div><button class="chip rm" data-rm="' + c.i + '">' + t('rmItem') + '</button></div>';
+    return '<div class="citem off"><div class="mini" aria-hidden="true">' + I('📦') + '</div><div class="cn"><div class="' + (p ? '' : 'nm') + '">' + esc(p ? L(p) : cName(c)) + (c.q > 1 ? ' × ' + c.q : '') + '</div>' + (c.v ? '<div class="small muted">' + esc(c.v) + '</div>' : '') + (p ? '<button class="link small offgo" data-go="#p/' + esc(c.pid) + '">' + t('cartOff') + ' ›</button>' + ways : '<div class="na">' + t('noStock') + '</div>') + '</div><button class="chip rm" data-rm="' + c.i + '">' + t('rmItem') + '</button></div>';
   };
   const offBlock = () => { const l = S.cart.map((c, i) => Object.assign({ i: i }, c)).filter((c) => !avail(c)); return l.length ? '<div class="cgroup">' + l.map(offRow).join('') + '</div>' : ''; };
   // корзину без каталога не показываем «пустой» и не помечаем всё недоступным
@@ -1095,12 +1108,12 @@
     if (fix) save();
     const off = offBlock();
     if (!items.length && off) return header({ title: t('cart') }) + '<div class="sec">' + off + '<button class="btn ghost" style="width:100%" data-go="#catalog">' + t('toCatalog') + '</button></div>' + tabbar('cart');
-    if (!items.length) return header({ title: t('cart') }) + '<div class="empty"><div>🛒</div>' + t('emptyCart') + '<br><br><button class="btn" style="padding:12px 20px" data-go="#catalog">' + t('toCatalog') + '</button></div>' + tabbar('cart');
+    if (!items.length) return header({ title: t('cart') }) + '<div class="empty">' + art('cart', '🛒') + t('emptyCart') + '<br><br><button class="btn" style="padding:12px 20px" data-go="#catalog">' + t('toCatalog') + '</button></div>' + tabbar('cart');
     const by = {}; items.forEach((c) => { (by[c.p.shop] = by[c.p.shop] || []).push(c); });
     const total = items.reduce((a, c) => a + c.p.price * c.q, 0);
     return header({ title: t('cart') }) + '<div class="sec">' + Object.keys(by).map((sid) => {
       const sh = shopById(sid) || {};
-      return '<div class="cgroup"><div class="gh">' + esc(sh.emoji || '🏪') + ' ' + esc(sh.name || '') + '<span class="muted small" style="margin-left:auto">' + esc(cityName(sh.city || '')) + '</span></div>' + by[sid].map((c) => {
+      return '<div class="cgroup"><div class="gh">' + Is(sh.emoji || '🏪') + esc(sh.name || '') + '<span class="muted small" style="margin-left:auto">' + esc(cityName(sh.city || '')) + '</span></div>' + by[sid].map((c) => {
         const i = S.cart.findIndex((x) => x.pid === c.pid && x.v === c.v);
         return '<div class="citem"><div class="mini"' + tint(shopById(c.p.shop)) + '>' + pic(c.p, 'im') + '</div><div class="cn"><div>' + esc(L(c.p)) + '</div>' + (c.v ? '<div class="small muted">' + esc(c.v) + '</div>' : '') + '<b>' + money(c.p.price * c.q) + '</b></div>' +
           '<div class="qty"><button data-q="' + i + ':-1">−</button><span>' + c.q + '</span><button data-q="' + i + ':1">+</button></div></div>';
@@ -1115,7 +1128,7 @@
     const h = header({ title: t('fav') });
     if (!D.loaded && !D.part) return h + loading() + tabbar('favs');
     const l = S.favs.map(prodById).filter(Boolean);
-    if (!l.length) return h + (noData() ? errBlock() : '<div class="empty"><div>❤️</div>' + t('favEmpty') + '<br><br><button class="btn" style="padding:12px 20px" data-go="#catalog">' + t('toCatalog') + '</button></div>') + tabbar('favs');
+    if (!l.length) return h + (noData() ? errBlock() : '<div class="empty">' + art('fav', '❤️') + t('favEmpty') + '<br><br><button class="btn" style="padding:12px 20px" data-go="#catalog">' + t('toCatalog') + '</button></div>') + tabbar('favs');
     return h + '<div class="sec">' + grid(l) + '</div>' + tabbar('favs');
   };
   V.checkout = () => {
@@ -1128,20 +1141,20 @@
     return header({ back: true, title: t('checkout') }) + '<div class="sec">' + offBlock() +
       '<div class="field"><label>' + t('name') + '</label><input id="f_name" autocomplete="name" value="' + esc(S.user.name) + '"></div>' +
       '<div class="field"><label>' + t('phone') + '</label><input id="f_phone" type="tel" autocomplete="tel" placeholder="+998 __ ___ __ __" value="' + esc(S.user.phone) + '"></div>' +
-      (tg ? '<button class="btn ghost" style="width:100%;margin:-4px 0 6px" data-contact="1">📱 ' + t('shareContact') + '</button>' : '') +
+      (tg ? '<button class="btn ghost" style="width:100%;margin:-4px 0 6px" data-contact="1">' + Is('📱') + t('shareContact') + '</button>' : '') +
       '<div class="small muted" style="margin:0 0 12px">' + t(tg ? 'youPhone' : 'youPhoneG') + '</div>' +
-      '<div class="field"><label>' + t('way') + '</label><div class="seg"><button data-way="courier" class="' + (way === 'courier' ? 'on' : '') + '">🚚 ' + t('courier') + '</button><button data-way="pickup" class="' + (way === 'pickup' ? 'on' : '') + '">🏪 ' + t('pickup') + '</button></div></div>' +
+      '<div class="field"><label>' + t('way') + '</label><div class="seg"><button data-way="courier" class="' + (way === 'courier' ? 'on' : '') + '">' + Is('🚚') + t('courier') + '</button><button data-way="pickup" class="' + (way === 'pickup' ? 'on' : '') + '">' + Is('🏪') + t('pickup') + '</button></div></div>' +
       (way === 'courier' ? '<div class="field"><label>' + t('cityBuy') + '</label><select id="f_city"><option value="">' + t('cityPick') + '</option>' + DC.map((c) => '<option' + (c === S.user.city ? ' selected' : '') + '>' + c + '</option>').join('') + '</select></div><div class="field"><label>' + t('address') + '</label><input id="f_addr" autocomplete="street-address" value="' + esc(S.user.addr || '') + '" placeholder="Chilonzor 5, 12-uy"></div>' : '') +
       '<div class="field"><label>' + t('comment') + '</label><textarea id="f_com" rows="2"></textarea></div>' +
-      '<div class="field"><label>' + t('pay') + '</label><div class="note">💵 ' + t(cards ? 'payNoteCard' : 'payNote') + '</div></div>' +
+      '<div class="field"><label>' + t('pay') + '</label><div class="note">' + Is('💵') + t(cards ? 'payNoteCard' : 'payNote') + '</div></div>' +
       '<div class="sum"><span>' + t('goods') + '</span><span>' + money(goods) + '</span></div>' +
-      (way === 'pickup' && !bad ? '' : ds.map((x) => '<div class="sum"><span>' + (way === 'pickup' ? '🏪 ' : '🚚 ') + (ds.length > 1 || way === 'pickup' ? esc(x.sh.name || '') : t('delivery')) + '</span><span class="' + (x.v === -1 ? 'bad' : x.v === null ? 'muted' : '') + '">' + (needCity && (x.sh.delivery || []).length ? t('cityPick') : dtext(x.v)) + '</span></div>').join('')) +
+      (way === 'pickup' && !bad ? '' : ds.map((x) => '<div class="sum"><span>' + (way === 'pickup' ? Is('🏪') : Is('🚚')) + (ds.length > 1 || way === 'pickup' ? esc(x.sh.name || '') : t('delivery')) + '</span><span class="' + (x.v === -1 ? 'bad' : x.v === null ? 'muted' : '') + '">' + (needCity && (x.sh.delivery || []).length ? t('cityPick') : dtext(x.v)) + '</span></div>').join('')) +
       '<div class="sum total"><span>' + t('total') + '</span><span>' + money(total) + '</span></div>' + (ask && !needCity ? '<div class="small muted" style="text-align:right">' + t('plusDel') + '</div>' : '') + '<div style="height:70px"></div></div>' +
       '<div class="action"><div class="in"><button class="btn" data-place="1"' + (busy || bad ? ' disabled' : '') + '>' + t('place') + '</button></div></div>' + tabbar('cart');
   };
   // заказ целиком — в мессенджер, как раньше; не вошедшему продавцу ещё и кнопка внутреннего чата
-  const msgBtns = (list) => (list || []).map((o) => { const s = shopById(o.shop), m = sellerMsg(o), inner = chatOn(s) && s.chat !== true ? chatBtn(s, 'btn cok', '💬 ' + t('msgSeller') + ' · №' + o.no, '', t('chatOrderNo').replace('{n}', o.no)) : ''; return (m ? '<a class="btn" style="display:block;margin:8px auto;max-width:320px;padding:12px" data-msg="' + o.no + '" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + '✈️ ' + t('msgTg') + ' · №' + o.no + '</a>' + altRow(o.contact, m.txt, shopById(o.shop) || o.bz_shops) : '') + inner; }).join('');
-  V.ok = () => header({ title: t('orders') }) + '<div class="ok-screen"><div>🎉</div><h2>' + t('okTitle') + '</h2><p class="muted">' + (tg ? t('okText') : t('okGuest')) + '</p>' + msgBtns(V._okOrders) + (V._okNos ? '<p><b>' + esc(V._okNos) + '</b></p>' : '') + '<br><button class="btn" style="padding:12px 22px" data-go="#orders">' + t('myOrders') + '</button></div>' + tabbar('profile');
+  const msgBtns = (list) => (list || []).map((o) => { const s = shopById(o.shop), m = sellerMsg(o), inner = chatOn(s) && s.chat !== true ? chatBtn(s, 'btn cok', Is('💬') + t('msgSeller') + ' · №' + o.no, '', t('chatOrderNo').replace('{n}', o.no)) : ''; return (m ? '<a class="btn" style="display:block;margin:8px auto;max-width:320px;padding:12px" data-msg="' + o.no + '" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + Is('✈') + t('msgTg') + ' · №' + o.no + '</a>' + altRow(o.contact, m.txt, shopById(o.shop) || o.bz_shops) : '') + inner; }).join('');
+  V.ok = () => header({ title: t('orders') }) + '<div class="ok-screen"><div>' + I('🎉') + '</div><h2>' + t('okTitle') + '</h2><p class="muted">' + (tg ? t('okText') : t('okGuest')) + '</p>' + msgBtns(V._okOrders) + (V._okNos ? '<p><b>' + esc(V._okNos) + '</b></p>' : '') + '<br><button class="btn" style="padding:12px 22px" data-go="#orders">' + t('myOrders') + '</button></div>' + tabbar('profile');
   const FLOW = ['new', 'accepted', 'shipped', 'done'];
   function orderCard(o, mode) {
     const step = FLOW.indexOf(o.status);
@@ -1152,43 +1165,43 @@
       else if (o.status === 'accepted') btns = '<button class="btn" data-os="' + o.id + ':shipped">' + t('ship') + '</button><button class="btn danger" data-os="' + o.id + ':cancel">' + t('decline') + '</button>';
       else if (o.status === 'shipped') btns = '<button class="btn" data-os="' + o.id + ':done">' + t('finish') + '</button>';
     } else if (o.status === 'new') btns = '<button class="btn danger" data-os="' + o.id + ':cancel">' + t('cancelOrder') + '</button>';
-    else if (o.status === 'done' && !o.rated) btns = '<div class="rate"><span class="small muted">' + t('rate') + ':</span>' + [1, 2, 3, 4, 5].map((n) => '<button data-rate="' + o.id + ':' + n + '">⭐</button>').join('') + '</div>';
+    else if (o.status === 'done' && !o.rated) btns = '<div class="rate"><span class="small muted">' + t('rate') + ':</span>' + [1, 2, 3, 4, 5].map((n) => '<button data-rate="' + o.id + ':' + n + '" aria-label="' + n + '">' + I('⭐') + '</button>').join('') + '</div>';
     const sh = o.bz_shops || {};
     let who;
-    if (mode === 'buyer') who = esc(sh.emoji || '🏪') + ' ' + esc(sh.name || '') + orderContact(o, sh);
-    else if (mode === 'admin') who = '🏪 ' + esc(sh.name || '') + ' · 👤 ' + esc(o.name) + (sh.managed ? (o.phone ? ' · <a href="tel:' + esc(o.phone.replace(/[^\d+]/g, '')) + '">' + esc(o.phone) + '</a>' : '') + '<br>' + (o.way === 'pickup' ? '🏪 ' + t('pickup') : '📍 ' + esc((o.city ? o.city + ', ' : '') + o.addr)) + (o.comment ? '<br>💬 ' + esc(o.comment) : '') + (sh.contact ? '<br>🤝 <a' + extAttr(sh.contact, { plain: 1, tg: sh.tg }) + '>' + t('writeSeller') + ': ' + esc(sh.contact) + '</a>' : '') : '');
-    else who = (o.source === 'web' ? '<span class="st new">🌐 ' + t('webOrder') + '</span> ' : '') + '👤 ' + esc(o.name) + (o.phone ? ' · <a href="tel:' + esc(o.phone.replace(/[^\d+]/g, '')) + '">' + esc(o.phone) + '</a>' : '') + '<br>' + (o.way === 'pickup' ? '🏪 ' + t('pickup') : '📍 ' + esc((o.city ? o.city + ', ' : '') + o.addr)) + (o.comment ? '<br>💬 ' + esc(o.comment) : '') + icons(o.phone, t('buyerHi') + o.no, { tg: o.username || o.tg }, true);
+    if (mode === 'buyer') who = Is(sh.emoji || '🏪') + esc(sh.name || '') + orderContact(o, sh);
+    else if (mode === 'admin') who = Is('🏪') + esc(sh.name || '') + ' · ' + Is('👤') + esc(o.name) + (sh.managed ? (o.phone ? ' · <a href="tel:' + esc(o.phone.replace(/[^\d+]/g, '')) + '">' + esc(o.phone) + '</a>' : '') + '<br>' + (o.way === 'pickup' ? Is('🏪') + t('pickup') : Is('📍') + esc((o.city ? o.city + ', ' : '') + o.addr)) + (o.comment ? '<br>' + Is('💬') + esc(o.comment) : '') + (sh.contact ? '<br>' + Is('🤝') + '<a' + extAttr(sh.contact, { plain: 1, tg: sh.tg }) + '>' + t('writeSeller') + ': ' + esc(sh.contact) + '</a>' : '') : '');
+    else who = (o.source === 'web' ? '<span class="st new">' + Is('🌐') + t('webOrder') + '</span> ' : '') + Is('👤') + esc(o.name) + (o.phone ? ' · <a href="tel:' + esc(o.phone.replace(/[^\d+]/g, '')) + '">' + esc(o.phone) + '</a>' : '') + '<br>' + (o.way === 'pickup' ? Is('🏪') + t('pickup') : Is('📍') + esc((o.city ? o.city + ', ' : '') + o.addr)) + (o.comment ? '<br>' + Is('💬') + esc(o.comment) : '') + icons(o.phone, t('buyerHi') + o.no, { tg: o.username || o.tg }, true);
     const date = new Date(o.created_at).toLocaleString(S.lang === 'uz' ? 'uz-UZ' : 'ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
     return '<div class="ocard"><div class="oh"><b>№' + o.no + ' <span class="small muted" style="font-weight:500">' + date + '</span></b><span class="st ' + o.status + '">' + t('st')[o.status] + '</span></div>' +
-      '<div class="oi">' + who + (mode === 'buyer' ? '' : '<br>') + (o.items || []).map((i) => esc(i.emoji || '') + ' ' + esc(S.lang === 'uz' ? i.title_uz : i.title_ru) + (i.v ? ' (' + esc(i.v) + ')' : '') + ' × ' + i.q).join('<br>') + '<br>' + delRow(o) + '<b>' + t('total') + ': ' + money(o.total) + '</b></div>' + steps + (mode === 'buyer' ? payBlock(o, 'id:' + o.id) : mode === 'seller' ? paySeller(o) : '') +
+      '<div class="oi">' + who + (mode === 'buyer' ? '' : '<br>') + (o.items || []).map((i) => (i.emoji ? Is(i.emoji) : '') + esc(S.lang === 'uz' ? i.title_uz : i.title_ru) + (i.v ? ' (' + esc(i.v) + ')' : '') + ' × ' + i.q).join('<br>') + '<br>' + delRow(o) + '<b>' + t('total') + ': ' + money(o.total) + '</b></div>' + steps + (mode === 'buyer' ? payBlock(o, 'id:' + o.id) : mode === 'seller' ? paySeller(o) : '') +
       (btns ? '<div class="obtns">' + btns + '</div>' : '') + '</div>';
   }
   function guestCard(o) {
     const x = Object.assign({}, o, D.gst[o.key] || {}), step = FLOW.indexOf(x.status);
-    return '<div class="ocard"><div class="oh"><b>№' + o.no + ' <span class="small muted" style="font-weight:500">' + new Date(o.at).toLocaleDateString('ru-RU') + '</span></b>' + (x.status ? '<span class="st ' + x.status + '">' + t('st')[x.status] + '</span>' : '') + '</div><div class="oi">🏪 ' + esc(o.shop) + '<br>' + (o.items || []).map((i) => esc(S.lang === 'uz' ? i.tu || i.t : i.t) + (i.v ? ' (' + esc(i.v) + ')' : '') + ' × ' + i.q).join('<br>') + '<br>' + delRow(x) + '<b>' + t('total') + ': ' + money(x.total) + '</b></div>' +
+    return '<div class="ocard"><div class="oh"><b>№' + o.no + ' <span class="small muted" style="font-weight:500">' + new Date(o.at).toLocaleDateString('ru-RU') + '</span></b>' + (x.status ? '<span class="st ' + x.status + '">' + t('st')[x.status] + '</span>' : '') + '</div><div class="oi">' + Is('🏪') + esc(o.shop) + '<br>' + (o.items || []).map((i) => esc(S.lang === 'uz' ? i.tu || i.t : i.t) + (i.v ? ' (' + esc(i.v) + ')' : '') + ' × ' + i.q).join('<br>') + '<br>' + delRow(x) + '<b>' + t('total') + ': ' + money(x.total) + '</b></div>' +
       (step >= 0 ? '<div class="steps">' + FLOW.map((f, i) => '<i class="' + (i <= step ? 'on' : '') + '"></i>').join('') + '</div>' : '') + (x.status ? payBlock(x, 'key:' + o.key) : '') + msgBtns([o]) + '</div>';
   }
   V.orders = () => {
     if (!tg) {
       const g = S.gorders || [];
-      return header({ back: true, title: t('myOrders') }) + '<div class="sec">' + (g.length ? '<div class="note">ℹ️ ' + t('guestNote') + '</div><div class="olist">' + g.map(guestCard).join('') + '</div>' : '<div class="empty"><div>📦</div>' + t('noOrders') + '</div>') + needTg() + '</div>' + tabbar('profile');
+      return header({ back: true, title: t('myOrders') }) + '<div class="sec">' + (g.length ? '<div class="note">' + Is('ℹ') + t('guestNote') + '</div><div class="olist">' + g.map(guestCard).join('') + '</div>' : '<div class="empty">' + art('orders', '📦') + t('noOrders') + '</div>') + needTg() + '</div>' + tabbar('profile');
     }
     if (!D.myOrders) { api('myOrders').then((d) => { D.myOrders = d.orders || []; render(); }).catch(fail); return header({ back: true, title: t('myOrders') }) + loading() + tabbar('profile'); }
-    return header({ back: true, title: t('myOrders') }) + '<div class="sec">' + (D.myOrders.length ? '<div class="olist">' + D.myOrders.map((o) => orderCard(o, 'buyer')).join('') + '</div>' : '<div class="empty"><div>📦</div>' + t('noOrders') + '</div>') + '</div>' + tabbar('profile');
+    return header({ back: true, title: t('myOrders') }) + '<div class="sec">' + (D.myOrders.length ? '<div class="olist">' + D.myOrders.map((o) => orderCard(o, 'buyer')).join('') + '</div>' : '<div class="empty">' + art('orders', '📦') + t('noOrders') + '</div>') + '</div>' + tabbar('profile');
   };
   V.profile = () => {
     const name = S.user.name || (tgUser && tgUser.first_name) || t('guest');
     const shop = D.me && D.me.shop;
     const favs = D.products.filter((p) => S.favs.includes(p.id)), fw = (!D.loaded || noData()) && S.favs.some((id) => !IX.p.has(id)); // fw — часть избранного ещё не загружена
-    return header({ title: t('profile') }) + '<div class="sec"><div class="hello"><div class="ava">' + (tgUser && tgUser.photo_url ? '<img src="' + esc(tgUser.photo_url) + '" alt="">' : '🙂') + '</div><div><b>' + t('welcome') + ', ' + esc(name) + '!</b><div class="small muted">' + (tgUser && tgUser.username ? '@' + esc(tgUser.username) : '') + '</div></div></div>' +
-      (!tg ? '<div class="note">📱 ' + t('openTg') + ' — <a href="https://t.me/' + BOT + '?startapp=home">@' + BOT + '</a></div>' : '') +
-      '<div class="menu"><button data-go="#orders"><i>📦</i>' + t('myOrders') + '<span>›</span></button>' +
-      (shop ? '<button data-go="#seller"><i>🏪</i>' + t('myShop') + '<span>' + t('st')[shop.status] + ' ›</span></button>' : '<button data-go="#seller"><i>🏪</i>' + t('becomeSeller') + '<span>›</span></button>') +
-      (D.me && D.me.admin ? '<button data-go="#admin"><i>🛡️</i>' + t('admin') + '<span>' + (D.me.queue ? '<em class="cnt">' + D.me.queue + '</em> ' : '') + '›</span></button>' : '') +
-      '<button data-go="#help"><i>📘</i>' + t('help') + '<span>›</span></button>' +
-      '<button data-go="#rules"><i>📜</i>' + t('rulesMenu') + '<span>›</span></button></div>' +
-      '<div class="small muted" style="margin-top:14px;line-height:1.5">ℹ️ ' + t('rules') + '</div>' +
-      (favs.length || fw ? '<div class="h2" style="margin-top:18px">❤️ ' + t('fav') + '</div>' + (favs.length ? grid(favs) : '') + (!fw ? '' : D.loaded ? errBlock() : loading()) : '') + '</div>' + tabbar('profile');
+    return header({ title: t('profile') }) + '<div class="sec"><div class="hello"><div class="ava">' + (tgUser && tgUser.photo_url ? '<img src="' + esc(tgUser.photo_url) + '" alt="">' : I('🙂')) + '</div><div><b>' + t('welcome') + ', ' + esc(name) + '!</b><div class="small muted">' + (tgUser && tgUser.username ? '@' + esc(tgUser.username) : '') + '</div></div></div>' +
+      (!tg ? '<div class="note tgnote">' + Is('📱') + t('openTg') + ' — <a href="https://t.me/' + BOT + '?startapp=home">@' + BOT + '</a></div>' : '') +
+      '<div class="menu"><button data-go="#orders"><i>' + I('📦') + '</i>' + t('myOrders') + '<span>›</span></button>' +
+      (shop ? '<button data-go="#seller"><i>' + I('🏪') + '</i>' + t('myShop') + '<span>' + t('st')[shop.status] + ' ›</span></button>' : '<button data-go="#seller"><i>' + I('🏪') + '</i>' + t('becomeSeller') + '<span>›</span></button>') +
+      (D.me && D.me.admin ? '<button data-go="#admin"><i>' + I('🛡') + '</i>' + t('admin') + '<span>' + (D.me.queue ? '<em class="cnt">' + D.me.queue + '</em> ' : '') + '›</span></button>' : '') +
+      '<button data-go="#help"><i>' + I('📘') + '</i>' + t('help') + '<span>›</span></button>' +
+      '<button data-go="#rules"><i>' + I('📜') + '</i>' + t('rulesMenu') + '<span>›</span></button></div>' +
+      '<div class="small muted" style="margin-top:14px;line-height:1.5">' + Is('ℹ') + t('rules') + '</div>' +
+      (favs.length || fw ? '<div class="h2" style="margin-top:18px"><span>' + Is('❤') + t('fav') + '</span></div>' + (favs.length ? grid(favs) : '') + (!fw ? '' : D.loaded ? errBlock() : loading()) : '') + '</div>' + tabbar('profile');
   };
   let shopEmoji = '', prodEmoji = '', photos = [], editId = null, colorPick = '';
   let video = '', vstat = '', vjob = 0; // ролик в форме, ход загрузки, номер загрузки (чтобы не попал в другой товар)
@@ -1234,7 +1247,7 @@
     const box = n.closest('#morebox'); if (box && box.hidden) moreShow(true);
     const w = n.closest('.field, label.row') || n.parentNode;
     w.classList.add('bad-f'); n.setAttribute('aria-invalid', 'true'); n.setAttribute('aria-describedby', 'ferr');
-    w.insertAdjacentHTML('afterend', '<div class="ferr" id="ferr" role="alert">⚠️ ' + esc(ferr.msg) + '</div>');
+    w.insertAdjacentHTML('afterend', '<div class="ferr" id="ferr" role="alert">' + Is('⚠') + esc(ferr.msg) + '</div>');
   }
   function moreShow(open) {
     moreOpen = open; const box = document.getElementById('morebox'), b = document.querySelector('#app [data-fmore]');
@@ -1285,7 +1298,7 @@
     photos = p ? p.photos.slice() : []; setVideo(p); prodEmoji = p ? p.e : ''; shopEmoji = ''; colorPick = ''; dl = null; geoF = null; moreOpen = null; ferr = null; if (MM) MM.state({});
     DR.skip = DR.key; DR.key = ''; $app.innerHTML = ''; render();
   }
-  const drNote = (k) => (DR.on && DR.key === k ? '<div class="note drn" role="status"><span>📝 ' + t('drNote') + '</span><button class="link" data-drclear="1">' + t('drClear') + '</button></div>' : '');
+  const drNote = (k) => (DR.on && DR.key === k ? '<div class="note drn" role="status"><span>' + Is('📝') + t('drNote') + '</span><button class="link" data-drclear="1">' + t('drClear') + '</button></div>' : '');
   window.addEventListener('pagehide', draftFlush);
   document.addEventListener('visibilitychange', () => { if (document.hidden) draftFlush(); });
   const onEdit = (e) => {
@@ -1323,16 +1336,16 @@
     if (!colorPick) colorPick = sh.color || COLORS[0];
     return '<div class="field"><label>' + t('shopName') + '</label><input id="s_name" maxlength="40" value="' + esc(sh.name || '') + '" placeholder="' + (V2 ? t('shopNamePh') : 'Nafis Butik') + '"></div>' +
       '<div class="field"><label>' + t('city') + '</label><select id="s_city">' + CITIES.map((c) => '<option value="' + esc(c) + '"' + (c === sh.city ? ' selected' : '') + '>' + esc(cityName(c)) + '</option>').join('') + '</select></div>' +
-      '<div class="field"><label>' + t('shopCat') + '</label><select id="s_cat">' + CATS.map((c) => '<option value="' + c.id + '"' + (c.id === sh.cat ? ' selected' : '') + '>' + c.e + ' ' + esc(L(c)) + '</option>').join('') + '</select></div>' +
+      '<div class="field"><label>' + t('shopCat') + '</label><select id="s_cat">' + CATS.map((c) => '<option value="' + c.id + '"' + (c.id === sh.cat ? ' selected' : '') + '>' + esc(L(c)) + '</option>').join('') + '</select></div>' +
       '<div class="field"><label>' + t('about') + '</label><textarea id="s_about" rows="2" maxlength="500">' + esc(sh.about || '') + '</textarea></div>' +
       '<div class="field"><label>' + t('contact') + (tgUser && tgUser.username ? '' : ' *') + '</label><input id="s_contact" maxlength="64" value="' + esc(sh.contact || (tgUser && tgUser.username ? '@' + tgUser.username : '')) + '"></div>' +
-      '<div class="field"><label>' + t('logo') + '</label><div class="emojis">' + (V2 && MEMO[MK.id] ? MEMO[MK.id][1] : SEMO).map((e) => '<button data-semo="' + e + '" class="' + (shopEmoji === e ? 'on' : '') + '">' + e + '</button>').join('') + '</div>' +
+      '<div class="field"><label>' + t('logo') + '</label><div class="emojis">' + (V2 && MEMO[MK.id] ? MEMO[MK.id][1] : SEMO).map((e) => '<button data-semo="' + e + '" aria-label="' + e + '" class="' + (shopEmoji === e ? 'on' : '') + '">' + Io(e) + '</button>').join('') + '</div>' +
       '<div class="emojis" style="margin-top:8px">' + COLORS.map((c) => '<button data-color="' + c + '" class="' + (colorPick === c ? 'on' : '') + '" style="background:' + c + '"></button>').join('') + '</div></div>' +
-      geoForm(sh) + '<div class="h2" style="margin-top:20px">🚚 ' + t('dSec') + '</div><div class="small muted fh">' + t('dHint') + '</div>' +
+      geoForm(sh) + '<div class="h2" style="margin-top:20px"><span>' + Is('🚚') + t('dSec') + '</span></div><div class="small muted fh">' + t('dHint') + '</div>' +
       dl.map((d, i) => '<div class="field drow"><select id="sd_c' + i + '">' + DC.concat('*').map((c) => '<option value="' + esc(c) + '"' + (c === d.c ? ' selected' : '') + '>' + esc(dcName(c)) + '</option>').join('') + '</select><input id="sd_p' + i + '" type="number" inputmode="numeric" min="0" placeholder="' + t('dPrice') + '" value="' + esc(d.p) + '"><button data-ddel="' + i + '" aria-label="✕">✕</button></div>').join('') +
       (dl.length <= DC.length ? '<button class="btn ghost" style="width:100%;margin-bottom:12px;padding:11px" data-dadd="1">' + t('dAdd') + '</button>' : '') +
       (dl.length ? '<div class="field"><label>' + t('dFree') + '</label><input id="s_free" type="number" inputmode="numeric" min="0" value="' + (+sh.free_from || '') + '"></div><label class="row small chk"><input type="checkbox" id="s_pickup"' + (sh.pickup === false ? '' : ' checked') + '> ' + t('dPick') + '</label>' : '') +
-      '<div class="h2" style="margin-top:20px">💳 ' + t('cardSec') + '</div><div class="small muted fh">' + t('cardHint') + '</div>' +
+      '<div class="h2" style="margin-top:20px"><span>' + Is('💳') + t('cardSec') + '</span></div><div class="small muted fh">' + t('cardHint') + '</div>' +
       '<div class="field"><label>' + t('cardNum') + '</label><input id="s_card" inputmode="numeric" autocomplete="off" maxlength="23" placeholder="0000 0000 0000 0000" value="' + card4(esc(sh.card || '')) + '"></div>' +
       '<div class="field"><label>' + t('cardName') + '</label><input id="s_cname" autocomplete="off" maxlength="60" value="' + esc(sh.card_name || '') + '"></div>';
   }
@@ -1342,7 +1355,7 @@
     const sh = D.me.shop;
     if (!sh || sub === 'edit') {
       const sk = drKey('shop', sh ? sh.id : '');
-      return header({ back: true, title: sh ? t('shopEdit') : t('sellerForm') }) + '<div class="sec" data-dk="' + sk + '">' + drNote(sk) + (sh ? '' : '<div class="note">🏪 ' + t('banner2s') + '<br>' + t('rules') + '<br><button class="link" style="margin-top:6px" data-go="#help">📘 ' + t('help') + ' ›</button></div>') + shopForm(sh) +
+      return header({ back: true, title: sh ? t('shopEdit') : t('sellerForm') }) + '<div class="sec" data-dk="' + sk + '">' + drNote(sk) + (sh ? '' : '<div class="note">' + Is('🏪') + t('banner2s') + '<br>' + t('rules') + '<br><button class="link" style="margin-top:6px" data-go="#help">' + Is('📘') + t('help') + ' ›</button></div>') + shopForm(sh) +
         (sh ? '' : '<label class="row small" style="margin:6px 0 14px;align-items:flex-start"><input type="checkbox" id="s_offer" style="width:auto;margin-top:2px"> ' + t('offer') + '</label>') + '<div style="height:60px"></div></div>' +
         '<div class="action"><div class="in"><button class="btn" data-saveshop="1"' + (busy ? ' disabled' : '') + '>' + (sh ? t('save') : t('send')) + '</button></div></div>' + tabbar('profile');
     }
@@ -1360,8 +1373,8 @@
       const inp = (id, v, ph) => '<input id="' + id + '" maxlength="120" value="' + esc(v) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + '>';
       const price = (id, v, ph) => '<input id="' + id + '" type="text" inputmode="numeric" autocomplete="off" maxlength="24" value="' + fmtPrice(v) + '" placeholder="' + ph + '">';
       return header({ back: true, title: p ? t('editProduct') : t('addProduct') }) + '<div class="sec"' + (sub === 'add' || p ? ' data-dk="' + k + '"' : '') + '>' + drNote(k) +
-        (p && p.status === 'ok' && !trusted ? '<div class="note">🔁 ' + t('reHint') + '</div>' : '') +
-        (sv ? '<div class="note">' + (pc === JOB ? '💼 ' : '🛠️ ') + K(pc, 'Hint') + '</div>' : '') + m.seg +
+        (p && p.status === 'ok' && !trusted ? '<div class="note">' + Is('🔁') + t('reHint') + '</div>' : '') +
+        (sv ? '<div class="note">' + Is(pc === JOB ? '💼' : m.product ? 'ℹ' : '🛠') + K(pc, 'Hint') + '</div>' : '') + m.seg +
         '<div class="field"><label>' + t('photos') + '</label><div class="phs">' + photos.map((u, i) => '<div class="ph"><img src="' + esc(u) + '" alt=""><button data-rmph="' + i + '">✕</button></div>').join('') +
         (photos.length < 6 ? '<label class="ph add">' + t('addPhoto') + '<input id="n_file" type="file" accept="image/*" multiple hidden></label>' : '') + '</div></div>' +
         '<div class="field"><label for="n_' + main + '">' + t('titleL') + ' *</label>' + inp('n_' + main, p ? p[main] : '', m.product ? ex[uzl ? 0 : 1] : '') + '</div>' +
@@ -1370,7 +1383,7 @@
         '<div class="field"><label for="n_cat">' + t('shopCat') + '</label><select id="n_cat">' + CATS.map((c) => '<option value="' + c.id + '"' + (c.id === pc ? ' selected' : '') + '>' + esc(L(c)) + '</option>').join('') + '</select></div>' +
         '<button type="button" class="btn ghost fmore" data-fmore="1" aria-expanded="' + moreOpen + '" aria-controls="morebox">' + t('fMore') + '</button>' +
         '<div id="morebox"' + (moreOpen ? '' : ' hidden') + '>' +
-        (p ? '' : '<div class="field"><label>' + t('pasteLbl') + '</label><textarea id="n_paste" rows="3" placeholder="' + esc(ex[uzl ? 0 : 1]) + '&#10;💰 ' + ex[2] + ' so‘m"></textarea><button class="btn ghost" style="margin-top:6px" data-parse="1">' + t('pasteBtn') + '</button></div>') +
+        (p ? '' : '<div class="field"><label>' + t('pasteLbl') + '</label><textarea id="n_paste" rows="3" placeholder="' + esc(ex[uzl ? 0 : 1]) + '&#10;💰 ' + ex[2] + ' so‘m"></textarea><button class="btn ghost" style="margin-top:6px" data-parse="1">' + th(t('pasteBtn')) + '</button></div>') +
         '<div class="field"><label for="n_' + oth + '">' + t(uzl ? 'pTitleRu' : 'pTitleUz') + '</label>' + inp('n_' + oth, ov, '') + '</div>' +
         (m.product ? '<div class="field"><label for="n_old">' + t('oldPrice') + '</label>' + price('n_old', p && p.old ? p.old : '', '') + '</div>' : '<input id="n_old" type="hidden" value="">') +
         (sv ? '<input id="n_qty" type="hidden" value="1">' : '<div class="field"><label for="n_qty">' + t('qty') + '</label><input id="n_qty" type="number" inputmode="numeric" value="' + (p ? p.stock : 1) + '"></div>') +
@@ -1379,12 +1392,12 @@
         '<div class="field"><label for="n_descr">' + t('descr') + '</label><textarea id="n_descr" rows="4" maxlength="2000">' + esc(p ? p.descr : '') + '</textarea></div>' +
         '<div class="field"><label>' + t('videoL') + '</label><div class="phs">' + (video ? '<div class="ph"><video src="' + esc(video) + '#t=0.1" preload="metadata" muted playsinline></video><button data-rmvid="1">✕</button></div>' : vstat ? '<div class="ph add"><span id="n_vst">' + esc(vstat) + '</span><button data-rmvid="1">✕</button></div>' : '<label class="ph add">' + t('addVideo') + '<input id="n_vid" type="file" accept="video/*" hidden></label>') + '</div></div>' +
         '<div class="field"><label for="n_vlink">' + t('vLinkL') + '</label><input id="n_vlink" type="url" inputmode="url" maxlength="300" value="' + esc(p ? p.vlink : '') + '" placeholder="https://"></div>' +
-        (photos.length ? '' : '<div class="field"><label>' + t('icon') + '</label><div class="emojis">' + emo.map((e) => '<button data-pemo="' + e + '" class="' + (prodEmoji === e ? 'on' : '') + '">' + e + '</button>').join('') + '</div></div>') +
+        (photos.length ? '' : '<div class="field"><label>' + t('icon') + '</label><div class="emojis">' + emo.map((e) => '<button data-pemo="' + e + '" aria-label="' + e + '" class="' + (prodEmoji === e ? 'on' : '') + '">' + Io(e) + '</button>').join('') + '</div></div>') +
         '</div>' +
         (p ? topBox(p) : '') +
-        (p ? '<button class="btn ghost asb" data-go="#p/' + p.id + '">👁 ' + t('asBuyer') + '</button>' : '') +
-        (p ? '<div class="row" style="gap:8px;margin-bottom:8px"><button class="btn ghost" data-post="' + p.id + '">' + t('postBtn') + '</button><button class="btn ghost" data-dupp="' + p.id + '">' + t('dupBtn') + '</button></div>' : '') +
-        (p ? '<div class="row" style="gap:8px;margin-bottom:12px"><button class="btn ghost" data-hidep="' + p.id + '">' + (p.status === 'hidden' ? '👁 ' + t('show') : '🙈 ' + t('hide')) + '</button><button class="btn danger" data-delp="' + p.id + '">🗑 ' + t('del') + '</button></div>' : '') +
+        (p ? '<button class="btn ghost asb" data-go="#p/' + p.id + '">' + Is('👁') + t('asBuyer') + '</button>' : '') +
+        (p ? '<div class="row" style="gap:8px;margin-bottom:8px"><button class="btn ghost" data-post="' + p.id + '">' + th(t('postBtn')) + '</button><button class="btn ghost" data-dupp="' + p.id + '">' + th(t('dupBtn')) + '</button></div>' : '') +
+        (p ? '<div class="row" style="gap:8px;margin-bottom:12px"><button class="btn ghost" data-hidep="' + p.id + '">' + (p.status === 'hidden' ? Is('👁') + t('show') : Is('🙈') + t('hide')) + '</button><button class="btn danger" data-delp="' + p.id + '">' + Is('🗑') + t('del') + '</button></div>' : '') +
         '<div style="height:60px"></div></div><div class="action"><div class="in"><button class="btn" data-saveprod="' + (p ? p.id : '') + '"' + (busy ? ' disabled' : '') + '>' + t('save') + '</button></div></div>' + tabbar('profile');
     }
     if (!D.shopOrders) { api('shopOrders').then((d) => { D.shopOrders = d.orders || []; render(); }).catch(fail); }
@@ -1393,16 +1406,16 @@
     const views = prods.reduce((a, p) => a + (p.views || 0), 0);
     const link = shopLink(sh.id);
     return header({ back: true, title: t('myShop') }) + '<div class="sec">' +
-      '<div class="hello"><div class="slogo" style="background:' + color(sh) + ';width:52px;height:52px">' + esc(sh.emoji || '🏪') + '</div><div style="flex:1"><b>' + esc(sh.name) + '</b><div class="small muted">' + esc(sh.city) + ' · <span class="st ' + sh.status + '">' + t('st')[sh.status] + '</span></div></div><button class="chip" data-go="#seller/edit">⚙️</button></div>' +
-      (D.joined ? '<div class="note">🎉 <b>' + t('joinedT') + '</b><br>' + t('joinedS') + '<br><span class="small muted">' + t('rules') + '</span></div>' : '') +
-      (sh.status === 'pending' ? '<div class="note">⏳ ' + t('pendingShop') + ' ' + t('botWill') + '</div>' : '') + (sh.status === 'rejected' && sh.reject_reason ? '<div class="note">⚠️ ' + esc(sh.reject_reason) + '</div>' : '') +
+      '<div class="hello"><div class="slogo" style="background:' + color(sh) + ';width:52px;height:52px">' + I(sh.emoji || '🏪') + '</div><div style="flex:1"><b>' + esc(sh.name) + '</b><div class="small muted">' + esc(sh.city) + ' · <span class="st ' + sh.status + '">' + t('st')[sh.status] + '</span></div></div><button class="chip gear" data-go="#seller/edit" aria-label="' + t('shopEdit') + '">' + Io('⚙') + '</button></div>' +
+      (D.joined ? '<div class="note">' + Is('🎉') + '<b>' + t('joinedT') + '</b><br>' + th(t('joinedS')) + '<br><span class="small muted">' + t('rules') + '</span></div>' : '') +
+      (sh.status === 'pending' ? '<div class="note">' + Is('⏳') + t('pendingShop') + ' ' + t('botWill') + '</div>' : '') + (sh.status === 'rejected' && sh.reject_reason ? '<div class="note">' + Is('⚠') + esc(sh.reject_reason) + '</div>' : '') +
       '<div class="stats"><div class="stat"><b>' + views + '</b><span>' + t('views') + '</span></div><div class="stat"><b>' + inc.length + '</b><span>' + t('orders') + '</span></div><div class="stat"><b>' + (rev >= 1e6 ? (rev / 1e6).toFixed(1) + 'M' : rev ? Math.round(rev / 1000) + 'k' : '0') + '</b><span>' + t('revenue') + '</span></div></div>' +
-      (sh.status === 'ok' ? '<div class="field"><label>' + t('shopLink') + '</label><div class="linkbox"><code>' + link + '</code><button class="chip on" data-copy="' + link + '">' + t('copy') + '</button></div></div><div class="row" style="gap:8px;margin-bottom:14px"><button class="btn ghost" data-share="' + sh.id + '">🔗 ' + t('share') + '</button><button class="btn ghost" data-go="#shop/' + sh.id + '">👀 ' + t('openShop') + '</button></div>' : '') +
-      (chatSys() ? '<button class="row helpl" data-go="#chats/s">💬 ' + t('chats') + '<span id="chus">' + cntHtml(CH.unread.s) + '</span></button>' : '') +
-      '<button class="row helpl" data-go="#help">📘 ' + t('help') + '<span>›</span></button>' +
+      (sh.status === 'ok' ? '<div class="field"><label>' + t('shopLink') + '</label><div class="linkbox"><code>' + link + '</code><button class="chip on" data-copy="' + link + '">' + t('copy') + '</button></div></div><div class="row" style="gap:8px;margin-bottom:14px"><button class="btn ghost" data-share="' + sh.id + '">' + Is('🔗') + t('share') + '</button><button class="btn ghost" data-go="#shop/' + sh.id + '">' + Is('👀') + t('openShop') + '</button></div>' : '') +
+      (chatSys() ? '<button class="row helpl" data-go="#chats/s">' + Is('💬') + t('chats') + '<span id="chus">' + cntHtml(CH.unread.s) + '</span></button>' : '') +
+      '<button class="row helpl" data-go="#help">' + Is('📘') + t('help') + '<span>›</span></button>' +
       '<div class="h2">' + t('incoming') + '</div>' + (D.shopOrders ? (inc.length ? '<div class="olist">' + inc.map((o) => orderCard(o, 'seller')).join('') + '</div>' : '<div class="muted small">' + t('noOrders') + '</div>') : loading()) +
       '<div class="h2" style="margin-top:18px">' + t('myProducts') + ' (' + prods.length + ')</div>' +
-      (prods.length ? prods.map((p) => '<button class="prow" data-editp="' + p.id + '"><div class="mini" style="background:' + color(sh) + '">' + pic(p, 'im') + '</div><div class="cn"><b>' + esc(L(p)) + '</b><div class="small muted">' + pr(p) + (isS(p) ? '' : ' · ' + p.stock + ' ' + t('pcs')) + ' · 👁 ' + (p.views || 0) + '</div>' + (p.status === 'rejected' && p.reason ? '<div class="small" style="color:var(--danger)">' + esc(p.reason) + '</div>' : '') + '</div><span class="st ' + p.status + '">' + t('st')[p.status] + '</span></button>').join('') : '<div class="muted small">' + t('addFirst') + '</div>') +
+      (prods.length ? prods.map((p) => '<button class="prow" data-editp="' + p.id + '"><div class="mini" style="background:' + color(sh) + '">' + pic(p, 'im') + '</div><div class="cn"><b>' + esc(L(p)) + '</b><div class="small muted">' + pr(p) + (isS(p) ? '' : ' · ' + p.stock + ' ' + t('pcs')) + ' · ' + Is('👁') + (p.views || 0) + '</div>' + (p.status === 'rejected' && p.reason ? '<div class="small" style="color:var(--danger)">' + esc(p.reason) + '</div>' : '') + '</div><span class="st ' + p.status + '">' + t('st')[p.status] + '</span></button>').join('') : '<div class="muted small">' + t('addFirst') + '</div>') +
       '<div style="height:70px"></div></div><div class="action"><div class="in"><button class="btn" data-newp="1">＋ ' + t('addProduct') + '</button></div></div>' + tabbar('profile');
   };
   // жалобы на переписку: AV — открытые переписки по id жалобы; повторно не запрашиваем, сервер пишет в журнал каждое открытие
@@ -1412,7 +1425,7 @@
   function reportCard(r) {
     const x = AV[r.id] || { ban: {} }, sh = shopById(r.shop), id = esc(r.id), dis = x.busy ? ' disabled' : '';
     const ban = (k) => '<button class="btn ' + (x.ban[k] ? 'ghost' : 'danger') + '" data-adm="ban:' + id + ':' + k.toLowerCase() + ':' + (x.ban[k] ? 0 : 1) + '"' + dis + '>' + t((x.ban[k] ? 'admUnb' : 'admBan') + k) + '</button>';
-    return '<div class="ocard arep"><div class="oh"><b>⚑ ' + esc(sh ? sh.name : t('chatRoleS')) + '</b><span class="small muted">' + admAt(r.created_at) + '</span></div><div class="oi">' + (r.reason ? esc(r.reason) : '<span class="muted">' + t('admNoWhy') + '</span>') + '</div>' +
+    return '<div class="ocard arep"><div class="oh"><b>' + Is('⚑') + esc(sh ? sh.name : t('chatRoleS')) + '</b><span class="small muted">' + admAt(r.created_at) + '</span></div><div class="oi">' + (r.reason ? esc(r.reason) : '<span class="muted">' + t('admNoWhy') + '</span>') + '</div>' +
       (x.open ? '<div class="amsgs" tabindex="0" role="log" aria-label="' + t('admRep') + '">' + (x.msgs.length ? x.msgs.map((m) => admMsg(m, x.hit)).join('') : '<div class="muted small">' + t('admEmpty') + '</div>') + '</div><div class="obtns">' + ban('B') + ban('S') + '</div>' : '') +
       '<div class="obtns"><button class="btn ghost" data-adm="view:' + id + '"' + dis + '>' + t(x.open ? 'admHide' : 'admView') + '</button><button class="btn" data-adm="done:' + id + '"' + dis + '>' + t('admDone') + '</button></div></div>';
   }
@@ -1434,17 +1447,17 @@
     if (!D.admin) { api('adminData').then((d) => { D.admin = d; render(); }).catch(fail); return header({ back: true, title: t('admin') }) + loading() + tabbar('profile'); }
     const a = D.admin;
     if (D.stat === undefined) { D.stat = null; api('adminStats', { days: 14 }).then((d) => { D.stat = d; if (route() === 'admin') stay(render); }).catch(() => {}); } // старый сервер: блока нет
-    const shopQ = (a.shops || []).map((s) => '<div class="ocard"><div class="oh"><b>' + esc(s.emoji) + ' ' + esc(s.name) + '</b><span class="st pending">' + t('st').pending + '</span></div><div class="oi">📍 ' + esc(s.city) + ' · ' + esc(L(catById(s.cat))) + '<br>' + esc(s.about) + '<br>💬 ' + esc(s.contact) + '</div><div class="obtns"><button class="btn" data-mod="shop:' + s.id + ':ok">' + t('approve') + '</button><button class="btn danger" data-mod="shop:' + s.id + ':rejected">' + t('reject') + '</button></div></div>').join('');
-    const prodQ = (a.products || []).map((p0) => { const p = pmap(p0); return '<div class="ocard"><div class="row" style="align-items:flex-start"><div class="mini amini">' + pic(p, 'im') + '</div><div class="oi" style="flex:1"><b>' + esc(p.ru) + '</b> / ' + esc(p.uz) + '<br>' + money(p.price) + ' · ' + p.stock + ' ' + t('pcs') + '<br>🏪 ' + esc((p0.bz_shops || {}).name || '') + (p.status === 'ok' ? '<br><span class="st accepted">' + t('reBadge') + '</span>' : '') + (p.descr ? '<br><span class="small muted">' + esc(p.descr.slice(0, 160)) + '</span>' : '') + '</div></div>' + (p.video ? '<div class="avid">' + vtag(p) + '</div>' : '') + (p.vlink ? '<div style="margin-top:8px">' + vbtn(p) + '</div>' : '') + (p.photos.length > 1 ? '<div class="phs" style="margin-top:8px">' + p.photos.slice(1).map((u) => '<div class="ph"><img src="' + esc(u) + '" alt=""></div>').join('') + '</div>' : '') + '<div class="obtns"><button class="btn" data-mod="product:' + p.id + ':ok">' + t('approve') + '</button><button class="btn danger" data-mod="product:' + p.id + ':rejected">' + t('reject') + '</button></div></div>'; }).join('');
+    const shopQ = (a.shops || []).map((s) => '<div class="ocard"><div class="oh"><b>' + Is(s.emoji) + esc(s.name) + '</b><span class="st pending">' + t('st').pending + '</span></div><div class="oi">' + Is('📍') + esc(s.city) + ' · ' + esc(L(catById(s.cat))) + '<br>' + esc(s.about) + '<br>' + Is('💬') + esc(s.contact) + '</div><div class="obtns"><button class="btn" data-mod="shop:' + s.id + ':ok">' + t('approve') + '</button><button class="btn danger" data-mod="shop:' + s.id + ':rejected">' + t('reject') + '</button></div></div>').join('');
+    const prodQ = (a.products || []).map((p0) => { const p = pmap(p0); return '<div class="ocard"><div class="row" style="align-items:flex-start"><div class="mini amini">' + pic(p, 'im') + '</div><div class="oi" style="flex:1"><b>' + esc(p.ru) + '</b> / ' + esc(p.uz) + '<br>' + money(p.price) + ' · ' + p.stock + ' ' + t('pcs') + '<br>' + Is('🏪') + esc((p0.bz_shops || {}).name || '') + (p.status === 'ok' ? '<br><span class="st accepted">' + t('reBadge') + '</span>' : '') + (p.descr ? '<br><span class="small muted">' + esc(p.descr.slice(0, 160)) + '</span>' : '') + '</div></div>' + (p.video ? '<div class="avid">' + vtag(p) + '</div>' : '') + (p.vlink ? '<div style="margin-top:8px">' + vbtn(p) + '</div>' : '') + (p.photos.length > 1 ? '<div class="phs" style="margin-top:8px">' + p.photos.slice(1).map((u) => '<div class="ph"><img src="' + esc(u) + '" alt=""></div>').join('') + '</div>' : '') + '<div class="obtns"><button class="btn" data-mod="product:' + p.id + ':ok">' + t('approve') + '</button><button class="btn danger" data-mod="product:' + p.id + ':rejected">' + t('reject') + '</button></div></div>'; }).join('');
     const reps = a.chat_reports || [], names = a.recheck_shops || []; // старый сервер их не присылает
-    const nameQ = names.map((s) => '<div class="ocard arep"><div class="oh"><b>' + esc(s.emoji) + ' ' + esc(s.name) + '</b><span class="st accepted">' + t('reBadge') + '</span></div><div class="oi">📍 ' + esc(s.city) + ' · ' + esc(L(catById(s.cat))) + '<br>💬 ' + esc(s.contact) + '</div><div class="obtns"><button class="btn" data-mod="shop:' + esc(s.id) + ':ok">' + t('approve') + '</button><button class="btn danger" data-mod="shop:' + esc(s.id) + ':rejected:all">' + t('reject') + '</button></div></div>').join('');
+    const nameQ = names.map((s) => '<div class="ocard arep"><div class="oh"><b>' + Is(s.emoji) + esc(s.name) + '</b><span class="st accepted">' + t('reBadge') + '</span></div><div class="oi">' + Is('📍') + esc(s.city) + ' · ' + esc(L(catById(s.cat))) + '<br>' + Is('💬') + esc(s.contact) + '</div><div class="obtns"><button class="btn" data-mod="shop:' + esc(s.id) + ':ok">' + t('approve') + '</button><button class="btn danger" data-mod="shop:' + esc(s.id) + ':rejected:all">' + t('reject') + '</button></div></div>').join('');
     return header({ back: true, title: t('admin') }) + '<div class="sec">' +
       '<div class="stats"><div class="stat"><b>' + a.stats.shops + '</b><span>' + t('shops') + '</span></div><div class="stat"><b>' + a.stats.products + '</b><span>' + t('products') + '</span></div><div class="stat"><b>' + a.stats.orders + '</b><span>' + t('orders') + '</span></div></div>' +
       (reps.length ? '<div class="h2">' + t('admRep') + ' (' + reps.length + ')</div><div class="small muted fh">' + t('admLog') + '</div>' + reps.map(reportCard).join('') : '') +
       (names.length ? '<div class="h2" style="margin-top:16px">' + t('admNames') + ' (' + names.length + ')</div><div class="small muted fh">' + t('admNamesH') + '</div>' + nameQ : '') +
       '<div class="h2" style="margin-top:16px">' + t('queueShops') + ' (' + (a.shops || []).length + ')</div>' + (shopQ || '<div class="muted small">' + t('queueEmpty') + '</div>') +
       '<div class="h2" style="margin-top:16px">' + t('queueProducts') + ' (' + (a.products || []).length + ')</div>' + (prodQ || '<div class="muted small">' + t('queueEmpty') + '</div>') +
-      ((a.managed || []).length ? '<div class="h2" style="margin-top:16px">' + t('managedT') + ' (' + a.managed.length + ')</div><div class="note">' + t('managedHint') + '</div>' + a.managed.map((s) => '<div class="ocard"><div class="oh"><b>' + esc(s.emoji) + ' ' + esc(s.name) + '</b><span class="small muted">' + s.count + ' ' + t('pcs') + '</span></div><div class="oi">📍 ' + esc(s.city) + '<br>💬 <a' + extAttr(s.contact, { plain: 1, tg: s.tg }) + '>' + esc(s.contact) + '</a></div><div class="obtns"><button class="btn" data-copy="' + esc(inviteText(s)) + '">🔗 ' + t('invite') + '</button><button class="btn ghost" data-go="#shop/' + s.id + '">👀 ' + t('openShop') + '</button></div></div>').join('') : '') +
+      ((a.managed || []).length ? '<div class="h2" style="margin-top:16px">' + t('managedT') + ' (' + a.managed.length + ')</div><div class="note">' + t('managedHint') + '</div>' + a.managed.map((s) => '<div class="ocard"><div class="oh"><b>' + Is(s.emoji) + esc(s.name) + '</b><span class="small muted">' + s.count + ' ' + t('pcs') + '</span></div><div class="oi">' + Is('📍') + esc(s.city) + '<br>' + Is('💬') + '<a' + extAttr(s.contact, { plain: 1, tg: s.tg }) + '>' + esc(s.contact) + '</a></div><div class="obtns"><button class="btn" data-copy="' + esc(inviteText(s)) + '">' + Is('🔗') + t('invite') + '</button><button class="btn ghost" data-go="#shop/' + s.id + '">' + Is('👀') + t('openShop') + '</button></div></div>').join('') : '') +
       ST.box(D.stat, { uz: S.lang === 'uz', esc: esc, cat: (k) => L(catById(k)) || k }) +
       paysHtml() +
       '<div class="h2" style="margin-top:16px">' + t('allOrders') + '</div>' + ((a.orders || []).length ? '<div class="olist">' + a.orders.map((o) => orderCard(o, 'admin')).join('') + '</div>' : '<div class="muted small">' + t('noOrders') + '</div>') +
@@ -1456,41 +1469,23 @@
   V.help = () => header({ back: true, title: t('help') }) + '<div class="sec"><div class="muted" style="margin-bottom:14px">' + t('helpLead') + '</div>' +
     t('helpS').map((x, i) => '<div class="hstep"><div class="hn">' + (i + 1) + '</div><div><b>' + x[0] + '</b><p>' + x[1] + '</p><img loading="lazy" width="390" height="' + HH[S.lang][i] + '" src="help/' + (i + 1) + '-' + S.lang + '.webp" alt="' + esc(x[0]) + '"></div></div>').join('') +
     '<div class="h2">' + t('helpRules') + '</div><ul class="hrules">' + t('helpR').map((x) => '<li>' + x + '</li>').join('') + '<li>' + t('rules') + '</li></ul>' +
-    '<div class="row" style="gap:8px;margin-top:14px"><button class="btn" data-go="#seller">' + (D.me && D.me.shop ? t('myShop') : t('becomeSeller')) + '</button><button class="btn sec2" data-shareh="1" aria-label="' + t('helpShare') + '">🔗</button></div></div>' + tabbar('profile');
+    '<div class="row" style="gap:8px;margin-top:14px"><button class="btn" data-go="#seller">' + (D.me && D.me.shop ? t('myShop') : t('becomeSeller')) + '</button><button class="btn sec2" data-shareh="1" aria-label="' + t('helpShare') + '">' + Io('🔗') + '</button></div></div>' + tabbar('profile');
 
   // ---------- правила площадки ----------
   V.rules = () => { const l = t('rulesL'); return header({ back: true, title: t('rulesT') }) + '<div class="sec"><ol class="rules">' + l.slice(0, 8).map((x) => '<li>' + esc(x) + '</li>').join('') + '</ol><p class="rcont">' + esc(l[8]) + '</p></div>' + tabbar('profile'); };
 
   // ---------- движение ----------
   const RM = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-  let bnTimer = 0, bnStop = false, animNext = false, okTimer = 0;
-  const stopBn = () => { if (bnTimer) { clearInterval(bnTimer); bnTimer = 0; } };
-  // автопрокрутка баннеров: один таймер, render() он не вызывает; пропадает вместе с главной
-  // активная точка (или «3 / 12») следует за прокруткой ленты; общий код баннеров и галереи товара
+  let animNext = false, okTimer = 0;
+  // активная точка (или «3 / 12») следует за прокруткой галереи товара
   function wireDots(sc, el) {
     const step = () => sc.children.length > 1 ? sc.children[1].getBoundingClientRect().left - sc.children[0].getBoundingClientRect().left : 0;
     let cur = -1;
     const idx = () => { const s = step(); if (!s) return 0; const max = sc.scrollWidth - sc.clientWidth; return sc.scrollLeft >= max - 2 ? sc.children.length - 1 : Math.min(sc.children.length - 1, Math.round(sc.scrollLeft / s)); };
     const mark = () => { if (!el) return; const i = idx(); if (i === cur) return; cur = i; if (el.classList.contains('gcnt')) el.textContent = (i + 1) + ' / ' + sc.children.length; else for (let k = 0; k < el.children.length; k++) el.children[k].classList.toggle('on', k === i); };
     sc.addEventListener('scroll', mark, { passive: true }); mark();
-    return { idx: idx, step: step };
   }
   const initGallery = () => { const g = document.querySelector('#app .gallery'), d = g && g.nextElementSibling; if (d && (d.classList.contains('gdots') || d.classList.contains('gcnt'))) wireDots(g, d); };
-  function initBanners() {
-    stopBn();
-    const bn = document.querySelector('#app .banners'); if (!bn) return;
-    const w = wireDots(bn, bn.nextElementSibling && bn.nextElementSibling.classList.contains('dots') ? bn.nextElementSibling : null), idx = w.idx, step = w.step;
-    const halt = () => { bnStop = true; stopBn(); };
-    bn.addEventListener('touchstart', halt, { passive: true }); bn.addEventListener('pointerdown', halt, { passive: true }); bn.addEventListener('wheel', halt, { passive: true });
-    if (bnStop || RM.matches || bn.children.length < 2) return;
-    bnTimer = setInterval(() => {
-      if (!bn.isConnected) { stopBn(); return; }
-      if (document.hidden) return;
-      const n = bn.children.length, i = (idx() + 1) % n;
-      bn.scrollTo({ left: i * step(), behavior: 'smooth' });
-    }, 5000);
-  }
-  window.addEventListener('pagehide', stopBn);
   // короткие отклики на действие
   const bump = (els, cls) => { els.forEach((x) => { x.classList.remove(cls); void x.offsetWidth; x.classList.add(cls); }); };
   const byData = (attr, id) => [...document.querySelectorAll('#app [data-' + attr + ']')].filter((x) => x.dataset[attr] === id);
@@ -1516,13 +1511,13 @@
       r === 'orders' ? V.orders() : r === 'profile' ? V.profile() : r === 'seller' ? V.seller(a) : r === 'admin' ? V.admin() : r === 'help' ? V.help() : r === 'rules' ? V.rules() : V.home();
     const pv = document.querySelector('#app .pv'), playing = pv && !pv.paused;
     const cs = render.r === r ? [...document.querySelectorAll('#app .chips')].map((x) => x.scrollLeft) : []; render.r = r;
-    const bo = document.querySelector('#app .banners,#app .gallery'), bl = bo && render.k === route() ? bo.scrollLeft : 0;
+    const bo = document.querySelector('#app .gallery'), bl = bo && render.k === route() ? bo.scrollLeft : 0;
     // плавное появление: при смене экрана и при первом показе данных, но не при вводе в поиск/фильтры
     const enter = render.k !== route() || animNext; render.k = route(); animNext = false;
     $app.classList.toggle('enter', enter);
     $app.innerHTML = html;
-    const nb = bl && document.querySelector('#app .banners,#app .gallery'); if (nb) nb.scrollLeft = bl;
-    initBanners(); initGallery(); // после возврата прокрутки галереи — иначе активной станет первая точка
+    const nb = bl && document.querySelector('#app .gallery'); if (nb) nb.scrollLeft = bl;
+    initGallery(); // после возврата прокрутки галереи — иначе активной станет первая точка
     if (cs.some(Boolean)) document.querySelectorAll('#app .chips').forEach((x, i) => { x.scrollLeft = cs[i] || 0; });
     // выбранный раздел в ряду категорий всегда на экране
     const on = r === 'catalog' && document.querySelector('#app .catchips .chip.on');
@@ -1730,19 +1725,19 @@
   const extLabel = (contact, sh) => t(chatLink(contact, '', sh) ? 'chatExtTg' : 'writeSeller');
   const extBtn = (contact, cls, c) => '<button class="' + (cls || 'chip') + '" data-ch="ext" data-v="' + esc(contact) + '"' + (c ? ' data-s="' + esc(c.shopId) + '"' + (c.pid ? ' data-p="' + esc(c.pid) + '"' : '') : '') + '>' + esc(extLabel(contact, c && shopById(c.shopId))) + '</button>';
   // пояснение «почему внешний мессенджер» — только когда чат вообще включён, иначе оно было бы неправдой
-  const extNote = (sh) => (chatSys() && sh && sh.id && sh.contact && !chatOn(sh) && !ownShop(sh.id) ? '<div class="small muted extn">ℹ️ ' + t('chatExtNote') + '</div>' : '');
+  const extNote = (sh) => (chatSys() && sh && sh.id && sh.contact && !chatOn(sh) && !ownShop(sh.id) ? '<div class="small muted extn">' + Is('ℹ') + t('chatExtNote') + '</div>' : '');
   const extAttr = (contact, a) => ' data-contact-seller="' + esc(contact) + '"' + Object.keys(a || {}).map((k) => (a[k] ? ' data-' + k + '="' + esc(a[k]) + '"' : '')).join('');
   function prodIcon(sh, p) {
-    if (chatOn(sh) && linked(sh)) return isS(p) ? '' : chatBtn(sh, 'btn sec2 chb', '💬', p.id); // не вошедшему хватает главной кнопки «Написать»
+    if (chatOn(sh) && linked(sh)) return isS(p) ? '' : chatBtn(sh, 'btn sec2 chb', Io('💬'), p.id); // не вошедшему хватает главной кнопки «Написать»
     return '';
   }
   function shopContact(sh) {
-    return chatOn(sh) && sh.chat === true ? chatBtn(sh, 'chip', t('chatWrite')) : ''; // не вошедшему — большая кнопка shopBar
+    return chatOn(sh) && sh.chat === true ? chatBtn(sh, 'chip', th(t('chatWrite'))) : ''; // не вошедшему — большая кнопка shopBar
   }
   function orderContact(o, sh) { // чип под названием магазина, одинаковый для чата и внешнего мессенджера
     const s = shopById(o.shop), ext = chatSys() && !!s; let b = '';
-    if (chatOn(s)) b = chatBtn(s, 'chip', t('chatWrite'), '', t('chatOrderNo').replace('{n}', o.no));
-    else if (sh.contact && o.status !== 'cancel') b = '<button class="chip"' + extAttr(sh.contact, { s: o.shop, o: o.no, tg: sh.tg }) + '>💬 ' + (ext ? extLabel(sh.contact, s || sh) : t('writeSeller')) + '</button>' + extNote(s) + altRow(sh.contact, t('ordHi') + ' №' + o.no);
+    if (chatOn(s)) b = chatBtn(s, 'chip', th(t('chatWrite')), '', t('chatOrderNo').replace('{n}', o.no));
+    else if (sh.contact && o.status !== 'cancel') b = '<button class="chip"' + extAttr(sh.contact, { s: o.shop, o: o.no, tg: sh.tg }) + '>' + Is('💬') + (ext ? extLabel(sh.contact, s || sh) : t('writeSeller')) + '</button>' + extNote(s) + altRow(sh.contact, t('ordHi') + ' №' + o.no);
     return b ? '<div class="ocon">' + b + '</div>' : '<br>';
   }
   // вопрос и «заказать услугу» открывают диалог с готовым текстом в поле; сам текст не отправляется
@@ -1765,7 +1760,7 @@
     if (tg && tg.openLink) tg.openLink(url); else window.open(url, '_blank', 'noopener');
   }
   // точка магазина для покупателя: Яндекс, Google и адрес/ориентир
-  const shopGeo = (sh) => (!geoOk(sh && sh.geo) ? '' : '<div class="georow">' + mapBtn(sh.geo, 'chip', t('geoShow')) + mapBtn(sh.geo, 'link small', t('geoGoogle'), 1) + (sh.geo.addr ? '<div class="small muted gadr">' + esc(sh.geo.addr) + '</div>' : '') + '</div>');
+  const shopGeo = (sh) => (!geoOk(sh && sh.geo) ? '' : '<div class="georow">' + mapBtn(sh.geo, 'chip', th(t('geoShow'))) + mapBtn(sh.geo, 'link small', t('geoGoogle'), 1) + (sh.geo.addr ? '<div class="small muted gadr">' + esc(sh.geo.addr) + '</div>' : '') + '</div>');
   // градусы, минуты, секунды: 41°18'39.9"N 69°16'47.0"E, 41°18′39,9″ с. ш. …, 41.31° N, 69.28° E → [широта, долгота]
   function parseDms(s) {
     s = String(s || '').replace(/с\.?\s*ш\.?/gi, 'N').replace(/ю\.?\s*ш\.?/gi, 'S').replace(/в\.?\s*д\.?/gi, 'E').replace(/з\.?\s*д\.?/gi, 'W').trim();
@@ -1832,14 +1827,14 @@
     let s = $id('sheet'); if (!s) { s = document.createElement('div'); s.id = 'sheet'; document.body.appendChild(s); }
     const g = G, cancel = '<button class="btn ghost" data-ch="gclose">' + t('chatCancel') + '</button>', LM = tg && tg.LocationManager; let h;
     $app.inert = true;
-    if (g.step === 'menu') h = '<button class="shi" data-ch="gmine"><i>📍</i>' + t('geoMine') + '</button><button class="shi" data-ch="gpaste"><i>🔗</i>' + t('geoPaste') + '</button><div class="shb">' + cancel + '</div>';
+    if (g.step === 'menu') h = '<button class="shi" data-ch="gmine"><i>' + I('📍') + '</i>' + t('geoMine') + '</button><button class="shi" data-ch="gpaste"><i>' + I('🔗') + '</i>' + t('geoPaste') + '</button><div class="shb">' + cancel + '</div>';
     else if (g.step === 'wait') h = '<div class="empty shw" role="status"><div class="spin"></div>' + t('geoWait') + '</div><div class="shb">' + cancel + '</div>';
     else if (g.step === 'paste') h = (g.err ? '<div class="note" role="alert">' + t(g.err) + '</div>' : '') + (g.err === 'geoDenied' && LM && LM.openSettings ? '<button class="btn ghost shs" data-ch="gset">' + t('geoSettings') + '</button>' : '') +
       '<div class="field"><label for="g_in">' + t('geoPaste') + '</label><input id="g_in" autocomplete="off" maxlength="2000" value="' + esc(g.raw || '') + '"><div class="small muted shn">' + t('geoPasteHint') + '</div></div><div class="shb">' + cancel + '<button class="btn" data-ch="gnext">' + t('geoNext') + '</button></div>';
     else {
       const p = g.ap ? { lat: Math.round(g.pt.lat * 1e3) / 1e3, lon: Math.round(g.pt.lon * 1e3) / 1e3 } : g.pt, out = !inBox(p.lat, p.lon); g.use = p;
-      h = '<b class="sht">' + t('geoConfirm') + '</b><div class="gpt">📍 ' + p.lat.toFixed(5) + ', ' + p.lon.toFixed(5) + '</div>' + mapBtn(p, 'link small gck', t('geoCheck')) +
-        (g.swap ? '<div class="note">' + t('geoSwap') + '</div>' : '') + (out ? '<div class="note" role="alert">⚠️ ' + t('geoOut') + '</div>' : '') + (g.acc > 500 ? '<div class="note">⚠️ ' + t('geoLowAcc').replace('{m}', Math.round(g.acc)) + '</div>' : '') +
+      h = '<b class="sht">' + t('geoConfirm') + '</b><div class="gpt">' + Is('📍') + p.lat.toFixed(5) + ', ' + p.lon.toFixed(5) + '</div>' + mapBtn(p, 'link small gck', t('geoCheck')) +
+        (g.swap ? '<div class="note">' + t('geoSwap') + '</div>' : '') + (out ? '<div class="note" role="alert">' + Is('⚠') + t('geoOut') + '</div>' : '') + (g.acc > 500 ? '<div class="note">' + Is('⚠') + t('geoLowAcc').replace('{m}', Math.round(g.acc)) + '</div>' : '') +
         '<label class="shc"><input type="checkbox" id="g_ap"' + (g.ap ? ' checked' : '') + '> ' + t('geoApprox') + '</label><div class="field"><label for="g_lab">' + t('geoLabel') + '</label><input id="g_lab" maxlength="120" value="' + esc(g.lab || '') + '"></div>' +
         '<div class="shb">' + cancel + '<button class="btn" data-ch="gsend"' + (out ? ' disabled' : '') + '>' + t('chatSend') + '</button></div>';
     }
@@ -1871,9 +1866,9 @@
     if (!D.me || D.me.chat === undefined) return ''; // старый сервер точку не сохранит — не обещаем
     if (!geoF) geoF = geoOk(sh) ? { lat: +sh.lat, lon: +sh.lon, addr0: sh.addr || '' } : { lat: null, lon: null, addr0: '' };
     const has = geoF.lat != null;
-    return '<div id="geosh"><div class="h2" style="margin-top:20px">' + t('geoShopT') + '</div><div class="small muted fh">' + t('geoShopNote') + '</div>' +
+    return '<div id="geosh"><div class="h2" style="margin-top:20px">' + th(t('geoShopT')) + '</div><div class="small muted fh">' + t('geoShopNote') + '</div>' +
       (has ? '<div class="gset"><b>' + geoF.lat.toFixed(5) + ', ' + geoF.lon.toFixed(5) + '</b>' + mapBtn(geoF, 'link small', t('geoCheck')) + '<button class="link small" data-ch="gclear">' + t('geoClear') + '</button></div><div class="field"><label for="s_addr">' + t('geoAddr') + '</label><input id="s_addr" maxlength="120" value="' + esc(geoF.addr0) + '"></div>' : '') +
-      '<div class="gbtns"><button class="btn ghost" data-ch="shere">📍 ' + t('geoHere') + '</button><button class="btn ghost" data-ch="spaste">🔗 ' + t('geoPaste') + '</button></div><div class="small muted fh">' + t('geoHereHint') + '</div></div>';
+      '<div class="gbtns"><button class="btn ghost" data-ch="shere">' + Is('📍') + t('geoHere') + '</button><button class="btn ghost" data-ch="spaste">' + Is('🔗') + t('geoPaste') + '</button></div><div class="small muted fh">' + t('geoHereHint') + '</div></div>';
   }
   function geoPatch() {
     if (!geoF) return {};
@@ -1899,8 +1894,8 @@
     const key = a === 'new' ? 'new_' + b : a, H = header({ back: true, title: t('chats') });
     if (!tg) return H + needTg(ordBtn()) + tabbar('chats');
     if (!D.me) return H + loading() + tabbar('chats');
-    if (D.me.error) return H + '<div class="empty"><div>📡</div>' + t('chatLoadErr') + '<br><br><button class="btn cbtn" data-ch="reme">' + t('chatTry') + '</button></div>' + tabbar('chats');
-    if (!chatSys()) return H + '<div class="empty"><div>💬</div>' + t('chatOff') + '<br><br>' + ordBtn() + '</div>' + tabbar('chats');
+    if (D.me.error) return H + '<div class="empty">' + art('offline', '📡') + t('chatLoadErr') + '<br><br><button class="btn cbtn" data-ch="reme">' + t('chatTry') + '</button></div>' + tabbar('chats');
+    if (!chatSys()) return H + '<div class="empty">' + art('chats', '💬') + t('chatOff') + '<br><br>' + ordBtn() + '</div>' + tabbar('chats');
     if (!C || C.key !== key) { C = CHS.get(key) || chatState(key, a === 'new' ? { shopId: b, pid: c || '' } : { id: a }); CHS.set(key, C); C.enter = true; }
     if (CH.pre && CH.pre.key === key) {
       const x = CH.pre, d = draftGet(C); CH.pre = null; C.enter = true;
@@ -1918,9 +1913,9 @@
     for (let i = c.msgs.length - 1; i >= 0; i--) if (c.msgs[i].product) return cProd(c.msgs[i].product, c);
     return null;
   }
-  const prCard = (p) => (!p ? '' : '<button class="cpc" data-go="#p/' + esc(p.id) + '"' + (p.ok ? '' : ' disabled') + '><span class="cpi">' + (p.photo ? '<img' + imgSrc(p.photo) + ' alt="" width="48" height="48">' : esc(p.e)) + '</span><span class="cpt"><b>' + esc(p.ttl) + '</b><small>' + (!p.ok ? t('chatGone') : p.p ? pr(p.p) : +p.price > 0 ? money(p.price) : t('negot')) + '</small></span>' + (p.ok ? '<span class="cpg" aria-hidden="true">›</span>' : '') + '</button>');
-  const geoBody = (m) => '<div class="gt">📍 ' + esc(m.text || t('geoTitle')) + '</div>' + (m.lat == null || m.lon == null ? '' : '<div class="gx">' + (+m.lat).toFixed(5) + ', ' + (+m.lon).toFixed(5) + '</div><div class="gb">' + mapBtn(m, 'gbtn', t('geoOpen')) + mapBtn(m, 'link small', t('geoGoogle'), 1) + '</div>');
-  const stSent = (c, m) => (m.read || m.id <= c.ro ? '<span class="bs rd" role="img" aria-label="' + t('chatRead') + '">✓✓</span>' : c.offl && c.side === 'b' ? '<span class="bs" role="img" aria-label="' + t('chatOffRow') + '">🕓</span>' : '<span class="bs" aria-hidden="true">✓</span>');
+  const prCard = (p) => (!p ? '' : '<button class="cpc" data-go="#p/' + esc(p.id) + '"' + (p.ok ? '' : ' disabled') + '><span class="cpi">' + (p.photo ? '<img' + imgSrc(p.photo) + ' alt="" width="48" height="48">' : I(p.e)) + '</span><span class="cpt"><b>' + esc(p.ttl) + '</b><small>' + (!p.ok ? t('chatGone') : p.p ? pr(p.p) : +p.price > 0 ? money(p.price) : t('negot')) + '</small></span>' + (p.ok ? '<span class="cpg" aria-hidden="true">›</span>' : '') + '</button>');
+  const geoBody = (m) => '<div class="gt">' + Is('📍') + esc(m.text || t('geoTitle')) + '</div>' + (m.lat == null || m.lon == null ? '' : '<div class="gx">' + (+m.lat).toFixed(5) + ', ' + (+m.lon).toFixed(5) + '</div><div class="gb">' + mapBtn(m, 'gbtn', t('geoOpen')) + mapBtn(m, 'link small', t('geoGoogle'), 1) + '</div>');
+  const stSent = (c, m) => (m.read || m.id <= c.ro ? '<span class="bs rd" role="img" aria-label="' + t('chatRead') + '">✓✓</span>' : c.offl && c.side === 'b' ? '<span class="bs" role="img" aria-label="' + t('chatOffRow') + '">' + I('🕓') + '</span>' : '<span class="bs" aria-hidden="true">✓</span>');
   // один пузырь; весь текст пользователя — только через esc(). c.day/c.lp/c.wid — что уже показано выше
   function bub(c, m) {
     const pend = !m.id; let h = '', ico = '', full = '';
@@ -1931,12 +1926,12 @@
     }
     if (!m.me && m.warn) [[6, 'chatWarnPay'], [1, 'chatWarnLink']].forEach((x) => { // полная плашка один раз на диалог, дальше значок
       if (!(m.warn & x[0])) return;
-      if (c.wid[x[1]] === undefined || c.wid[x[1]] === m.id) { c.wid[x[1]] = m.id; full += '<div class="note bwarn">' + t(x[1]) + '</div>'; } else ico += '<span class="bwi" role="img" aria-label="' + esc(t(x[1])) + '">⚠️</span>';
+      if (c.wid[x[1]] === undefined || c.wid[x[1]] === m.id) { c.wid[x[1]] = m.id; full += '<div class="note bwarn">' + th(t(x[1])) + '</div>'; } else ico += '<span class="bwi" role="img" aria-label="' + esc(t(x[1])) + '">' + I('⚠') + '</span>';
     });
-    const st = !m.me ? '' : !pend ? stSent(c, m) : m.st === 'wait' ? '<span class="bs" role="img" aria-label="' + t('chatSending') + '">⏳</span>' : '';
+    const st = !m.me ? '' : !pend ? stSent(c, m) : m.st === 'wait' ? '<span class="bs" role="img" aria-label="' + t('chatSending') + '">' + I('⏳') + '</span>' : '';
     return h + '<div class="bw ' + (m.me ? 'me' : 'ot') + (pend ? ' pend' : '') + (m.st === 'fail' ? ' bad' : '') + '" ' + (pend ? 'data-cid="' + esc(m.cid) + '"' : 'data-mid="' + (+m.id) + '"') + '><div class="bb">' +
       (m.kind === 'geo' ? geoBody(m) : '<div class="bt">' + esc(m.text).replace(/\n/g, '<br>') + '</div>') + '<div class="bm">' + ico + '<time>' + hhmm(m.at) + '</time>' + st + '</div></div>' +
-      (m.st === 'fail' ? '<div class="bf">⚠️ ' + t('chatFailed') + (m.final ? '' : ' · <button class="link" data-ch="retry" data-v="' + esc(m.cid) + '">' + t('chatRetry') + '</button>') + '</div>' : '') + full + '</div>';
+      (m.st === 'fail' ? '<div class="bf">' + Is('⚠') + t('chatFailed') + (m.final ? '' : ' · <button class="link" data-ch="retry" data-v="' + esc(m.cid) + '">' + t('chatRetry') + '</button>') + '</div>' : '') + full + '</div>';
   }
   function feedHtml(c) { c.day = ''; c.lp = ''; c.wid = {}; return c.msgs.map((m) => bub(c, m)).join('') + c.pend.map((m) => bub(c, m)).join(''); }
   function quick(c) {
@@ -1944,14 +1939,14 @@
     c.qs = p ? askList(p).map((x) => x[1]) : [t('chatQ1'), t('chatQ2'), t('chatQ3')];
     return '<div class="asks cq">' + c.qs.map((x, i) => '<button class="chip" data-ch="q" data-v="' + i + '">' + esc(x) + '</button>').join('') + '</div>';
   }
-  const emptyMsg = (ico, k, btn) => '<div class="empty"><div>' + ico + '</div>' + t(k) + (btn ? '<br><br>' + btn : '') + '</div>';
+  const emptyMsg = (key, k, btn) => '<div class="empty">' + art(key, { offline: '📡', chats: '💬' }[key]) + th(t(k)) + (btn ? '<br><br>' + btn : '') + '</div>';
   function feedBox(c) {
     if (c.st === 'load') return ['ot', 'me', 'ot'].map((x) => '<div class="bw sk ' + x + '" aria-hidden="true"><i></i></div>').join('') + '<span class="vh" role="status">' + t('loading') + '</span>';
-    if (c.st === 'err') return emptyMsg('📡', 'chatLoadErr', '<button class="btn cbtn" data-ch="reload">' + t('chatTry') + '</button>');
-    if (c.st === 'nf') return emptyMsg('💬', 'chatNotFound', '<button class="btn cbtn" data-go="#chats">' + t('chatToList') + '</button>');
+    if (c.st === 'err') return emptyMsg('offline', 'chatLoadErr', '<button class="btn cbtn" data-ch="reload">' + t('chatTry') + '</button>');
+    if (c.st === 'nf') return emptyMsg('chats', 'chatNotFound', '<button class="btn cbtn" data-go="#chats">' + t('chatToList') + '</button>');
     const f = feedHtml(c);
     if (f) return (c.more ? '<button class="chip cer" data-ch="earlier">' + t('chatEarlier') + '</button>' : '') + f;
-    return c.side === 's' || barOf(c) ? '' : '<div class="cem"><i aria-hidden="true">💬</i>' + t(c.offl ? 'chatOffSend' : c.notify ? 'chatEmpty' : 'chatEmptyNoBot') + '</div>' + quick(c);
+    return c.side === 's' || barOf(c) ? '' : '<div class="cem"><i aria-hidden="true">' + I('💬') + '</i>' + t(c.offl ? 'chatOffSend' : c.notify ? 'chatEmpty' : 'chatEmptyNoBot') + '</div>' + quick(c);
   }
   // постоянное состояние — плашка на месте поля ввода, а не тост
   const barOf = (c) => (c.bar === 'auth' || c.bar === 'self' || c.bar === 'banned' ? c.bar : c.blocked.me ? 'me' : c.blocked.other || c.bar === 'blocked' ? 'other' : c.readonly || c.bar === 'shop' ? 'shop' : c.bar || (D.me && D.me.chat_full ? 'chatfull' : ''));
@@ -1978,8 +1973,8 @@
   function offHtml(c) {
     if (!c.id || !c.msgs.some((m) => m.me)) return '';
     const ct = contactOf(c), txt = ct ? offText(c) : '', m = ct && chatLink(ct, txt, shopById(c.shopId)), n = ct ? parseContact(ct).phone : '';
-    const big = m ? '<a class="btn cbig ib-tg" data-cl="1" href="' + esc(m.url) + '" target="_blank" rel="noopener">✈️ ' + t('offSend') + '</a>' : '';
-    const alt = n ? '<div class="coffr"><a class="chip ib-wa" data-cl="1" href="' + esc('https://wa.me/' + n + '?text=' + encodeURIComponent(txt)) + '" target="_blank" rel="noopener">💬 ' + t('offWa') + '</a><a class="chip ib-tel" data-cl="1" href="' + esc('tel:+' + n) + '">📞 ' + t('offCall') + '</a></div>' : '';
+    const big = m ? '<a class="btn cbig ib-tg" data-cl="1" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + Is('✈') + t('offSend') + '</a>' : '';
+    const alt = n ? '<div class="coffr"><a class="chip ib-wa" data-cl="1" href="' + esc('https://wa.me/' + n + '?text=' + encodeURIComponent(txt)) + '" target="_blank" rel="noopener">' + Is('💬') + t('offWa') + '</a><a class="chip ib-tel" data-cl="1" href="' + esc('tel:+' + n) + '">' + Is('📞') + t('offCall') + '</a></div>' : '';
     return '<div class="coffs" role="status"><b>' + t('chatOffSaved') + '</b><span>' + t('chatOffPass') + '</span>' + big + alt + '</div>';
   }
   // меняем только блок над полем ввода: поле и клавиатура не трогаются
@@ -1995,8 +1990,8 @@
     return '<div class="csil"><span>' + t(!late ? 'chatSaved' : ct ? 'chatSilent' : 'chatSilentNo') + '</span>' + (ct ? extBtn(ct, '', c) + altRow(ct) : '') + '</div>';
   }
   const ordTxt = (o) => esc(t('chatOrder').replace('{n}', o.no).replace('{st}', t('st')[o.status] || ''));
-  const avaS = (id, nm) => '<span class="cav" style="background:' + COLORS[(CH.tone[id] || 0) % COLORS.length] + '" aria-hidden="true">' + esc(Array.from(nm || '🙂')[0]) + '</span>';
-  const avaB = (sh) => '<span class="cav" style="background:' + esc(color(sh)) + '" aria-hidden="true">' + esc(sh.emoji || '🏪') + '</span>';
+  const avaS = (id, nm) => '<span class="cav" style="background:' + COLORS[(CH.tone[id] || 0) % COLORS.length] + '" aria-hidden="true">' + (nm ? esc(Array.from(nm)[0]) : I('🙂')) + '</span>';
+  const avaB = (sh) => '<span class="cav" style="background:' + esc(color(sh)) + '" aria-hidden="true">' + I(sh.emoji || '🏪') + '</span>';
   const buyerIcons = (b) => (b && (b.phone || b.username || b.tg) ? icons(b.phone, '', { tg: b.username || b.tg }, true) : '');
   function chatHtml(c) {
     const sh = c.shop || shopById(c.shopId) || {}, sell = c.side === 's', nm = sell ? c.buyer && c.buyer.name : sh.name, wait = c.st === 'load', off = c.st !== 'ok', bk = off ? '' : barOf(c), ord = sell && CH.order[c.id], ta = draftGet(c);
@@ -2004,10 +1999,10 @@
     const menu = c.id && !off, ext = !sell && contactOf(c) && (!c.notify || c.limit);
     return '<div class="cv" id="cv" data-k="' + esc(c.key) + '" data-l="' + S.lang + '"><div class="top cvh"><div class="toprow"><button class="back cbk" data-act="back" aria-label="' + t('chatBack') + '">‹</button>' + (sell ? avaS(c.id, nm) : avaB(sh)) +
       '<div class="cht">' + (sell || !sh.id ? title : '<button data-go="#shop/' + esc(sh.id) + '">' + title + '</button>') + (ord ? '<button class="small muted cord" data-go="#seller">' + ordTxt(ord) + '</button>' : '') + '</div>' + (menu ? '<button class="cmb" data-ch="menu" aria-label="' + t('chatMenu') + '" aria-expanded="false" aria-controls="cmn">⋯</button>' : '') + '</div>' +
-      (menu ? '<div class="cmn" id="cmn" hidden>' + (ext ? extBtn(contactOf(c), 'cmx', c) : '') + '<button data-ch="report">⚑ ' + t('chatReport') + '</button><button data-ch="block">🚫 ' + t(c.blocked.me ? 'chatUnblock' : 'chatBlock') + '</button><button data-ch="hide">🗑 ' + t('chatHide') + '</button></div>' : '') + (off ? '' : prCard(headProd(c))) + '</div>' +
+      (menu ? '<div class="cmn" id="cmn" hidden>' + (ext ? extBtn(contactOf(c), 'cmx', c) : '') + '<button data-ch="report">' + Is('⚑') + t('chatReport') + '</button><button data-ch="block">' + Is('🚫') + t(c.blocked.me ? 'chatUnblock' : 'chatBlock') + '</button><button data-ch="hide">' + Is('🗑') + t('chatHide') + '</button></div>' : '') + (off ? '' : prCard(headProd(c))) + '</div>' +
       '<div class="msgs" id="msgs" role="log" aria-live="polite" aria-relevant="additions" aria-busy="' + wait + '">' + feedBox(c) + '</div>' +
       '<div class="cft"><button class="chip on cnew" id="cnew" data-ch="down" hidden>↓ ' + t('chatNew') + '</button><div class="coff" id="coff" role="status"' + (navigator.onLine === false ? '' : ' hidden') + '>' + t('chatOffline') + '</div>' + (off ? '' : sell ? buyerIcons(c.buyer) : '<div id="csb">' + silentHtml(c) + '</div>') +
-      (bk ? barHtml(c, bk) : off && !wait ? '' : '<div class="cin"><button class="cib" data-ch="geo" aria-label="' + t('chatGeo') + '"' + (wait ? ' disabled' : '') + '>📍</button><div class="cta"><textarea id="chat_in" rows="1" maxlength="1000" enterkeyhint="' + (enterSends() ? 'send' : 'enter') + '" placeholder="' + t('chatIn') + '" aria-label="' + t('chatIn') + '"' + (wait ? ' disabled' : '') + '>' + '\n' + esc(ta) + '</textarea><span class="ccn" id="ccn" hidden></span></div><button class="cib snd" data-ch="send" aria-label="' + t('chatSend') + '"' + (wait || !ta.trim() ? ' disabled' : '') + '>➤</button></div>' +
+      (bk ? barHtml(c, bk) : off && !wait ? '' : '<div class="cin"><button class="cib" data-ch="geo" aria-label="' + t('chatGeo') + '"' + (wait ? ' disabled' : '') + '>' + Io('📍') + '</button><div class="cta"><textarea id="chat_in" rows="1" maxlength="1000" enterkeyhint="' + (enterSends() ? 'send' : 'enter') + '" placeholder="' + t('chatIn') + '" aria-label="' + t('chatIn') + '"' + (wait ? ' disabled' : '') + '>' + '\n' + esc(ta) + '</textarea><span class="ccn" id="ccn" hidden></span></div><button class="cib snd" data-ch="send" aria-label="' + t('chatSend') + '"' + (wait || !ta.trim() ? ' disabled' : '') + '>' + Io('➤') + '</button></div>' +
       (!c.notify && !off && !bk ? '<div class="small muted chn">' + t(sell ? 'chatNoBotHintS' : 'chatNoBotHint') + '</div>' : '')) + '</div></div>';
   }
   // экран диалога уже открыт — render() его не трогает (ввод и лента целы); меняем только через chatPaint
@@ -2086,10 +2081,10 @@
 
   // --- продавец открыл ссылку из сообщения покупателя: переписку не показываем, пока магазин не подтверждён ---
   function claimHtml(c) {
-    const sh = c.claim || {}, ava = /^https:\/\//.test(sh.logo_url || '') ? '<img class="clmv" src="' + esc(sh.logo_url) + '" alt="" width="72" height="72">' : '<span class="clmv" style="background:' + esc(color(sh)) + '" aria-hidden="true">' + esc(sh.emoji || '🏪') + '</span>';
+    const sh = c.claim || {}, ava = /^https:\/\//.test(sh.logo_url || '') ? '<img class="clmv" src="' + esc(sh.logo_url) + '" alt="" width="72" height="72">' : '<span class="clmv" style="background:' + esc(color(sh)) + '" aria-hidden="true">' + I(sh.emoji || '🏪') + '</span>';
     const known = shopById(c.shopId || sh.id), ours = known && known.about && !fromTg(known); // своё описание у магазина — про группу не утверждаем
     const app = V2 ? L(MK.name) : 'TG-Bozor', admTxt = (k) => t(k).replace('{app}', () => app).replace('{name}', () => sh.name || '').replace('{id}', () => c.id);
-    const adm = c.cerr === 'claimNo' || c.cerr === 'claimHas' ? '<a class="btn ghost cladm" data-cl="1" target="_blank" rel="noopener" href="' + esc('https://t.me/savdex_admin?text=' + encodeURIComponent(admTxt(c.cerr === 'claimNo' ? 'claimTxtNo' : 'claimTxtHas'))) + '">✈️ ' + t('claimAdm') + '</a>' : '';
+    const adm = c.cerr === 'claimNo' || c.cerr === 'claimHas' ? '<a class="btn ghost cladm" data-cl="1" target="_blank" rel="noopener" href="' + esc('https://t.me/savdex_admin?text=' + encodeURIComponent(admTxt(c.cerr === 'claimNo' ? 'claimTxtNo' : 'claimTxtHas'))) + '">' + Is('✈') + t('claimAdm') + '</a>' : '';
     return header({ back: true, title: t('chats') }) + '<div class="sec clbox">' + ava + '<h1>' + esc(t('claimQ').replace('{name}', () => sh.name || '')) + '</h1><p>' + t('claimLead') + '</p>' +
       '<ul class="clfacts">' + ['claimFree', ours ? 'claimAddedUs' : 'claimAdded', 'claimWhy', 'claimNoSms'].map((k) => '<li>' + t(k) + '</li>').join('') + '</ul>' +
       (c.cerr ? '<div class="note" role="alert">' + t(c.cerr) + '</div>' : '') + adm +
@@ -2227,21 +2222,21 @@
     const r = listRole(), H = header({ back: true, title: t('chats') });
     if (!tg) return H + needTg(ordBtn()) + tabbar('chats');
     if (!D.me) return H + loading() + tabbar('chats');
-    if (D.me.error) return H + emptyMsg('📡', 'chatLoadErr', '<button class="btn cbtn" data-ch="reme">' + t('chatTry') + '</button>') + tabbar('chats');
-    if (!chatSys()) return H + emptyMsg('💬', 'chatOff', ordBtn()) + tabbar('chats');
+    if (D.me.error) return H + emptyMsg('offline', 'chatLoadErr', '<button class="btn cbtn" data-ch="reme">' + t('chatTry') + '</button>') + tabbar('chats');
+    if (!chatSys()) return H + emptyMsg('chats', 'chatOff', ordBtn()) + tabbar('chats');
     const l = CH.list[r], tab = (k, x) => '<button data-go="#chats' + (k === 's' ? '/s' : '') + '" class="' + (r === k ? 'on' : '') + '"' + (r === k ? ' aria-current="page"' : '') + '>' + t(x) + (CH.unread[k] ? ' <em class="cnt">' + n99(CH.unread[k]) + '</em>' : '') + '</button>';
     const body = l && l.length ? '<div class="cls">' + l.map((x) => chatRow(x, r)).join('') + '</div>' + (CH.more[r] ? '<button class="btn ghost clm" data-ch="lmore">' + t('more') + '</button>' : '') :
-      l ? (r === 's' ? emptyMsg('💬', 'chatNoneS') : emptyMsg('💬', 'chatNoneB', '<button class="btn cbtn" data-go="#catalog">' + t('toCatalog') + '</button>')) :
-      CH.lerr ? emptyMsg('📡', 'chatLoadErr', '<button class="btn cbtn" data-ch="lretry">' + t('chatTry') + '</button>') :
+      l ? (r === 's' ? emptyMsg('chats', 'chatNoneS') : emptyMsg('chats', 'chatNoneB', '<button class="btn cbtn" data-go="#catalog">' + t('toCatalog') + '</button>')) :
+      CH.lerr ? emptyMsg('offline', 'chatLoadErr', '<button class="btn cbtn" data-ch="lretry">' + t('chatTry') + '</button>') :
       '<div class="cls" aria-hidden="true">' + '<div class="crow sk"><span class="cav"></span><i></i></div>'.repeat(5) + '</div><span class="vh" role="status">' + t('loading') + '</span>';
     return H + '<div class="sec">' + (D.me.shop ? '<div class="seg cseg">' + tab('b', 'chatsBuy') + tab('s', 'chatsSell') + '</div>' : '') + body + '</div>' + tabbar('chats');
   };
   function chatRow(x, r) {
     const sh = x.shop || {}, s = r === 's', nm = s ? x.buyer && x.buyer.name : sh.name, p = x.product, tm = !x.last_at ? '' : dkey(x.last_at) === dkey(Date.now()) ? hhmm(x.last_at) : dlabel(x.last_at).slice(0, 5);
-    const lt = String(x.last_text || '').trim(), last = lt === '📍' ? '📍 ' + t('geoTitle') : lt;
+    const lt = String(x.last_text || '').trim(), lastGeo = lt === '📍', last = lastGeo ? t('geoTitle') : lt;
     return '<div class="crow' + (x.blocked || x.readonly ? ' off' : '') + (x.unread ? ' new' : '') + '"><button class="crm" data-go="#chat/' + esc(x.id) + '">' + (s ? avaS(x.id, nm) : avaB(sh)) +
-      '<span class="crt"><span class="cr1"><b>' + t(s ? 'chatRoleB' : 'chatRoleS') + (nm ? ': ' + esc(nm) : '') + '</b><time>' + tm + '</time></span>' + (p ? '<small class="crp">' + esc(p.emoji || '📦') + ' ' + esc(L({ uz: p.title_uz, ru: p.title_ru })) + '</small>' : '') +
-      '<span class="cr1"><small class="crl">' + (x.last_from === r && !(r === 'b' && x.offline) ? '✓ ' : '') + esc(last) + '</small>' + (x.unread ? '<em class="cnt">' + n99(+x.unread) + '</em>' : '') + '</span>' + (r === 'b' && x.offline ? '<small class="crw">⏳ ' + t('chatOffRow') + '</small>' : '') + '</span></button>' + (s && x.order ? '<button class="link small cro" data-go="#seller">📦 ' + ordTxt(x.order) + '</button>' : '') + '</div>';
+      '<span class="crt"><span class="cr1"><b>' + t(s ? 'chatRoleB' : 'chatRoleS') + (nm ? ': ' + esc(nm) : '') + '</b><time>' + tm + '</time></span>' + (p ? '<small class="crp">' + I(p.emoji || '📦') + ' ' + esc(L({ uz: p.title_uz, ru: p.title_ru })) + '</small>' : '') +
+      '<span class="cr1"><small class="crl">' + (x.last_from === r && !(r === 'b' && x.offline) ? '✓ ' : '') + (lastGeo ? Is('📍') : '') + esc(last) + '</small>' + (x.unread ? '<em class="cnt">' + n99(+x.unread) + '</em>' : '') + '</span>' + (r === 'b' && x.offline ? '<small class="crw">' + Is('⏳') + t('chatOffRow') + '</small>' : '') + '</span></button>' + (s && x.order ? '<button class="link small cro" data-go="#seller">' + Is('📦') + ordTxt(x.order) + '</button>' : '') + '</div>';
   }
   function listTake(r, d, add) {
     const l = Array.isArray(d.chats) ? d.chats.filter((x) => x && UUID.test(x.id)) : [];

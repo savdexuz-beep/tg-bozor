@@ -10,6 +10,9 @@ window.BOZOR_MM = function (E) {
   const uz = () => S.lang === 'uz';
   const LL = (o) => (o ? (uz() ? o.uz : o.ru) || o.uz || o.ru || '' : '');
   const route = E.route;
+  const I = (x) => (window.bzIco ? window.bzIco(x) : x);
+  const CI = (c) => (window.bzCat ? I(window.bzCat(MK.id, c.id)) : c.e);
+  const art = (k, e) => (window.bzEmpty ? '<span class="art">' + window.bzEmpty(k) + '</span>' : '<div>' + e + '</div>');
   const NAME = MK.name, CHAN = (MK.telegram.channels || [])[0] || '';
 
   // ---------- тексты: «TG-Bozor» → имя базара, новые строки ----------
@@ -96,7 +99,7 @@ window.BOZOR_MM = function (E) {
   function setReady(v) { if (ready === v) return; ready = v; D.ready = v; S.mmRd = v; E.save(); setTimeout(E.rerender, 0); }
   const link = (param) => (ready ? 'https://t.me/' + MK.telegram.bot + '?startapp=' + param : MK.app_url + '?startapp=' + param);
   const chanBtn = () => (CHAN ? '<a class="btn" style="display:inline-block;padding:12px 22px" href="https://t.me/' + esc(CHAN) + '" target="_blank" rel="noopener">' + t('soonBtn') + '</a>' : '');
-  const soon = (x) => '<div class="empty"><div>⏳</div>' + esc(LL(MK.texts.soon)) + '<br><br>' + chanBtn() + (x ? '<br><br>' + x : '') + '</div>';
+  const soon = (x) => '<div class="empty">' + art('soon', '⏳') + esc(LL(MK.texts.soon)) + '<br><br>' + chanBtn() + (x ? '<br><br>' + x : '') + '</div>';
   const soonPage = (title, tab) => E.header({ back: true, title: title }) + soon() + E.tabbar(tab || 'profile');
 
   // ---------- форма объявления: вид и поля ----------
@@ -226,19 +229,9 @@ window.BOZOR_MM = function (E) {
       if (a) { const f = KL.map((k) => field(k, a[1])).find(Boolean); E.fieldErr($('a_' + a[1]) ? 'a_' + a[1] : 'a_' + a[1] + '_0', t('mmFill') + (f ? LL(f) : a[1])); return true; }
       return false;
     },
-    logo: () => { const n = LL(NAME), i = n.lastIndexOf(' '); return '<div class="logo mmlogo"><span>' + (i > 0 ? esc(n.slice(0, i)) + ' <b>' + esc(n.slice(i + 1)) + '</b>' : esc(n)) + '</span></div>'; },
+    logo: () => { const n = LL(NAME), i = n.lastIndexOf(' '), mk = { mebel: 'i-sofa', dizayn: 'i-palette', texnika: 'i-device-mobile', material: 'i-wall', it: 'i-device-laptop' }[MK.id]; return '<div class="logo mmlogo">' + (window.bzIco && mk ? '<i class="mk" aria-hidden="true">' + I(mk) + '</i>' : '') + '<span>' + (i > 0 ? esc(n.slice(0, i)) + ' <b>' + esc(n.slice(i + 1)) + '</b>' : esc(n)) + '</span></div>'; },
     tab: (id) => id !== 'cart' || CART,
-    cline: (p) => {
-      const k = kind(p), a = p.attrs || {}, parts = [];
-      fieldsOf(k, p.cat).forEach((f) => {
-        if (!f.card || f.key === 'unit' || f.key === 'price_unit' || !has(a[f.key]) || parts.length >= 3) return;
-        if (f.type === 'bool') { if (a[f.key] === true) parts.push(LL(f)); return; }
-        const s = show(f, a[f.key]); if (!s) return;
-        parts.push(f.type === 'number' ? (unitOf(f) ? s + ' ' + unitOf(f) : LL(f) + ': ' + s) : s);
-      });
-      const rq = k === 'request' ? '<span class="mmrq">' + t('mmReq') + '</span>' : '';
-      return rq || parts.length ? '<div class="mmcl">' + rq + esc(parts.join(' · ')) + '</div>' : '';
-    },
+    cline: (p) => (kind(p) === 'request' && ((p.photos && p.photos[0]) || p.pn > 0) ? '<div class="mmcl"><span class="mmrq">' + t('mmReq') + '</span></div>' : ''),
     fits: (p) => {
       if (F.kind && kind(p) !== F.kind) return false;
       return fitsAt(p, F.at || {});
@@ -252,26 +245,26 @@ window.BOZOR_MM = function (E) {
 
   // ---------- экраны ----------
   const o = Object.assign({}, V);
-  const mainCard = () => '<div class="sec"><button class="svcb" data-tgl="https://t.me/tgbozor_uz_bot?startapp=home" style="width:100%"><i>🛍️</i><div><b>' + t('moreMain') + '</b><small>' + t('moreMainS') + '</small></div></button></div>';
+  const mainCard = () => '<div class="sec"><button class="svcb" data-tgl="https://t.me/tgbozor_uz_bot?startapp=home" style="width:100%"><i>' + I('🛍') + '</i><div><b>' + t('moreMain') + '</b><small>' + t('moreMainS') + '</small></div></button></div>';
   const toHome = () => { setTimeout(() => location.replace('#home'), 0); return V.home(); };
   const byKind = () => { const by = {}; D.products.forEach((p) => { (by[kind(p)] = by[kind(p)] || []).push(p); }); Object.keys(by).forEach((k) => { by[k] = E.topFirst(by[k].sort((a, b) => b.created - a.created)); }); return by; };
-  const homeCats = () => { const l = MK.categories.filter((c) => c.id !== 'boshqa' && c.kinds[0] !== 'vacancy'); return '<div class="sec"><div class="h2">' + t('cats') + '</div><div class="cats">' + l.map((c) => '<button class="cat" data-go="#catalog/' + esc(c.id) + '"><i>' + c.e + '</i>' + esc(L(c)) + '</button>').join('') + (l.length % 4 === 3 ? '<button class="cat" data-go="#catalog"><i>🗂️</i>' + t('allCats') + '</button>' : '<button class="cat wide" style="grid-column:span ' + (4 - l.length % 4) + '" data-go="#catalog"><i>🗂️</i>' + t('allCats') + ' ›</button>') + '</div></div>'; }; // одна свободная клетка — обычная плитка, а не узкая «широкая»
+  const homeCats = () => { const l = MK.categories.filter((c) => c.id !== 'boshqa' && c.kinds[0] !== 'vacancy'); return '<div class="sec"><div class="h2">' + t('cats') + '</div><div class="cats">' + l.map((c) => '<button class="cat" data-go="#catalog/' + esc(c.id) + '"><i>' + CI(c) + '</i>' + esc(L(c)) + '</button>').join('') + (l.length % 4 === 3 ? '<button class="cat" data-go="#catalog"><i>' + I('🗂') + '</i>' + t('allCats') + '</button>' : '<button class="cat wide" style="grid-column:span ' + (4 - l.length % 4) + '" data-go="#catalog"><i>' + I('🗂') + '</i>' + t('allCats') + ' ›</button>') + '</div></div>'; }; // одна свободная клетка — обычная плитка, а не узкая «широкая»
   const MAIN = KINDS.product ? 'product' : 'service';
-  const kindBtns = () => { const l = KL.filter((k) => k !== MAIN); if (!l.length) return ''; const ico = { service: '🛠️', request: '📝', vacancy: '💼' }; return '<div class="sec" style="padding-top:0;padding-bottom:0"><div class="svcrow"' + (l.length === 1 ? ' style="grid-template-columns:1fr"' : '') + '>' + l.slice(0, 2).map((k) => '<button class="svcb" data-mmgo="' + k + '"><i>' + ico[k] + '</i><div><b>' + t('k' + k) + '</b><small>' + t('k' + k + 'L') + '</small></div></button>').join('') + '</div></div>'; };
+  const kindBtns = () => { const l = KL.filter((k) => k !== MAIN); if (!l.length) return ''; const ico = { service: '🛠️', request: '📝', vacancy: '💼' }; return '<div class="sec" style="padding-top:0;padding-bottom:0"><div class="svcrow"' + (l.length === 1 ? ' style="grid-template-columns:1fr"' : '') + '>' + l.slice(0, 2).map((k) => '<button class="svcb" data-mmgo="' + k + '"><i>' + I(ico[k]) + '</i><div><b>' + t('k' + k) + '</b><small>' + t('k' + k + 'L') + '</small></div></button>').join('') + '</div></div>'; };
   V.home = () => {
-    const hd = E.header({ search: true }) + E.partBar(), top = E.homeBanners().replace('<span class="be">🛍️</span>', '<span class="be">' + esc(MK.emoji) + '</span>') + homeCats() + kindBtns();
+    const hd = E.header({ search: true }) + E.partBar(), top = E.homeBanners() + homeCats() + kindBtns();
     // сначала товары: ряд разделов чипами, новые объявления, потом баннер и плитки
-    const catRow = '<div class="chips homecats" style="padding-top:10px">' + MK.categories.filter((c) => c.id !== 'boshqa' && c.kinds[0] !== 'vacancy').map((c) => '<button class="chip" data-go="#catalog/' + esc(c.id) + '">' + c.e + ' ' + esc(L(c)) + '</button>').join('') + '</div>';
+    const catRow = '<div class="chips homecats" style="padding-top:10px">' + MK.categories.filter((c) => c.id !== 'boshqa' && c.kinds[0] !== 'vacancy').map((c) => '<button class="chip" data-go="#catalog/' + esc(c.id) + '">' + CI(c) + ' ' + esc(L(c)) + '</button>').join('') + '</div>';
     if (!D.loaded && !D.part) return hd + catRow + '<div class="sec newest" aria-busy="true"><div class="h2">' + t('newest') + '</div>' + E.skelGrid(4) + '</div>' + top + E.rulesFoot() + E.tabbar('home');
     if (E.noData()) return hd + E.errBlock() + top + E.rulesFoot() + E.tabbar('home');
     const by = byKind(), main = by[MAIN] || [];
-    if (!D.products.length && !D.part) return hd + top + '<div class="empty"><div>' + esc(MK.emoji) + '</div>' + esc(LL(MK.texts.empty.home)) + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + t('becomeSeller') + '</button></div>' + mainCard() + E.rulesFoot() + E.tabbar('home');
+    if (!D.products.length && !D.part) return hd + top + '<div class="empty">' + art('shop', esc(MK.emoji)) + esc(LL(MK.texts.empty.home)) + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + t('becomeSeller') + '</button></div>' + mainCard() + E.rulesFoot() + E.tabbar('home');
     const more = (k) => '<a href="#catalog" data-mmgo="' + k + '">' + t('seeAll') + ' ›</a>';
     const secs = KL.filter((k) => k !== MAIN && (by[k] || []).length).map((k) => '<div class="sec" style="padding-top:4px"><div class="h2">' + t('k' + k) + more(k) + '</div>' + E.grid(by[k].slice(0, 4)) + '</div>').join('');
     const pop = MAIN === 'product' && main.length > 6 && main.some((p) => p.sold > 0) && !D.part ? '<div class="sec"><div class="h2">' + t('popular') + '</div>' + E.grid(main.slice().sort((a, b) => b.sold - a.sold).slice(0, 10)) + '</div>' : '';
     const shops = E.IX.shops.filter((s) => !s.client);
     return hd + (main.length ? catRow + '<div class="sec newest"><div class="h2">' + t('newest') + more(MAIN) + '</div>' + E.grid(main.slice(0, 6)) + '</div>' : '') + top + secs +
-      (shops.length && !D.part ? '<div class="sec"><div class="h2">' + t('shops') + '</div><div class="chips" style="padding:0">' + shops.slice(0, 20).map((s) => '<button class="chip" data-go="#shop/' + esc(s.id) + '">' + esc(s.emoji || '🏪') + ' ' + esc(s.name) + '</button>').join('') + (shops.length > 20 ? '<button class="chip on" data-go="#shops">' + t('allShops') + ' ›</button>' : '') + '</div></div>' : '') + pop + (D.products.length < 20 && !D.part ? mainCard() : '') + E.rulesFoot() + E.tabbar('home');
+      (shops.length && !D.part ? '<div class="sec"><div class="h2">' + t('shops') + '</div><div class="chips" style="padding:0">' + shops.slice(0, 20).map((s) => '<button class="chip" data-go="#shop/' + esc(s.id) + '">' + I(s.emoji || '🏪') + ' ' + esc(s.name) + '</button>').join('') + (shops.length > 20 ? '<button class="chip on" data-go="#shops">' + t('allShops') + ' ›</button>' : '') + '</div></div>' : '') + pop + (D.products.length < 20 && !D.part ? mainCard() : '') + E.rulesFoot() + E.tabbar('home');
   };
   const fitsAt = (p, at) => Object.keys(at).every((key) => { const v = (p.attrs || {})[key], w = at[key]; return w === true ? v === true : Array.isArray(v) ? v.includes(w) : v === w; });
   function attrChips(c) { // null — у раздела нет полей-фильтров
@@ -303,7 +296,7 @@ window.BOZOR_MM = function (E) {
   V.p = (id) => {
     let h = o.p(id); const p = E.prodById(id); if (!p) return h;
     const k = kind(p), a = p.attrs || {}, rows = fieldsOf(k, p.cat).filter((f) => has(a[f.key])).map((f) => {
-      const v = f.type === 'links' ? '<span class="mmlinks">' + a[f.key].filter(okUrl).map((u) => '<button class="chip" data-mmlink="' + esc(u) + '">🔗 ' + esc(host(u)) + '</button>').join('') + '</span>' : esc(show(f, a[f.key]));
+      const v = f.type === 'links' ? '<span class="mmlinks">' + a[f.key].filter(okUrl).map((u) => '<button class="chip" data-mmlink="' + esc(u) + '">' + I('🔗') + ' ' + esc(host(u)) + '</button>').join('') + '</span>' : esc(show(f, a[f.key]));
       return v ? '<div><dt>' + esc(LL(f)) + '</dt><dd>' + v + '</dd></div>' : '';
     }).join('');
     const sp = (k === 'request' ? '<div style="margin:-4px 0 10px"><span class="mmrq">' + t('mmReq') + '</span></div>' : '') + (rows ? '<div class="mmspecs"><div class="h2">' + t('specs') + '</div><dl>' + rows + '</dl></div>' : '');
@@ -318,7 +311,7 @@ window.BOZOR_MM = function (E) {
   V.chats = () => (ready ? o.chats() : soonPage(t('chats'), 'chats'));
   V.chat = (a, b, c) => (ready ? o.chat(a, b, c) : soonPage(t('chats'), 'chats'));
   V.orders = () => (ready || !E.tg ? o.orders() : soonPage(t('myOrders')));
-  V.profile = () => { const h = o.profile(); return ready ? h : h.replace(/<div class="note">📱[\s\S]*?<\/div>/, '<div class="note">⏳ ' + esc(LL(MK.texts.soon)) + '</div>'); };
+  V.profile = () => { const h = o.profile(); return ready ? h : h.replace(/<div class="note tgnote">[\s\S]*?<\/div>/, '<div class="note">' + I('⏳') + ' ' + esc(LL(MK.texts.soon)) + '</div>'); };
   V.seller = (a) => {
     if (!ready) return soonPage(t('myShop'));
     if (!E.tg || !D.me || D.me.error) return o.seller(a);
@@ -330,15 +323,15 @@ window.BOZOR_MM = function (E) {
     } else h = o.seller(a);
     if (!a && D.me.shop) {
       const now = Date.now(), ex = D.myProducts.filter((p) => kind(p) === 'request' && p.exp && Date.parse(p.exp) <= now);
-      if (ex.length) h = h.replace('<div class="h2">' + t('incoming') + '</div>', '<div class="h2">⌛ ' + t('expT') + '</div>' + ex.map((p) => '<div class="ocard"><div class="oh"><b>' + esc(L(p)) + '</b><span class="st rejected">' + t('expired') + '</span></div><button class="btn ghost" style="margin-top:8px" data-mmrenew="' + esc(p.id) + '">' + t('renew') + '</button></div>').join('') + '<div class="h2">' + t('incoming') + '</div>');
+      if (ex.length) h = h.replace('<div class="h2">' + t('incoming') + '</div>', '<div class="h2"><span>' + I('⌛') + ' ' + t('expT') + '</span></div>' + ex.map((p) => '<div class="ocard"><div class="oh"><b>' + esc(L(p)) + '</b><span class="st rejected">' + t('expired') + '</span></div><button class="btn ghost" style="margin-top:8px" data-mmrenew="' + esc(p.id) + '">' + t('renew') + '</button></div>').join('') + '<div class="h2">' + t('incoming') + '</div>');
     }
-    if (!D.me.shop && (!a || a === 'edit')) h = h.replace('<div class="sec">', '<div class="sec"><div class="note">ℹ️ ' + t('mmTgSeller') + '<br><a class="link" href="https://t.me/tgbozor_uz_bot" target="_blank" rel="noopener">' + t('mmTgBtn') + ' ›</a></div>');
+    if (!D.me.shop && (!a || a === 'edit')) h = h.replace('<div class="sec">', '<div class="sec"><div class="note">' + I('ℹ') + ' ' + t('mmTgSeller') + '<br><a class="link" href="https://t.me/tgbozor_uz_bot" target="_blank" rel="noopener">' + t('mmTgBtn') + ' ›</a></div>');
     return h;
   };
   V.help = () => E.header({ back: true, title: t('help') }) + '<div class="sec"><div class="muted" style="margin-bottom:14px">' + t('helpLead') + '</div>' +
     t('helpS').map((x, i) => '<div class="hstep"><div class="hn">' + (i + 1) + '</div><div><b>' + x[0] + '</b><p>' + x[1] + '</p></div></div>').join('') +
     '<div class="h2">' + t('helpRules') + '</div><ul class="hrules">' + t('helpR').map((x) => '<li>' + x + '</li>').join('') + '<li>' + t('rules') + '</li></ul>' +
-    '<div class="row" style="gap:8px;margin-top:14px"><button class="btn" data-go="#seller">' + (D.me && D.me.shop ? t('myShop') : t('becomeSeller')) + '</button><button class="btn sec2" data-shareh="1" aria-label="' + t('helpShare') + '">🔗</button></div></div>' + E.tabbar('profile');
+    '<div class="row" style="gap:8px;margin-top:14px"><button class="btn" data-go="#seller">' + (D.me && D.me.shop ? t('myShop') : t('becomeSeller')) + '</button><button class="btn sec2" data-shareh="1" aria-label="' + t('helpShare') + '">' + '<span class="io" data-g="🔗">' + I('🔗') + '</span></button></div></div>' + E.tabbar('profile');
 
   // ---------- клики (фаза захвата: раньше общего обработчика app.js) ----------
   const openUrl = (u) => { if (E.tg) E.tg.openLink(u); else window.open(u, '_blank', 'noopener'); };
