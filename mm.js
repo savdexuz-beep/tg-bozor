@@ -27,6 +27,9 @@ window.BOZOR_MM = function (E) {
       reqHint: 'So‘rov: nima kerakligini, muddat va byudjetni yozing. Aloqangiz ko‘rsatilmaydi — ijrochilar sizga ilova ichida yozadi. So‘rov 30 kun turadi.', reqVars: 'Qo‘shimcha (vergul bilan)',
       perfHint: 'Javob berish uchun xizmatingizni qo‘shing', reqLimit: 'Bir vaqtda 5 tagacha faol so‘rov bo‘lishi mumkin',
       mmUnitHint: 'Narx bitta birlik uchun — pastda o‘lchov birligini tanlang. Xaridor sizga to‘g‘ridan-to‘g‘ri yozadi, savat ishlatilmaydi.',
+      reqBtn: 'So‘rov qoldirish', reqWhat: 'Nima kerak', reqDetails: 'Batafsil (ixtiyoriy)', reqSend: 'So‘rovni yuborish', reqSent: 'So‘rov tekshiruvga yuborildi',
+      mmClient: 'Sotish uchun yuqoridagi sozlamalarda do‘kon ma’lumotlarini to‘ldiring. Tekshiruvdan keyin e’lon qo‘sha olasiz.',
+      mkL: 'Tayyor yoki buyurtma', mkAll: 'Hammasi', mkReady: 'Tayyor', mkOrder: 'Buyurtma',
       mmTo: 'gacha', specs: 'Xususiyatlari', yes: 'Ha', no: 'Yo‘q', kindL: 'E’lon turi', addLink: '＋ Havola', tagsHint: 'vergul bilan',
       soonT: 'Tez orada', soonBtn: 'Kanalga obuna bo‘lish', mmFill: 'To‘ldiring: ', mmBad: 'Tekshiring: ', mmLinkBad: 'Havola https:// bilan boshlanib, sayt manzili bo‘lsin',
       mmTgSeller: 'Mahsulotlaringiz TG-Bozorda turibdimi? Ular TG-Bozorda boshqariladi va bu yerda ham ko‘rinadi.', mmTgBtn: 'TG-Bozorni ochish',
@@ -42,6 +45,9 @@ window.BOZOR_MM = function (E) {
       reqHint: 'Заявка: напишите, что нужно, срок и бюджет. Ваш контакт не показывается — исполнители напишут вам внутри приложения. Заявка живёт 30 дней.', reqVars: 'Дополнительно (через запятую)',
       perfHint: 'Чтобы ответить, добавьте свою услугу', reqLimit: 'Одновременно можно держать до 5 активных заявок',
       mmUnitHint: 'Цена за одну единицу — ниже выберите единицу измерения. Покупатель пишет вам напрямую, корзины нет.',
+      reqBtn: 'Оставить заявку', reqWhat: 'Что именно нужно', reqDetails: 'Подробности (по желанию)', reqSend: 'Отправить заявку', reqSent: 'Заявка отправлена на проверку',
+      mmClient: 'Чтобы продавать, заполните данные магазина в настройках выше. После проверки можно добавлять объявления.',
+      mkL: 'Готовая или на заказ', mkAll: 'Все', mkReady: 'Готовая', mkOrder: 'На заказ',
       mmTo: 'до', specs: 'Характеристики', yes: 'Да', no: 'Нет', kindL: 'Тип объявления', addLink: '＋ Ссылка', tagsHint: 'через запятую',
       soonT: 'Скоро', soonBtn: 'Подписаться на канал', mmFill: 'Заполните: ', mmBad: 'Проверьте: ', mmLinkBad: 'Ссылка должна начинаться с https:// и вести на сайт',
       mmTgSeller: 'Ваши товары уже на TG-Bozor? Они управляются в TG-Bozor и видны здесь тоже.', mmTgBtn: 'Открыть TG-Bozor',
@@ -54,7 +60,19 @@ window.BOZOR_MM = function (E) {
     uz: { myShop: 'Mening profilim', becomeSeller: 'Ijrochi bo‘lish', sellerForm: 'Profil ochish', shopEdit: 'Profil sozlamalari', shopName: 'Ism yoki studiya nomi', shops: 'Ijrochilar', allShops: 'Barcha ijrochilar', openShop: 'Profilni ko‘rish', shopLink: 'Profil havolasi (Instagram va kanal uchun)', banner2: 'Xizmatingizni 5 daqiqada qo‘shing', banner3: 'Topshiriq bormi?', banner3s: 'So‘rov qoldiring — ijrochilar o‘zi yozadi' },
     ru: { myShop: 'Мой профиль', becomeSeller: 'Стать исполнителем', sellerForm: 'Создать профиль', shopEdit: 'Настройки профиля', shopName: 'Имя или название студии', shops: 'Исполнители', allShops: 'Все исполнители', openShop: 'Открыть профиль', shopLink: 'Ссылка на профиль (для Instagram и канала)', banner2: 'Добавьте свою услугу за 5 минут', banner3: 'Есть задача?', banner3s: 'Оставьте заявку — исполнители напишут сами' }
   };
-  ['uz', 'ru'].forEach((l) => { Object.keys(T[l]).forEach((k) => { T[l][k] = rep(T[l][k], NAME[l]); }); Object.assign(T[l], X[l], KINDS.request ? XP[l] : {}); });
+  // базары товаров: на заявку отвечают продавцы, а не «исполнители»; свои подсказки в каждом
+  const goods = !!KINDS.product;
+  const XG = {
+    mebel: { uz: { ph: 'Masalan: oshxona mebeli 3 m', hint: 'Buyurtma mebel: nima kerakligini yozing (masalan, oshxona 3 m yoki shkaf-kupe), o‘lcham, shahar, byudjet va muddat.' }, ru: { ph: 'Например: кухня 3 м', hint: 'Мебель на заказ: напишите, что нужно (например, кухня 3 м или шкаф-купе), размер, город, бюджет и срок.' } },
+    material: { uz: { ph: 'Masalan: sement M400', hint: 'Nima kerakligini yozing: material, miqdori, yetkazib berish kerakmi, shahar, byudjet va muddat.' }, ru: { ph: 'Например: цемент М400', hint: 'Напишите, что нужно: материал, количество, нужна ли доставка, город, бюджет и срок.' } },
+    texnika: { uz: { ph: 'Masalan: kir yuvish mashinasi', hint: 'Qaysi texnika kerakligini yozing: model, yangi yoki ishlatilgan, shahar, byudjet va muddat.' }, ru: { ph: 'Например: стиральная машина', hint: 'Напишите, какая техника нужна: модель, новая или б/у, город, бюджет и срок.' } }
+  }[MK.id];
+  if (goods && KINDS.request) [['uz', ' Aloqangiz ko‘rsatilmaydi — sotuvchilar sizga ilova ichida yozadi. So‘rov 30 kun turadi.', 'Javob berish uchun e’loningizni qo‘shing', 'So‘rov qoldiring — sotuvchilar o‘zi yozadi', 'Sotuvchilar javob beradi', 'Xaridorlar so‘rovlari'], ['ru', ' Ваш контакт не показывается — продавцы напишут вам внутри приложения. Заявка живёт 30 дней.', 'Чтобы ответить, добавьте своё объявление', 'Оставьте заявку — продавцы напишут сами', 'Отвечают продавцы', 'Что ищут покупатели']].forEach((x) => {
+    const l = x[0];
+    if (XG) X[l].reqHint = XG[l].hint + x[1];
+    X[l].perfHint = x[2]; X[l].krequestL = x[5];
+  });
+  ['uz', 'ru'].forEach((l) => { Object.keys(T[l]).forEach((k) => { T[l][k] = rep(T[l][k], NAME[l]); }); Object.assign(T[l], X[l], KINDS.request && !goods ? XP[l] : {}); });
   const de = document.documentElement.style; de.setProperty('--accent', MK.theme.accent); de.setProperty('--accent2', MK.theme.accent2); de.setProperty('--accent-soft', MK.theme.accent_soft);
 
   // ---------- вид объявления, поля ----------
@@ -108,7 +126,11 @@ window.BOZOR_MM = function (E) {
   let fpId = ''; // id объявления в форме «изменить» (app.js держит его в своей переменной editId)
   const curP = () => (route() === 'seller/edit-p' ? D.myProducts.find((x) => x.id === fpId) || null : null);
   const $ = (id) => document.getElementById(id);
-  function formKinds(cat) { const c = CAT.get(cat) || MK.categories[0]; return D.me && !(D.me.shop && D.me.shop.id) ? c.kinds.filter((k) => k === 'request') : c.kinds; }
+  function formKinds(cat) { const c = CAT.get(cat) || MK.categories[0]; return D.me && !(D.me.shop && D.me.shop.id && !D.me.shop.client) ? c.kinds.filter((k) => k === 'request') : c.kinds; }
+  const reqForm = () => formOpen() && !!$('n_cat') && formKind($('n_cat').value, curP()) === 'request';
+  // заявка из поиска: что искали и где; живёт, пока открыта форма
+  let ask = null;
+  window.addEventListener('hashchange', () => { if (route() !== 'seller/add') { ask = null; preKind = ''; } });
   function formKind(cat, p) { const ks = formKinds(cat); return [fk, p && p.kind, preKind].find((k) => k && ks.includes(k)) || ks[0] || kindOfCat(cat); }
   const fid = (f, i) => 'a_' + f.key + (i === undefined ? '' : '_' + i);
   function fieldHtml(f, v) {
@@ -131,7 +153,7 @@ window.BOZOR_MM = function (E) {
     const k = formKind(cat, p), ks = formKinds(cat), a = (p && p.attrs) || {}, list = fieldsOf(k, cat), opt = list.filter((f) => !f.required);
     const seg = ks.length > 1 ? '<div class="field"><label>' + t('kindL') + '</label><div class="mmseg" role="group">' + ks.map((x) => '<button type="button" data-mmk="' + x + '" class="' + (x === k ? 'on' : '') + '" aria-pressed="' + (x === k) + '">' + t('k' + x) + '</button>').join('') + '</div></div>' : '';
     const html = (l) => l.map((f) => fieldHtml(f, a[f.key])).join('');
-    return { seg: seg, req: html(list.filter((f) => f.required)), opt: html(opt), product: k === 'product', filled: opt.some((f) => has(a[f.key]) && a[f.key] !== false) };
+    return { seg: seg, req: html(list.filter((f) => f.required)), opt: html(opt), product: k === 'product', rq: k === 'request', ph: XG ? XG[S.lang === 'uz' ? 'uz' : 'ru'].ph : '', filled: opt.some((f) => has(a[f.key]) && a[f.key] !== false) };
   }
   const RX_LINK = /(https?:\/\/|www\.|t\.me\/|@[a-z0-9_]{4,})/i;
   const okUrl = (u) => { if (u.length > 200 || !/^https:\/\//i.test(u)) return false; try { const x = new URL(u); return !x.username && !x.port && !/^\d+(\.\d+){3}$/.test(x.hostname) && !x.hostname.startsWith('[') && !/(^|\.)xn--/.test(x.hostname) && x.hostname.includes('.'); } catch (e) { return false; } };
@@ -243,15 +265,37 @@ window.BOZOR_MM = function (E) {
       const rq = k === 'request' && ((p.photos && p.photos[0]) || p.pn > 0) ? '<span class="mmrq">' + t('mmReq') + '</span>' : '';
       return rq || parts.length ? '<div class="mmcl">' + rq + esc(parts.join(' · ')) + '</div>' : '';
     },
+    reqForm: reqForm,
+    ask: () => { // раздел: из списка, иначе раздел магазина, если в нём бывают заявки, иначе первый такой
+      if (!ask) return null;
+      const can = (id) => { const c = CAT.get(id); return !!c && c.kinds.includes('request'); }, sh = D.me && D.me.shop;
+      return { title: ask.title, cat: ask.cat || (sh && can(sh.cat) ? sh.cat : MK.categories.find((c) => c.kinds.includes('request')).id) };
+    },
+    city: (p) => (kind(p) === 'request' && p.attrs && p.attrs.city) || '',
+    anywhere: (p) => kind(p) === 'request' && !!p.attrs && p.attrs.city === 'Butun O‘zbekiston',
+    key: () => '|' + F.kind + '|' + F.mk + '|' + JSON.stringify(F.at || {}),
+    reqList: () => F.kind === 'request',
+    reqEmpty: () => LL(MK.texts.empty.requests) || t('nothing'),
+    // кнопка «Оставить заявку»: на пустом результате и над списком заявок
+    askBtn: (q, cat, empty) => {
+      if (!KINDS.request || (!empty && F.kind !== 'request')) return '';
+      const c = CAT.get(cat);
+      return '<button class="btn mmask" data-newp="1" data-mmask="' + esc(c && c.kinds.includes('request') ? c.id : '') + '" data-mmq="' + esc(String(q || '').slice(0, 120)) + '">' + t('reqBtn') + '</button>';
+    },
+    sw: () => (MK.id !== 'mebel' ? '' : '<span class="mmsw" role="group" aria-label="' + esc(t('mkL')) + '">' + [['', t('mkAll')], ['ready', t('mkReady')], ['order', t('mkOrder')]].map((x) => '<button type="button" data-mmsw="' + x[0] + '" class="' + (F.mk === x[0] ? 'on' : '') + '" aria-pressed="' + (F.mk === x[0]) + '">' + x[1] + '</button>').join('') + '</span>'),
     fits: (p) => {
       if (F.kind && kind(p) !== F.kind) return false;
+      // в базарах товаров заявки не смешиваются с товарами: своя плитка и свой тип в фильтрах (поиск их находит)
+      if (goods && !F.kind && !(E.V._q || '').trim() && kind(p) === 'request') return false;
+      // мебель: «на заказ» — раздел «Buyurtma asosida» и карточки услуг; «готовая» — остальные товары
+      if (F.mk) { const k = kind(p), order = p.cat === 'buyurtma' || k === 'service'; if (F.mk === 'order' ? !order : order || k !== 'product') return false; }
       return fitsAt(p, F.at || {});
     },
-    fN: () => Object.keys(F.at || {}).length,
+    fN: () => Object.keys(F.at || {}).length + (F.mk ? 1 : 0),
     chips: (c) => { const el = $('mmf'), h = el && attrChips(c); if (el) el.innerHTML = h || ''; },
     inAll: (p, q) => !!q || !!F.kind || kind(p) !== 'vacancy'
   };
-  F.kind = ''; F.at = {};
+  F.kind = ''; F.at = {}; F.mk = '';
   const toast = E.toast;
 
   // ---------- экраны ----------
@@ -261,7 +305,7 @@ window.BOZOR_MM = function (E) {
   const byKind = () => { const by = {}; D.products.forEach((p) => { (by[kind(p)] = by[kind(p)] || []).push(p); }); Object.keys(by).forEach((k) => { by[k] = E.topFirst(by[k].sort((a, b) => b.created - a.created)); }); return by; };
   const homeCats = () => E.catTop(MK.categories.filter((c) => c.kinds[0] !== 'vacancy'));
   const MAIN = KINDS.product ? 'product' : 'service';
-  const kindBtns = () => { const l = KL.filter((k) => k !== MAIN); if (!l.length) return ''; const ico = { service: '🛠️', request: '📝', vacancy: '💼' }; return '<div class="sec" style="padding-top:0;padding-bottom:0"><div class="svcrow"' + (l.length === 1 ? ' style="grid-template-columns:1fr"' : '') + '>' + l.slice(0, 2).map((k) => '<button class="svcb" data-mmgo="' + k + '"><i>' + I(ico[k]) + '</i><div><b>' + t('k' + k) + '</b><small>' + t('k' + k + 'L') + '</small></div></button>').join('') + '</div></div>'; };
+  const kindBtns = () => { const l = KL.filter((k) => k !== MAIN); if (!l.length) return ''; const ico = { service: '🛠️', request: '📝', vacancy: '💼' }; return '<div class="sec" style="padding-top:0;padding-bottom:0"><div class="svcrow' + (l.length > 2 ? ' mm3' : '') + '"' + (l.length === 1 ? ' style="grid-template-columns:1fr"' : '') + '>' + l.map((k) => '<button class="svcb" data-mmgo="' + k + '"><i>' + I(ico[k]) + '</i><div><b>' + t('k' + k) + '</b><small>' + t('k' + k + 'L') + '</small></div></button>').join('') + '</div></div>'; };
   V.home = () => {
     const hd = E.header({ search: true }) + E.partBar(), top = E.homeBanners() + kindBtns(), cats = homeCats();
     // разделы сразу под поиском, под ними баннер, потом новые объявления (решение владельца 25.12)
@@ -327,7 +371,7 @@ window.BOZOR_MM = function (E) {
     if (!E.tg || !D.me || D.me.error) return o.seller(a);
     let h;
     if ((a === 'add') && !D.me.shop && KINDS.request) { // заявка без магазина: профиль клиента создаст сервер (DESIGN §4.6)
-      const first = MK.categories.find((c) => c.kinds.includes('request'));
+      const first = (ask && CAT.get(ask.cat)) || MK.categories.find((c) => c.kinds.includes('request'));
       D.me.shop = { id: '', cat: first.id, status: 'ok', name: '' }; fk = 'request';
       try { h = o.seller(a); } finally { D.me.shop = null; }
     } else h = o.seller(a);
@@ -335,6 +379,7 @@ window.BOZOR_MM = function (E) {
       const now = Date.now(), ex = D.myProducts.filter((p) => kind(p) === 'request' && p.exp && Date.parse(p.exp) <= now);
       if (ex.length) h = h.replace('<div class="h2">' + t('incoming') + '</div>', '<div class="h2"><span>' + I('⌛') + ' ' + t('expT') + '</span></div>' + ex.map((p) => '<div class="ocard"><div class="oh"><b>' + esc(L(p)) + '</b><span class="st rejected">' + t('expired') + '</span></div><button class="btn ghost" style="margin-top:8px" data-mmrenew="' + esc(p.id) + '">' + t('renew') + '</button></div>').join('') + '<div class="h2">' + t('incoming') + '</div>');
     }
+    if (goods && !a && D.me.shop && D.me.shop.client) h = h.replace('<div class="stats">', '<div class="note">' + I('ℹ') + ' ' + t('mmClient') + '</div><div class="stats">');
     if (!D.me.shop && (!a || a === 'edit')) h = h.replace('<div class="sec">', '<div class="sec"><div class="note">' + I('ℹ') + ' ' + t('mmTgSeller') + '<br><a class="link" href="https://t.me/tgbozor_uz_bot" target="_blank" rel="noopener">' + t('mmTgBtn') + ' ›</a></div>');
     return h;
   };
@@ -346,16 +391,21 @@ window.BOZOR_MM = function (E) {
   // ---------- клики (фаза захвата: раньше общего обработчика app.js) ----------
   const openUrl = (u) => { if (E.tg) E.tg.openLink(u); else window.open(u, '_blank', 'noopener'); };
   document.addEventListener('click', async (e) => {
-    const el = e.target.closest('[data-mmkind],[data-mmf],[data-mmgo],[data-mmlink],[data-mmk],[data-mmaddl],[data-mmrenew],[data-shareh],[data-svc],[data-flt],[data-newp],[data-editp],[data-dupp]');
+    const el = e.target.closest('[data-mmsw],[data-mmkind],[data-mmf],[data-mmgo],[data-mmlink],[data-mmk],[data-mmaddl],[data-mmrenew],[data-shareh],[data-svc],[data-flt],[data-newp],[data-editp],[data-dupp]');
     if (!el) return;
     const d = el.dataset, done = () => { e.preventDefault(); e.stopPropagation(); };
-    if (d.flt === 'reset') { F.at = {}; return; } // дальше — общий сброс фильтров
+    if (d.flt === 'reset') { F.at = {}; F.mk = ''; return; } // дальше — общий сброс фильтров
     if (d.flt !== undefined) return;
-    if (d.newp !== undefined || d.editp !== undefined) { fk = ''; nLinks = {}; fpId = d.editp || ''; return; }
+    if (d.newp !== undefined || d.editp !== undefined) {
+      fk = ''; nLinks = {}; fpId = d.editp || ''; ask = null; preKind = '';
+      if (d.mmask !== undefined) { ask = { title: d.mmq || '', cat: d.mmask }; fk = 'request'; }
+      return; // дальше — общий обработчик app.js: открывает форму
+    }
     if (d.dupp !== undefined) { const src = D.myProducts.find((x) => x.id === d.dupp); fk = src ? kind(src) : ''; fpId = ''; return; } // копия: вид тот же, поля вернёт restoreForm
-    if (d.mmkind !== undefined) { done(); F.kind = d.mmkind; F.at = {}; E.haptic(); E.render(); return; }
+    if (d.mmsw !== undefined) { done(); F.mk = d.mmsw; F.kind = ''; F.at = {}; E.haptic(); E.render(); return; }
+    if (d.mmkind !== undefined) { done(); F.kind = d.mmkind; F.at = {}; F.mk = ''; E.haptic(); E.render(); return; }
     if (d.mmf) { done(); const i = d.mmf.indexOf(':'), key = d.mmf.slice(0, i), v = d.mmf.slice(i + 1), w = v === '1' && !KL.some((k) => (field(k, key) || {}).type === 'enum') ? true : v; if (F.at[key] === w) delete F.at[key]; else F.at[key] = w; E.haptic(); E.render(); return; }
-    if (d.mmgo) { done(); F.kind = d.mmgo; F.at = {}; location.hash = '#catalog'; return; }
+    if (d.mmgo) { done(); F.kind = d.mmgo; F.at = {}; F.mk = ''; location.hash = '#catalog'; return; }
     if (d.mmlink) { done(); if (okUrl(d.mmlink)) openUrl(d.mmlink); return; }
     if (d.mmk) { done(); fk = d.mmk; E.rerender(); return; }
     if (d.mmaddl) { done(); const [k, n] = d.mmaddl.split(':'); nLinks[k] = +n + 1; E.rerender(); const f = $('a_' + k + '_' + n); if (f) f.focus(); return; }
