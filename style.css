@@ -675,3 +675,13 @@ html.fq .catchips,html.fq .citybar,html.fq .mmk,html.fq #frow .chip:not(.fbtn){d
 /* у края всегда видна половина следующей плитки: понятно, что ряд листается */
 @media (max-width:389px){.homecats{grid-auto-columns:calc((100vw - 12px)/3.5)}}
 @media (min-width:390px) and (max-width:480px){.homecats{grid-auto-columns:calc((100vw - 12px)/4.5)}}
+
+/* share: 44px targets, busy state, share button in "my listings" */
+.chip[data-sharep],.chip[data-share],.btn[data-share],.btn[data-sharep]{min-height:44px}
+[data-sharep][aria-busy],[data-share][aria-busy]{opacity:.6}
+[data-sharep][aria-busy]::after,[data-share][aria-busy]::after{content:'';display:inline-block;width:12px;height:12px;margin-left:6px;vertical-align:-2px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite}
+.prowr{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line)}
+.prowr>.prow{flex:1;min-width:0;border-top:0}
+.pshare{flex:0 0 44px;width:44px;height:44px;border-radius:var(--r-sm);background:var(--bg2);border:1px solid var(--line);color:var(--text)}
+.pshare[aria-busy] .io{display:none}
+.shfresh .btn{display:block;width:100%;margin-top:8px}
