@@ -11,12 +11,12 @@
 
   // ---------- значки (g/icons.js, g/placeholder.js, g/empty.js); файл не пришёл — остаётся прежний эмодзи ----------
   const BZ = V2 ? MK.id : 'tg';
-  const I = (x, cls) => (window.bzIco ? window.bzIco(x, cls) : x);
+  const I = (x, cls) => (window.bzIco ? window.bzIco(x, cls) : esc(x));
   const Is = (x) => I(x) + ' '; // значок перед словом
   const Io = (x) => '<span class="io" data-g="' + x + '">' + I(x) + '</span>'; // кнопка из одного значка: спрайт не загрузился — виден знак
   // эмодзи внутри НАШИХ строк перевода -> значок; к тексту продавца и покупателя не применять
   const th = (s) => String(s).replace(/(\p{Extended_Pictographic})\uFE0F?/gu, (m) => I(m));
-  const CI = (c) => (window.bzCat ? I(window.bzCat(BZ, c.id)) : c.e); // значок категории по id
+  const CI = (c) => (window.bzCat ? I(window.bzCat(BZ, c.id)) : esc(c.e)); // значок категории по id
   const art = (k, e) => (window.bzEmpty ? '<span class="art">' + window.bzEmpty(k) + '</span>' : '<div>' + e + '</div>'); // рисунок пустого экрана
 
   // ---------- тексты ----------
@@ -858,18 +858,24 @@
   // ---------- экраны ----------
   const V = {};
   // баннеры и категории не зависят от ответа сервера: показываем сразу, чтобы экран не прыгал
+  const bnImg = (k, lazy) => '<span class="be" aria-hidden="true"><img src="' + (V2 ? '../g/' : 'g/') + 'banners/' + BZ + '-' + k + '.svg" width="72" height="72" alt=""' + (lazy ? ' loading="lazy"' : '') + '></span>';
   const homeBanners = () => '<div class="bhint"><span>' + t('buyHint') + '</span><button class="chip" data-sharehome="1">' + Is('🔗') + t('shareBz') + '</button></div><div class="banners">' +
-    '<div class="banner b2" data-go="#seller"><b>' + t('banner2') + '</b><small>' + t('banner2s') + '</small><span class="bgo">' + t('bGo2') + ' →</span><span class="be" aria-hidden="true"><img src="' + (V2 ? '../g/' : 'g/') + 'banners/' + BZ + '-seller.svg" width="88" height="88" alt="" loading="lazy"></span></div></div>';
+    '<div class="banner b1" data-go="#catalog"><span class="bnew">' + t('bNew') + '</span><b>' + t('banner1') + '</b><small>' + t('banner1s') + '</small><span class="bgo">' + t('bGo1') + ' →</span>' + bnImg('buy') + '</div>' +
+    '<div class="banner b2" data-go="#seller"><b>' + t('banner2') + '</b><small>' + t('banner2s') + '</small><span class="bgo">' + t('bGo2') + ' →</span>' + bnImg('seller', 1) + '</div>' +
+    '<div class="banner b3" data-go="#seller"><b>' + t('banner3') + '</b><small>' + t('banner3s') + '</small><span class="bgo">' + t('bGo3') + ' →</span>' + bnImg('share', 1) + '</div></div>' +
+    '<div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>';
   // как в макете: первые 8 категорий (2 ряда по 4); все остальные — по ссылке «Barchasi →» и в каталоге
-  const homeCats = () => { const l = CATS.filter((c) => !NOC.includes(c.id) && c.id !== 'boshqa'); return '<div class="sec"><div class="h2">' + t('cats') + '<a href="#catalog">' + t('seeAll') + ' →</a></div><div class="cats">' + l.map((c) => '<button class="cat" data-go="#catalog/' + c.id + '"><i>' + CI(c) + '</i>' + esc(L(c)) + '</button>').join('') + '</div></div>'; };
+  // категории всегда сразу под поиском: крупные значки в два ряда, вбок листаются (владелец, 25.12)
+  const catTop = (l) => '<div class="cattop"><div class="h2">' + t('cats') + '<a href="#catalog">' + t('seeAll') + ' →</a></div><div class="chips homecats">' + l.map((c) => '<button class="cat" data-go="#catalog/' + esc(c.id) + '"><i>' + CI(c) + '</i>' + esc(L(c)) + '</button>').join('') + '</div></div>';
+  const homeCats = () => catTop(CATS.filter((c) => !NOC.includes(c.id)));
   // «Популярное»: по просмотрам (или продажам), без того, что уже стоит в «Новинках»; меньше 4 таких — блока нет
   const popular = (list) => { const skip = new Set(topFirst(list.slice().sort(mediaFirst((a, b) => b.created - a.created))).slice(0, 6)), w = (p) => p.views || p.sold; const l = list.filter((p) => w(p) > 0 && !skip.has(p)).sort((a, b) => w(b) - w(a)).slice(0, 6); return l.length < 4 ? [] : l; };
   const recentBlock = () => { const l = S.recent.map(prodById).filter(Boolean); return l.length ? '<div class="sec"><div class="h2">' + t('recentT') + '<button class="link small" data-rclear="1">' + t('recentClear') + '</button></div><div class="rstrip">' + l.map(card).join('') + '</div></div>' : ''; };
   document.addEventListener('click', (e) => { if (!e.target.closest('[data-rclear]')) return; S.recent = []; save(); render(); });
   V.home = () => {
     const banners = homeBanners(), cats = homeCats();
-    if (!D.loaded && !D.part) return header({ search: true, hero: true }) + '<div class="sec" aria-busy="true"><div class="h2">' + t('newest') + '</div>' + skelGrid(4) + '</div>' + banners + cats + rulesFoot() + tabbar('home');
-    if (noData()) return header({ search: true, hero: true }) + errBlock() + banners + cats + rulesFoot() + tabbar('home');
+    if (!D.loaded && !D.part) return header({ search: true, hero: true }) + cats + banners + '<div class="sec" aria-busy="true"><div class="h2">' + t('newest') + '</div>' + skelGrid(4) + '</div>' + rulesFoot() + tabbar('home');
+    if (noData()) return header({ search: true, hero: true }) + errBlock() + cats + banners + rulesFoot() + tabbar('home');
     // списки главной считаем один раз на каталог, а не на каждую перерисовку
     const H = IX.home || (IX.home = (() => {
       const list = D.products.filter((p) => !p.dup && !isS(p)), svc = D.products.filter((p) => !p.dup && isS(p)).sort(mediaFirst((a, b) => b.created - a.created));
@@ -883,10 +889,9 @@
       (jobs.length ? '<div class="h2" style="margin-top:14px">' + t('jobT') + '<a href="#catalog/' + JOB + '">' + t('seeAll') + ' →</a></div>' + grid(jobs.slice(0, 4)) : '') + '</div>';
     const newest = H.newest, pop = H.pop;
     // магазины и «Популярное» по первой порции не считаем: список целиком другой
-    if (!list.length && !D.part) return header({ search: true, hero: true }) + tiles + banners + cats + svcBlock + '<div class="empty">' + art('shop', '🏪') + '<b>' + t('empty') + '</b><br>' + t('emptyS') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + t('becomeSeller') + '</button></div>' + rulesFoot() + tabbar('home');
-    const catRow = '<div class="chips homecats" style="padding-top:10px">' + CATS.map((c) => '<button class="chip" data-go="#catalog/' + c.id + '">' + CI(c) + ' ' + esc(L(c)) + '</button>').join('') + '</div>';
-    return header({ search: true, hero: true }) + partBar() + (!list.length ? '' : catRow) + tiles +
-      (!list.length ? '' : '<div class="sec newest"><div class="h2">' + t('newest') + '<a href="#catalog">' + t('seeAll') + ' →</a></div>' + grid(newest.slice(0, 6)) + '</div>') + recentBlock() + banners + cats + svcBlock +
+    if (!list.length && !D.part) return header({ search: true, hero: true }) + cats + banners + tiles + svcBlock + '<div class="empty">' + art('shop', '🏪') + '<b>' + t('empty') + '</b><br>' + t('emptyS') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + t('becomeSeller') + '</button></div>' + rulesFoot() + tabbar('home');
+    return header({ search: true, hero: true }) + partBar() + cats + banners + tiles +
+      (!list.length ? '' : '<div class="sec newest"><div class="h2">' + t('newest') + '<a href="#catalog">' + t('seeAll') + ' →</a></div>' + grid(newest.slice(0, 6)) + '</div>') + recentBlock() + svcBlock +
       (IX.shops.length && !D.part ? '<div class="sec"><div class="h2">' + t('shops') + '</div><div class="chips" style="padding:0">' + IX.shops.slice(0, 20).map((s) => '<button class="chip" data-go="#shop/' + esc(s.id) + '">' + I(s.emoji || '🏪') + ' ' + esc(s.name) + '</button>').join('') + (IX.shops.length > 20 ? '<button class="chip on" data-go="#shops">' + t('allShops') + ' ›</button>' : '') + '</div></div>' : '') +
       (pop.length && !D.part ? '<div class="sec"><div class="h2">' + t('popular') + '</div>' + grid(pop) + '</div>' : '') + rulesFoot() + tabbar('home');
   };
@@ -1476,16 +1481,34 @@
 
   // ---------- движение ----------
   const RM = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-  let animNext = false, okTimer = 0;
-  // активная точка (или «3 / 12») следует за прокруткой галереи товара
+  let bnTimer = 0, bnStop = false, animNext = false, okTimer = 0;
+  const stopBn = () => { if (bnTimer) { clearInterval(bnTimer); bnTimer = 0; } };
+  // автопрокрутка баннеров: один таймер, render() он не вызывает; пропадает вместе с главной
+  // активная точка (или «3 / 12») следует за прокруткой ленты; общий код баннеров и галереи товара
   function wireDots(sc, el) {
     const step = () => sc.children.length > 1 ? sc.children[1].getBoundingClientRect().left - sc.children[0].getBoundingClientRect().left : 0;
     let cur = -1;
     const idx = () => { const s = step(); if (!s) return 0; const max = sc.scrollWidth - sc.clientWidth; return sc.scrollLeft >= max - 2 ? sc.children.length - 1 : Math.min(sc.children.length - 1, Math.round(sc.scrollLeft / s)); };
     const mark = () => { if (!el) return; const i = idx(); if (i === cur) return; cur = i; if (el.classList.contains('gcnt')) el.textContent = (i + 1) + ' / ' + sc.children.length; else for (let k = 0; k < el.children.length; k++) el.children[k].classList.toggle('on', k === i); };
     sc.addEventListener('scroll', mark, { passive: true }); mark();
+    return { idx: idx, step: step };
   }
   const initGallery = () => { const g = document.querySelector('#app .gallery'), d = g && g.nextElementSibling; if (d && (d.classList.contains('gdots') || d.classList.contains('gcnt'))) wireDots(g, d); };
+  function initBanners() {
+    stopBn();
+    const bn = document.querySelector('#app .banners'); if (!bn) return;
+    const w = wireDots(bn, bn.nextElementSibling && bn.nextElementSibling.classList.contains('dots') ? bn.nextElementSibling : null), idx = w.idx, step = w.step;
+    const halt = () => { bnStop = true; stopBn(); };
+    bn.addEventListener('touchstart', halt, { passive: true }); bn.addEventListener('pointerdown', halt, { passive: true }); bn.addEventListener('wheel', halt, { passive: true });
+    if (bnStop || RM.matches || bn.children.length < 2) return;
+    bnTimer = setInterval(() => {
+      if (!bn.isConnected) { stopBn(); return; }
+      if (document.hidden) return;
+      const n = bn.children.length, i = (idx() + 1) % n;
+      bn.scrollTo({ left: i * step(), behavior: 'smooth' });
+    }, 5000);
+  }
+  window.addEventListener('pagehide', stopBn);
   // короткие отклики на действие
   const bump = (els, cls) => { els.forEach((x) => { x.classList.remove(cls); void x.offsetWidth; x.classList.add(cls); }); };
   const byData = (attr, id) => [...document.querySelectorAll('#app [data-' + attr + ']')].filter((x) => x.dataset[attr] === id);
@@ -1511,13 +1534,13 @@
       r === 'orders' ? V.orders() : r === 'profile' ? V.profile() : r === 'seller' ? V.seller(a) : r === 'admin' ? V.admin() : r === 'help' ? V.help() : r === 'rules' ? V.rules() : V.home();
     const pv = document.querySelector('#app .pv'), playing = pv && !pv.paused;
     const cs = render.r === r ? [...document.querySelectorAll('#app .chips')].map((x) => x.scrollLeft) : []; render.r = r;
-    const bo = document.querySelector('#app .gallery'), bl = bo && render.k === route() ? bo.scrollLeft : 0;
+    const bo = document.querySelector('#app .banners,#app .gallery'), bl = bo && render.k === route() ? bo.scrollLeft : 0;
     // плавное появление: при смене экрана и при первом показе данных, но не при вводе в поиск/фильтры
     const enter = render.k !== route() || animNext; render.k = route(); animNext = false;
     $app.classList.toggle('enter', enter);
     $app.innerHTML = html;
-    const nb = bl && document.querySelector('#app .gallery'); if (nb) nb.scrollLeft = bl;
-    initGallery(); // после возврата прокрутки галереи — иначе активной станет первая точка
+    const nb = bl && document.querySelector('#app .banners,#app .gallery'); if (nb) nb.scrollLeft = bl;
+    initBanners(); initGallery(); // после возврата прокрутки галереи — иначе активной станет первая точка
     if (cs.some(Boolean)) document.querySelectorAll('#app .chips').forEach((x, i) => { x.scrollLeft = cs[i] || 0; });
     // выбранный раздел в ряду категорий всегда на экране
     const on = r === 'catalog' && document.querySelector('#app .catchips .chip.on');
@@ -2650,7 +2673,7 @@
   }
 
   // другой базар: тексты, виды объявлений, поля, «скоро» — в mm.js; для TG-Bozor MM = null и ни один хук не срабатывает
-  const MM = V2 && window.BOZOR_MM ? window.BOZOR_MM({ fieldErr: fieldErr, pickList: pickList, isS: isS, MK: MK, T: T, S: S, D: D, F: F, V: V, IX: IX, topFirst: topFirst, CATS: CATS, NOC: NOC, tg: tg, W: W, BOT: BOT, esc: esc, t: t, L: L, money: money, catById: catById, shopById: shopById, prodById: prodById, api: api, toast: toast, render: render, rerender: rerender, save: save, header: header, tabbar: tabbar, homeBanners: homeBanners, grid: grid, pgrid: pgrid, skelGrid: skelGrid, errBlock: errBlock, noData: noData, partBar: partBar, rulesFoot: rulesFoot, loading: loading, route: route, haptic: haptic, color: color, cityOf: cityOf }) : null;
+  const MM = V2 && window.BOZOR_MM ? window.BOZOR_MM({ fieldErr: fieldErr, pickList: pickList, isS: isS, MK: MK, T: T, S: S, D: D, F: F, V: V, IX: IX, topFirst: topFirst, CATS: CATS, NOC: NOC, tg: tg, W: W, BOT: BOT, esc: esc, t: t, L: L, money: money, catById: catById, shopById: shopById, prodById: prodById, api: api, toast: toast, render: render, rerender: rerender, save: save, header: header, tabbar: tabbar, catTop: catTop, homeBanners: homeBanners, grid: grid, pgrid: pgrid, skelGrid: skelGrid, errBlock: errBlock, noData: noData, partBar: partBar, rulesFoot: rulesFoot, loading: loading, route: route, haptic: haptic, color: color, cityOf: cityOf }) : null;
   // ---------- запуск ----------
   const cssv = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const hex = (v) => (/^#[0-9a-f]{6}$/i.test(v) ? v : '');

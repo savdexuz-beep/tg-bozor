@@ -9,8 +9,6 @@
 .search span .ic{width:20px;height:20px;display:block;color:var(--text)}
 .mmlogo .mk{flex:none;width:34px;height:34px;border-radius:10px;background:#fff;color:var(--accent2);display:flex;align-items:center;justify-content:center}
 .mmlogo .mk .ic{width:22px;height:22px}
-.banner .be,.banner.b2 .be,.banner.b3 .be{right:8px;top:50%;width:88px;height:88px;margin-top:-44px;transform:none;background:none;box-shadow:none;border-radius:0}
-.banner .be img{width:88px;height:88px;display:block}
 .empty .art{display:block;width:160px;height:128px;margin:0 auto 14px}
 .empty .art svg{display:block}
 .slogo .ic,.se .ic,.cav .ic,.mini .ic,.cpi .ic{width:55%;height:55%}

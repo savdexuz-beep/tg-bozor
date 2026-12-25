@@ -21,6 +21,6 @@
     var k = l === 'job' || l === 'svc' ? l : l === 'request' ? 'svc' : 'goods';
     var icon = String(o.icon || 'i-package').replace(/[^\w-]/g, '');
     return '<span class="noph ' + k + '"><i><svg aria-hidden="true"><use href="#' + icon + '"/></svg></i>'
-      + (T[l] ? '<b>' + T[l][o.lang === 'ru' ? 'ru' : 'uz'] + '</b>' : '') + '</span>';
+      + (Object.prototype.hasOwnProperty.call(T, l) ? '<b>' + T[l][o.lang === 'ru' ? 'ru' : 'uz'] + '</b>' : '') + '</span>';
   };
 })();

@@ -40,7 +40,7 @@
   }
   function init(o) {
     if (on || !o || typeof o.send !== 'function') return;
-    if (!/\.github\.io$/.test(o.host || location.hostname) && !window.BZ_STAT) return; // tests and local copies are not visitors
+    if ((!/\.github\.io$/.test(o.host || location.hostname) || navigator.webdriver) && !window.BZ_STAT) return; // tests and local copies are not visitors
     on = true; send = o.send; catOf = o.cat || null;
     var key = 'bz_st_' + (o.market || 'tg'), d = day(), was = get(key);
     ev('open', source(o));
