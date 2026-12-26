@@ -3,6 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<script>
+// The first page of the catalogue is asked for before the scripts arrive (app.js takes the answer if it would ask the same).
+// content-type text/plain: no CORS preflight. Nothing about the person is sent; a kept catalogue on the device = nothing to do.
+(function () { try {
+  var m = 'mebel', k = m ? 'bozor_' + m + '_' : 'tgbozor_';
+  if (localStorage.getItem(k + 'cat_v1')) return;
+  var l = (/[?&]lang=(uz|ru)(&|$)/.exec(location.search) || [])[1];
+  if (!l) try { l = JSON.parse(localStorage.getItem(k + 'app_v1') || '{}').lang; } catch (e) {}
+  if (!l) try { l = JSON.parse(new URLSearchParams(new URLSearchParams(location.hash.slice(1)).get('tgWebAppData') || '').get('user')).language_code === 'uz' ? 'uz' : ''; } catch (e) {}
+  if (!l) l = (navigator.language || '').indexOf('uz') === 0 ? 'uz' : 'ru';
+  var b = { action: 'catalog', lang: l, top: 60, lite: 1, slim: 1 };
+  if (m) { b.req = 1; b.market = m; }
+  var ac = window.AbortController ? new AbortController() : null;
+  if (ac) setTimeout(function () { ac.abort(); }, 20000); // as long as app.js itself waits for this request
+  window.bzFirst = { body: b, res: fetch('https://bozor.198-163-199-119.sslip.io/functions/v1/bozor-api', { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify(b), signal: ac ? ac.signal : undefined })
+    .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) };
+} catch (e) {} })();
+</script>
 <meta name="theme-color" content="#ffffff">
 <title>Mebel Bozor</title>
 <meta name="description" content="Tayyor va buyurtma mebel, furnitura va ustalar — Telegram ichida">
@@ -19,7 +37,7 @@
 <link rel="stylesheet" href="../style.css?v=1798769300">
 <link rel="stylesheet" href="../mm.css?v=1798769300">
 <link rel="stylesheet" href="../g/icons.css?v=1798680000">
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="../g/telegram-web-app.js?v=1798780000"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -29,6 +47,6 @@
 <script src="../markets/mebel.js?v=1798769300"></script>
 <script src="../mm.js?v=1798769300"></script>
 <script src="../stat.js?v=1798680000"></script>
-<script src="../app.js?v=1798769300"></script>
+<script src="../app.js?v=1798780000"></script>
 </body>
 </html>

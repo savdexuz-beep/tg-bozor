@@ -551,6 +551,15 @@
     try {
       if (MM) body = MM.req(action, body);
       if (action !== 'view' || (body && body.full)) body = Object.assign({ lang: S.lang }, body); // the server keeps it: bot notices come in this language
+      const early = window.bzFirst; // the first page asked by the page itself (index.html) before this script arrived
+      if (early && action === 'catalog') {
+        window.bzFirst = null;
+        const want = Object.assign({ action: action }, body, V2 ? { market: MK.id } : null), keys = Object.keys(want);
+        if (keys.length === Object.keys(early.body).length && keys.every((k) => want[k] === early.body[k])) {
+          const got = await early.res;
+          if (got) return MM ? MM.got(action, body, got) : got;
+        }
+      }
       const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', 'x-init-data': tg ? tg.initData : '' }, body: JSON.stringify(Object.assign({ action: action }, body || {}, V2 ? { market: MK.id } : null)), signal: ac ? ac.signal : undefined });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) { const e = new Error(j.error || 'http ' + r.status); e.code = r.status; e.data = j; throw e; }
