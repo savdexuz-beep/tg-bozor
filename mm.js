@@ -24,10 +24,10 @@ window.BOZOR_MM = function (E) {
       kproduct: 'Mahsulotlar', kservice: 'Xizmatlar', krequest: 'So‘rovlar', kvacancy: 'Vakansiyalar',
       kproductL: 'Yangi va ishlatilgan', kserviceL: 'Ustalar va mutaxassislar', krequestL: 'Mijozlar topshiriqlari', kvacancyL: 'Ish beruvchilardan bo‘sh o‘rinlar',
       mmAllK: 'Barcha turlar', mmAllL: 'Barcha e’lonlar', mmMyReq: 'So‘rovlarim', reqPost: 'Javob berish', reqReHint: 'Matn yoki rasm o‘zgarsa, so‘rov qayta tekshiriladi.', mmReq: 'So‘rov', reqOrder: 'Taklif yuborish', reqHi: 'Assalomu alaykum! ' + NAME.uz + 'dagi so‘rovingiz bo‘yicha taklifim bor:', reqAdd: 'So‘rov qo‘shish',
-      reqHint: 'So‘rov: nima kerakligini, muddat va byudjetni yozing. Aloqangiz ko‘rsatilmaydi — ijrochilar sizga ilova ichida yozadi. So‘rov 30 kun turadi.', reqVars: 'Qo‘shimcha (vergul bilan)',
+      reqHint: 'So‘rov: nima kerakligini, muddat va byudjetni yozing. Aloqangiz ko‘rsatilmaydi. Tekshiruvdan keyin so‘rov ijrochilar ko‘radigan ro‘yxatda chiqadi; kimdir ishni olsa, javob ilova ichida keladi. So‘rov 30 kun turadi.', reqVars: 'Qo‘shimcha (vergul bilan)',
       perfHint: 'Javob berish uchun xizmatingizni qo‘shing', reqLimit: 'Bir vaqtda 5 tagacha faol so‘rov bo‘lishi mumkin',
       mmUnitHint: 'Narx bitta birlik uchun — pastda o‘lchov birligini tanlang. Xaridor sizga to‘g‘ridan-to‘g‘ri yozadi, savat ishlatilmaydi.',
-      reqBtn: 'So‘rov qoldirish', reqWhat: 'Nima kerak', reqDetails: 'Batafsil (ixtiyoriy)', reqSend: 'So‘rovni yuborish', reqSent: 'So‘rov tekshiruvga yuborildi',
+      reqSell: 'Men sotaman, do‘kon ochish', reqBtn: 'So‘rov qoldirish', reqWhat: 'Nima kerak', reqDetails: 'Batafsil (ixtiyoriy)', reqSend: 'So‘rovni yuborish', reqSent: 'So‘rov tekshiruvga yuborildi',
       mmClient: 'Sotish uchun yuqoridagi sozlamalarda do‘kon ma’lumotlarini to‘ldiring. Tekshiruvdan keyin e’lon qo‘sha olasiz.',
       mkL: 'Tayyor yoki buyurtma', mkAll: 'Hammasi', mkReady: 'Tayyor', mkOrder: 'Buyurtma',
       mmTo: 'gacha', specs: 'Xususiyatlari', yes: 'Ha', no: 'Yo‘q', kindL: 'E’lon turi', addLink: '＋ Havola', tagsHint: 'vergul bilan',
@@ -42,10 +42,10 @@ window.BOZOR_MM = function (E) {
       kproduct: 'Товары', kservice: 'Услуги', krequest: 'Заявки', kvacancy: 'Вакансии',
       kproductL: 'Новое и б/у', kserviceL: 'Мастера и специалисты', krequestL: 'Задачи от клиентов', kvacancyL: 'Свободные места от работодателей',
       mmAllK: 'Все типы', mmAllL: 'Все объявления', mmMyReq: 'Мои заявки', reqPost: 'Откликнуться', reqReHint: 'Если изменить текст или фото, заявка снова пройдёт проверку.', mmReq: 'Заявка', reqOrder: 'Откликнуться', reqHi: 'Здравствуйте! Откликаюсь на вашу заявку в ' + NAME.ru + ':', reqAdd: 'Добавить заявку',
-      reqHint: 'Заявка: напишите, что нужно, срок и бюджет. Ваш контакт не показывается — исполнители напишут вам внутри приложения. Заявка живёт 30 дней.', reqVars: 'Дополнительно (через запятую)',
+      reqHint: 'Заявка: напишите, что нужно, срок и бюджет. Ваш контакт не показывается. После проверки заявка появится в списке для исполнителей; если кто-то возьмётся, ответ придёт внутри приложения. Заявка живёт 30 дней.', reqVars: 'Дополнительно (через запятую)',
       perfHint: 'Чтобы ответить, добавьте свою услугу', reqLimit: 'Одновременно можно держать до 5 активных заявок',
       mmUnitHint: 'Цена за одну единицу — ниже выберите единицу измерения. Покупатель пишет вам напрямую, корзины нет.',
-      reqBtn: 'Оставить заявку', reqWhat: 'Что именно нужно', reqDetails: 'Подробности (по желанию)', reqSend: 'Отправить заявку', reqSent: 'Заявка отправлена на проверку',
+      reqSell: 'Я продаю, открыть магазин', reqBtn: 'Оставить заявку', reqWhat: 'Что именно нужно', reqDetails: 'Подробности (по желанию)', reqSend: 'Отправить заявку', reqSent: 'Заявка отправлена на проверку',
       mmClient: 'Чтобы продавать, заполните данные магазина в настройках выше. После проверки можно добавлять объявления.',
       mkL: 'Готовая или на заказ', mkAll: 'Все', mkReady: 'Готовая', mkOrder: 'На заказ',
       mmTo: 'до', specs: 'Характеристики', yes: 'Да', no: 'Нет', kindL: 'Тип объявления', addLink: '＋ Ссылка', tagsHint: 'через запятую',
@@ -57,8 +57,8 @@ window.BOZOR_MM = function (E) {
   };
   // площадка заявок (dizayn, it): кабинет — «профиль», а не «магазин»
   const XP = {
-    uz: { myShop: 'Mening profilim', becomeSeller: 'Ijrochi bo‘lish', sellerForm: 'Profil ochish', shopEdit: 'Profil sozlamalari', shopName: 'Ism yoki studiya nomi', shops: 'Ijrochilar', allShops: 'Barcha ijrochilar', openShop: 'Profilni ko‘rish', shopLink: 'Profil havolasi (Instagram va kanal uchun)', banner2: 'Xizmatingizni 5 daqiqada qo‘shing', banner3: 'Topshiriq bormi?', banner3s: 'So‘rov qoldiring — ijrochilar o‘zi yozadi' },
-    ru: { myShop: 'Мой профиль', becomeSeller: 'Стать исполнителем', sellerForm: 'Создать профиль', shopEdit: 'Настройки профиля', shopName: 'Имя или название студии', shops: 'Исполнители', allShops: 'Все исполнители', openShop: 'Открыть профиль', shopLink: 'Ссылка на профиль (для Instagram и канала)', banner2: 'Добавьте свою услугу за 5 минут', banner3: 'Есть задача?', banner3s: 'Оставьте заявку — исполнители напишут сами' }
+    uz: { myShop: 'Mening profilim', becomeSeller: 'Ijrochi bo‘lish', sellerForm: 'Profil ochish', shopEdit: 'Profil sozlamalari', shopName: 'Ism yoki studiya nomi', shops: 'Ijrochilar', allShops: 'Barcha ijrochilar', openShop: 'Profilni ko‘rish', shopLink: 'Profil havolasi (Instagram va kanal uchun)', banner2: 'Xizmatingizni 5 daqiqada qo‘shing', banner3: 'Topshiriq bormi?', banner3s: 'So‘rov qoldiring: tekshiruvdan keyin u ro‘yxatda chiqadi', reqSell: 'Men ijrochiman, profil ochish', adminSc: 'To‘ldirishga vaqt yo‘qmi? Rasm va narxlarni Telegramda @savdex_admin ga yuboring, profilingizni siz uchun yig‘ib beramiz' },
+    ru: { myShop: 'Мой профиль', becomeSeller: 'Стать исполнителем', sellerForm: 'Создать профиль', shopEdit: 'Настройки профиля', shopName: 'Имя или название студии', shops: 'Исполнители', allShops: 'Все исполнители', openShop: 'Открыть профиль', shopLink: 'Ссылка на профиль (для Instagram и канала)', banner2: 'Добавьте свою услугу за 5 минут', banner3: 'Есть задача?', banner3s: 'Оставьте заявку: после проверки она появится в списке', reqSell: 'Я исполнитель, создать профиль', adminSc: 'Нет времени заполнять? Пришлите фото и цены в Telegram @savdex_admin, соберём профиль за вас' }
   };
   // базары товаров: на заявку отвечают продавцы, а не «исполнители»; свои подсказки в каждом
   const goods = !!KINDS.product;
@@ -67,10 +67,10 @@ window.BOZOR_MM = function (E) {
     material: { uz: { ph: 'Masalan: sement M400', hint: 'Nima kerakligini yozing: material, miqdori, yetkazib berish kerakmi, shahar, byudjet va muddat.' }, ru: { ph: 'Например: цемент М400', hint: 'Напишите, что нужно: материал, количество, нужна ли доставка, город, бюджет и срок.' } },
     texnika: { uz: { ph: 'Masalan: kir yuvish mashinasi', hint: 'Qaysi texnika kerakligini yozing: model, yangi yoki ishlatilgan, shahar, byudjet va muddat.' }, ru: { ph: 'Например: стиральная машина', hint: 'Напишите, какая техника нужна: модель, новая или б/у, город, бюджет и срок.' } }
   }[MK.id];
-  if (goods && KINDS.request) [['uz', ' Aloqangiz ko‘rsatilmaydi — sotuvchilar sizga ilova ichida yozadi. So‘rov 30 kun turadi.', 'Javob berish uchun e’loningizni qo‘shing', 'So‘rov qoldiring — sotuvchilar o‘zi yozadi', 'Sotuvchilar javob beradi', 'Xaridorlar so‘rovlari'], ['ru', ' Ваш контакт не показывается — продавцы напишут вам внутри приложения. Заявка живёт 30 дней.', 'Чтобы ответить, добавьте своё объявление', 'Оставьте заявку — продавцы напишут сами', 'Отвечают продавцы', 'Что ищут покупатели']].forEach((x) => {
+  if (goods && KINDS.request) [['uz', ' Aloqangiz ko‘rsatilmaydi. So‘rov 30 kun turadi. Tekshiruvdan keyin u sotuvchilar ko‘radigan ro‘yxatda chiqadi; kimdadir kerakli narsa bo‘lsa, javob ilova ichida keladi.', 'Javob berish uchun e’loningizni qo‘shing', 'Xaridorlar so‘rovlari'], ['ru', ' Ваш контакт не показывается. Заявка живёт 30 дней. После проверки она появится в списке для продавцов; если у кого-то есть нужное, ответ придёт внутри приложения.', 'Чтобы ответить, добавьте своё объявление', 'Что ищут покупатели']].forEach((x) => {
     const l = x[0];
     if (XG) X[l].reqHint = XG[l].hint + x[1];
-    X[l].perfHint = x[2]; X[l].krequestL = x[5];
+    X[l].perfHint = x[2]; X[l].krequestL = x[3];
   });
   // инструкция продавца: те же названия кнопок, что на этом базаре
   const HS = {
@@ -337,8 +337,12 @@ window.BOZOR_MM = function (E) {
     askBtn: (q, cat, empty) => {
       if (!KINDS.request || (!empty && F.kind !== 'request')) return '';
       const c = CAT.get(cat);
-      return '<button class="btn mmask" data-newp="1" data-mmask="' + esc(c && c.kinds.includes('request') ? c.id : '') + '" data-mmq="' + esc(String(q || '').slice(0, 120)) + '">' + t('reqBtn') + '</button>';
+      // список заявок: продавцу без магазина тоже есть что нажать
+      const sh = D.me && D.me.shop, sell = F.kind === 'request' && !(sh && !sh.client) && !(E.tg && !D.me);
+      return '<button class="btn mmask" data-newp="1" data-mmask="' + esc(c && c.kinds.includes('request') ? c.id : '') + '" data-mmq="' + esc(String(q || '').slice(0, 120)) + '">' + t('reqBtn') + '</button>' +
+        (sell ? '<button class="btn ghost mmask mmsell" data-go="#seller">' + t('reqSell') + '</button>' : '');
     },
+    intent: () => (KINDS.request && (fk === 'request' || preKind === 'request') ? 'post' : ''), // для ссылки «Открыть в Telegram» из браузера
     sw: () => (MK.id !== 'mebel' ? '' : '<span class="mmsw" role="group" aria-label="' + esc(t('mkL')) + '">' + [['', t('mkAll')], ['ready', t('mkReady')], ['order', t('mkOrder')]].map((x) => '<button type="button" data-mmsw="' + x[0] + '" class="' + (F.mk === x[0] ? 'on' : '') + '" aria-pressed="' + (F.mk === x[0]) + '">' + x[1] + '</button>').join('') + '</span>'),
     fits: (p) => {
       if (F.kind && kind(p) !== F.kind) return false;

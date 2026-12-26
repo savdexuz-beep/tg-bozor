@@ -198,6 +198,8 @@
   // продавец: цена, черновики, первый экран формы, подтверждение магазина
   Object.assign(T.uz, {
     priceAsk: 'Narxni so‘mda yozing, masalan 3 500 000', priceUsd: 'Narx dollarda. So‘mda yozing', offSale: 'Sotuvdan olindi. Xaridorlar uni ko‘rmaydi',
+    choose: 'Tanlang…', wCity: 'Shaharni tanlang', wCat: 'Kategoriyani tanlang', bzNav: 'Boshqa bozorlar',
+    adminSc: 'To‘ldirishga vaqt yo‘qmi? Rasm va narxlarni Telegramda @savdex_admin ga yuboring, do‘koningizni siz uchun yig‘ib beramiz', adminScBtn: '@savdex_admin ga yozish',
     drNote: 'Avval yozganlaringiz qaytarildi', drClear: 'Tozalash', fMore: 'Qo‘shimcha', titleL: 'Nomi', wTitle: 'Nomini yozing', wPrice: 'Narxni yozing', wShop: 'Do‘kon nomini yozing', wOffer: 'Qoidalarga rozilik belgisini qo‘ying', wContact: 'Aloqa uchun telefon yoki @username yozing',
     newShopSent: 'Tekshiruvga yuborildi. Tasdiqlangach bot sizga yozadi', botWill: 'Botga sizga yozishga ruxsat bering: tasdiqlangach xabar beradi.', asBuyer: 'Xaridor ko‘zi bilan ko‘rish', chg: 'O‘zgartirish', offBtn: 'Sotuvdan olish', prevNote: 'Buni hozircha faqat siz ko‘rasiz', shopNamePh: 'Do‘koningiz nomi',
     claimFree: 'Bu bepul', claimAdded: 'Do‘koningizni ochiq Telegram guruhi yoki kanalidan olib qo‘shdik', claimAddedUs: 'Do‘koningizni bazarga biz qo‘shdik', claimWhy: 'Raqam faqat do‘kon sizniki ekanini tekshirish uchun so‘raladi', claimNoSms: 'SMS-kod ham, karta ham kerak emas', claimAdm: '@savdex_admin’ga yozish',
@@ -206,6 +208,8 @@
   });
   Object.assign(T.ru, {
     priceAsk: 'Напишите цену в сумах, например 3 500 000', priceUsd: 'Это цена в долларах. Напишите цену в сумах', offSale: 'Снято с продажи. Покупатели его не видят',
+    choose: 'Выберите…', wCity: 'Выберите город', wCat: 'Выберите категорию', bzNav: 'Другие базары',
+    adminSc: 'Нет времени заполнять? Пришлите фото и цены в Telegram @savdex_admin, соберём магазин за вас', adminScBtn: 'Написать @savdex_admin',
     drNote: 'Вернули то, что вы уже заполнили', drClear: 'Очистить', fMore: 'Дополнительно', titleL: 'Название', wTitle: 'Напишите название', wPrice: 'Укажите цену', wShop: 'Напишите название магазина', wOffer: 'Отметьте согласие с правилами', wContact: 'Напишите контакт: телефон или @username',
     newShopSent: 'Отправлено на проверку. Когда одобрят, бот напишет вам', botWill: 'Разрешите боту писать вам: он сообщит об одобрении.', asBuyer: 'Посмотреть как покупатель', chg: 'Изменить', offBtn: 'Снять с продажи', prevNote: 'Пока это видите только вы', shopNamePh: 'Название вашего магазина',
     saveBack: 'Сохранить и вернуть в продажу', backOn: 'Сохранено. Объявление снова в продаже', soldBtn: 'Продано', unsold: 'Вернуть в продажу', soldDone: 'Отмечено: продано. Покупатели объявление не видят', noStock: 'Нет в наличии', linkLater: 'Ссылка заработает после проверки', rejFix: 'Исправьте и нажмите «Сохранить»: проверим ещё раз.', pendSent: 'Отправлено на проверку. Когда проверим, бот напишет вам', netSave: 'Нет связи. Заполненное не пропадёт: нажмите ещё раз, когда появится интернет', netPhoto: 'Фото не загрузилось: нет связи. Добавьте его ещё раз', upWait: 'Подождите, фото ещё загружаются', upN: 'Загружаю {i} из {n}', cBad: 'Напишите телефон или @username, например +998 90 123 45 67', myAd: 'Это ваше объявление? Забрать или убрать',
@@ -667,7 +671,12 @@
     if (D.joined) D.shopOrders = null; // заказы, пришедшие до входа продавца
     rerender(); chatMe();
   }
-  const needTg = (x) => MM && !MM.ready() ? MM.soon(x) : '<div class="empty">' + art('telegram', '📱') + t('openTg') + '<br><br><a class="btn" style="display:inline-block;padding:12px 22px" href="https://t.me/' + BOT + '?startapp=home">' + t('openTgBtn') + '</a>' + (x ? '<br><br>' + x : '') + '</div>';
+  // из браузера «Открыть в Telegram» ведёт туда же: заявка, кабинет продавца (с личной ссылкой), та же карточка
+  const tgLink = (sp) => 'https://t.me/' + BOT + '?startapp=' + sp;
+  const tgIntent = () => { const [r, a] = route().split('/'); return r === 'seller' ? (claimCode ? 'c_' + claimCode : (a === 'add' && MM && MM.intent()) || 'seller') : r === 'p' && a ? 'p_' + a : 'home'; };
+  // кому некогда заполнять форму: магазин соберём сами по фото и ценам
+  const adminSc = () => '<div class="note adminsc">' + t('adminSc') + '<br><a class="btn ghost" data-cl="1" href="https://t.me/savdex_admin" target="_blank" rel="noopener">' + t('adminScBtn') + '</a></div>';
+  const needTg = (x) => MM && !MM.ready() ? MM.soon(x) : '<div class="empty">' + art('telegram', '📱') + t('openTg') + '<br><br><a class="btn" style="display:inline-block;padding:12px 22px" href="' + esc(tgLink(tgIntent())) + '">' + t('openTgBtn') + '</a>' + (x ? '<br><br>' + x : '') + '</div>';
   const ordBtn = () => '<button class="btn ghost cbtn" data-go="#orders">' + Is('📦') + t('myOrders') + '</button>';
 
   // ---------- уведомления ----------
@@ -998,12 +1007,19 @@
   const V = {};
   // баннеры и категории не зависят от ответа сервера: показываем сразу, чтобы экран не прыгал
   const bnImg = (k, lazy) => '<span class="be" aria-hidden="true"><img src="' + (V2 ? '../g/' : 'g/') + 'banners/' + BZ + '-' + k + '.svg" width="72" height="72" alt=""' + (lazy ? ' loading="lazy"' : '') + '></span>';
-  const homeBanners = () => '<div class="banners">' +
-    '<div class="banner b1" data-go="#catalog"><span class="bnew">' + t('bNew') + '</span><b>' + t('banner1') + '</b><small>' + t('banner1s') + '</small><span class="bgo">' + t('bGo1') + ' →</span>' + bnImg('buy') + '</div>' +
-    '<div class="banner b2" data-go="#seller"><b>' + t('banner2') + '</b><small>' + t('banner2s') + '</small><span class="bgo">' + t('bGo2') + ' →</span>' + bnImg('seller', 1) + '</div>' +
-    '<div class="banner b3" data-go="#seller"><b>' + t('banner3') + '</b><small>' + t('banner3s') + '</small><span class="bgo">' + t('bGo3') + ' →</span>' + bnImg('share', 1) + '</div></div>' +
-    '<div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>' +
-    '<div class="bhint"><span>' + t('buyHint') + '</span><button class="chip" data-sharehome="1">' + Is('🔗') + t('shareBz') + '</button></div>';
+  // на корневой главной вместо строки-подсказки — пять базаров (высота та же, поиск/категории/баннер/товары не сдвигаются, D129)
+  const BZS = [['mebel', 'tg_mebel_bot', 'Mebel', 'Мебель'], ['texnika', 'texnikabozoruz_bot', 'Texnika', 'Техника'], ['material', 'materialbozor_bot', 'Material', 'Материалы'], ['dizayn', 'dizaynbozor_bot', 'Dizayn', 'Дизайн'], ['it', 'itbozor_bot', 'IT', 'IT']];
+  const bzRow = () => '<nav class="bzrow" aria-label="' + t('bzNav') + '">' + BZS.map((b) => '<a ' + (tg ? 'data-cl="1" href="https://t.me/' + b[1] + '?startapp=home--hub"' : 'href="' + b[0] + '/"') + '>' + (S.lang === 'uz' ? b[2] : b[3]) + '</a>').join('') + '</nav>';
+  const homeBanners = () => {
+    const sellerFirst = V2 && ['mebel', 'texnika', 'material'].includes(MK.id); // вход продавца виден сразу
+    const buy = '<div class="banner b1" data-go="#catalog"><span class="bnew">' + t('bNew') + '</span><b>' + t('banner1') + '</b><small>' + t('banner1s') + '</small><span class="bgo">' + t('bGo1') + ' →</span>' + bnImg('buy') + '</div>';
+    const open = '<div class="banner b2" data-go="#seller"><b>' + t('banner2') + '</b><small>' + t('banner2s') + '</small><span class="bgo">' + t('bGo2') + ' →</span>' + bnImg('seller', !sellerFirst) + '</div>';
+    const share = '<div class="banner b3" data-go="#seller"><b>' + t('banner3') + '</b><small>' + t('banner3s') + '</small><span class="bgo">' + t('bGo3') + ' →</span>' + bnImg('share', 1) + '</div>';
+    return '<div class="banners">' + (sellerFirst ? open + buy : buy + open) + share + '</div>' +
+      '<div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>' +
+      (V2 ? '<div class="bhint"><span>' + t('buyHint') + '</span><button class="chip" data-sharehome="1">' + Is('🔗') + t('shareBz') + '</button></div>'
+        : '<div class="bhint bzhint">' + bzRow() + '<button class="chip" data-sharehome="1" aria-label="' + t('shareBz') + '" title="' + t('shareBz') + '">' + Is('🔗') + '</button></div>');
+  };
   // как в макете: первые 8 категорий (2 ряда по 4); все остальные — по ссылке «Barchasi →» и в каталоге
   // категории всегда сразу под поиском: крупные значки в два ряда, вбок листаются (владелец, 25.12)
   // длинные слова не наезжают на соседнюю плитку: мягкий перенос или чуть уже буквы
@@ -1294,6 +1310,7 @@
   function prodMain(sh, p) {
     const own = ownShop(sh.id), label = p.status !== 'ok' ? t('st')[p.status] || '' : '';
     if (p.status !== 'ok') return '<button class="btn" disabled>' + label + '</button>';
+    if (!tg && isReq(p) && (!MM || MM.ready())) return '<a class="btn tgopen" href="' + esc(tgLink('p_' + p.id)) + '">' + t('openTgBtn') + '</a>';
     if (isS(p)) return '<button class="btn" data-svc="' + p.id + '">' + (isReq(p) ? K(p, 'Order') : writeLbl(p)) + '</button>';
     if (!own && (!linked(sh) || !(p.price > 0))) return '<button class="btn" data-svc="' + p.id + '">' + writeLbl(p) + '</button>';
     return p.stock > 0 && p.price > 0 ? '<button class="btn" data-buy="' + p.id + '">' + t('buyNow') + '</button>' : '<button class="btn" disabled>' + (p.price > 0 ? t('noStock') : '—') + '</button>';
@@ -1573,8 +1590,8 @@
     if (!shopEmoji) shopEmoji = sh.emoji || '🏪';
     if (!colorPick) colorPick = sh.color || COLORS[0];
     return '<div class="field"><label>' + t('shopName') + '</label><input id="s_name" maxlength="40" value="' + esc(sh.name || '') + '" placeholder="' + (V2 ? t('shopNamePh') : 'Nafis Butik') + '"></div>' +
-      '<div class="field"><label>' + t('city') + '</label><select id="s_city">' + CITIES.map((c) => '<option value="' + esc(c) + '"' + (c === sh.city ? ' selected' : '') + '>' + esc(cityName(c)) + '</option>').join('') + '</select></div>' +
-      '<div class="field"><label>' + t('shopCat') + '</label><select id="s_cat">' + CATS.map((c) => '<option value="' + c.id + '"' + (c.id === sh.cat ? ' selected' : '') + '>' + esc(L(c)) + '</option>').join('') + '</select></div>' +
+      '<div class="field"><label>' + t('city') + '</label><select id="s_city">' + (sh.id ? '' : '<option value="">' + t('choose') + '</option>') + CITIES.map((c) => '<option value="' + esc(c) + '"' + (c === sh.city ? ' selected' : '') + '>' + esc(cityName(c)) + '</option>').join('') + '</select></div>' +
+      '<div class="field"><label>' + t('shopCat') + '</label><select id="s_cat">' + (sh.id ? '' : '<option value="">' + t('choose') + '</option>') + CATS.map((c) => '<option value="' + c.id + '"' + (c.id === sh.cat ? ' selected' : '') + '>' + esc(L(c)) + '</option>').join('') + '</select></div>' +
       '<div class="field"><label>' + t('about') + '</label><textarea id="s_about" rows="2" maxlength="500">' + esc(sh.about || '') + '</textarea></div>' +
       '<div class="field"><label>' + t('contact') + (tgUser && tgUser.username ? '' : ' *') + '</label><input id="s_contact" maxlength="64" value="' + esc(sh.contact || (tgUser && tgUser.username ? '@' + tgUser.username : '')) + '"></div>' +
       '<div class="field"><label>' + t('logo') + '</label><div class="emojis">' + (V2 && MEMO[MK.id] ? MEMO[MK.id][1] : SEMO).map((e) => '<button data-semo="' + e + '" aria-label="' + e + '" class="' + (shopEmoji === e ? 'on' : '') + '">' + Io(e) + '</button>').join('') + '</div>' +
@@ -1588,13 +1605,13 @@
       '<div class="field"><label>' + t('cardName') + '</label><input id="s_cname" autocomplete="off" maxlength="60" value="' + esc(sh.card_name || '') + '"></div>';
   }
   V.seller = (sub) => {
-    if (!tg) return header({ back: true, title: t('myShop') }) + needTg() + tabbar('profile');
+    if (!tg) return header({ back: true, title: t('myShop') }) + needTg(tgIntent() === 'seller' ? adminSc() : '') + tabbar('profile');
     if (!D.me) return header({ back: true, title: t('myShop') }) + loading() + tabbar('profile');
     const sh = D.me.shop;
     if (sub) justSaved = ''; // «Поделиться» сверху — только сразу после сохранения
     if (!sh || sub === 'edit') {
       const sk = drKey('shop', sh ? sh.id : '');
-      return header({ back: true, title: sh ? t('shopEdit') : t('sellerForm') }) + '<div class="sec" data-dk="' + sk + '">' + drNote(sk) + (sh ? '' : '<div class="note">' + Is('🏪') + t('banner2s') + '<br>' + t('rules') + '<br><button class="link" style="margin-top:6px" data-go="#help">' + Is('📘') + t('help') + ' ›</button></div>') + shopForm(sh) +
+      return header({ back: true, title: sh ? t('shopEdit') : t('sellerForm') }) + '<div class="sec" data-dk="' + sk + '">' + drNote(sk) + (sh ? '' : '<div class="note">' + Is('🏪') + t('banner2s') + '<br>' + t('rules') + '<br><button class="link" style="margin-top:6px" data-go="#help">' + Is('📘') + t('help') + ' ›</button></div>' + adminSc()) + shopForm(sh) +
         (sh ? '' : '<label class="row small" style="margin:6px 0 14px;align-items:flex-start"><input type="checkbox" id="s_offer" style="width:auto;margin-top:2px"> ' + t('offer') + '</label>') + '<div style="height:60px"></div></div>' +
         '<div class="action"><div class="in"><button class="btn" data-saveshop="1"' + (busy ? ' disabled' : '') + '>' + (busy ? t('chatSending') : sh ? t('save') : t('send')) + '</button></div></div>' + tabbar('profile');
     }
@@ -1661,7 +1678,7 @@
       (fresh ? '<div class="note shfresh">' + Is('✅') + '<b>' + esc(L(fresh)) + '</b><button class="btn" data-sharep="' + fresh.id + '">' + Is('🔗') + t('shareAd') + '</button></div>' : '') +
       (D.joined ? '<div class="note">' + Is('🎉') + '<b>' + t('joinedT') + '</b><br>' + th(t('joinedS')) + '<br><span class="small muted">' + t('rules') + '</span></div>' : '') +
       (sh.status === 'pending' ? '<div class="note">' + Is('⏳') + t('pendingShop') + ' ' + t('botWill') + '</div>' : '') + (sh.status === 'rejected' && sh.reject_reason ? '<div class="note">' + Is('⚠') + esc(sh.reject_reason) + '</div>' : '') +
-      (ro ? '<div class="note">' + Is('ℹ') + t('mmClient') + '</div>' : '<div class="stats"><div class="stat"><b>' + views + '</b><span>' + t('views') + '</span></div><div class="stat"><b>' + inc.length + '</b><span>' + t('orders') + '</span></div><div class="stat"><b>' + (rev >= 1e6 ? (rev / 1e6).toFixed(1) + 'M' : rev ? Math.round(rev / 1000) + 'k' : '0') + '</b><span>' + t('revenue') + '</span></div></div>') +
+      (ro ? '<div class="note">' + Is('ℹ') + t('mmClient') + '</div>' + adminSc() : '<div class="stats"><div class="stat"><b>' + views + '</b><span>' + t('views') + '</span></div><div class="stat"><b>' + inc.length + '</b><span>' + t('orders') + '</span></div><div class="stat"><b>' + (rev >= 1e6 ? (rev / 1e6).toFixed(1) + 'M' : rev ? Math.round(rev / 1000) + 'k' : '0') + '</b><span>' + t('revenue') + '</span></div></div>') +
       (sh.status === 'ok' && !ro ? '<div class="field"><label>' + t('shopLink') + '</label><div class="linkbox"><code>' + link + '</code><button class="chip on" data-copy="' + link + '">' + t('copy') + '</button></div></div><div class="row" style="gap:8px;margin-bottom:14px"><button class="btn ghost" data-share="' + sh.id + '">' + Is('🔗') + t('share') + '</button><button class="btn ghost" data-go="#shop/' + sh.id + '">' + Is('👀') + t('openShop') + '</button></div>' : '') +
       (chatSys() ? '<button class="row helpl" data-go="#chats/s">' + Is('💬') + t('chats') + '<span id="chus">' + cntHtml(CH.unread.s) + '</span></button>' : '') +
       (!ro && D.me.want_notify !== undefined ? wantRow(D.me.want_notify) : '') +
@@ -2970,6 +2987,8 @@
     if (busy) return;
     const isNew = !(D.me && D.me.shop);
     if (val('s_name').length < 2) { fieldErr('s_name', t('wShop')); return; }
+    if (isNew && !val('s_city')) { fieldErr('s_city', t('wCity')); return; }
+    if (isNew && !val('s_cat')) { fieldErr('s_cat', t('wCat')); return; }
     if (!(tgUser && tgUser.username) && !val('s_contact')) { fieldErr('s_contact', t('wContact')); return; }
     // мягкая проверка только нового значения: телефон, @имя или Instagram; старые записи сохраняются как были
     const ct = val('s_contact');

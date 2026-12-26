@@ -574,6 +574,13 @@ em.cnt{font-style:normal}
 
 .bhint{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 16px 10px;font-size:12.5px;line-height:1.4;color:var(--muted)}
 .bhint .chip{flex:none;min-height:36px}
+.bzrow{flex:1;min-width:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.bzrow::-webkit-scrollbar{display:none}
+.bzrow a{flex:none;display:flex;align-items:center;justify-content:center;min-height:44px;min-width:40px;padding:0 4px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--bg2);color:var(--text);font-size:12px;font-weight:700;text-decoration:none}
+.bzhint .chip{min-width:44px;padding:0 10px}.bzhint .chip .ic{margin:0}
+.adminsc .btn{display:inline-block;margin-top:8px;padding:11px 18px;text-decoration:none}
+.empty div.adminsc{font-size:12.5px;margin:0}
+@media (max-width:340px){.bzhint{min-height:68px}}
+.action .tgopen{display:flex;align-items:center;justify-content:center;text-decoration:none}
 :root{--chg:#B91C1C;--chg2:#991B1B;--chg-soft:#FEE2E2;--chg-line:#FCA5A5}
 .chgsec{padding-top:10px;padding-bottom:0}
 .chgb{margin-bottom:0;background:linear-gradient(135deg,var(--chg-soft),var(--bg));border-color:var(--chg-line)}
