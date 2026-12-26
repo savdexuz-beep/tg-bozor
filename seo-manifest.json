@@ -2,7 +2,7 @@
 "files": {
 "ru/dizayn/index.html": {
 "date": "2026-12-25",
-"hash": "0b443abb8943d831acf254d1cb2e146070ecbe85"
+"hash": "d7dd1fe90be5081d3e3b9aca5fe9f5d2aaff0633"
 },
 "ru/index.html": {
 "date": "2026-12-25",
@@ -26,23 +26,23 @@
 },
 "ru/material/dveri/index.html": {
 "date": "2026-12-25",
-"hash": "c704eb8b440cc0889a295eacf4381cd9d7e6acad"
+"hash": "eb08d3a2275a1a7d0de9339d921f7fb7b79d7385"
 },
 "ru/material/index.html": {
 "date": "2026-12-25",
-"hash": "d9b21ed6256f1f917a8157c77c4db0a57aa1a2d8"
+"hash": "ef5212338b0e7da23e581a6f55fc30a5e9feb905"
 },
 "ru/material/plitka-keramogranit-fergana/index.html": {
 "date": "2026-12-25",
-"hash": "a4a55287f2a7ee5a8b0346f8fa0bc73ad09fa87b"
+"hash": "64a2a3b285b31de17038a0f8f43e4386c6fb20f1"
 },
 "ru/material/plitka-keramogranit-tashkentskaya-oblast/index.html": {
 "date": "2026-12-25",
-"hash": "197e9878c5ce729b7d6bc11b83340846ba4de2ee"
+"hash": "01711c10f96e98db4e2eac51b6e0e851426c7707"
 },
 "ru/material/plitka-keramogranit/index.html": {
 "date": "2026-12-25",
-"hash": "c48251a10a013e71cf972626eb5b0f7f1fc3e817"
+"hash": "cb0dc85718e8dc83808923d45c49bfa12739962b"
 },
 "ru/material/uslugi-tashkent/index.html": {
 "date": "2026-12-25",
@@ -58,47 +58,47 @@
 },
 "ru/mebel/detskaya-mebel/index.html": {
 "date": "2026-12-25",
-"hash": "7daccc283d74fbe3cc27132678d5286ab3f7cf53"
+"hash": "e5c5f307b1e9a179ce0be4960542e7df832ed629"
 },
 "ru/mebel/divany-andizhan/index.html": {
 "date": "2026-12-25",
-"hash": "1b28945807dda549aa9639e2471c52cbf079b9e5"
+"hash": "0545fb3472ab635145f7dc4fc0a4a373adb99448"
 },
 "ru/mebel/divany-fergana/index.html": {
 "date": "2026-12-25",
-"hash": "00664ca10dc0104a2528c0aece0d989f9af13a5f"
+"hash": "9ac8786a65c13cbdcd4fd9f2006d1fd80ced05f1"
 },
 "ru/mebel/divany-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "ba62db7c857efe4f2e2420a37a2bf98d1ae9b1f3"
+"hash": "a0aed6801c1552b10f6cb2cc70a1dda08097f20f"
 },
 "ru/mebel/divany-tashkent/index.html": {
 "date": "2026-12-25",
-"hash": "f2f29724adf8be9017cb6f28ebd0770b1458cb0e"
+"hash": "98d7fbdf9aba4254d09197cacef311c1fe1c2c75"
 },
 "ru/mebel/divany-termez/index.html": {
 "date": "2026-12-25",
-"hash": "8b298b17f8e91a69c43ae7e6471780ed4f79c347"
+"hash": "ecd3b96ab55937d5432a0434c74bfbbee813fc7d"
 },
 "ru/mebel/divany/index.html": {
 "date": "2026-12-25",
-"hash": "b43b9ff68fe7559df2b45405d14b69a2dea17461"
+"hash": "4fc393d0c0914e42c99d3c92a1b897163eaaca40"
 },
 "ru/mebel/index.html": {
 "date": "2026-12-25",
-"hash": "1a9b0a470ca224bfc63311a5bcc79e4e1027521e"
+"hash": "dc1e4bd4767e0980f117d43134f5cd5188a30588"
 },
 "ru/mebel/komody-tumby-andizhan/index.html": {
 "date": "2026-12-25",
-"hash": "ff4a9c08c48745fe5310552d14bdb7e69a107c7e"
+"hash": "b05a24276db3d60726785373dc78961f4498a39e"
 },
 "ru/mebel/komody-tumby-tashkent/index.html": {
 "date": "2026-12-25",
-"hash": "ff0f8cab6bb164cc32fad5f459e49660717f2522"
+"hash": "09b6ce68faa5e6d55849258a732c5022b8fee10a"
 },
 "ru/mebel/komody-tumby/index.html": {
 "date": "2026-12-25",
-"hash": "45803f06e77cd26ba4e7f9dc54671354da184add"
+"hash": "b1f332b3aff113255780821fe82626e167c01206"
 },
 "ru/mebel/kresla-tashkent/index.html": {
 "date": "2026-12-25",
@@ -106,7 +106,7 @@
 },
 "ru/mebel/kresla/index.html": {
 "date": "2026-12-25",
-"hash": "342e24f545ca2adfbbb4ecf6cb2003b1c7eeeec5"
+"hash": "8d81bd32acc80923ac59560e6322ea67e5cca813"
 },
 "ru/mebel/kromochnye-stanki-fergana/index.html": {
 "date": "2026-12-25",
@@ -114,11 +114,11 @@
 },
 "ru/mebel/kromochnye-stanki-tashkent/index.html": {
 "date": "2026-12-25",
-"hash": "67148917c93850009800c7ab46a86b68ea24c56f"
+"hash": "ae046518d6647858d62433c67a97b244b3d7f2d8"
 },
 "ru/mebel/kromochnye-stanki/index.html": {
 "date": "2026-12-25",
-"hash": "6c6f17711cd9915e5a5ac710f7a4f6e608dfb03e"
+"hash": "8309e1622be45873a9a98be9bbf6b9a8c5481097"
 },
 "ru/mebel/krovati-andizhan/index.html": {
 "date": "2026-12-25",
@@ -126,11 +126,11 @@
 },
 "ru/mebel/krovati-buhara/index.html": {
 "date": "2026-12-25",
-"hash": "f48e1e93149cb067be2585d396993762b2eb2049"
+"hash": "3b129d073f37bacd59067a2a7057467e9d5f0983"
 },
 "ru/mebel/krovati-dzhizak/index.html": {
 "date": "2026-12-25",
-"hash": "5c9b3a318d26a047fbe52b326c4767c959b34985"
+"hash": "93890b0b496c12e0f3b480932bf046155662df0d"
 },
 "ru/mebel/krovati-gulistan/index.html": {
 "date": "2026-12-25",
@@ -150,7 +150,7 @@
 },
 "ru/mebel/krovati/index.html": {
 "date": "2026-12-25",
-"hash": "0949d96c3eb8d8a7532c44d2d70bf8c2cdf456b6"
+"hash": "0d93e115ae3fccfc404751523ab0744ff1a81ffe"
 },
 "ru/mebel/kuhni-andizhan/index.html": {
 "date": "2026-12-25",
@@ -170,15 +170,15 @@
 },
 "ru/mebel/kuhni-tashkent/index.html": {
 "date": "2026-12-25",
-"hash": "9932151771d00f93c185d46dd67698f259b31b09"
+"hash": "32fd3ac2e3fa0bb969e6b479698855de1e9b6fe0"
 },
 "ru/mebel/kuhni/index.html": {
 "date": "2026-12-25",
-"hash": "c1af00f8adcee8ec6b69c86c78158b4aba9eef91"
+"hash": "af7d4187db15f40fc4c0ee3422e60564fc2d825b"
 },
 "ru/mebel/kuhonnye-ugolki/index.html": {
 "date": "2026-12-25",
-"hash": "816e6093e3d48be182badd5f5481478859c691bd"
+"hash": "5333b7007e3adb5febd638ab6cd789255e2bb093"
 },
 "ru/mebel/ldsp-mdf-tashkent/index.html": {
 "date": "2026-12-25",
@@ -186,15 +186,15 @@
 },
 "ru/mebel/ldsp-mdf-tashkentskaya-oblast/index.html": {
 "date": "2026-12-25",
-"hash": "0b39ddc6cf796a4c1ec78f4b94cb5145fb67d8b5"
+"hash": "2c22ab351dab8d2909383e27536888aac6dfb34d"
 },
 "ru/mebel/ldsp-mdf/index.html": {
 "date": "2026-12-25",
-"hash": "6c51a8da6a5ab401653d26775f8395fdc06884ee"
+"hash": "706e674f7fc43917fc81859fa8e9a3f14c1d38ac"
 },
 "ru/mebel/matrasy-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "f57e1d782af08c6004a07052b44cee2c94a4ee24"
+"hash": "41e61b8ce16820e76ba317fcb5afb53e01e7abaf"
 },
 "ru/mebel/matrasy-tashkent/index.html": {
 "date": "2026-12-25",
@@ -202,7 +202,7 @@
 },
 "ru/mebel/matrasy/index.html": {
 "date": "2026-12-25",
-"hash": "221a89921d9e67f46f755ec7b29ddac2f1add9c2"
+"hash": "819724e5eab25ec1f9acadd01558042bd43f8ddf"
 },
 "ru/mebel/mebel-na-zakaz-andizhan/index.html": {
 "date": "2026-12-25",
@@ -246,15 +246,15 @@
 },
 "ru/mebel/mebelnaya-furnitura-andizhan/index.html": {
 "date": "2026-12-25",
-"hash": "0bbf7c36a680f7f60ec402359937046b10218ad2"
+"hash": "2523acb37bda282face410e5ac0a975f0405bfc0"
 },
 "ru/mebel/mebelnaya-furnitura-tashkent/index.html": {
 "date": "2026-12-25",
-"hash": "35cc87343601692cd0c9dded27799383fa22b253"
+"hash": "0f2d4f5e183e5c7f6dfb310b6fe75434f57b05f4"
 },
 "ru/mebel/mebelnaya-furnitura/index.html": {
 "date": "2026-12-25",
-"hash": "49665689ca93188235817cfd94e14fbaf7daa170"
+"hash": "b09387d6faa6bb1eb22a85c2e241f1ad35a833ae"
 },
 "ru/mebel/mebelnaya-tkan-andizhan/index.html": {
 "date": "2026-12-25",
@@ -262,11 +262,11 @@
 },
 "ru/mebel/mebelnaya-tkan-tashkent/index.html": {
 "date": "2026-12-25",
-"hash": "44edecf7841fddad90804202d0368e7c150f1a0b"
+"hash": "0e779cfe20e34468992f03ac85e7aa2df16108fa"
 },
 "ru/mebel/mebelnaya-tkan/index.html": {
 "date": "2026-12-25",
-"hash": "31b060b5c042c1c297ab66e800e02b58faf7bfb3"
+"hash": "174c27cbff16709786adc091b7a9ae6ef07b59c8"
 },
 "ru/mebel/myagkaya-mebel-na-zakaz-andizhan/index.html": {
 "date": "2026-12-25",
@@ -286,19 +286,19 @@
 },
 "ru/mebel/ofisnye-kresla/index.html": {
 "date": "2026-12-25",
-"hash": "f267e1f7b1370d799e714c85863449c73e296bae"
+"hash": "6d950412fb74d4a1687645e8b71743ca0eac99b9"
 },
 "ru/mebel/prihozhie/index.html": {
 "date": "2026-12-25",
-"hash": "037151688f627f7f7e9a8bcb83cb91f722f0b965"
+"hash": "494a9c74f2411b28bb63384f3f04b70fc83753cf"
 },
 "ru/mebel/shkafy-andizhan/index.html": {
 "date": "2026-12-25",
-"hash": "f98864098394d7cca02f2b02db4e55ab0234a8e2"
+"hash": "9e9d987960f8d787403b054b550803aa1b2f8d75"
 },
 "ru/mebel/shkafy-buhara/index.html": {
 "date": "2026-12-25",
-"hash": "9a3fb232de3c50c392f69a293d3fc89014398885"
+"hash": "6e850785a2bf833d3f54e05fe1a16aaa64267759"
 },
 "ru/mebel/shkafy-karshi/index.html": {
 "date": "2026-12-25",
@@ -306,27 +306,27 @@
 },
 "ru/mebel/shkafy-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "6c8b0a9970068497f57386e47a734520063036e8"
+"hash": "052250253a349eeedc699cbb1c8beaef109e1d70"
 },
 "ru/mebel/shkafy-nukus/index.html": {
 "date": "2026-12-25",
-"hash": "49d398864155c836a90c472d7e81503ec09aaeb6"
+"hash": "601122b84e47dcd3f98ef2adb032a08acf56538c"
 },
 "ru/mebel/shkafy-samarkand/index.html": {
 "date": "2026-12-25",
-"hash": "e9325b8483761cc2f4c6b8aa7bdd8ec1560b74ed"
+"hash": "549f70d8c9292104d7b4bd771415849d7f0f963d"
 },
 "ru/mebel/shkafy-tashkent/index.html": {
 "date": "2026-12-25",
-"hash": "3f92d3832eafff577b3b3e24819f7797f7a94b52"
+"hash": "0af5bee862a6979ee36daebeccbf79199d4d6846"
 },
 "ru/mebel/shkafy-tashkentskaya-oblast/index.html": {
 "date": "2026-12-25",
-"hash": "fc159364abeaecdd5e19ebfa1322cbab4a72d5f5"
+"hash": "b4b97eafb0c27868c45784f55c2b696470693100"
 },
 "ru/mebel/shkafy/index.html": {
 "date": "2026-12-25",
-"hash": "de5a9f84186b07ee8d7a1cd3fe637321e8b6229e"
+"hash": "887492189efd0114f87234a9d32df0851a2491e5"
 },
 "ru/mebel/spalni-na-zakaz-tashkent/index.html": {
 "date": "2026-12-25",
@@ -338,27 +338,27 @@
 },
 "ru/mebel/spalnye-garnitury-andizhan/index.html": {
 "date": "2026-12-25",
-"hash": "180cad222cefecaab5d1acdd697d3ac6e0407e4a"
+"hash": "0f3421134a9c0193c5118e1825eb9fbb72fc910e"
 },
 "ru/mebel/spalnye-garnitury-buhara/index.html": {
 "date": "2026-12-25",
-"hash": "d16876fbabb28a1a6daf15fd17156b285da4ba3a"
+"hash": "603202090ec9a899836e6c4a6f4cc462a376896c"
 },
 "ru/mebel/spalnye-garnitury-fergana/index.html": {
 "date": "2026-12-25",
-"hash": "291c53bd502f96660b38ba5ffd6614cbeccf4ac7"
+"hash": "aceec86ebf48cdf9906679ba1c1f03addc742bcc"
 },
 "ru/mebel/spalnye-garnitury-gulistan/index.html": {
 "date": "2026-12-25",
-"hash": "f9405ba59c9172f9add74adf5936f0586cb8aece"
+"hash": "5831e3e822b542d5b2bfa8774686769b20e7f6fd"
 },
 "ru/mebel/spalnye-garnitury-karshi/index.html": {
 "date": "2026-12-25",
-"hash": "03078b2c430d330041b6d504d198a6fde3577a24"
+"hash": "724d32876874e28f1836c928d95bc4d06cea6612"
 },
 "ru/mebel/spalnye-garnitury-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "06290eb0575cbe30f647d869e9be396bf78b7d32"
+"hash": "127272fe50b67b9f32de7954eea4c8764eeb8bdc"
 },
 "ru/mebel/spalnye-garnitury-samarkand/index.html": {
 "date": "2026-12-25",
@@ -366,15 +366,15 @@
 },
 "ru/mebel/spalnye-garnitury-tashkent/index.html": {
 "date": "2026-12-25",
-"hash": "19c8fcfd71b9cb6cbe2dbcf2d868e79d9e321e71"
+"hash": "e3dd02515bd58cbb019b3e6e1a1ee3f1598af37f"
 },
 "ru/mebel/spalnye-garnitury-tashkentskaya-oblast/index.html": {
 "date": "2026-12-25",
-"hash": "cf4c5b5c47af1a787cfce47a4f2d5c2ff09e4df5"
+"hash": "47cdfaf82985bd4f7c75d3a6dc8126c560fe18dc"
 },
 "ru/mebel/spalnye-garnitury/index.html": {
 "date": "2026-12-25",
-"hash": "c10349b40bd376428a311e9fafe97887618bef05"
+"hash": "401c1bde834d669436109d70c0eb0e26adf9e7f6"
 },
 "ru/mebel/stanki-dzhizak/index.html": {
 "date": "2026-12-25",
@@ -386,15 +386,15 @@
 },
 "ru/mebel/stanki-tashkent/index.html": {
 "date": "2026-12-25",
-"hash": "a2b7093749e5a25fefd5e9ee26df37c955083775"
+"hash": "602fd1dfccb07f2c2e04d2b2e57182a22fc14e0a"
 },
 "ru/mebel/stanki/index.html": {
 "date": "2026-12-25",
-"hash": "a65489f5d12355b0505b73972726cb899d99dc9c"
+"hash": "762beb87a74630dbc4b8bd0b0a8e97a0d1441366"
 },
 "ru/mebel/stenki-stellazhi-andizhan/index.html": {
 "date": "2026-12-25",
-"hash": "45504c9c41cef44d146b6a8e9d11b5beeb0f4b0f"
+"hash": "b1494cd06b37cd00cb13f96fcef75b18bc914149"
 },
 "ru/mebel/stenki-stellazhi-tashkent/index.html": {
 "date": "2026-12-25",
@@ -402,15 +402,15 @@
 },
 "ru/mebel/stenki-stellazhi/index.html": {
 "date": "2026-12-25",
-"hash": "62318d2fe683b2d737f836e5fb0c631530feb4c3"
+"hash": "749841ce309b0d6d1722d6b0591504b31ea8d829"
 },
 "ru/mebel/stoly-andizhan/index.html": {
 "date": "2026-12-25",
-"hash": "60ac8ffd292b1b06aefd81f00fa270f5fb9c401e"
+"hash": "6f19b6d6c278b759660df0a7918e2ec51564140d"
 },
 "ru/mebel/stoly-i-stulya-andizhan/index.html": {
 "date": "2026-12-25",
-"hash": "fcdd3e673df253830a76cca5e569c4549d05e6ef"
+"hash": "63a14183aec43311d0eb2e0e6f57b1fc45026a02"
 },
 "ru/mebel/stoly-i-stulya-nukus/index.html": {
 "date": "2026-12-25",
@@ -418,7 +418,7 @@
 },
 "ru/mebel/stoly-i-stulya-tashkent/index.html": {
 "date": "2026-12-25",
-"hash": "9579a86372ae084235757a965065e31ddc643f68"
+"hash": "3113c56529e7f9c5bcb910e54a4b09a879336b58"
 },
 "ru/mebel/stoly-i-stulya-tashkentskaya-oblast/index.html": {
 "date": "2026-12-25",
@@ -426,7 +426,7 @@
 },
 "ru/mebel/stoly-i-stulya/index.html": {
 "date": "2026-12-25",
-"hash": "c28312d998349a0a3a5c7cd538a3498435331ad0"
+"hash": "5d5569bd2eb0f42e5318ab35e7ad16debd7fd870"
 },
 "ru/mebel/stoly-tashkent/index.html": {
 "date": "2026-12-25",
@@ -434,11 +434,11 @@
 },
 "ru/mebel/stoly-tashkentskaya-oblast/index.html": {
 "date": "2026-12-25",
-"hash": "5db5c13d0fcad2293d86572dd22d867959a04be1"
+"hash": "cbd6cff9b5762beb4282cd4c93561ce6a1656720"
 },
 "ru/mebel/stoly/index.html": {
 "date": "2026-12-25",
-"hash": "86f211acfbf5150609b1c02d44f9ac4bc5c5f8f6"
+"hash": "e8ef42174d8ebfb0986ccbe5ef85f09a46d178b4"
 },
 "ru/mebel/stulya-andizhan/index.html": {
 "date": "2026-12-25",
@@ -446,35 +446,35 @@
 },
 "ru/mebel/stulya-tashkent/index.html": {
 "date": "2026-12-25",
-"hash": "b56bc455c9ce7b651cd70a03645cb030b5659c4d"
+"hash": "dc76e0172b0b7b3bb6a15156b07189a97b45559c"
 },
 "ru/mebel/stulya/index.html": {
 "date": "2026-12-25",
-"hash": "589e264c52754dc6c218a4c2e245ee19646754f2"
+"hash": "478f8bfe4ed1252d65c139607ed62a99fefc64ea"
 },
 "ru/mebel/tryumo/index.html": {
 "date": "2026-12-25",
-"hash": "4a2e02ec937ad1f308caf9bf07db3cb00842cbd0"
+"hash": "fe511e4c80161e4a4e82d8849d243653821ead2e"
 },
 "ru/mebel/uglovye-divany-andizhan/index.html": {
 "date": "2026-12-25",
-"hash": "8d46141b41654a3cac3f9cac41c7592fee8f279e"
+"hash": "1c4538dca0e984dcd6f242d60a07a708f35bec3f"
 },
 "ru/mebel/uglovye-divany-gulistan/index.html": {
 "date": "2026-12-25",
-"hash": "904ea512aad81c2d14e0264ca926e7f8d522b62e"
+"hash": "0a73abb30fc77d4e2c84bbb4cf7f9b4c70e5bece"
 },
 "ru/mebel/uglovye-divany-tashkent/index.html": {
 "date": "2026-12-25",
-"hash": "7c2ffbc014e60215e43c12e84c5023bc62796848"
+"hash": "0390a348fb3a05acc5a32c0c09c87a5086eb2b79"
 },
 "ru/mebel/uglovye-divany-termez/index.html": {
 "date": "2026-12-25",
-"hash": "5741e217b9ff894bd3c236ea398f10cde04cdeaf"
+"hash": "b352848036797722d782731c98290cc1d7b3ac52"
 },
 "ru/mebel/uglovye-divany/index.html": {
 "date": "2026-12-25",
-"hash": "500244e13706cb3cf55504141578ca526e3df95e"
+"hash": "54a03d03b2fde94dc12d9dd3acd689ba2ec2ecdd"
 },
 "ru/mebel/zhurnalnye-stoliki-tashkent/index.html": {
 "date": "2026-12-25",
@@ -498,39 +498,39 @@
 },
 "ru/texnika/honor/index.html": {
 "date": "2026-12-25",
-"hash": "730f948ab2fa6ab8aaae0b615e2b5902497bd4f3"
+"hash": "7343a1ba594e0ce180e57e68ed393d59e71e7d23"
 },
 "ru/texnika/index.html": {
 "date": "2026-12-25",
-"hash": "fee60ae9efeaee89fe1422be77c0691a1fc66205"
+"hash": "e5dab6cbaf7db161754e2f2a77e35e145d9ef531"
 },
 "ru/texnika/iphone-11-pro/index.html": {
 "date": "2026-12-25",
-"hash": "a46da0b1b1a551bb4ff2d31488def7a2be64910e"
+"hash": "5ce0c43f0e177e15c49d10548a51d671f0222716"
 },
 "ru/texnika/iphone-11/index.html": {
 "date": "2026-12-25",
-"hash": "3c66bb9cd3644a70f336e6caafdb8c29a65e8e12"
+"hash": "8dfbb425a16ad8a1a45bb87bd12e66b7368ebad8"
 },
 "ru/texnika/iphone-12-pro/index.html": {
 "date": "2026-12-25",
-"hash": "d92ee597fc0d7ee908283f3861d62cf7e44b04fd"
+"hash": "d3f70da98b77d0e8f09a1b3aa09bf26fc5fd1ca3"
 },
 "ru/texnika/iphone-12/index.html": {
 "date": "2026-12-25",
-"hash": "a294be8c5f8af0bff048c98533727cc4be4e89f7"
+"hash": "6d32ef6e090a91084daaa8d9b5bb5889a903788e"
 },
 "ru/texnika/iphone-13-pro-max/index.html": {
 "date": "2026-12-25",
-"hash": "62decd36f815538f620b7af73ba1896a5d89e9f2"
+"hash": "c88921f167116e258242ac35fbbd04f1faf737b3"
 },
 "ru/texnika/iphone-13-pro/index.html": {
 "date": "2026-12-25",
-"hash": "a462ce49d2db9e6213facc7d9b3fdac7956b45e6"
+"hash": "39ec28fd3cc6d4beca02fa8e3c76121f1a559451"
 },
 "ru/texnika/iphone-13/index.html": {
 "date": "2026-12-25",
-"hash": "8f48f730f3f5145a7f020f3782d87b07a831b00b"
+"hash": "6d2eb08d2fe0cf2694cdc4e321bfee8b9d31272f"
 },
 "ru/texnika/iphone-14-pro-max/index.html": {
 "date": "2026-12-25",
@@ -538,7 +538,7 @@
 },
 "ru/texnika/iphone-14-pro/index.html": {
 "date": "2026-12-25",
-"hash": "85a67742fb6607e8d624dca321482e4caab033af"
+"hash": "1ea9b421d839be7995f11a66f0d34fb68bbf8c57"
 },
 "ru/texnika/iphone-15-pro-max/index.html": {
 "date": "2026-12-25",
@@ -546,19 +546,19 @@
 },
 "ru/texnika/iphone-15-pro/index.html": {
 "date": "2026-12-25",
-"hash": "cfd805ccd113df60b0cbac38ad36580858a4450c"
+"hash": "012a6171f6306042efadf0e60afa9f6dd935a7f6"
 },
 "ru/texnika/iphone-16-pro-max/index.html": {
 "date": "2026-12-25",
-"hash": "434f386fc2b784a4b797bfb0bca66eec22cd61e0"
+"hash": "b27782b188ca044557012cd0a5d2f857cbd2e53d"
 },
 "ru/texnika/iphone-16-pro/index.html": {
 "date": "2026-12-25",
-"hash": "1be4ad01a773789442b99fc0344f5bebf98370a4"
+"hash": "510c4fa9ee25e6a9b613363aadd713650eec2fd2"
 },
 "ru/texnika/iphone-17-pro-max/index.html": {
 "date": "2026-12-25",
-"hash": "59887ba9d71bd0ae2364bdbd8660b48cf3b174ca"
+"hash": "3c0f5206eb8ec49e4da14f4e29edb1a2c688bed5"
 },
 "ru/texnika/iphone-17-pro/index.html": {
 "date": "2026-12-25",
@@ -566,47 +566,47 @@
 },
 "ru/texnika/iphone-andizhan/index.html": {
 "date": "2026-12-25",
-"hash": "10432d82fcf8670e42f00ac0674b105182be0630"
+"hash": "735e4272ed21a5d843c87a293f4291011be04b8f"
 },
 "ru/texnika/iphone-fergana/index.html": {
 "date": "2026-12-25",
-"hash": "f5abdbad4f6471cba198355c3fdc743410a2268b"
+"hash": "a4a37748fc13decae0b77727c66311da01073a27"
 },
 "ru/texnika/iphone-karshi/index.html": {
 "date": "2026-12-25",
-"hash": "97330711341427ca306610942b4d99fb90fdd080"
+"hash": "5cc45c1b9155b4a6ffc85b5b1bdf13c859669dbf"
 },
 "ru/texnika/iphone-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "6e84861bc7f7b9b0a37bb17b81f43c95ac268dd5"
+"hash": "cdf5373afb24d0b97f93245acbc17648e8ecbe6a"
 },
 "ru/texnika/iphone-tashkent/index.html": {
 "date": "2026-12-25",
-"hash": "48678d9f42229931fcefafb453e996d6f97025bf"
+"hash": "5315e99fb982095d98452a1313f5ceb7998458f5"
 },
 "ru/texnika/iphone-termez/index.html": {
 "date": "2026-12-25",
-"hash": "e2572990cce6bf5333e2e233640d38811aa8a124"
+"hash": "a019ba82fd8ca6821556a000885fc457da2e4c91"
 },
 "ru/texnika/iphone-urgench/index.html": {
 "date": "2026-12-25",
-"hash": "aa8f3504c8bf1a6f3bdf3afcd82378d61de2a63f"
+"hash": "df9b2c561dca1f2a2f2e500dc9123294d8004ed4"
 },
 "ru/texnika/iphone/index.html": {
 "date": "2026-12-25",
-"hash": "c045fd7846ac8328ab630442cf75caa2db25db73"
+"hash": "5441d149f94943999402153da7449452d224ca21"
 },
 "ru/texnika/kondicionery/index.html": {
 "date": "2026-12-25",
-"hash": "62e79b060647f08e95103b013890534ed9f972eb"
+"hash": "8551702ae052d5202ca933100b9d2f747ef04a81"
 },
 "ru/texnika/krupnaya-tehnika-tashkent/index.html": {
 "date": "2026-12-25",
-"hash": "1fc2665d0ecef7327768b930361c9c35c8d3f1ce"
+"hash": "cd294ac8cf3316d53a255fefa14a41b0c8227037"
 },
 "ru/texnika/krupnaya-tehnika/index.html": {
 "date": "2026-12-25",
-"hash": "cf31cc0a19b2585aa25b8aaec3f6d5ab810f67c9"
+"hash": "7fec8b8232eca7fc744dfdc825f1e58034fce605"
 },
 "ru/texnika/kulery/index.html": {
 "date": "2026-12-25",
@@ -618,7 +618,7 @@
 },
 "ru/texnika/malaya-tehnika/index.html": {
 "date": "2026-12-25",
-"hash": "6b92e477d1e8759bef217e859214c89cb54e4fd3"
+"hash": "bd146df84884305202931914ff40a0bcdb115723"
 },
 "ru/texnika/mikrovolnovki/index.html": {
 "date": "2026-12-25",
@@ -626,15 +626,15 @@
 },
 "ru/texnika/noutbuki-acer/index.html": {
 "date": "2026-12-25",
-"hash": "1db089948d2981447e0c792739faed2517c48e3b"
+"hash": "bf5a40ed940316b36d71c28f6d5595738913a368"
 },
 "ru/texnika/noutbuki-hp/index.html": {
 "date": "2026-12-25",
-"hash": "eff981960cd1881abf2e119a6b408c8601b696a7"
+"hash": "f9885fc76da4d56fc76d14970b897bcdfddc4fd6"
 },
 "ru/texnika/noutbuki-kompyutery-andizhan/index.html": {
 "date": "2026-12-25",
-"hash": "8b60f43b873084f3cb0531569711aaeda0e457e4"
+"hash": "1bddc153c6cb9e833cdb29bfb75c26b2134c8c9b"
 },
 "ru/texnika/noutbuki-kompyutery-dzhizak/index.html": {
 "date": "2026-12-25",
@@ -642,11 +642,11 @@
 },
 "ru/texnika/noutbuki-kompyutery-fergana/index.html": {
 "date": "2026-12-25",
-"hash": "2e98cf4c07983067b1672e7620a51b08e6811d2d"
+"hash": "ffa63417b892e98df335d6320ebc12bdcf9b880c"
 },
 "ru/texnika/noutbuki-kompyutery-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "241bd802339e5bb8ba99726401a9d78baff2099f"
+"hash": "591e506d97737a1f5fe8eb795eaed615873aec01"
 },
 "ru/texnika/noutbuki-kompyutery-tashkent/index.html": {
 "date": "2026-12-25",
@@ -654,11 +654,11 @@
 },
 "ru/texnika/noutbuki-kompyutery/index.html": {
 "date": "2026-12-25",
-"hash": "a050599b8241374d2e6e94fc6d502fcd43ec4895"
+"hash": "95729d4303a89bdd5d719ba98352164a6f9569a3"
 },
 "ru/texnika/noutbuki-lenovo/index.html": {
 "date": "2026-12-25",
-"hash": "d05907cdb6258bf3a9d0c84eb29b0ca4427667c1"
+"hash": "4a2f78936897b3e41589650884845b997bde4075"
 },
 "ru/texnika/noutbuki-macbook/index.html": {
 "date": "2026-12-25",
@@ -666,15 +666,15 @@
 },
 "ru/texnika/oborudovanie-andizhan/index.html": {
 "date": "2026-12-25",
-"hash": "2ff835f00a838bf0b220ce32ee5f780790fe37b0"
+"hash": "34d371250c41d48a0aaa11539e9b6eeff2929c32"
 },
 "ru/texnika/oborudovanie/index.html": {
 "date": "2026-12-25",
-"hash": "10bb06a2d0b1494b9459d125c9c97049b3ec5b12"
+"hash": "98590f9825db9b6c57c0f2d3b3e5eba83159e920"
 },
 "ru/texnika/planshety/index.html": {
 "date": "2026-12-25",
-"hash": "2b7d0ec1047db0749655fe370ddd1899e921b0da"
+"hash": "f3c9367f5998b2907f5efae1b8ffc15bbb76b2e6"
 },
 "ru/texnika/pristavki/index.html": {
 "date": "2026-12-25",
@@ -686,23 +686,23 @@
 },
 "ru/texnika/redmi-note/index.html": {
 "date": "2026-12-25",
-"hash": "571810bd4a8260354b68145bf12625ec75364dc0"
+"hash": "7e96b0e6409a39b6853231a7a33619d189f39036"
 },
 "ru/texnika/redmi-xiaomi-andizhan/index.html": {
 "date": "2026-12-25",
-"hash": "216e9d5c5de93843423349d2018d5610c35d94a6"
+"hash": "736d4f3b653b9f48d1208baeaa856efdcc870b90"
 },
 "ru/texnika/redmi-xiaomi-fergana/index.html": {
 "date": "2026-12-25",
-"hash": "76b37dc1f9368bc3933de5678787aa10f1f440aa"
+"hash": "979b2b31045a5e4c4aa09184ab702e75eb0f0f29"
 },
 "ru/texnika/redmi-xiaomi-tashkent/index.html": {
 "date": "2026-12-25",
-"hash": "e47b3a0b339ae491803ce06cdc08666d2423d78e"
+"hash": "a8a068dee3dcda25bbfcad8b77990202ef9d15e7"
 },
 "ru/texnika/redmi-xiaomi/index.html": {
 "date": "2026-12-25",
-"hash": "53110681d225a940c59f0db0355714ea632720c6"
+"hash": "9bc711d1d3d4be746fb87b627bec51eb5242d659"
 },
 "ru/texnika/remont-kondicionerov/index.html": {
 "date": "2026-12-25",
@@ -714,15 +714,15 @@
 },
 "ru/texnika/samsung-andizhan/index.html": {
 "date": "2026-12-25",
-"hash": "6ed5e74c5bcd51752f1c239e84aa2635e6ebf668"
+"hash": "b85367d43bfa480bf2a4af389c8f9180d661bcd0"
 },
 "ru/texnika/samsung-fergana/index.html": {
 "date": "2026-12-25",
-"hash": "220f38a3e6ec924431f54a5932121523403c5850"
+"hash": "caf0a09f069efaad0b7739197bace4e64cd4f965"
 },
 "ru/texnika/samsung-galaxy-a/index.html": {
 "date": "2026-12-25",
-"hash": "3ebdeccb24d33ce6a7fe9722a2c8a79ca4791238"
+"hash": "41644cecb087f77c4c3ec57a13656e664d4e2fc3"
 },
 "ru/texnika/samsung-galaxy-s/index.html": {
 "date": "2026-12-25",
@@ -730,7 +730,7 @@
 },
 "ru/texnika/samsung-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "8674eb670f7fb003b1755e76069a5a7815218da2"
+"hash": "06f0914af5890c95588eab578193269191f0edd5"
 },
 "ru/texnika/samsung-tashkent/index.html": {
 "date": "2026-12-25",
@@ -738,7 +738,7 @@
 },
 "ru/texnika/samsung/index.html": {
 "date": "2026-12-25",
-"hash": "91e8384c9f44b0dcc98a341ca8d46df835c61278"
+"hash": "3de8bafadf37f11253323dc04d1a91c886da371f"
 },
 "ru/texnika/spectehnika-tashkent/index.html": {
 "date": "2026-12-25",
@@ -750,31 +750,31 @@
 },
 "ru/texnika/stiralnye-mashiny-tashkent/index.html": {
 "date": "2026-12-25",
-"hash": "769d49c81d96d4eb2999f76b9a7f51f27d13630a"
+"hash": "9ef1f86d771c1dabd695f894ffe79d1103286ff7"
 },
 "ru/texnika/stiralnye-mashiny/index.html": {
 "date": "2026-12-25",
-"hash": "e0992ce3fef5e82e40318885ddfb2e46850c6a27"
+"hash": "59af63b27f18484f42beb5e242d33c2b0bef442c"
 },
 "ru/texnika/telefony-andizhan/index.html": {
 "date": "2026-12-25",
-"hash": "ef3d8c546c8b736773df0bdd0ae3966dd5fdbccd"
+"hash": "240ece0402ce9f2c6f4403f1edc3ce39306fda36"
 },
 "ru/texnika/telefony-buhara/index.html": {
 "date": "2026-12-25",
-"hash": "3bc61e8416ac3e153914c217167bb63431c2a71d"
+"hash": "1d6ca7f3a25caf5448efd7c27380a9270310f471"
 },
 "ru/texnika/telefony-fergana/index.html": {
 "date": "2026-12-25",
-"hash": "9a3a3466ff2b9ea071f1fc5cbb332f71dd0ef6f5"
+"hash": "5ff7d61cbf88dd138d09b6beff70d8b5944929c9"
 },
 "ru/texnika/telefony-karshi/index.html": {
 "date": "2026-12-25",
-"hash": "4099fb366fb53a0d675a186f229a35f4d0c98cd4"
+"hash": "1db835569cc76a01c11fb159fa8f01e76ffabcd0"
 },
 "ru/texnika/telefony-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "56e9fbbb57366e4c088af890713c40396c6e8d67"
+"hash": "00316b3498fdb5bef7b71b2272668b2b76b3cb62"
 },
 "ru/texnika/telefony-navoi/index.html": {
 "date": "2026-12-25",
@@ -782,19 +782,19 @@
 },
 "ru/texnika/telefony-tashkent/index.html": {
 "date": "2026-12-25",
-"hash": "32e805491e3ea49b7bb949842dd37c1393bd4c10"
+"hash": "33e181d3a32b1c2ad33354dd6c17cc63874c2bb9"
 },
 "ru/texnika/telefony-termez/index.html": {
 "date": "2026-12-25",
-"hash": "5e403e96a53af3c007494d82e3d9c9fbe4ba46af"
+"hash": "472a364fe0552e626e351e5a9fb103e985f550eb"
 },
 "ru/texnika/telefony-urgench/index.html": {
 "date": "2026-12-25",
-"hash": "5f79df1fcbc0712fba3aabd074415e55d5bc270d"
+"hash": "612110249429da8b678c4976d66e58f9d7e9aead"
 },
 "ru/texnika/telefony/index.html": {
 "date": "2026-12-25",
-"hash": "2582dd5ad42fcdd45218adfe09bf192ea9fa61a2"
+"hash": "77d43389abf0baf6b7550f215cf32bc008cd7551"
 },
 "ru/texnika/televizory/index.html": {
 "date": "2026-12-25",
@@ -802,71 +802,71 @@
 },
 "ru/texnika/utyugi/index.html": {
 "date": "2026-12-25",
-"hash": "f79331007d67475282cac05406e8ff9b5717e8a5"
+"hash": "fe907b7290d21ba0cc893bf209fce3a16937cb7d"
 },
 "ru/tg-bozor/akvarium-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "b2e7d0e4a2922e96e28113d05a953be4fe43a2fe"
+"hash": "d99a5c9151eef1202cf67c2a326d1772d34fc04d"
 },
 "ru/tg-bozor/akvarium-tashkent/index.html": {
 "date": "2026-12-25",
-"hash": "354b68748086f6aea40620f872bd30653289062e"
+"hash": "ebe7f46d415c017d1b922c3ccdb774b78f610874"
 },
 "ru/tg-bozor/akvarium/index.html": {
 "date": "2026-12-25",
-"hash": "787d2b43af19997f5e5948d2533a2bd824ade733"
+"hash": "c92a0d366b1231c5d71702e9228c0776efd7e11e"
 },
 "ru/tg-bozor/barany-buhara/index.html": {
 "date": "2026-12-25",
-"hash": "1129e647035e74514b8cea008b5e449fcf96f805"
+"hash": "2935953f053c96de6bd6be0fdc7101f9acbe128b"
 },
 "ru/tg-bozor/barany-dzhizak/index.html": {
 "date": "2026-12-25",
-"hash": "21bec256d3569ea919a0246a61c90565fc3dbb72"
+"hash": "bf4423a3c2535a6b7244130ac7178905dd96deba"
 },
 "ru/tg-bozor/barany-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "ee3ea6e85b06646698501384f8db8b3aaad48add"
+"hash": "a9682e9e670cd5eae2b4e63fb518a41b9eb46e11"
 },
 "ru/tg-bozor/barany-termez/index.html": {
 "date": "2026-12-25",
-"hash": "314894fc3dcdd835e8cdcdfa8639189c955ede5c"
+"hash": "fd408194653f0d2862d78deba1f480c06e728f54"
 },
 "ru/tg-bozor/barany/index.html": {
 "date": "2026-12-25",
-"hash": "2194371a4bb676fe9a5655cc2f453511b7de5b8c"
+"hash": "e17b5bc8dff834320ff7e0a8786ae0041379e5d2"
 },
 "ru/tg-bozor/bychki-buhara/index.html": {
 "date": "2026-12-25",
-"hash": "6274f12e613b17a61d374ff1ff933feaae78f5b3"
+"hash": "f8d5949ba68a9f1a753c22248946fd3fd4b2417e"
 },
 "ru/tg-bozor/bychki-dzhizak/index.html": {
 "date": "2026-12-25",
-"hash": "68cdb3af009602ed00043dd461abd9794bcddf0e"
+"hash": "45bed9313e61df67f1a4ccfab3817465dc949617"
 },
 "ru/tg-bozor/bychki-karshi/index.html": {
 "date": "2026-12-25",
-"hash": "f35a4f5fc13c97dd9be039b2bbd3c3978b02d1f9"
+"hash": "4305d87891e27e40e6012b3575c72cdb3564d0fc"
 },
 "ru/tg-bozor/bychki-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "0ca25fe1d3011496e56b7d47ff94c5c8ddf03256"
+"hash": "66b9afb69b5b1f1e248fbae3290effaad6beef72"
 },
 "ru/tg-bozor/bychki/index.html": {
 "date": "2026-12-25",
-"hash": "ffd81191b51796ce3834bf2bcae4ba61df05bd6d"
+"hash": "c5ca05e7046d6f2969e5510d7b0bced30c6d508d"
 },
 "ru/tg-bozor/detskaya-odezhda/index.html": {
 "date": "2026-12-25",
-"hash": "dd6097123214fbc395122b8c7591dd18dd6bc091"
+"hash": "6730fdf65c4dda11cd4dba002cf3c8c4996a3006"
 },
 "ru/tg-bozor/diski-shiny-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "1eadd7e46ca8566055358a27f3ef804298395ff2"
+"hash": "a1d3e560d3a29d7abdd9e79343da668ecc1f3277"
 },
 "ru/tg-bozor/diski-shiny/index.html": {
 "date": "2026-12-25",
-"hash": "9c98ee5681536f758a9d52fe4f8dcb854dbc950b"
+"hash": "1306ecb77c4fe611443d8983d6726f00034c4bfc"
 },
 "ru/tg-bozor/ekskavator/index.html": {
 "date": "2026-12-25",
@@ -914,35 +914,35 @@
 },
 "ru/tg-bozor/index.html": {
 "date": "2026-12-25",
-"hash": "0800a153dde2306e098db8e25d4efc7272fe507a"
+"hash": "e7a06d1a22212002d164d20f8bc5b5851f43a84e"
 },
 "ru/tg-bozor/korma-tashkent/index.html": {
 "date": "2026-12-25",
-"hash": "569c74195efbca5421c718cec3193ae374d7e970"
+"hash": "20db3780033978f7de7635eb121dbd003854f316"
 },
 "ru/tg-bozor/korma/index.html": {
 "date": "2026-12-25",
-"hash": "0f8c66b67cac2d8554160635591a9888dcca4703"
+"hash": "cd77a10f8b773898ab2ebce942a6a29e512d4b18"
 },
 "ru/tg-bozor/korovy-buhara/index.html": {
 "date": "2026-12-25",
-"hash": "e8bc66cadbe435e5ba081ed5f98f498bd817308d"
+"hash": "c06920957e29f3024f622e5d22958bcac338fafe"
 },
 "ru/tg-bozor/korovy-dzhizak/index.html": {
 "date": "2026-12-25",
-"hash": "b7eaf08f8a94732f7cdd916ab513efb02f42a642"
+"hash": "1ba18d124141b4a0b120e076fe15fde6dffe5f89"
 },
 "ru/tg-bozor/korovy-karshi/index.html": {
 "date": "2026-12-25",
-"hash": "8fb091bade03c1fd4af7d9842b90ae2586dfb0b9"
+"hash": "1dc60fa7c0a6b54cbab8f6d6105a8f7c85e65cac"
 },
 "ru/tg-bozor/korovy-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "724b2d3ed288fe8d3a9a5553c2c1471c938f46b4"
+"hash": "e8dae941cc437526660cdfcb6422d7224410745c"
 },
 "ru/tg-bozor/korovy/index.html": {
 "date": "2026-12-25",
-"hash": "df252b86a4df893586ee3ef7ea40a28c72ac87a3"
+"hash": "2a1bd84857fe105af6d5ec3302a4214008781e10"
 },
 "ru/tg-bozor/koshki-andizhan/index.html": {
 "date": "2026-12-25",
@@ -950,7 +950,7 @@
 },
 "ru/tg-bozor/koshki/index.html": {
 "date": "2026-12-25",
-"hash": "febf4364f6430c2d10b10277430e95d46531f851"
+"hash": "7d9593382c0b5de4722ca2c8056921c3a55f1428"
 },
 "ru/tg-bozor/kosmetika-namangan/index.html": {
 "date": "2026-12-25",
@@ -970,7 +970,7 @@
 },
 "ru/tg-bozor/kostyumy-buhara/index.html": {
 "date": "2026-12-25",
-"hash": "545fccc71b3f1403dfd7ef9d631bf924d0fd633b"
+"hash": "4ecfef6ba9660ff14800472db2ebc15c52df0668"
 },
 "ru/tg-bozor/kostyumy-tashkent/index.html": {
 "date": "2026-12-25",
@@ -978,15 +978,15 @@
 },
 "ru/tg-bozor/kostyumy/index.html": {
 "date": "2026-12-25",
-"hash": "3ea43addfead1f8e8015c804683abd2e0f7b23b4"
+"hash": "2818cd4984008c0a77fa3bc6095ad004bd0c5380"
 },
 "ru/tg-bozor/kovry-tashkent/index.html": {
 "date": "2026-12-25",
-"hash": "d46d103b9fdae522daec539aae831ee67a04fc23"
+"hash": "480676dda7e0bb5ed904af424ed49fb9ef60d237"
 },
 "ru/tg-bozor/kovry/index.html": {
 "date": "2026-12-25",
-"hash": "4bff23e4640001183069279ada92d124fb07df20"
+"hash": "518adaba55208061d8808c8a908a2ca1fc4ed1a6"
 },
 "ru/tg-bozor/krovlya/index.html": {
 "date": "2026-12-25",
@@ -998,7 +998,7 @@
 },
 "ru/tg-bozor/kurtki/index.html": {
 "date": "2026-12-25",
-"hash": "3a9d2ba525a31b8ab0738e11ad3f6e74eff8c087"
+"hash": "ba71fba47fe8e763cdbc7d8bfebabdab0f968318"
 },
 "ru/tg-bozor/natyazhnye-potolki-karshi/index.html": {
 "date": "2026-12-25",
@@ -1034,35 +1034,35 @@
 },
 "ru/tg-bozor/platya-tashkent/index.html": {
 "date": "2026-12-25",
-"hash": "9fe07c6b2a2e5bd803d19e0406630f17f7f1c255"
+"hash": "8e53fe9d6ac8d3e84c6bea371a9a4387d60c7083"
 },
 "ru/tg-bozor/platya/index.html": {
 "date": "2026-12-25",
-"hash": "f8300d0139131d8c184cb7b1b434d439c58462f2"
+"hash": "38bf38bc33e9510477d83d52742b841b3555d625"
 },
 "ru/tg-bozor/posuda/index.html": {
 "date": "2026-12-25",
-"hash": "79e6c0afcaa8c70a158d94bb840bc3939172ec68"
+"hash": "e6f7b837c2200f636eb18121ed578d54e7e4c1dd"
 },
 "ru/tg-bozor/pticy-andizhan/index.html": {
 "date": "2026-12-25",
-"hash": "2700e023b400b56771a86ad0157944bdaff21e92"
+"hash": "c2f7a4147b6afad5f3e3825693eef224f24a10f1"
 },
 "ru/tg-bozor/pticy-fergana/index.html": {
 "date": "2026-12-25",
-"hash": "92efaaa87cb7fd065dbfdb9c89aedd2f90c9c315"
+"hash": "8115f90b15cd33645855c2951760665d3f9ff2dc"
 },
 "ru/tg-bozor/pticy-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "b4078d784711dbd6cb13368177a4e713df53b430"
+"hash": "84547da52eea9edd316532491237b809de648c0d"
 },
 "ru/tg-bozor/pticy-tashkent/index.html": {
 "date": "2026-12-25",
-"hash": "97a312093cf334e0e858634524bb98f637014efa"
+"hash": "ad1a4630006715618ea083f2b9cd527bb8eb7ee6"
 },
 "ru/tg-bozor/pticy/index.html": {
 "date": "2026-12-25",
-"hash": "7a32f36920afc722ceca8726db802f1d66516e4c"
+"hash": "0315f409dbf263783d6e82fc60dedaf980d9a47f"
 },
 "ru/tg-bozor/remont-kvartir-fergana/index.html": {
 "date": "2026-12-25",
@@ -1230,7 +1230,7 @@
 },
 "uz/dizayn/index.html": {
 "date": "2026-12-25",
-"hash": "d0482c17bbdbacad11c823341740c28886d6788a"
+"hash": "00fc79283138c576024a302c7ebdce4e3ccdcef0"
 },
 "uz/index.html": {
 "date": "2026-12-25",
@@ -1254,23 +1254,23 @@
 },
 "uz/material/eshik/index.html": {
 "date": "2026-12-25",
-"hash": "437ca4852f1f1c231c18fc17c54bf3a6ce2d4052"
+"hash": "eb19356e5585b80526796e34e09fea3475eba8f5"
 },
 "uz/material/index.html": {
 "date": "2026-12-25",
-"hash": "133533e1c365eb9093bbad77b707cc3cf41510c5"
+"hash": "88b1e31a02cff6ed2351ac2a12b13eaf46b29fad"
 },
 "uz/material/kafel-fargona/index.html": {
 "date": "2026-12-25",
-"hash": "5451d16ec6f51cfe863fe5418ade3db0da9788b2"
+"hash": "b4a8f2c18f722f90b0229e2986c6abf058b5251a"
 },
 "uz/material/kafel-toshkent-viloyati/index.html": {
 "date": "2026-12-25",
-"hash": "0d1c3fb71480a02260c03b98d7ec45b9675bb0c0"
+"hash": "443072b9b7631c3e9464f935910a9d082a7a423b"
 },
 "uz/material/kafel/index.html": {
 "date": "2026-12-25",
-"hash": "80f5cfc67834b5429a58deb1c201b9fe383684d6"
+"hash": "679041b5804c12fe4b7b0bd6154d42db5a76f89e"
 },
 "uz/material/xizmatlar-toshkent-viloyati/index.html": {
 "date": "2026-12-25",
@@ -1286,27 +1286,27 @@
 },
 "uz/mebel/bolalar-mebeli/index.html": {
 "date": "2026-12-25",
-"hash": "b5836b27b2ae3de72bfaea34469424cbdf2b36d3"
+"hash": "0761b6c7cc5d5b6d5d240f5fc0ce4140a13cfbec"
 },
 "uz/mebel/burchak-divan-andijon/index.html": {
 "date": "2026-12-25",
-"hash": "4f01ac2b91ee8add802039879de789fe65f2c254"
+"hash": "28095c04fbc49a83c149bb8e01935bdac527d173"
 },
 "uz/mebel/burchak-divan-guliston/index.html": {
 "date": "2026-12-25",
-"hash": "6a1777f6d861e09287aa2954742df4305c1e3d7d"
+"hash": "c6b8f3aec2088c4a7558968d190901a2945ea46e"
 },
 "uz/mebel/burchak-divan-termiz/index.html": {
 "date": "2026-12-25",
-"hash": "0bcd342c312ca8a44e29cbd234f4553c6417cfaa"
+"hash": "b0ea7f0967de528284e8cc1a1aadad954d72d8c8"
 },
 "uz/mebel/burchak-divan-toshkent/index.html": {
 "date": "2026-12-25",
-"hash": "77129ebc7822236953e38c96f23d1a4f4737777b"
+"hash": "48d94b539c00f5920d695a38b9a947e7c432b675"
 },
 "uz/mebel/burchak-divan/index.html": {
 "date": "2026-12-25",
-"hash": "8f3f70b976f534d251f4b47fa6640ea290a0195b"
+"hash": "0365bb24dd6a3b0b7c5f5d6d7999b3bb797cb94c"
 },
 "uz/mebel/buyurtma-mebel-andijon/index.html": {
 "date": "2026-12-25",
@@ -1382,35 +1382,35 @@
 },
 "uz/mebel/dahliz-mebeli/index.html": {
 "date": "2026-12-25",
-"hash": "a4467d91b2d78b8e4fc1990dc7e550f3d2c3cbf1"
+"hash": "2f6f0c3dad604f9c2b6570cd2adfd61fc1ac64a8"
 },
 "uz/mebel/divan-andijon/index.html": {
 "date": "2026-12-25",
-"hash": "4a1fca7a864362e02459d4aab85b8c6c286ad80a"
+"hash": "832824c24224799b0c0be20d89b84d7cc829196e"
 },
 "uz/mebel/divan-fargona/index.html": {
 "date": "2026-12-25",
-"hash": "618a7866a952eb313c25a116ee5c4cc8796b8ca6"
+"hash": "d1f169a43d7fb6a8737c76840cc9a91aa099d965"
 },
 "uz/mebel/divan-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "9242109c24aa8c34b8396dbbd4dd7523ecfee2fa"
+"hash": "42d653865c13b7d0b92e047bfb5e64c11392f68b"
 },
 "uz/mebel/divan-termiz/index.html": {
 "date": "2026-12-25",
-"hash": "a91c2b42c1118ec0936b46b826dd6de53f63895a"
+"hash": "3a14bda7488401bd21f9843e7a9ecef78df5fc41"
 },
 "uz/mebel/divan-toshkent/index.html": {
 "date": "2026-12-25",
-"hash": "3bcbf63574e4f7e9ddbfd1ae088dc6ddb2c6da45"
+"hash": "0d2467edcc21a2f053dd7ebb33408af2641b4ffb"
 },
 "uz/mebel/divan/index.html": {
 "date": "2026-12-25",
-"hash": "ae4a7ecbf709563b4e6f204b1d490fa2fde6d0a2"
+"hash": "68d8c3be80e336c0bac6902664fab0ee075d9b85"
 },
 "uz/mebel/index.html": {
 "date": "2026-12-25",
-"hash": "0fd188522b04466bf77dddf87e83ea87c1e38a14"
+"hash": "be4195c3561e8c7f5ac4fbb49a2d78da60583131"
 },
 "uz/mebel/karavot-andijon/index.html": {
 "date": "2026-12-25",
@@ -1418,7 +1418,7 @@
 },
 "uz/mebel/karavot-buxoro/index.html": {
 "date": "2026-12-25",
-"hash": "2e02729fe645ef8ffacc10f4bd171279c2d9b826"
+"hash": "75940ad7f6ab64d812be6848b9704c6e6b52433b"
 },
 "uz/mebel/karavot-guliston/index.html": {
 "date": "2026-12-25",
@@ -1426,7 +1426,7 @@
 },
 "uz/mebel/karavot-jizzax/index.html": {
 "date": "2026-12-25",
-"hash": "786792630d020e202f8ba39ae772a6928e4722de"
+"hash": "a44c9304df2dc1aa565d5e83f9db67c52aa22bd1"
 },
 "uz/mebel/karavot-samarqand/index.html": {
 "date": "2026-12-25",
@@ -1442,19 +1442,19 @@
 },
 "uz/mebel/karavot/index.html": {
 "date": "2026-12-25",
-"hash": "0e5ec5d5aa53246a27b777d8377085bf3e0651f2"
+"hash": "d15b6464927d807142a0ed127d83c09b500ad8ee"
 },
 "uz/mebel/komod-tumba-andijon/index.html": {
 "date": "2026-12-25",
-"hash": "548da169074cfa52a9030ab18ae0b83022f04e3c"
+"hash": "e15465c8ffab7e28b7b42c9e38e9f670d03ef059"
 },
 "uz/mebel/komod-tumba-toshkent/index.html": {
 "date": "2026-12-25",
-"hash": "5716e7da818a05a67b65748b15f7a18442ba9b93"
+"hash": "08d07032c14486e407b108760799a346daf5cba8"
 },
 "uz/mebel/komod-tumba/index.html": {
 "date": "2026-12-25",
-"hash": "2a892749e8163a8d9d35e75b2ea4fb63bb5746be"
+"hash": "805e26df8d322ace3e22144e81802765ef7ad1c9"
 },
 "uz/mebel/kreslo-toshkent/index.html": {
 "date": "2026-12-25",
@@ -1462,7 +1462,7 @@
 },
 "uz/mebel/kreslo/index.html": {
 "date": "2026-12-25",
-"hash": "6fccd307706edcd3889398933b583d9604f14b7b"
+"hash": "fb163d919c6a4d1ba86146c638ce637da44acf85"
 },
 "uz/mebel/kromka-stanok-fargona/index.html": {
 "date": "2026-12-25",
@@ -1470,15 +1470,15 @@
 },
 "uz/mebel/kromka-stanok-toshkent/index.html": {
 "date": "2026-12-25",
-"hash": "432a6ccccf651d7eb523b817b85ecf2ba1e9b6dc"
+"hash": "9babbff69f365e37f9a7af8b69021a440a151864"
 },
 "uz/mebel/kromka-stanok/index.html": {
 "date": "2026-12-25",
-"hash": "340f09937bbddb897221f47e778e09932b3341b0"
+"hash": "79523ced3f39cb0aab761c1af6a0f649096060fe"
 },
 "uz/mebel/ldsp-mdf-toshkent-viloyati/index.html": {
 "date": "2026-12-25",
-"hash": "163162db91f9bc447ecfa04d4294da48bfca02a5"
+"hash": "fd8f3165409c5e76fa054e1e69be5215241b9db4"
 },
 "uz/mebel/ldsp-mdf-toshkent/index.html": {
 "date": "2026-12-25",
@@ -1486,11 +1486,11 @@
 },
 "uz/mebel/ldsp-mdf/index.html": {
 "date": "2026-12-25",
-"hash": "25e9331a6b40723da54dd136fdd3b03411ca6b19"
+"hash": "ae29758c791249f7d6adba1dd43e2ca3808d15a9"
 },
 "uz/mebel/matras-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "40ab2c8dcaaec2cfa605d7d71d97a5414ec2a725"
+"hash": "3b2910a0804c337f447eb799a9b47adde1badb73"
 },
 "uz/mebel/matras-toshkent/index.html": {
 "date": "2026-12-25",
@@ -1498,19 +1498,19 @@
 },
 "uz/mebel/matras/index.html": {
 "date": "2026-12-25",
-"hash": "fe6ed6ba637f955fc77e6e9c2676990d165d70c9"
+"hash": "2a8028afbbe2e63e8cb2f4abcf2956779257c9bd"
 },
 "uz/mebel/mebel-furniturasi-andijon/index.html": {
 "date": "2026-12-25",
-"hash": "05e8bf532d36f67218d0e5c214f5f9f3304339ef"
+"hash": "62793d919ab0bef6f7806d997f188d655d2a515a"
 },
 "uz/mebel/mebel-furniturasi-toshkent/index.html": {
 "date": "2026-12-25",
-"hash": "e26b1b367961a0f3b4fa9c2a19f9ebbd174ef528"
+"hash": "a2b47bbd842a607732f0902d782a17534b12b357"
 },
 "uz/mebel/mebel-furniturasi/index.html": {
 "date": "2026-12-25",
-"hash": "e7916edf0c1de9e5c9d2de458887a92ee3ed5037"
+"hash": "4baf72842f97a388f735d5373a1e23bd34c7e737"
 },
 "uz/mebel/mebel-matosi-andijon/index.html": {
 "date": "2026-12-25",
@@ -1518,11 +1518,11 @@
 },
 "uz/mebel/mebel-matosi-toshkent/index.html": {
 "date": "2026-12-25",
-"hash": "540a398551277ec9d9de594a22b28725a96a9bec"
+"hash": "0842ce241e825771a88db353c13b1a2082d0667f"
 },
 "uz/mebel/mebel-matosi/index.html": {
 "date": "2026-12-25",
-"hash": "58e770736e06b982b3b71e0ffffc3da82a2c15a0"
+"hash": "0530f3a3e38190b768e940f51e1baece5b88c2ce"
 },
 "uz/mebel/mebel-stanoklari-fargona/index.html": {
 "date": "2026-12-25",
@@ -1534,11 +1534,11 @@
 },
 "uz/mebel/mebel-stanoklari-toshkent/index.html": {
 "date": "2026-12-25",
-"hash": "f096a45cee04877504c10edb349c3c24e0f37909"
+"hash": "f46ef8b32ddf0ee03de7da00d64182109a581441"
 },
 "uz/mebel/mebel-stanoklari/index.html": {
 "date": "2026-12-25",
-"hash": "76e665eedb1c8e277fd7f6925dcadfecbf447cd3"
+"hash": "b9e40177e5108e721351819240d562f0794e2e14"
 },
 "uz/mebel/ofis-kreslo-andijon/index.html": {
 "date": "2026-12-25",
@@ -1546,7 +1546,7 @@
 },
 "uz/mebel/ofis-kreslo/index.html": {
 "date": "2026-12-25",
-"hash": "fbf080553020284ec073be42b7029c1e8567b13e"
+"hash": "239b6e726085c91c2509f065f91e9e8fbb860b64"
 },
 "uz/mebel/oshxona-mebeli-andijon/index.html": {
 "date": "2026-12-25",
@@ -1554,31 +1554,31 @@
 },
 "uz/mebel/oshxona-mebeli-toshkent/index.html": {
 "date": "2026-12-25",
-"hash": "2dec6b6b79708e5e60269578ec5c7fb3533114d0"
+"hash": "98164dc354361bee2d5b7abf56b12d6565512f8c"
 },
 "uz/mebel/oshxona-mebeli/index.html": {
 "date": "2026-12-25",
-"hash": "a69c2ff82234d2f91f14b75f0ae7a188c1a1065d"
+"hash": "c410bb0249e0844c42b912bc4ec86c74c8147ee8"
 },
 "uz/mebel/oshxona-ugologi/index.html": {
 "date": "2026-12-25",
-"hash": "cbc1c15b4eeb35b35da530d54fa95b3c244af589"
+"hash": "2f0331d584e4d721792f5eb5ca2c1b1e8ac09efc"
 },
 "uz/mebel/shkaf-andijon/index.html": {
 "date": "2026-12-25",
-"hash": "a3242e20dac39495c7ebb061131590016760a1da"
+"hash": "2a8a515fce065bb4034a29951faeb7a5797ea39b"
 },
 "uz/mebel/shkaf-buxoro/index.html": {
 "date": "2026-12-25",
-"hash": "7cb6ed7d9a79fbf78b04df093b36d65a75b0b56e"
+"hash": "10cfe75b84009bbf191b8521e1db658c167a1a98"
 },
 "uz/mebel/shkaf-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "bf9c10df2ce5ae7688466f70c29c44d9af7de06d"
+"hash": "81f8d9d178a8146f2a3a6a73383bf0d773cb0cec"
 },
 "uz/mebel/shkaf-nukus/index.html": {
 "date": "2026-12-25",
-"hash": "2f186f3f8f668211f72b0326272565a51ae1f04a"
+"hash": "db9e8aea7d11bd45e166529e7a41c438419413a4"
 },
 "uz/mebel/shkaf-qarshi/index.html": {
 "date": "2026-12-25",
@@ -1586,23 +1586,23 @@
 },
 "uz/mebel/shkaf-samarqand/index.html": {
 "date": "2026-12-25",
-"hash": "0f61d8221f2531aa61d80126e634f512956d4c7a"
+"hash": "681e79f54b9be8fe7fe6c1b57cf7f0a84e23baab"
 },
 "uz/mebel/shkaf-toshkent-viloyati/index.html": {
 "date": "2026-12-25",
-"hash": "0c74bf91d233f61a0f11bc9c221aaeb0fc02b8d1"
+"hash": "173e4f2ab1eb995a144abe4ba34620b35e548562"
 },
 "uz/mebel/shkaf-toshkent/index.html": {
 "date": "2026-12-25",
-"hash": "4378ee102deaee7692eabe39f6d34dd819d893c7"
+"hash": "b265f6a02a620a279fcd82d42ef51204735f9a18"
 },
 "uz/mebel/shkaf/index.html": {
 "date": "2026-12-25",
-"hash": "46a956051504afc7eefeb8b203d2ea9abbe3d22f"
+"hash": "1d8eee12fe16bf8592454e162dd34c5861beab6f"
 },
 "uz/mebel/stenka-stellaj-andijon/index.html": {
 "date": "2026-12-25",
-"hash": "42c284a916e14053609aadcbb12f132f293b5f50"
+"hash": "680de223e5b82444d38c07587020b9bc156ab90c"
 },
 "uz/mebel/stenka-stellaj-toshkent/index.html": {
 "date": "2026-12-25",
@@ -1610,15 +1610,15 @@
 },
 "uz/mebel/stenka-stellaj/index.html": {
 "date": "2026-12-25",
-"hash": "6f689bf02962a464221733c33da5d3cfa2fc0834"
+"hash": "53f0de8d01553b770a76dd2d7ba8c6d1f8584ef1"
 },
 "uz/mebel/stol-andijon/index.html": {
 "date": "2026-12-25",
-"hash": "8623850d4842496f8d22692e483db70cf63b83ca"
+"hash": "71b50e2a3bda3133e2c9a4d0909b2a67dff19557"
 },
 "uz/mebel/stol-stul-andijon/index.html": {
 "date": "2026-12-25",
-"hash": "bc9b8c833b38b022f553f755279dcdbd87eae67b"
+"hash": "bee78740dc2f0e2d3cdda271069e13cb35682f97"
 },
 "uz/mebel/stol-stul-nukus/index.html": {
 "date": "2026-12-25",
@@ -1630,15 +1630,15 @@
 },
 "uz/mebel/stol-stul-toshkent/index.html": {
 "date": "2026-12-25",
-"hash": "e2bbca1e741e35a60fd6940138ad8cacde02d6ff"
+"hash": "ed15aac81aa6000d728f141b6f24e84aa4f9d271"
 },
 "uz/mebel/stol-stul/index.html": {
 "date": "2026-12-25",
-"hash": "3a8fedf7ffbcce5343e37f3035ab0293c0be798d"
+"hash": "a7ca7a51a2dd5cc71a6d0602324850ab4204df5e"
 },
 "uz/mebel/stol-toshkent-viloyati/index.html": {
 "date": "2026-12-25",
-"hash": "67e3c958861a706f1490d4a942d2216aed93d454"
+"hash": "49ce1bed6006f43edc09002c8317e5aecc897633"
 },
 "uz/mebel/stol-toshkent/index.html": {
 "date": "2026-12-25",
@@ -1646,7 +1646,7 @@
 },
 "uz/mebel/stol/index.html": {
 "date": "2026-12-25",
-"hash": "e4d047b6eb20539958d8c3e3653ee8ee0b89b565"
+"hash": "52cbe98f7dc7b7baa8d2839b53e8e67af494835a"
 },
 "uz/mebel/stul-andijon/index.html": {
 "date": "2026-12-25",
@@ -1654,15 +1654,15 @@
 },
 "uz/mebel/stul-toshkent/index.html": {
 "date": "2026-12-25",
-"hash": "abeac057ee885f1ea24d532bb76679c6928bc5d2"
+"hash": "585c346696a976a73e281bfd2b903799dee27aad"
 },
 "uz/mebel/stul/index.html": {
 "date": "2026-12-25",
-"hash": "4cd1496450823f69077a870a65f46fa4ef456b9a"
+"hash": "743db7da403e5813f962637897ef94fd6bca677d"
 },
 "uz/mebel/tryumo/index.html": {
 "date": "2026-12-25",
-"hash": "1eb1900b3d3c339979b133ad26e6529aa7ee824f"
+"hash": "18efeef03ac7e09c5c03ef37b67c1755aee6290e"
 },
 "uz/mebel/xontaxta-toshkent/index.html": {
 "date": "2026-12-25",
@@ -1674,27 +1674,27 @@
 },
 "uz/mebel/yotoqxona-mebeli-andijon/index.html": {
 "date": "2026-12-25",
-"hash": "34088eaa20ca4a0ed5b7af5c824693b6e7d6720f"
+"hash": "7078dbb1cec2fe92246098864347c06ab9825a03"
 },
 "uz/mebel/yotoqxona-mebeli-buxoro/index.html": {
 "date": "2026-12-25",
-"hash": "b0fb60e872a4ad8f14f05305cfc56077b3d6ac3c"
+"hash": "eb9273ceed09e401a4f4f5e10ff52afde603cc69"
 },
 "uz/mebel/yotoqxona-mebeli-fargona/index.html": {
 "date": "2026-12-25",
-"hash": "dd51bbdfcd49d689353ae6ea1dd15248df0b2b84"
+"hash": "c1d413a195b203737750a60c19c1f70e61837736"
 },
 "uz/mebel/yotoqxona-mebeli-guliston/index.html": {
 "date": "2026-12-25",
-"hash": "0ea733f635d0d88b5990fb66cb4dac2265870a0b"
+"hash": "d39c93f475176b2cfd899ed088e00d4747af52c2"
 },
 "uz/mebel/yotoqxona-mebeli-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "d9e37ed4dc60f36770e647c9c06212ad3eef87ac"
+"hash": "c76adac5fbe1e558eb206b31340d45cb87379e40"
 },
 "uz/mebel/yotoqxona-mebeli-qarshi/index.html": {
 "date": "2026-12-25",
-"hash": "49f5c91e81ec053954bbabe4f11df1010ea01ff4"
+"hash": "f57235b788395381efd284ca971a7bea7016ae2d"
 },
 "uz/mebel/yotoqxona-mebeli-samarqand/index.html": {
 "date": "2026-12-25",
@@ -1702,15 +1702,15 @@
 },
 "uz/mebel/yotoqxona-mebeli-toshkent-viloyati/index.html": {
 "date": "2026-12-25",
-"hash": "28881981e8332dbecab95e93122c770d47c5a6be"
+"hash": "bafeac335459611a119ccee15bcc8eaf777e0600"
 },
 "uz/mebel/yotoqxona-mebeli-toshkent/index.html": {
 "date": "2026-12-25",
-"hash": "0365bee07f088484c6517cc51da42c907d8c823a"
+"hash": "8aabe63eb6560966247b705b3d27e021993c86f7"
 },
 "uz/mebel/yotoqxona-mebeli/index.html": {
 "date": "2026-12-25",
-"hash": "e7921c2d82092aae12fc3408d87f807ccaeecf65"
+"hash": "6619e71fc8beabfbc8e2837bff7204c498ae92c2"
 },
 "uz/texnika/changyutgich/index.html": {
 "date": "2026-12-25",
@@ -1718,7 +1718,7 @@
 },
 "uz/texnika/dazmol/index.html": {
 "date": "2026-12-25",
-"hash": "eec21865bc4de2aa6ce34ed969328ac17a03fd23"
+"hash": "b2d01f9cedaab3033bf5d70b8de814ad890d7d90"
 },
 "uz/texnika/ekskavator-toshkent/index.html": {
 "date": "2026-12-25",
@@ -1730,39 +1730,39 @@
 },
 "uz/texnika/honor/index.html": {
 "date": "2026-12-25",
-"hash": "379491e6cc275ab31db65e6c7938195e41e8a29d"
+"hash": "bca2186bc956596832c024ce1d6402b669f08079"
 },
 "uz/texnika/index.html": {
 "date": "2026-12-25",
-"hash": "6d2ee4bc7f55c2eae7860cf160f9964e5ceaa7a8"
+"hash": "fa9cabb332333ab16d1d72ef16bb2eee6fdaa0d4"
 },
 "uz/texnika/iphone-11-pro/index.html": {
 "date": "2026-12-25",
-"hash": "10149652cec01017216bba5aff0a87f20050a922"
+"hash": "d9b22985f0a1b387d88b50f7aadc77420aef9642"
 },
 "uz/texnika/iphone-11/index.html": {
 "date": "2026-12-25",
-"hash": "941ff86f8d205f47e6d758ebcdb72380d0199bdc"
+"hash": "069e073d4ba3af06f3910771a9346c3e9300aa3c"
 },
 "uz/texnika/iphone-12-pro/index.html": {
 "date": "2026-12-25",
-"hash": "81269c6347b2c23cea5e9dd0f69bf21e264cc088"
+"hash": "ac4800e27a3fedd699e34a48bd10ef6f1a2f17f9"
 },
 "uz/texnika/iphone-12/index.html": {
 "date": "2026-12-25",
-"hash": "b859a04a9f172dde8adf4a7be57da59ccd75bb33"
+"hash": "4362bfd77ff655cdb9f4a57b17f9b5599c7cd719"
 },
 "uz/texnika/iphone-13-pro-max/index.html": {
 "date": "2026-12-25",
-"hash": "3d9e9e17467f2a31cc709093be76e9a4c76a48ad"
+"hash": "466e43e40308abe47c322c84d9b5080d9856e315"
 },
 "uz/texnika/iphone-13-pro/index.html": {
 "date": "2026-12-25",
-"hash": "eb3e58047c72c9eddb65510f33493b8625c40828"
+"hash": "09ce5d75684a52249fd010e3efa01e0ad27a4b40"
 },
 "uz/texnika/iphone-13/index.html": {
 "date": "2026-12-25",
-"hash": "568799719e1de61c6749ed935b6e17030e66d022"
+"hash": "2182e0f7c6d5e39f5ac836b5a83c3e1e18f03699"
 },
 "uz/texnika/iphone-14-pro-max/index.html": {
 "date": "2026-12-25",
@@ -1770,7 +1770,7 @@
 },
 "uz/texnika/iphone-14-pro/index.html": {
 "date": "2026-12-25",
-"hash": "168cefb2f75a2b6aa5c0cdc04c0f5199517acc8e"
+"hash": "fa917f8f7bd502c7d42a94f1915fa372244c9cfc"
 },
 "uz/texnika/iphone-15-pro-max/index.html": {
 "date": "2026-12-25",
@@ -1778,19 +1778,19 @@
 },
 "uz/texnika/iphone-15-pro/index.html": {
 "date": "2026-12-25",
-"hash": "5c36e60702e040b77a1d311724c97b41f6b86505"
+"hash": "7e59815e0db688ecd77a2dd577e1b612f8d0575b"
 },
 "uz/texnika/iphone-16-pro-max/index.html": {
 "date": "2026-12-25",
-"hash": "95f368cf5f703b526c67c65cbb7dc79a4a8d87c8"
+"hash": "7559ecf98f9b47a364a43294e287854798fd577d"
 },
 "uz/texnika/iphone-16-pro/index.html": {
 "date": "2026-12-25",
-"hash": "e83ef0e97b666d6762d9cf6f8833a194dcd32949"
+"hash": "212c7adcbc04b5aa80a4125d585fb26c21eb845c"
 },
 "uz/texnika/iphone-17-pro-max/index.html": {
 "date": "2026-12-25",
-"hash": "02f2f69396469aa0e292b3379d81d4d8e6726c89"
+"hash": "71bee73528cd6b3fa7c81ed430000b15e8a2ad23"
 },
 "uz/texnika/iphone-17-pro/index.html": {
 "date": "2026-12-25",
@@ -1798,35 +1798,35 @@
 },
 "uz/texnika/iphone-andijon/index.html": {
 "date": "2026-12-25",
-"hash": "920ff8f64419ac10d6debe26556f38fc816834a4"
+"hash": "66a5649bb72a541f8d3a630a08a25490f8689100"
 },
 "uz/texnika/iphone-fargona/index.html": {
 "date": "2026-12-25",
-"hash": "2f40b8f9e2c2e312241a6f8fe3bfdcbf68774636"
+"hash": "7310eb89a39fef3717973daf00e0ee5e0c05856b"
 },
 "uz/texnika/iphone-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "830187550a636daf96da80e4178c2daf3d620946"
+"hash": "5ccd0684cdaebeec265685633a9ac4a9025e8dd0"
 },
 "uz/texnika/iphone-qarshi/index.html": {
 "date": "2026-12-25",
-"hash": "8431b996b51f94a069a7f88389582d57c6d211c1"
+"hash": "7c546a635e4d6e45b9793db2a260e950dcc2a766"
 },
 "uz/texnika/iphone-termiz/index.html": {
 "date": "2026-12-25",
-"hash": "4b9009b86aa91bb6a291e3c22b41ac20aa75f0d3"
+"hash": "85da428e8e5265f2a020a1d93508913b4f62ce05"
 },
 "uz/texnika/iphone-toshkent/index.html": {
 "date": "2026-12-25",
-"hash": "599fc153b506b38cfe8ef138a9cfae6bd590796a"
+"hash": "936853e475889e1d2cc7f235635aaad4f5128203"
 },
 "uz/texnika/iphone-urganch/index.html": {
 "date": "2026-12-25",
-"hash": "1d361f86a43849fffbfa5045467eb5fc8ac0f7fc"
+"hash": "aba5fba270fbc00aa39e08ccb73a06fcae7a4a28"
 },
 "uz/texnika/iphone/index.html": {
 "date": "2026-12-25",
-"hash": "86bf7b6e923f47a2194ce1388b90be0f1c4255d9"
+"hash": "4b6efd2c5d0d8aea624352b08481f9c110fca753"
 },
 "uz/texnika/kichik-texnika-toshkent/index.html": {
 "date": "2026-12-25",
@@ -1834,7 +1834,7 @@
 },
 "uz/texnika/kichik-texnika/index.html": {
 "date": "2026-12-25",
-"hash": "1c07c51d2d3c5d13d00bde34088f82f387b2cde1"
+"hash": "a9d82950f6572b82c8da144a4ad70c678b0ac6ac"
 },
 "uz/texnika/kir-mashina-tamiri/index.html": {
 "date": "2026-12-25",
@@ -1842,11 +1842,11 @@
 },
 "uz/texnika/kir-yuvish-mashinasi-toshkent/index.html": {
 "date": "2026-12-25",
-"hash": "f9a5a51f5e9abf1af5924475c01483d4ec44b412"
+"hash": "af297065620fd1dc8f906e4e18251957cac8663c"
 },
 "uz/texnika/kir-yuvish-mashinasi/index.html": {
 "date": "2026-12-25",
-"hash": "036166515926b0b345c8262b136808dcb4316cfc"
+"hash": "f8f8390222a08924040affb1d44b15a1cda655f2"
 },
 "uz/texnika/konditsioner-xizmati/index.html": {
 "date": "2026-12-25",
@@ -1854,7 +1854,7 @@
 },
 "uz/texnika/konditsioner/index.html": {
 "date": "2026-12-25",
-"hash": "49784e2ce94e793d4148820b84a92a5cc723001d"
+"hash": "745444f2208edc0834b1ecdd268c2cd624fd4bdb"
 },
 "uz/texnika/maxsus-texnika-toshkent/index.html": {
 "date": "2026-12-25",
@@ -1874,19 +1874,19 @@
 },
 "uz/texnika/noutbuk-acer/index.html": {
 "date": "2026-12-25",
-"hash": "636accbe2fb8c1dcb0c02a7f58a215ea6f6468e7"
+"hash": "a665c0f145a4f6f7936510eb604e1bd69c423c18"
 },
 "uz/texnika/noutbuk-hp/index.html": {
 "date": "2026-12-25",
-"hash": "c5599a7f908421f335dd70dd7aff75d3500969a6"
+"hash": "cef6f43fb3e3571c7211707ceff63112fa2f2b13"
 },
 "uz/texnika/noutbuk-kompyuter-andijon/index.html": {
 "date": "2026-12-25",
-"hash": "69b56971bcde239bf6f8ed3b27993f72136d4518"
+"hash": "33a79441c0f3393955cae0c227f774f54e7d995a"
 },
 "uz/texnika/noutbuk-kompyuter-fargona/index.html": {
 "date": "2026-12-25",
-"hash": "88b0d4bdcbe9addd8624e46f5a1727e34777db84"
+"hash": "d9483201b8c50859ab144a189caeab97fc8ee5ce"
 },
 "uz/texnika/noutbuk-kompyuter-jizzax/index.html": {
 "date": "2026-12-25",
@@ -1894,7 +1894,7 @@
 },
 "uz/texnika/noutbuk-kompyuter-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "ff2679c00bb4625247f3e4dabc802010eabc6534"
+"hash": "733fd7a37cc9f3aff4247bd784d7c31c83f8cfae"
 },
 "uz/texnika/noutbuk-kompyuter-toshkent/index.html": {
 "date": "2026-12-25",
@@ -1902,11 +1902,11 @@
 },
 "uz/texnika/noutbuk-kompyuter/index.html": {
 "date": "2026-12-25",
-"hash": "f6be7d6ce2da587e2509beb7d46a79fdad8b631c"
+"hash": "060b2ce2ae07f2093b8943c234d240cc442b6dac"
 },
 "uz/texnika/noutbuk-lenovo/index.html": {
 "date": "2026-12-25",
-"hash": "9783f1043d1dc9fa42ae4ac089851473f274dd68"
+"hash": "3cc37b7e27de442ec8f303c092ff48ae86d6edb8"
 },
 "uz/texnika/noutbuk-macbook/index.html": {
 "date": "2026-12-25",
@@ -1918,39 +1918,39 @@
 },
 "uz/texnika/planshet/index.html": {
 "date": "2026-12-25",
-"hash": "032ba10d23ab2f5cebe2ca77516a6d71786074d8"
+"hash": "25a79850ed67b89ffd798d1cec18a15a35060505"
 },
 "uz/texnika/redmi-note/index.html": {
 "date": "2026-12-25",
-"hash": "639308b2624d604795431b1e917ade8ffb2363ca"
+"hash": "26ed29839a4821e26b54bd1e1f2d14ff79071f0c"
 },
 "uz/texnika/redmi-xiaomi-andijon/index.html": {
 "date": "2026-12-25",
-"hash": "12f791d083611d881af72f795b6a28a67be719ba"
+"hash": "48cb56e21f0f86c2836dfdcc571f407e9fa91904"
 },
 "uz/texnika/redmi-xiaomi-fargona/index.html": {
 "date": "2026-12-25",
-"hash": "f0e6eaf7e66bc5f9148535b15995f425a46d1e88"
+"hash": "f694d26379d61fa2c4b2a2e55ae4fbfad436baaa"
 },
 "uz/texnika/redmi-xiaomi-toshkent/index.html": {
 "date": "2026-12-25",
-"hash": "f796e9a406e984d9d21f2dae32362cf52947269b"
+"hash": "d68452fdc0385276a6ee7afe7ad6ffe24cacad78"
 },
 "uz/texnika/redmi-xiaomi/index.html": {
 "date": "2026-12-25",
-"hash": "a9cedf4afc85120fda4e85374f77590286434448"
+"hash": "ac89f7e19b31af7f1788501cc4b871fdabe8726f"
 },
 "uz/texnika/samsung-andijon/index.html": {
 "date": "2026-12-25",
-"hash": "72716c53e90e9967c8fc0ee8453b3576a021ab2e"
+"hash": "62b371ba6eaec0650f33e4187a66ab5cc047d528"
 },
 "uz/texnika/samsung-fargona/index.html": {
 "date": "2026-12-25",
-"hash": "02cdadcc06d7b24c057c589cc10d5d0ce927b258"
+"hash": "e5e58a4c4b67450e705d84d83b6dedd7ffc4678d"
 },
 "uz/texnika/samsung-galaxy-a/index.html": {
 "date": "2026-12-25",
-"hash": "101e6b63a25ce65a1983273932473579f1c87f9c"
+"hash": "16d5f81dca71a17639b45369c68540eb6524dbfb"
 },
 "uz/texnika/samsung-galaxy-s/index.html": {
 "date": "2026-12-25",
@@ -1958,7 +1958,7 @@
 },
 "uz/texnika/samsung-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "f5d464689f1de62928a6faf9879a3a69101a6dd5"
+"hash": "33587e425d45b9d5f7bc0b437c3e288b447096b9"
 },
 "uz/texnika/samsung-toshkent/index.html": {
 "date": "2026-12-25",
@@ -1966,7 +1966,7 @@
 },
 "uz/texnika/samsung/index.html": {
 "date": "2026-12-25",
-"hash": "0969b1c8d6d6f1cb3ec05534e8f54b87ba9511a4"
+"hash": "6932776d47fd8313e560985b27ccd470b72d3c77"
 },
 "uz/texnika/suv-kuleri/index.html": {
 "date": "2026-12-25",
@@ -1974,19 +1974,19 @@
 },
 "uz/texnika/telefon-andijon/index.html": {
 "date": "2026-12-25",
-"hash": "69ceb220bab55ca4c1f22c147ac68c3e892cde1a"
+"hash": "4cae28be1bb8f4ab4b77742bd9d3b2a298e3d5ef"
 },
 "uz/texnika/telefon-buxoro/index.html": {
 "date": "2026-12-25",
-"hash": "b3d8efe87e43935ac83c7c1229c8217a44364ee2"
+"hash": "7018d55282286a70d838f90abe553b8696810b94"
 },
 "uz/texnika/telefon-fargona/index.html": {
 "date": "2026-12-25",
-"hash": "c6fe988a98e492b74f4d2e98fb2d30cdd8d8e36c"
+"hash": "3b8423352493cd9538fed385fd65af3be4839d7a"
 },
 "uz/texnika/telefon-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "165086f8130991156e2579b7fe9332e81df80b9e"
+"hash": "17ba99006a531fbc9a152036999300ff50c970c8"
 },
 "uz/texnika/telefon-navoiy/index.html": {
 "date": "2026-12-25",
@@ -1994,23 +1994,23 @@
 },
 "uz/texnika/telefon-qarshi/index.html": {
 "date": "2026-12-25",
-"hash": "775f6d19bb11380e7b14081651bfd8d3c485995c"
+"hash": "88213f72d820bfce5543b4655b84df1a73778eff"
 },
 "uz/texnika/telefon-termiz/index.html": {
 "date": "2026-12-25",
-"hash": "84c526ea1fd493d8d653480afc01f586caf4a9fe"
+"hash": "3ef326c5f4d0c4d3e596cf3c622eed069cfeeb65"
 },
 "uz/texnika/telefon-toshkent/index.html": {
 "date": "2026-12-25",
-"hash": "b49001a3fafdf855fcde561d32c89189810e26c2"
+"hash": "95e4fd49ecfb1181fb965a258ed5af17644f9eb4"
 },
 "uz/texnika/telefon-urganch/index.html": {
 "date": "2026-12-25",
-"hash": "237066c85742240e5aaf09a7b423a02029a60698"
+"hash": "71a3097c90c056d2008296c9db6b74c52c53048c"
 },
 "uz/texnika/telefon/index.html": {
 "date": "2026-12-25",
-"hash": "1789ecb7060c3f7e07685ee0a5eae0620443a6f6"
+"hash": "b4945682ee6fe9a323d56b10b0b2b974241702cf"
 },
 "uz/texnika/televizor/index.html": {
 "date": "2026-12-25",
@@ -2018,31 +2018,31 @@
 },
 "uz/texnika/uskunalar-andijon/index.html": {
 "date": "2026-12-25",
-"hash": "8b78e6e02e90536004263913ae7ecbcf48065056"
+"hash": "3e66e20b662b0bfd10e29c402c7b4d671404e550"
 },
 "uz/texnika/uskunalar/index.html": {
 "date": "2026-12-25",
-"hash": "14a11c27514febbced1d59f79fb3c15e74e97b22"
+"hash": "e8330b273a55acf1b00628dfa02f26b7856f5db5"
 },
 "uz/texnika/yirik-texnika-toshkent/index.html": {
 "date": "2026-12-25",
-"hash": "2a1edd82f7ddcc6f51f64cb2577e96c9a23b16af"
+"hash": "acf1e2d9f4e740df8a2bbe0ac8d5d2638968b1e2"
 },
 "uz/texnika/yirik-texnika/index.html": {
 "date": "2026-12-25",
-"hash": "e550e07c79f81caff82b32297db80fcd34e67384"
+"hash": "2ffbadc618912e0c3fd3ed2896b53ab3af31571a"
 },
 "uz/tg-bozor/akvarium-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "35cd7723e27da0d5a3e25a29073b27793d8d4575"
+"hash": "6865c460eb16499005d0e60f73148bceb66d6e3d"
 },
 "uz/tg-bozor/akvarium-toshkent/index.html": {
 "date": "2026-12-25",
-"hash": "30d605c75308a214e593d4406ed8f4f650ebb3bd"
+"hash": "0eb861163a6488cd48353a44c3c988a5f7e39069"
 },
 "uz/tg-bozor/akvarium/index.html": {
 "date": "2026-12-25",
-"hash": "fd539a64eae75130dd9c010098935559338f0647"
+"hash": "b1c069dbb1ac729adc7b51755eb5eb96c06818ba"
 },
 "uz/tg-bozor/beton-teshish-fargona/index.html": {
 "date": "2026-12-25",
@@ -2062,35 +2062,35 @@
 },
 "uz/tg-bozor/bolalar-kiyimi/index.html": {
 "date": "2026-12-25",
-"hash": "cf90fe95f6627862df1bffa2db500d0b5df2d2ba"
+"hash": "0d1a84af580b40f4b3d70910cde1b49fda9659fe"
 },
 "uz/tg-bozor/buqa-buxoro/index.html": {
 "date": "2026-12-25",
-"hash": "304c470aa882aac8de95234c888d22751e5a4322"
+"hash": "e7913b20bc2239c0f30a11fd76d2cc7d85e91e01"
 },
 "uz/tg-bozor/buqa-jizzax/index.html": {
 "date": "2026-12-25",
-"hash": "b9e764f589579713a8f6d8f680de8ba08be87370"
+"hash": "69800592d951bc7d4290666ea2aba1d652a021a0"
 },
 "uz/tg-bozor/buqa-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "d1215c17bf506adca4503fb687df22d3706e7fa7"
+"hash": "4c5128df4aa139e73951d81984585867bae52ac9"
 },
 "uz/tg-bozor/buqa-qarshi/index.html": {
 "date": "2026-12-25",
-"hash": "d75912195c61ecf093dd9135ab2870e53d0b20d8"
+"hash": "49cb4f9e8da9e61993d303bfb529b5416b02ec3d"
 },
 "uz/tg-bozor/buqa/index.html": {
 "date": "2026-12-25",
-"hash": "66832203806f675c8ad10fa1573ea754966ba8de"
+"hash": "69930ec7be676271b893721baf5e123a76b4721a"
 },
 "uz/tg-bozor/disk-balon-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "4100133abd11531e62682f1f9eb113bed3a83928"
+"hash": "091458656f95408a9f5c6dc25223526625900dee"
 },
 "uz/tg-bozor/disk-balon/index.html": {
 "date": "2026-12-25",
-"hash": "48f83c23a7aa9291d23702d85baeabd226d42418"
+"hash": "037442cc5a3afa84cc0da2fb32dc90940f563119"
 },
 "uz/tg-bozor/ekskavator/index.html": {
 "date": "2026-12-25",
@@ -2118,11 +2118,11 @@
 },
 "uz/tg-bozor/gilam-toshkent/index.html": {
 "date": "2026-12-25",
-"hash": "d92e1a6b3ebb4360562a0c22686e40472b57f9a3"
+"hash": "399597f439efa32cda22c5cb9acfd13aa2b17e51"
 },
 "uz/tg-bozor/gilam/index.html": {
 "date": "2026-12-25",
-"hash": "8db103b1cddc232ab92a8d69064e945887282ca3"
+"hash": "03976ae8bbfec251d9ffb8fbf68b49417f0d4ec6"
 },
 "uz/tg-bozor/gipsokarton/index.html": {
 "date": "2026-12-25",
@@ -2130,11 +2130,11 @@
 },
 "uz/tg-bozor/idish/index.html": {
 "date": "2026-12-25",
-"hash": "75f2407fe67783fc6fc3c32597fb42bc5e1eca4d"
+"hash": "fc7dfe9ed1a4c19c969dc433e14542b574dac543"
 },
 "uz/tg-bozor/index.html": {
 "date": "2026-12-25",
-"hash": "280754e67ae428baea0d5d1a63a4ec704ff8e050"
+"hash": "66f4fc82ddb3c53d15ae831457d2efd7e32777df"
 },
 "uz/tg-bozor/ish-andijon/index.html": {
 "date": "2026-12-25",
@@ -2214,7 +2214,7 @@
 },
 "uz/tg-bozor/kostyum-buxoro/index.html": {
 "date": "2026-12-25",
-"hash": "9ffa54648fde063382e915334523a2f3ee3a3970"
+"hash": "bc63ab30ec445c9a06d5a5c1493c4e5bf0fef3a5"
 },
 "uz/tg-bozor/kostyum-toshkent/index.html": {
 "date": "2026-12-25",
@@ -2222,15 +2222,15 @@
 },
 "uz/tg-bozor/kostyum/index.html": {
 "date": "2026-12-25",
-"hash": "184e86f346c2cc7625982c3322f52aab1bef181b"
+"hash": "d1c02d45838f3b68a0c17a0d33fd6cac8b16ebe2"
 },
 "uz/tg-bozor/koylak-toshkent/index.html": {
 "date": "2026-12-25",
-"hash": "2c7f0aa99f86427f5163affe82bfd207cb18ec51"
+"hash": "5df0ef41d4b36c8d6023ac16fa4d20c95591e475"
 },
 "uz/tg-bozor/koylak/index.html": {
 "date": "2026-12-25",
-"hash": "663c5d57a5cc208da3465118217a3d84ef7cbb29"
+"hash": "db4f25616162ad86bcfd46d66c58e32f2c1d7ea4"
 },
 "uz/tg-bozor/kurtka-toshkent/index.html": {
 "date": "2026-12-25",
@@ -2238,7 +2238,7 @@
 },
 "uz/tg-bozor/kurtka/index.html": {
 "date": "2026-12-25",
-"hash": "e1be163855c715653dcfe04be35035bfb8cfdc10"
+"hash": "9587a42171044a8eeeda557f5d5343bea3075262"
 },
 "uz/tg-bozor/mushuk-andijon/index.html": {
 "date": "2026-12-25",
@@ -2246,7 +2246,7 @@
 },
 "uz/tg-bozor/mushuk/index.html": {
 "date": "2026-12-25",
-"hash": "e2d97d7bc9e2471af605ad6a878ab2b905fede41"
+"hash": "3541d7a97192d9c8a3199053d79e14b232cb5ad6"
 },
 "uz/tg-bozor/natyajnoy-potolok-qarshi/index.html": {
 "date": "2026-12-25",
@@ -2286,43 +2286,43 @@
 },
 "uz/tg-bozor/qoy-buxoro/index.html": {
 "date": "2026-12-25",
-"hash": "985d897d2bda190841331153afdfb35accf29ad5"
+"hash": "cd348694814317acca58db1725bf349ae505b327"
 },
 "uz/tg-bozor/qoy-jizzax/index.html": {
 "date": "2026-12-25",
-"hash": "ebd80407b98dc5348253dbc3890f878a923c47b8"
+"hash": "faf66cce9f2a6c555aba0cfa62157cbc1296367f"
 },
 "uz/tg-bozor/qoy-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "7c20862025b74340092b72866ca9f5fb74ab9190"
+"hash": "62e1003a2695bb2e56df6c0be629a9e1f3e4ec1a"
 },
 "uz/tg-bozor/qoy-termiz/index.html": {
 "date": "2026-12-25",
-"hash": "2915191f93e84f490ffaed65339704eb208d9b20"
+"hash": "de219e11bfe46ca8be180400c11a9b99872b81b1"
 },
 "uz/tg-bozor/qoy/index.html": {
 "date": "2026-12-25",
-"hash": "d1506091b88c0740b08a013698ede4ade5c0f091"
+"hash": "b859127ea13d6b7c27fc7b07ca66a910fa14fe0e"
 },
 "uz/tg-bozor/qushlar-andijon/index.html": {
 "date": "2026-12-25",
-"hash": "82f49de5e69ad78e3d0160b516daa8fd130f37a5"
+"hash": "83a1641cbad3322a6b2d33d2a67fb6b5b4422496"
 },
 "uz/tg-bozor/qushlar-fargona/index.html": {
 "date": "2026-12-25",
-"hash": "75c571d5d77f91623417e84e123f42b6e4060e98"
+"hash": "778531d99e52e12d10100c5314ad2f794040e668"
 },
 "uz/tg-bozor/qushlar-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "944517b682ac98d458b19e1120f1632a89ef81bf"
+"hash": "0c65ca938eeee195c9130d10d70cb5e471d560a7"
 },
 "uz/tg-bozor/qushlar-toshkent/index.html": {
 "date": "2026-12-25",
-"hash": "b7768c214ad08fe6f758f93c5e8b5c7df0f43320"
+"hash": "6a8104bbbc1cecd14a2976c8286d983d7eda7c56"
 },
 "uz/tg-bozor/qushlar/index.html": {
 "date": "2026-12-25",
-"hash": "125ab88465b50a4680d5ce8a4b6a4189c52fde89"
+"hash": "80bad28d47cb6d0c5d9762b8aa559877151326f6"
 },
 "uz/tg-bozor/santexnik-guliston/index.html": {
 "date": "2026-12-25",
@@ -2378,23 +2378,23 @@
 },
 "uz/tg-bozor/sigir-buxoro/index.html": {
 "date": "2026-12-25",
-"hash": "56075129dcf1714f9c788876bf0b51a41acf5fc7"
+"hash": "5ac9ef3e5dcc367954f4be17d09b23de1ee1f1a4"
 },
 "uz/tg-bozor/sigir-jizzax/index.html": {
 "date": "2026-12-25",
-"hash": "da72e680a8d07b25697b354fff9a3b3ba3f68e4a"
+"hash": "28dfbeed7cea8b074d4f8dc84c133ab0031ba501"
 },
 "uz/tg-bozor/sigir-namangan/index.html": {
 "date": "2026-12-25",
-"hash": "0fb8545d7807b111e0a633f70fe0bebba23526f3"
+"hash": "10cdcaa0df9b05ef6dc3676b7ac2d9fa9e3c7479"
 },
 "uz/tg-bozor/sigir-qarshi/index.html": {
 "date": "2026-12-25",
-"hash": "201a49e552abfff8379c7746639466fa100f8a9f"
+"hash": "ffcbe975bf47b209ba8ad133a6d418ee5ed6ca73"
 },
 "uz/tg-bozor/sigir/index.html": {
 "date": "2026-12-25",
-"hash": "9545f616e5fcbe1f0adc7e96cb833325318d4f84"
+"hash": "7e0b61b3bd6db42c23bafcfda32eefe30ef79989"
 },
 "uz/tg-bozor/sotuvchi-ish-toshkent/index.html": {
 "date": "2026-12-25",
@@ -2434,11 +2434,11 @@
 },
 "uz/tg-bozor/yem-toshkent/index.html": {
 "date": "2026-12-25",
-"hash": "e8cee37a75d7d162c35e65d0386a188e608b0159"
+"hash": "cbf043d797483e3a30ddf465aff15ede99e997ff"
 },
 "uz/tg-bozor/yem/index.html": {
 "date": "2026-12-25",
-"hash": "36ac75ec0d40c9202435f9f2c74101f945b47bf4"
+"hash": "7cf3999053b95d8f018f84b6d363aec9fdccdea8"
 },
 "uz/tg-bozor/yuk-tashish-namangan/index.html": {
 "date": "2026-12-25",
