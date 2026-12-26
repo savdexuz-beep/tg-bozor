@@ -29,8 +29,8 @@
 "hash": "a17b10e5765f3349c1ee1d9b81f6357e5177652d"
 },
 "ru/material/index.html": {
-"date": "2026-12-25",
-"hash": "bb8eef218303d69f628ae855c76aaa3f42776f71"
+"date": "2026-12-26",
+"hash": "8c0b0e353813e2103ab3b21fa5b9c4f1a72ccd99"
 },
 "ru/material/plitka-keramogranit-fergana/index.html": {
 "date": "2026-12-25",
@@ -85,8 +85,8 @@
 "hash": "4cef00bb82138ed64f674c6b6fe6822add7d4431"
 },
 "ru/mebel/index.html": {
-"date": "2026-12-25",
-"hash": "e207dce21e55c5035310d67510f898314252a430"
+"date": "2026-12-26",
+"hash": "0c3b10a5ae63a5d48e91c558cdea97e6bf656ca5"
 },
 "ru/mebel/komody-tumby-andizhan/index.html": {
 "date": "2026-12-25",
@@ -105,8 +105,8 @@
 "hash": "8bbbf89a050a682fc4e6e6e8ec6bae467505ce42"
 },
 "ru/mebel/kresla/index.html": {
-"date": "2026-12-25",
-"hash": "94dbd00fe4287ae9283e8b9ed8e6a96ff1ffc14f"
+"date": "2026-12-26",
+"hash": "307a0bf3319933445da34b56e81129442b34d161"
 },
 "ru/mebel/kromochnye-stanki-fergana/index.html": {
 "date": "2026-12-25",
@@ -153,8 +153,8 @@
 "hash": "2ac289f824549211b755a4771d294e61de7ab045"
 },
 "ru/mebel/kuhni-andizhan/index.html": {
-"date": "2026-12-25",
-"hash": "0c696e39389c0a720fdd750b2d238e1ce2f6dff5"
+"date": "2026-12-26",
+"hash": "9ec7dff839344cf1fd49f68a902b2a09601e94b6"
 },
 "ru/mebel/kuhni-na-zakaz-fergana/index.html": {
 "date": "2026-12-25",
@@ -173,8 +173,8 @@
 "hash": "5a06e589a42185eeae093026f5b76b8c888e4924"
 },
 "ru/mebel/kuhni/index.html": {
-"date": "2026-12-25",
-"hash": "e4b8c62313be8d66974992eed6f888a674f0e97c"
+"date": "2026-12-26",
+"hash": "e6cc434dda5d95af0419a04db3eb95e7ade76aa8"
 },
 "ru/mebel/kuhonnye-ugolki/index.html": {
 "date": "2026-12-25",
@@ -317,16 +317,16 @@
 "hash": "fd08f0fb949f562ef85c90ff09a6da11fcc1cea3"
 },
 "ru/mebel/shkafy-tashkent/index.html": {
-"date": "2026-12-25",
-"hash": "f1302a842094a287605158e94416506a58b319c3"
+"date": "2026-12-26",
+"hash": "83817e6f8cab4514b86e9af00f13583b5cebfd06"
 },
 "ru/mebel/shkafy-tashkentskaya-oblast/index.html": {
 "date": "2026-12-25",
 "hash": "d999a2718759d87a86a11a171d24c2c1b8b696fb"
 },
 "ru/mebel/shkafy/index.html": {
-"date": "2026-12-25",
-"hash": "3536c68efb1e80e8b998109586934e869574aa02"
+"date": "2026-12-26",
+"hash": "35711f753730b2f5ceaf2a4f1a042e4226be06f6"
 },
 "ru/mebel/spalni-na-zakaz-tashkent/index.html": {
 "date": "2026-12-25",
@@ -337,8 +337,8 @@
 "hash": "f9e53bff62060e6870f843f5def7a797f08f4603"
 },
 "ru/mebel/spalnye-garnitury-andizhan/index.html": {
-"date": "2026-12-25",
-"hash": "52e501bfc94edf8a07ad2fec813a453d4b612e66"
+"date": "2026-12-26",
+"hash": "384a9383248987fa9e873a3451da2b6477aedbbc"
 },
 "ru/mebel/spalnye-garnitury-buhara/index.html": {
 "date": "2026-12-25",
@@ -373,8 +373,8 @@
 "hash": "568f37d7cc943de85bfa358807b89d456254e95a"
 },
 "ru/mebel/spalnye-garnitury/index.html": {
-"date": "2026-12-25",
-"hash": "e302f8716a8c55e57db31e4642af5040aa50f26e"
+"date": "2026-12-26",
+"hash": "5a0314dc91a84fb939128ac0bcec3980fd62680d"
 },
 "ru/mebel/stanki-dzhizak/index.html": {
 "date": "2026-12-25",
@@ -493,120 +493,136 @@
 "hash": "8dca195ced3d6712f14395e598a6beaf02fa349c"
 },
 "ru/texnika/holodilniki/index.html": {
-"date": "2026-12-25",
-"hash": "c2d4c302bb246f58cdef87a53fccce353df460ef"
+"date": "2026-12-26",
+"hash": "461f9db5cf41f3c799f33b146fc50fcceb2bdb5c"
+},
+"ru/texnika/honor-andizhan/index.html": {
+"date": "2026-12-26",
+"hash": "7cc11fdb4cc6542ac646bc0c585d09523ee50eb3"
 },
 "ru/texnika/honor/index.html": {
-"date": "2026-12-25",
-"hash": "ac12f3cabc130fbd5feb91f9a96f7c3a82cafa12"
+"date": "2026-12-26",
+"hash": "ca4e78dcbc312d6efd2b2163325fd0df933e6bb1"
 },
 "ru/texnika/index.html": {
-"date": "2026-12-25",
-"hash": "09f267fa60b1ef5a0a3470bdf4c72f81ac99bedb"
+"date": "2026-12-26",
+"hash": "3f98223956edd28c0b957257f10607a2dca81ca8"
 },
 "ru/texnika/iphone-11-pro/index.html": {
-"date": "2026-12-25",
-"hash": "a0edadaf8a78318075942c7bbfaeb9bfb6f293c9"
+"date": "2026-12-26",
+"hash": "449f3288d3a0151e4436723e03c1646ff30559c4"
 },
 "ru/texnika/iphone-11/index.html": {
-"date": "2026-12-25",
-"hash": "0e0fb26f9f1481bdff595bf55d580587f9a46df3"
+"date": "2026-12-26",
+"hash": "ac85253481ef53954394ef4535526db830a663f3"
 },
 "ru/texnika/iphone-12-pro/index.html": {
-"date": "2026-12-25",
-"hash": "f350428cbc7bfa996721ab807acf1d1aae029e19"
+"date": "2026-12-26",
+"hash": "4cb41127900fea435098757a0972ff6b7a793adc"
 },
 "ru/texnika/iphone-12/index.html": {
-"date": "2026-12-25",
-"hash": "f301c5f645212e7726b2f77239f91926f387de0f"
+"date": "2026-12-26",
+"hash": "d4ec812e906b366d94150ba5df83055eab2873ff"
 },
 "ru/texnika/iphone-13-pro-max/index.html": {
-"date": "2026-12-25",
-"hash": "e915a97a74e11297d6afef9bfd1b988fc1e847fb"
+"date": "2026-12-26",
+"hash": "1db35396b42c8b086a0497fd2722c2b25451f63d"
 },
 "ru/texnika/iphone-13-pro/index.html": {
-"date": "2026-12-25",
-"hash": "597f9f499dbf9e9d8e6cf395782e17e7db421168"
+"date": "2026-12-26",
+"hash": "32e02a2930c0d32d66accfa473a544830196efc1"
 },
 "ru/texnika/iphone-13/index.html": {
-"date": "2026-12-25",
-"hash": "1f26f12977194411dd17aaf782c9e0845c68f6d7"
+"date": "2026-12-26",
+"hash": "d72734d27c850d34dcedc9f873cbfeb952834609"
 },
 "ru/texnika/iphone-14-pro-max/index.html": {
-"date": "2026-12-25",
-"hash": "8220a1806fea589785479aefe5ad751c20a4e749"
+"date": "2026-12-26",
+"hash": "acd4318e69e53baa52ef9d839c36d8f64fe121c9"
 },
 "ru/texnika/iphone-14-pro/index.html": {
-"date": "2026-12-25",
-"hash": "5ce31920f3c0cf09832c34d64aff0cda58ee1ec2"
+"date": "2026-12-26",
+"hash": "ebe691b535524d3a30ebb1fcfd3f05c4cc4a3857"
 },
 "ru/texnika/iphone-15-pro-max/index.html": {
-"date": "2026-12-25",
-"hash": "2a2309caa436e3e17b58ba6c0eb07dcc51eb846d"
+"date": "2026-12-26",
+"hash": "640ca8c510a9d506305363b285fc09ac00156fad"
 },
 "ru/texnika/iphone-15-pro/index.html": {
-"date": "2026-12-25",
-"hash": "0e8e2d188f617f2aad0ec7a0990f4ede34559660"
+"date": "2026-12-26",
+"hash": "48d1e8647458c74eb0400f2523911520d673e2d3"
+},
+"ru/texnika/iphone-15/index.html": {
+"date": "2026-12-26",
+"hash": "2b1ad867bf1e99493da0638892ee3c0c650a00bf"
 },
 "ru/texnika/iphone-16-pro-max/index.html": {
-"date": "2026-12-25",
-"hash": "f21a91e1150666be241b4bc630f1a889fdc46384"
+"date": "2026-12-26",
+"hash": "a31f1c034408b545f5e845fcf14e9a0c4a8fc05e"
 },
 "ru/texnika/iphone-16-pro/index.html": {
-"date": "2026-12-25",
-"hash": "b77c3047d236a11aa6ee8332296381f8aa57a579"
+"date": "2026-12-26",
+"hash": "f7923f31d12baaad5218f8719dfb3dfefa5082eb"
 },
 "ru/texnika/iphone-17-pro-max/index.html": {
-"date": "2026-12-25",
-"hash": "807c713e38b2f15fcc05bfc7880cb4c7612094ae"
+"date": "2026-12-26",
+"hash": "e15429a92e07fb5a1026dc358e219ff6c322bbad"
 },
 "ru/texnika/iphone-17-pro/index.html": {
-"date": "2026-12-25",
-"hash": "a65de91558e08f50462e727de1a4c4a7ddb5e1c3"
+"date": "2026-12-26",
+"hash": "ef9ea879df8739a606091f7d856bff204b1b5791"
+},
+"ru/texnika/iphone-18-pro-max/index.html": {
+"date": "2026-12-26",
+"hash": "fe97322ee8dcc09920745426f71becd277926301"
 },
 "ru/texnika/iphone-andizhan/index.html": {
-"date": "2026-12-25",
-"hash": "d2195ff53f1733876516b760c1ed6c9146c2ac96"
+"date": "2026-12-26",
+"hash": "3872fc5a92895fee695ea27b7711e3283f3c7927"
+},
+"ru/texnika/iphone-buhara/index.html": {
+"date": "2026-12-26",
+"hash": "9833b7e9ad324977807859d08dd7248e1a03e2e4"
 },
 "ru/texnika/iphone-fergana/index.html": {
-"date": "2026-12-25",
-"hash": "62c04b9bd3d183e22bfe5ab10e3eee1fa944830b"
+"date": "2026-12-26",
+"hash": "9ffa28f4acaf5f72ca8438215c2af69f0ac14b92"
 },
 "ru/texnika/iphone-karshi/index.html": {
-"date": "2026-12-25",
-"hash": "a0d74be22f45b608618b66f6a5da7b66a6f04534"
+"date": "2026-12-26",
+"hash": "9d081863d7c3dd72879df2d483d508f64adc2ee2"
 },
 "ru/texnika/iphone-namangan/index.html": {
-"date": "2026-12-25",
-"hash": "2bf7f6b5de17d2e9d0b1da921f519b96403c10d0"
+"date": "2026-12-26",
+"hash": "81de8fb235c8b8faada5cca9ed03c059fa7c5b66"
 },
 "ru/texnika/iphone-tashkent/index.html": {
-"date": "2026-12-25",
-"hash": "27151980fe6d1c031b2644e0012ee2121bdb19db"
+"date": "2026-12-26",
+"hash": "4436609d12f8df0e3b68a2e47b0b75cae038c538"
 },
 "ru/texnika/iphone-termez/index.html": {
-"date": "2026-12-25",
-"hash": "cd000a615a3143827a416327e4a04e7ef3a98882"
+"date": "2026-12-26",
+"hash": "7d07d3c098ef76643a25fa66bb6fc93397b76a0d"
 },
 "ru/texnika/iphone-urgench/index.html": {
-"date": "2026-12-25",
-"hash": "28dc5df68006f6d006743f4b968502914591c2e0"
+"date": "2026-12-26",
+"hash": "1376e2adeee427fc36d8f1ee914d4cfb25195945"
 },
 "ru/texnika/iphone/index.html": {
-"date": "2026-12-25",
-"hash": "bea0a0a4ce58bd6a80acccd8c3d8115ed8f6a33a"
+"date": "2026-12-26",
+"hash": "ee9ce90aebff5ab30b2845cf3b09a47e541f819c"
 },
 "ru/texnika/kondicionery/index.html": {
 "date": "2026-12-25",
 "hash": "dc021c9308882c39e9a683304e0797ef8b30b5c5"
 },
 "ru/texnika/krupnaya-tehnika-tashkent/index.html": {
-"date": "2026-12-25",
-"hash": "15c11e266609145c8f3feed533433bef83989256"
+"date": "2026-12-26",
+"hash": "2c97e9ad30be8d2ba24c2bf368d920aa40686794"
 },
 "ru/texnika/krupnaya-tehnika/index.html": {
-"date": "2026-12-25",
-"hash": "e0faad97ec4921a66577c3844bad41ec564d26de"
+"date": "2026-12-26",
+"hash": "a9f3eec519cbbe2bdd51dc2687edab621e624021"
 },
 "ru/texnika/kulery/index.html": {
 "date": "2026-12-25",
@@ -617,92 +633,104 @@
 "hash": "f4fc40cae5856b31a7ef389997a7fc2aed7058af"
 },
 "ru/texnika/malaya-tehnika/index.html": {
-"date": "2026-12-25",
-"hash": "afcc0c7772dbc6ff2a98e85d0159f3b4578539e7"
+"date": "2026-12-26",
+"hash": "65c16ae4915e6a3c01f070a99c2019719905c0aa"
 },
 "ru/texnika/mikrovolnovki/index.html": {
 "date": "2026-12-25",
 "hash": "6459312e72200bb1f4964ce14cbe3ffb54259c3c"
 },
 "ru/texnika/noutbuki-acer/index.html": {
-"date": "2026-12-25",
-"hash": "8e3a4bcace12c55d2e3b9d3e9f8cb91f19fdfe21"
+"date": "2026-12-26",
+"hash": "4042d6405e663d783641333716b032558871ae00"
+},
+"ru/texnika/noutbuki-asus/index.html": {
+"date": "2026-12-26",
+"hash": "9eb5f97980600992a18f48ff68bf6e0604e6fa6b"
 },
 "ru/texnika/noutbuki-hp/index.html": {
-"date": "2026-12-25",
-"hash": "9e554a274ac2edb2630e34d916c3844aa9ae5cab"
+"date": "2026-12-26",
+"hash": "7d368d2ae65f08abd8190136ddaaef4cf8d88663"
 },
 "ru/texnika/noutbuki-kompyutery-andizhan/index.html": {
-"date": "2026-12-25",
-"hash": "d96d13a6729663c6ce751bffc8800ceace306005"
+"date": "2026-12-26",
+"hash": "af4662526949961a17a6de80c52a0aa351272496"
 },
 "ru/texnika/noutbuki-kompyutery-dzhizak/index.html": {
-"date": "2026-12-25",
-"hash": "2f99b31954c2d23188315d333ae47a68e1d604c1"
+"date": "2026-12-26",
+"hash": "c5851fd441c4eb9cc4cd38d12fe931fdc708e3f7"
 },
 "ru/texnika/noutbuki-kompyutery-fergana/index.html": {
-"date": "2026-12-25",
-"hash": "da1b3997ecbe49b78f2cdf0d608816de84b5d8c8"
+"date": "2026-12-26",
+"hash": "c9249324a5bfa8f86fab3a12a805deb77d0fd7b2"
 },
 "ru/texnika/noutbuki-kompyutery-namangan/index.html": {
-"date": "2026-12-25",
-"hash": "078b441dcdd301443be919da1320a235a06048d6"
+"date": "2026-12-26",
+"hash": "409987c39445067d677a537e5dd57466b06b733e"
 },
 "ru/texnika/noutbuki-kompyutery-tashkent/index.html": {
-"date": "2026-12-25",
-"hash": "1fff0ec920be2cdcb0bac22ff66de438870107ae"
+"date": "2026-12-26",
+"hash": "cff5790c101ca4d0cd196ad9578d5cd6aeeb325a"
 },
 "ru/texnika/noutbuki-kompyutery/index.html": {
-"date": "2026-12-25",
-"hash": "51605bad49006fd0b9b33dcc21e0b0396df4870c"
+"date": "2026-12-26",
+"hash": "1063dad9a8e56e4291a47124fdc7bb69553fe179"
 },
 "ru/texnika/noutbuki-lenovo/index.html": {
-"date": "2026-12-25",
-"hash": "2b22df839dd6351e680c328820240da70b893127"
+"date": "2026-12-26",
+"hash": "fadd71f6c155a7761d2d2943804203d35d036ca9"
 },
 "ru/texnika/noutbuki-macbook/index.html": {
-"date": "2026-12-25",
-"hash": "e970acca5a3b6fadecb4eb2876b3843f5794e2f2"
+"date": "2026-12-26",
+"hash": "340d80dce88897bc8f6df9e8e16f67dd621ffb8d"
 },
 "ru/texnika/oborudovanie-andizhan/index.html": {
-"date": "2026-12-25",
-"hash": "ea287423bf7201e37bd500dc82103cec2c824846"
+"date": "2026-12-26",
+"hash": "093b1960eb30180c0f58f2c9e98b7e3d9a793603"
 },
 "ru/texnika/oborudovanie/index.html": {
-"date": "2026-12-25",
-"hash": "8f86b6963d72a4360a0b86d03d42bae954f4bc10"
+"date": "2026-12-26",
+"hash": "306e23c5a3c0a25724e7d85ebe18861daa28a43e"
 },
 "ru/texnika/planshety/index.html": {
 "date": "2026-12-25",
 "hash": "45383254ba5d78c0ba2c51bbf2bc584380c7c48f"
+},
+"ru/texnika/poco/index.html": {
+"date": "2026-12-26",
+"hash": "c80da023afd01bdd1000dff459f0bfd489d930d2"
 },
 "ru/texnika/pristavki/index.html": {
 "date": "2026-12-25",
 "hash": "f1cad0fccd47fe4719f4fb9ba36d6190aff2f499"
 },
 "ru/texnika/pylesosy/index.html": {
-"date": "2026-12-25",
-"hash": "0a04ef2cd239daebcb686e4ee0e167dc8fdbcb00"
+"date": "2026-12-26",
+"hash": "9eb44b770ee2a189206e24192d553f6b49419b49"
 },
 "ru/texnika/redmi-note/index.html": {
-"date": "2026-12-25",
-"hash": "a934ebeab191eb8f968acc8c35b91c55d1ec78e0"
+"date": "2026-12-26",
+"hash": "95782e5bcaa4e46b66b4095d1d495c83bdcde3e9"
 },
 "ru/texnika/redmi-xiaomi-andizhan/index.html": {
-"date": "2026-12-25",
-"hash": "06f49cf003c32558885ae94c477539c078078860"
+"date": "2026-12-26",
+"hash": "2bcab07e0added430daf8728e75d7bc5d14be96e"
 },
 "ru/texnika/redmi-xiaomi-fergana/index.html": {
-"date": "2026-12-25",
-"hash": "6782400d1fc78da0488f39f3a42ad76c98cdff22"
+"date": "2026-12-26",
+"hash": "1e23213a568d62537c32baa4601b878b94dd780e"
+},
+"ru/texnika/redmi-xiaomi-namangan/index.html": {
+"date": "2026-12-26",
+"hash": "775ae8d444d56fd81c4fc107e498d3ff5a32c7e6"
 },
 "ru/texnika/redmi-xiaomi-tashkent/index.html": {
-"date": "2026-12-25",
-"hash": "104ff6dbd9605f2f49b79ff85d337a426365c8da"
+"date": "2026-12-26",
+"hash": "a13494be518533052443536e4f6e2955b12b2f27"
 },
 "ru/texnika/redmi-xiaomi/index.html": {
-"date": "2026-12-25",
-"hash": "a02114b86ac0b6284a2dffaf8539ca645b212887"
+"date": "2026-12-26",
+"hash": "d967d99def466d8546b3864f8f540ec248908de3"
 },
 "ru/texnika/remont-kondicionerov/index.html": {
 "date": "2026-12-25",
@@ -713,76 +741,76 @@
 "hash": "51e7902b8723326bcfab7d9b44ce0b44c3892cca"
 },
 "ru/texnika/samsung-andizhan/index.html": {
-"date": "2026-12-25",
-"hash": "0760bd24545f62028bb9d77c462ee90efc0c70ad"
+"date": "2026-12-26",
+"hash": "3c80892b6c0d1f1e6b9898780a99bdc9d57a4bff"
 },
 "ru/texnika/samsung-fergana/index.html": {
 "date": "2026-12-25",
 "hash": "6b8a973de10edf8b4cb0c70f7d2c6f5dac9f432b"
 },
 "ru/texnika/samsung-galaxy-a/index.html": {
-"date": "2026-12-25",
-"hash": "887235b8ce914b092ce2c69a582540c11d15eca2"
+"date": "2026-12-26",
+"hash": "153c3c4fb2e246034a4ca7bce90ce19bbd125fee"
 },
 "ru/texnika/samsung-galaxy-s/index.html": {
-"date": "2026-12-25",
-"hash": "c7c6c7d143d37f1f652d00c1ded8c6eb248d9d65"
+"date": "2026-12-26",
+"hash": "db31a96d5077c0fb42e23ff5e7d70c2f0a1a06bf"
 },
 "ru/texnika/samsung-namangan/index.html": {
-"date": "2026-12-25",
-"hash": "3ac9fa50c034112c43b9142fea9093deec7ff1cf"
+"date": "2026-12-26",
+"hash": "da7d590a008a18f7eb90a291d4dcd383d237a6dd"
 },
 "ru/texnika/samsung-tashkent/index.html": {
-"date": "2026-12-25",
-"hash": "cdb50b7528e122fd5746d4e7017258f9cf556250"
+"date": "2026-12-26",
+"hash": "daaec6c6e98e071a01d73dbfc605222205fecefe"
 },
 "ru/texnika/samsung/index.html": {
-"date": "2026-12-25",
-"hash": "98d3a40f5767a94d92c838e397519c97e8b40968"
+"date": "2026-12-26",
+"hash": "008f0b12b5f8a93291325b4b48eb38fda2e50e78"
 },
 "ru/texnika/spectehnika-tashkent/index.html": {
 "date": "2026-12-25",
 "hash": "14d3471edc9e82866d45d1fd3ebaf982b00b6a42"
 },
 "ru/texnika/spectehnika/index.html": {
-"date": "2026-12-25",
-"hash": "ffdddff1189ff0865a5ed57fc9245c69252d985d"
+"date": "2026-12-26",
+"hash": "53f1fd7cbb40b05a86cf5b22e1b27e174784f733"
 },
 "ru/texnika/stiralnye-mashiny-tashkent/index.html": {
 "date": "2026-12-25",
 "hash": "41106373f0fc0607a7d818f9b875022b0e6a59c3"
 },
 "ru/texnika/stiralnye-mashiny/index.html": {
-"date": "2026-12-25",
-"hash": "5f65dc740db5e727079b20ef8e51fd86467f23d6"
+"date": "2026-12-26",
+"hash": "ad4bb15de36c24b2d79d14d74575fb081af2440f"
 },
 "ru/texnika/telefony-andizhan/index.html": {
-"date": "2026-12-25",
-"hash": "1df0f6ee1968f5f5c33825ddd4355bf9ddb78afa"
+"date": "2026-12-26",
+"hash": "16e905f076a5cfb643de365722e95b37f1c69504"
 },
 "ru/texnika/telefony-buhara/index.html": {
-"date": "2026-12-25",
-"hash": "53d1e906afc870da05b9f4ef7e36c8ef4f68016f"
+"date": "2026-12-26",
+"hash": "6619b4388d99c9773347fac86ff9d156b5ff23ce"
 },
 "ru/texnika/telefony-fergana/index.html": {
-"date": "2026-12-25",
-"hash": "e64497bcd47ccb0cfc917ffb2c8ac24898340975"
+"date": "2026-12-26",
+"hash": "64c4a87f107ccd34f8b03efaf1f12a9eecdbe995"
 },
 "ru/texnika/telefony-karshi/index.html": {
-"date": "2026-12-25",
-"hash": "c0f72f5a5f52af8f0f54fe7a72fbdc2741227938"
+"date": "2026-12-26",
+"hash": "efc7c1581c76a13214744d52a9d86e3352543dd1"
 },
 "ru/texnika/telefony-namangan/index.html": {
-"date": "2026-12-25",
-"hash": "89a1525f0a20a488851e88f2d714c4e97dc82097"
+"date": "2026-12-26",
+"hash": "6f707f8de64fbd24b2c5c7385096b1fdc1940dd6"
 },
 "ru/texnika/telefony-navoi/index.html": {
 "date": "2026-12-25",
 "hash": "df3f353fecca2e475674a31359917a2c040d6850"
 },
 "ru/texnika/telefony-tashkent/index.html": {
-"date": "2026-12-25",
-"hash": "bac405e28106af8435a9bb7f53c642e6fab8d16e"
+"date": "2026-12-26",
+"hash": "ae2269eddf6089b784d312df740220c01eb5073d"
 },
 "ru/texnika/telefony-termez/index.html": {
 "date": "2026-12-25",
@@ -793,8 +821,8 @@
 "hash": "12105226bc4c0b23912ebbd9883b6c1df99e54fd"
 },
 "ru/texnika/telefony/index.html": {
-"date": "2026-12-25",
-"hash": "b5b5404a7853f2e78409d9529e84680a946aa0d5"
+"date": "2026-12-26",
+"hash": "0bd9a17b270b7ee9eb659a0b72dfef17bba19312"
 },
 "ru/texnika/televizory/index.html": {
 "date": "2026-12-25",
@@ -1257,8 +1285,8 @@
 "hash": "3fc58a84f1467ac682ff7a494c694b8f9c6ed310"
 },
 "uz/material/index.html": {
-"date": "2026-12-25",
-"hash": "0a53cc16ca4dd43785b508e718ba66f7683e0a81"
+"date": "2026-12-26",
+"hash": "a18852cc29028b220ef46ad5a3b0c3b96c2d78e0"
 },
 "uz/material/kafel-fargona/index.html": {
 "date": "2026-12-25",
@@ -1409,8 +1437,8 @@
 "hash": "af7dd0a431a177fd69f63d4087177cbbea659a1c"
 },
 "uz/mebel/index.html": {
-"date": "2026-12-25",
-"hash": "4c3f8291a5a01a28dc8fe72cfbb3b528819930f6"
+"date": "2026-12-26",
+"hash": "dd89c08fdcf17e973258b33bd4e4f04388f8718b"
 },
 "uz/mebel/karavot-andijon/index.html": {
 "date": "2026-12-25",
@@ -1461,8 +1489,8 @@
 "hash": "659f1854f930de6f9284bd5f14084e2ef3aa9986"
 },
 "uz/mebel/kreslo/index.html": {
-"date": "2026-12-25",
-"hash": "566d967b4add0b6b7f53fc73281f66bcb6bea49c"
+"date": "2026-12-26",
+"hash": "9c51a0f9de2171133e711675858cd0eebab25813"
 },
 "uz/mebel/kromka-stanok-fargona/index.html": {
 "date": "2026-12-25",
@@ -1549,16 +1577,16 @@
 "hash": "a17c7abc8aa46deb619ec875216282e1d0767a7f"
 },
 "uz/mebel/oshxona-mebeli-andijon/index.html": {
-"date": "2026-12-25",
-"hash": "22a99ff1c044bbc529b568b7eef12552dc968b23"
+"date": "2026-12-26",
+"hash": "3bb19cb85b03311794d38556c89653a61d6b1b1a"
 },
 "uz/mebel/oshxona-mebeli-toshkent/index.html": {
 "date": "2026-12-25",
 "hash": "d9c548aba0d1555191de651305bce5b97d092027"
 },
 "uz/mebel/oshxona-mebeli/index.html": {
-"date": "2026-12-25",
-"hash": "6a6ddf871d4ea74fbb6596e8a3689725cd646fcb"
+"date": "2026-12-26",
+"hash": "8874ffaf0ce69c22fe33ac6d468aa45ccfde0e2d"
 },
 "uz/mebel/oshxona-ugologi/index.html": {
 "date": "2026-12-25",
@@ -1593,12 +1621,12 @@
 "hash": "12f941e9ac2ecbe2b646b96447af9e61d7f1a761"
 },
 "uz/mebel/shkaf-toshkent/index.html": {
-"date": "2026-12-25",
-"hash": "5cacc255b3f4f5e38a066c36d7b8fee5bb016cb8"
+"date": "2026-12-26",
+"hash": "204eaab0e46b201fa5c77cf91f450bb99d56a7bb"
 },
 "uz/mebel/shkaf/index.html": {
-"date": "2026-12-25",
-"hash": "b4a63c2100cfdcf3d03c67face54694ce74e3a1f"
+"date": "2026-12-26",
+"hash": "d12a6d59d2b8c9f82f08b976d59c2fd99f56af54"
 },
 "uz/mebel/stenka-stellaj-andijon/index.html": {
 "date": "2026-12-25",
@@ -1673,8 +1701,8 @@
 "hash": "bdec3662040eda6cd809c2280d13d48b1f185c05"
 },
 "uz/mebel/yotoqxona-mebeli-andijon/index.html": {
-"date": "2026-12-25",
-"hash": "3e5fdbe74f5b8bd01dd7113ce68a6dbef607d1b2"
+"date": "2026-12-26",
+"hash": "069be5dbbdf6445a920d5ec1ae654db5c9df079e"
 },
 "uz/mebel/yotoqxona-mebeli-buxoro/index.html": {
 "date": "2026-12-25",
@@ -1709,12 +1737,12 @@
 "hash": "8ab618209c5e92f1dfdf45a6c486b54c265f3e78"
 },
 "uz/mebel/yotoqxona-mebeli/index.html": {
-"date": "2026-12-25",
-"hash": "d35fdd5c92fe5efeb514d5c74c69d479d04d4724"
+"date": "2026-12-26",
+"hash": "a753585689cfdeac59fdc24a1b20691564c33d4c"
 },
 "uz/texnika/changyutgich/index.html": {
-"date": "2026-12-25",
-"hash": "d0b33a08a1b97c3307add45751e9e5e070f83610"
+"date": "2026-12-26",
+"hash": "8037d58915cd821066e427940e4645d776cc3f45"
 },
 "uz/texnika/dazmol/index.html": {
 "date": "2026-12-25",
@@ -1728,113 +1756,129 @@
 "date": "2026-12-25",
 "hash": "6b569717fe4d337509258a82a618452507ea2ad5"
 },
+"uz/texnika/honor-andijon/index.html": {
+"date": "2026-12-26",
+"hash": "f082f38a402d4db6ab11ddb128dd66a35610717d"
+},
 "uz/texnika/honor/index.html": {
-"date": "2026-12-25",
-"hash": "cb4092d91e98c8767a8e1800d42bf95370f40469"
+"date": "2026-12-26",
+"hash": "9f99aa6069dd2caefbc282a47b387d033bb8457f"
 },
 "uz/texnika/index.html": {
-"date": "2026-12-25",
-"hash": "af1a99b50181fe0fdc963fbeb3d0486a49328ec7"
+"date": "2026-12-26",
+"hash": "c04d53dc5fa627327b78e868a83d8bc1f2e7435c"
 },
 "uz/texnika/iphone-11-pro/index.html": {
-"date": "2026-12-25",
-"hash": "9fb71727cbbbfd48eafadef34698c0302b2d447b"
+"date": "2026-12-26",
+"hash": "af485307cd4c214da22a1336ef514ae340144944"
 },
 "uz/texnika/iphone-11/index.html": {
-"date": "2026-12-25",
-"hash": "d6231d22135e8044d92a417f8b01c884eecabcf1"
+"date": "2026-12-26",
+"hash": "ec8ccb02d3ba125216ca92c50424908302e9e429"
 },
 "uz/texnika/iphone-12-pro/index.html": {
-"date": "2026-12-25",
-"hash": "ccacebd029cf518d99cc3e3b56dedc10cdceb7a8"
+"date": "2026-12-26",
+"hash": "4bd296db0ffcfd991f8b44cb02a507fbf9b8f0ba"
 },
 "uz/texnika/iphone-12/index.html": {
-"date": "2026-12-25",
-"hash": "7a1b8a7546d3d4db09d012c1576ad0336b8b8ae7"
+"date": "2026-12-26",
+"hash": "a9b021db3b06850d329dd74fc91617fdba039965"
 },
 "uz/texnika/iphone-13-pro-max/index.html": {
-"date": "2026-12-25",
-"hash": "d330037422f4b42ca26f41155568bccd679bae17"
+"date": "2026-12-26",
+"hash": "fa0f31b7f553f3c84f6d970640b51f5dbaf9fdbf"
 },
 "uz/texnika/iphone-13-pro/index.html": {
-"date": "2026-12-25",
-"hash": "d0200bfca2d68157696406ef6874b1fa933f9cb8"
+"date": "2026-12-26",
+"hash": "48f95e3668eaebfccf61df8ebbf5acb68a006c4b"
 },
 "uz/texnika/iphone-13/index.html": {
-"date": "2026-12-25",
-"hash": "315f3bfcf3d63fe3b338639855cb69ef5b767662"
+"date": "2026-12-26",
+"hash": "9c4dedf6b117c0430afb29c173881528843cf070"
 },
 "uz/texnika/iphone-14-pro-max/index.html": {
-"date": "2026-12-25",
-"hash": "1a1a1778f2826e43eab8a4192a7c33ab5fc86fae"
+"date": "2026-12-26",
+"hash": "9a00190e3dc81212d6a0788bd2dc3f991dcdea42"
 },
 "uz/texnika/iphone-14-pro/index.html": {
-"date": "2026-12-25",
-"hash": "929bb8f242bb5869162b8061ff533af6d56c5c7f"
+"date": "2026-12-26",
+"hash": "9807a2cffe91f3e397484caf833e21cc5fa0dd37"
 },
 "uz/texnika/iphone-15-pro-max/index.html": {
-"date": "2026-12-25",
-"hash": "391723f3b01de980923d6ac0ebd75d96e100c230"
+"date": "2026-12-26",
+"hash": "6dad72493f9dfc24695f7848f750571f23972e24"
 },
 "uz/texnika/iphone-15-pro/index.html": {
-"date": "2026-12-25",
-"hash": "ea03241a997b26d8202a3e038a816e0ab712ff45"
+"date": "2026-12-26",
+"hash": "f0d89c0f2f4c27b12e0dadf02c8c2cce6b01ccb4"
+},
+"uz/texnika/iphone-15/index.html": {
+"date": "2026-12-26",
+"hash": "9fc2d909c05858d58cd79a8c78537032b3bbf503"
 },
 "uz/texnika/iphone-16-pro-max/index.html": {
-"date": "2026-12-25",
-"hash": "0370286f9e4ba01bbfd15193fd0f833ea753552e"
+"date": "2026-12-26",
+"hash": "77edb97db3fd7209f25f051f65102d925f48c587"
 },
 "uz/texnika/iphone-16-pro/index.html": {
-"date": "2026-12-25",
-"hash": "b4458d102269ef9bebcb80735f458b7278c2f508"
+"date": "2026-12-26",
+"hash": "5cf48473c925977dddb23433b15b3f49395d82fa"
 },
 "uz/texnika/iphone-17-pro-max/index.html": {
-"date": "2026-12-25",
-"hash": "179379c6d1e3b254320afd4c88c850bd28794d1e"
+"date": "2026-12-26",
+"hash": "f6a0d822c1a739c5d12e69ca3dcd75d310ed08c2"
 },
 "uz/texnika/iphone-17-pro/index.html": {
-"date": "2026-12-25",
-"hash": "d25c49113933dc817356c58994742e2efae68dbb"
+"date": "2026-12-26",
+"hash": "3223392e83cb8f18c9af6baebe4dda518479d087"
+},
+"uz/texnika/iphone-18-pro-max/index.html": {
+"date": "2026-12-26",
+"hash": "5168fcee2cbe3bf8a8d9767da316b87d1affcf3b"
 },
 "uz/texnika/iphone-andijon/index.html": {
-"date": "2026-12-25",
-"hash": "b6f1ef10058d235f6a313d4f7cc753db2d70308f"
+"date": "2026-12-26",
+"hash": "bafc138d8d315d8ac967fa2e30bca932f28389d4"
+},
+"uz/texnika/iphone-buxoro/index.html": {
+"date": "2026-12-26",
+"hash": "04ed2aff07be629ca0c4c6f12b069f4eed169b4a"
 },
 "uz/texnika/iphone-fargona/index.html": {
-"date": "2026-12-25",
-"hash": "1eb23e09481e9817b5d41adbe4b73073220d6717"
+"date": "2026-12-26",
+"hash": "adf60ebe166b6b4f2cc17fa991026deba0d6248d"
 },
 "uz/texnika/iphone-namangan/index.html": {
-"date": "2026-12-25",
-"hash": "46d7aa49b0fb1e0a2eab8bf86c5d2d7e6aad28d3"
+"date": "2026-12-26",
+"hash": "34789fa3e6730094c53e3f234013087b3ad90c2f"
 },
 "uz/texnika/iphone-qarshi/index.html": {
-"date": "2026-12-25",
-"hash": "9153894ac0981e29e3dcec416a42caca00d451dc"
+"date": "2026-12-26",
+"hash": "3b2d89bb09ce9a6f5c173c933069d236ef6a5635"
 },
 "uz/texnika/iphone-termiz/index.html": {
-"date": "2026-12-25",
-"hash": "b5938d4535ac540f6a55666ef37ba7b6d010429d"
+"date": "2026-12-26",
+"hash": "3ba4595ea71a96ec4ad97f721f3d6ed07086c170"
 },
 "uz/texnika/iphone-toshkent/index.html": {
-"date": "2026-12-25",
-"hash": "b075669c4d7e77cfc6f5ab3eaf7e29214e590a59"
+"date": "2026-12-26",
+"hash": "6ff76e27f912720d2fd70629164fa34db128cb2a"
 },
 "uz/texnika/iphone-urganch/index.html": {
-"date": "2026-12-25",
-"hash": "2d293e7226b4b959f60f5f6a64d59619a3568897"
+"date": "2026-12-26",
+"hash": "e193103425be6699384d645cb165614eb8dedc86"
 },
 "uz/texnika/iphone/index.html": {
-"date": "2026-12-25",
-"hash": "a2598d41db03908837b597fb4383b37508c66505"
+"date": "2026-12-26",
+"hash": "1cd2490d666079ba4e4d8f4383fa33ffee8d65bc"
 },
 "uz/texnika/kichik-texnika-toshkent/index.html": {
 "date": "2026-12-25",
 "hash": "81530f3439f2a66724267b6c26b0f90c5ebc899e"
 },
 "uz/texnika/kichik-texnika/index.html": {
-"date": "2026-12-25",
-"hash": "7c374285eaa1f70ee30e3121f736b9a0767c4ce3"
+"date": "2026-12-26",
+"hash": "c9aa545b9d633d772c45b016b90b745e51d2c41d"
 },
 "uz/texnika/kir-mashina-tamiri/index.html": {
 "date": "2026-12-25",
@@ -1845,8 +1889,8 @@
 "hash": "d6454b51142411965a93f28c6a348489a019b6d0"
 },
 "uz/texnika/kir-yuvish-mashinasi/index.html": {
-"date": "2026-12-25",
-"hash": "a6bc3c6779c7813883249c3a424ea66cdbd49490"
+"date": "2026-12-26",
+"hash": "e7027e42beec8d798ddcb1ececd6babf0cc96022"
 },
 "uz/texnika/konditsioner-xizmati/index.html": {
 "date": "2026-12-25",
@@ -1861,56 +1905,60 @@
 "hash": "cd02493e8eb1314dfc45d9c29f42d074c8b3589e"
 },
 "uz/texnika/maxsus-texnika/index.html": {
-"date": "2026-12-25",
-"hash": "3129c61090c80f4388fe2737787cb5fc618487b2"
+"date": "2026-12-26",
+"hash": "458a9175de6f04d186ccce39ae45405b0f91e0a8"
 },
 "uz/texnika/mikrotolqinli-pech/index.html": {
 "date": "2026-12-25",
 "hash": "d98d6c1a4bbf452d726036d5924ec086a2ac8d01"
 },
 "uz/texnika/muzlatgich/index.html": {
-"date": "2026-12-25",
-"hash": "274530a9b0676221279fa110c131dcc8cec26b1a"
+"date": "2026-12-26",
+"hash": "f4438c102cd7874ab29cf0b76ce3b08f854e9d69"
 },
 "uz/texnika/noutbuk-acer/index.html": {
-"date": "2026-12-25",
-"hash": "f981d8f26937d465e89542cd9165207eab7d074b"
+"date": "2026-12-26",
+"hash": "da84e5d5533caa9e9b4b809039494f7eebf2652e"
+},
+"uz/texnika/noutbuk-asus/index.html": {
+"date": "2026-12-26",
+"hash": "8cd8879d66ff634b9027ebf019a6a23309bf4d03"
 },
 "uz/texnika/noutbuk-hp/index.html": {
-"date": "2026-12-25",
-"hash": "070f2c971f8e1b9ef50e935cfca7220457805ca3"
+"date": "2026-12-26",
+"hash": "fc2f1f23fa015891f35f252d0e0bc5144e07e5b9"
 },
 "uz/texnika/noutbuk-kompyuter-andijon/index.html": {
-"date": "2026-12-25",
-"hash": "86d2d330fcca3d580b3639a389fd691adc7bbde8"
+"date": "2026-12-26",
+"hash": "9a6c299f00f0b253c73c0d4eb4f21ed410c71ff2"
 },
 "uz/texnika/noutbuk-kompyuter-fargona/index.html": {
-"date": "2026-12-25",
-"hash": "29bd219382094e996bac6a8bb19762c0551766b9"
+"date": "2026-12-26",
+"hash": "836b49ee90d2df089c51a8bcfc2e3b016e88b4f6"
 },
 "uz/texnika/noutbuk-kompyuter-jizzax/index.html": {
-"date": "2026-12-25",
-"hash": "74313e21d130179ea73f44bd1640850cf56c8ab2"
+"date": "2026-12-26",
+"hash": "b20a0e2a78b254e5e110593fcd6512397c688b85"
 },
 "uz/texnika/noutbuk-kompyuter-namangan/index.html": {
-"date": "2026-12-25",
-"hash": "c2f725de6c6ce6cef6869407e9da3220923eef6e"
+"date": "2026-12-26",
+"hash": "443c04e178d8df9f4865739a4c615853be7641fa"
 },
 "uz/texnika/noutbuk-kompyuter-toshkent/index.html": {
-"date": "2026-12-25",
-"hash": "aed0a602b5875dc03225c3ac5db52f86029de950"
+"date": "2026-12-26",
+"hash": "96aafaf7af2df3cbb3331980b9b63b2bb9c566c9"
 },
 "uz/texnika/noutbuk-kompyuter/index.html": {
-"date": "2026-12-25",
-"hash": "47741a6fba0e6781035bef45d4c7d286d06c86bc"
+"date": "2026-12-26",
+"hash": "b9129ab4c170ae69f09cb11c05c93f981e18d479"
 },
 "uz/texnika/noutbuk-lenovo/index.html": {
-"date": "2026-12-25",
-"hash": "10d89bfc05d3c73ff379fb3f8b5d5c9b667e39d7"
+"date": "2026-12-26",
+"hash": "b7263f3b82b0ee09ebfcbd734e87dd4372a8ca63"
 },
 "uz/texnika/noutbuk-macbook/index.html": {
-"date": "2026-12-25",
-"hash": "d76f1e3d5b714d25250e5e2c223172748e848701"
+"date": "2026-12-26",
+"hash": "da67f98f07b715c424db02fa8c86bbb9f0348fa7"
 },
 "uz/texnika/oyin-pristavkasi/index.html": {
 "date": "2026-12-25",
@@ -1920,117 +1968,125 @@
 "date": "2026-12-25",
 "hash": "dfa9018c9600954e09eb75ae8ea4a40e1157b8e2"
 },
+"uz/texnika/poco/index.html": {
+"date": "2026-12-26",
+"hash": "2b99b2233e4ec5a730bcd3ee036dde42e8911df9"
+},
 "uz/texnika/redmi-note/index.html": {
-"date": "2026-12-25",
-"hash": "63e34fc9682e3b9296c394285d62a5bb47ddc911"
+"date": "2026-12-26",
+"hash": "34e0b1ce881c509714f41da4ee2c2d038fef8a05"
 },
 "uz/texnika/redmi-xiaomi-andijon/index.html": {
-"date": "2026-12-25",
-"hash": "a42a14886f12b43429aef419d85c9423bb3252e1"
+"date": "2026-12-26",
+"hash": "ae1fd9bf33b2e28ddf3a842252a259b9be00ae1d"
 },
 "uz/texnika/redmi-xiaomi-fargona/index.html": {
-"date": "2026-12-25",
-"hash": "e6e354e91d9809d00f85828934aa9452b5b805e5"
+"date": "2026-12-26",
+"hash": "727facdc806cd625be9675c4d9e0f6c067d1912d"
+},
+"uz/texnika/redmi-xiaomi-namangan/index.html": {
+"date": "2026-12-26",
+"hash": "2087ca9b4cff4945ff28cb3c731799f96e1ac3e5"
 },
 "uz/texnika/redmi-xiaomi-toshkent/index.html": {
-"date": "2026-12-25",
-"hash": "e5cf8b050d8b633b8ae34fb229602b425c23a732"
+"date": "2026-12-26",
+"hash": "8c18241f3eab279394eb8105c0608fc7da9d97df"
 },
 "uz/texnika/redmi-xiaomi/index.html": {
-"date": "2026-12-25",
-"hash": "eccd9bac125e3321856fa97862637fb50c2b56ee"
+"date": "2026-12-26",
+"hash": "73b08ac67886b4cea4ffe5aa116f16bd566874fe"
 },
 "uz/texnika/samsung-andijon/index.html": {
-"date": "2026-12-25",
-"hash": "a65aa85ab6beddafa5f9b921c049f6ab2ac04d95"
+"date": "2026-12-26",
+"hash": "42c6365ec67249099df1ae3e18e9c8f345b31509"
 },
 "uz/texnika/samsung-fargona/index.html": {
 "date": "2026-12-25",
 "hash": "99c1d2a4d149de1b32e7ed821497329ebef31d12"
 },
 "uz/texnika/samsung-galaxy-a/index.html": {
-"date": "2026-12-25",
-"hash": "0ce2f3f9e51f5203ee9d91029cca60edfb788874"
+"date": "2026-12-26",
+"hash": "f42f21eefa72e45c18556af20e47b8a9c3673e03"
 },
 "uz/texnika/samsung-galaxy-s/index.html": {
-"date": "2026-12-25",
-"hash": "b03b66caaf21ca1c637aaceb557a5c866b7d7130"
+"date": "2026-12-26",
+"hash": "9e6faa08167e79c44030593f63fb0bdca444a8a7"
 },
 "uz/texnika/samsung-namangan/index.html": {
-"date": "2026-12-25",
-"hash": "b11840253444d21f52cc2da6d85aecb689089a73"
+"date": "2026-12-26",
+"hash": "fc9256ec0df85ea66be033f5803ae6bbc6dfd246"
 },
 "uz/texnika/samsung-toshkent/index.html": {
-"date": "2026-12-25",
-"hash": "30c529bc87fa8bde06ac96a93eaa18428284f611"
+"date": "2026-12-26",
+"hash": "461f048ab05b7e9d19d4f9ff157462a330008b5e"
 },
 "uz/texnika/samsung/index.html": {
-"date": "2026-12-25",
-"hash": "1b6ea254c547ee0b651d8bacb83d7c32e69c7532"
+"date": "2026-12-26",
+"hash": "f9beedecf56fab696d2f0f5a6ffda3ef5432048d"
 },
 "uz/texnika/suv-kuleri/index.html": {
 "date": "2026-12-25",
 "hash": "1be93de7c4376b0ccb42ce07ef2157c3e2c15f30"
 },
 "uz/texnika/telefon-andijon/index.html": {
-"date": "2026-12-25",
-"hash": "0065619ba346ad77520c8c0552aba6f4bc683ed7"
+"date": "2026-12-26",
+"hash": "807f5ed8a1e66eb1414c37bed2554394c5c86dfc"
 },
 "uz/texnika/telefon-buxoro/index.html": {
-"date": "2026-12-25",
-"hash": "db2e543375039f7643d14f8d99b82dcc6af1bace"
+"date": "2026-12-26",
+"hash": "97e2f72e7f33ff5a11fdcf821e96874bc8549e6d"
 },
 "uz/texnika/telefon-fargona/index.html": {
-"date": "2026-12-25",
-"hash": "73cec199fe1e5d092af8125e0ffe214c12d9fb8b"
+"date": "2026-12-26",
+"hash": "30ab201b8c21b40c3fcc5743cd5621958fcd273f"
 },
 "uz/texnika/telefon-namangan/index.html": {
-"date": "2026-12-25",
-"hash": "70125aeb38a8629aa6d2e12494d331f50e4fc688"
+"date": "2026-12-26",
+"hash": "bf02fba6a2d8763bc0a9e2522ae8242fdc5549bc"
 },
 "uz/texnika/telefon-navoiy/index.html": {
 "date": "2026-12-25",
 "hash": "581572eca97e2e4af7291f318b9d38ca6fc7c0df"
 },
 "uz/texnika/telefon-qarshi/index.html": {
-"date": "2026-12-25",
-"hash": "2bd1671777b4e399b3a64c40758d50b81f53f797"
+"date": "2026-12-26",
+"hash": "f06f771a3bae8710ed5befb7845d9050dbca0221"
 },
 "uz/texnika/telefon-termiz/index.html": {
 "date": "2026-12-25",
 "hash": "4e4eeb710ead7c09fc8d989d6d2f9a837be709f7"
 },
 "uz/texnika/telefon-toshkent/index.html": {
-"date": "2026-12-25",
-"hash": "5fa43c5ec04011632a18c3c8d24fb8058e3b5803"
+"date": "2026-12-26",
+"hash": "9ee753952b72b37fa024a5822d8c8f61facc2b59"
 },
 "uz/texnika/telefon-urganch/index.html": {
 "date": "2026-12-25",
 "hash": "28d7a50dfbb0df72149ac97741b3ada62e10b6e4"
 },
 "uz/texnika/telefon/index.html": {
-"date": "2026-12-25",
-"hash": "77eac62fdb9b49af925195d22a02d6a8b16e2625"
+"date": "2026-12-26",
+"hash": "81265e10a22f049c379440ebaf52037b1ad49e67"
 },
 "uz/texnika/televizor/index.html": {
 "date": "2026-12-25",
 "hash": "b803b526daeaa1f87b928b00b42005eeb3f7a9d8"
 },
 "uz/texnika/uskunalar-andijon/index.html": {
-"date": "2026-12-25",
-"hash": "555e37d9f41cafc706897c2f492478491d6fbd3d"
+"date": "2026-12-26",
+"hash": "8cace39ddd040fe03419e945e8ef449efbab092a"
 },
 "uz/texnika/uskunalar/index.html": {
-"date": "2026-12-25",
-"hash": "537395bc2ebe51ca7345d50770860c46632af9c2"
+"date": "2026-12-26",
+"hash": "93f0e2a6e27e0cf66807f5fe571b51b623682086"
 },
 "uz/texnika/yirik-texnika-toshkent/index.html": {
-"date": "2026-12-25",
-"hash": "e36c8f35fb9afcde89a8bc85a316aedbda74edef"
+"date": "2026-12-26",
+"hash": "8f3373d76bd248ae0f2fa36627d5719c85097de0"
 },
 "uz/texnika/yirik-texnika/index.html": {
-"date": "2026-12-25",
-"hash": "e6946b4de686a4ceec94639a62bc30884d1d459b"
+"date": "2026-12-26",
+"hash": "1cee261674bf10e611cdb1b131f67742b3554968"
 },
 "uz/tg-bozor/akvarium-namangan/index.html": {
 "date": "2026-12-25",
