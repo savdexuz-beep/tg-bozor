@@ -253,6 +253,9 @@
   if (!S.user.name && tgUser) S.user.name = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ');
   const KEYC = V2 ? 'bozor_' + MK.id + '_cat_v1' : 'tgbozor_cat_v1';
   const save = () => { const v = JSON.stringify(S); try { localStorage.setItem(KEY, v); } catch (e) { try { localStorage.removeItem(KEYC); localStorage.setItem(KEY, v); } catch (x) {} } };
+  // пришли со страницы поиска: базар продолжает на её языке; метка уходит из адреса, чтобы не спорить с кнопками UZ/RU
+  const lgq = (/[?&]lang=(uz|ru)(?=&|$)/.exec(location.search) || [])[1];
+  if (lgq) { S.lang = lgq; save(); try { const u = new URL(location.href); u.searchParams.delete('lang'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (x) {} }
   const t = (k) => T[S.lang][k] || T.ru[k] || k;
   const L = (o) => (o && (o[S.lang] || o.ru || o.uz)) || '';
   // «Sariq / жёлтый», «Toshkent. / Ташкент.»: one side Latin, the other Cyrillic — show the part of the UI language; data and orders keep the whole string
@@ -1222,9 +1225,11 @@
       (say ? '<div class="pcs">' + say + '</div>' : '') + '<div class="small muted">' + (uz ? 'Xotirasi va holati har xil, tavsifni solishtiring' : 'Память и состояние разные, сравните описания') + '</div>' +
       '<button class="chip" data-go="#same/' + p.id + '">' + (uz ? x.n + ' ta e’lonni solishtirish' : 'Сравнить объявления: ' + x.n) + '</button></div>';
   }
+  // #same/<номер объявления> или #same/iphone-13-pro
   V.same = (id) => {
-    const p = prodById(id), m = p && modelP(p); if (!m) return header({ back: true, title: '' }) + (D.loaded && !D.wait ? goneBlock() : loading());
+    const p = prodById(id), m = p ? modelP(p) : UUID.test(id) ? '' : modelOf(id); if (!m) return header({ back: true, title: '' }) + (D.loaded && !D.wait ? goneBlock() : loading());
     const low = (x) => (x.price > 0 ? x.price : 1e15), list = D.products.filter((x) => modelP(x) === m && !x.dup).sort((a, b) => low(a) - low(b)), x = modelStat(m, id);
+    if (!list.length && (!D.loaded || D.wait || D.part)) return header({ back: true, title: m }) + loading();
     return header({ back: true, title: m }) + '<div class="sec"><div class="muted small" style="margin-bottom:8px">' + (x ? esc(cmpTxt(x)) : plural(list.length)) + (S.lang === 'uz' ? '. Avval arzonlari' : '. Сначала дешёвые') + '</div>' + pgrid(list) + '</div>' + tabbar('catalog');
   };
   // подсказка продавцу под полем цены
@@ -1789,6 +1794,10 @@
   const route = () => { const h = location.hash.replace(/^#/, ''); return !h || h.indexOf('tgWebApp') >= 0 ? 'home' : h; };
   function render() {
     let [r, a, b, b2] = route().split('/');
+    if (r === 'catalog' && b) { // #catalog/раздел/запрос: ссылка со страницы поиска; дальше адрес обычный
+      try { V._q = decodeURIComponent(b).slice(0, 60); } catch (x) {}
+      history.replaceState(history.state, '', '#catalog/' + a); b = '';
+    }
     if (r === 'chat' && !(a === 'new' ? UUID.test(b) && (!b2 || UUID.test(b2)) : UUID.test(a))) r = 'home'; // чужой формат id — на главную
     if (r === 'chat' && chatKeep(a, b)) return;
     const html = r === 'chat' ? V.chat(a, b, b2) : r === 'chats' ? V.chats() : r === 'catalog' ? V.catalog(a) : r === 'p' ? V.p(a) : r === 'same' ? V.same(a) : r === 'shop' ? V.shop(a) : r === 'shops' ? V.shops() : r === 'favs' ? V.favs() : r === 'cart' ? V.cart() : r === 'checkout' ? V.checkout() : r === 'ok' ? V.ok() :
