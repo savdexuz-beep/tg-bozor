@@ -1187,6 +1187,57 @@
   };
   // ссылка на снятое объявление: что случилось, выход в каталог и свежие объявления
   const goneBlock = () => { const l = D.products.filter((x) => !x.dup).sort(mediaFirst((a, b) => b.created - a.created)).slice(0, 4); return '<div class="empty gone">' + art('search', '🔎') + '<b>' + t('goneT') + '</b><br><br><button class="btn" data-go="#catalog">' + t('toCatalog') + '</button></div>' + (l.length ? '<div class="sec"><div class="h2">' + t('newest') + '</div>' + grid(l) + '</div>' : '') + tabbar('catalog'); };
+  // ---------- та же модель телефона: сколько просят на базаре ----------
+  const BR = { iphone: 'iPhone', samsung: 'Samsung', redmi: 'Redmi', poco: 'Poco', honor: 'Honor' };
+  // «Смартфон Iphone 13pro 128GB» → «iPhone 13 Pro»; чехол, «11pr» и незнакомое — пусто
+  const modelOf = (title) => {
+    const n = norm(title || '').replace(/[^a-z0-9+]+/g, ' ').trim(), sam = /\b(?:samsung|galaxy)\b/.test(n);
+    const x = n.replace(/^(?:(?:yangi|smartfon|telefon|apple|xiaomi|mi|samsung|galaxy) )+/, '');
+    let m = /^i ?phone ?(\d{1,2}|xs|xr|x|se) ?(pro ?max|pro ?plus|pro|plus|mini|max|air|e)?(?![a-z0-9])/.exec(x), out = '';
+    if (m) out = 'iphone ' + m[1].toUpperCase() + (m[2] ? ' ' + m[2].replace(/^pro ?(max|plus)$/, 'pro $1') : '');
+    else if (sam && (m = /^([asmfz]) ?(\d{1,2}) ?(s|e|fe)? ?(ultra|plus|\+|fe)?(?![a-z0-9])/.exec(x))) out = 'samsung ' + (m[1] + m[2]).toUpperCase() + (m[3] === 'fe' ? ' FE' : m[3] || '') + (m[4] ? ' ' + (m[4] === 'fe' ? 'FE' : m[4] === '+' ? 'plus' : m[4]) : '');
+    else if ((m = /^redmi ?(note ?)?(\d{1,2}) ?([a-z])?(?![a-z0-9]) ?(pro)? ?(plus|\+|max)?(?![a-z0-9])/.exec(x))) out = 'redmi ' + (m[1] ? 'note ' : '') + m[2] + (m[3] || '').toUpperCase() + (m[4] ? ' pro' : '') + (m[5] ? ' ' + (m[5] === '+' ? 'plus' : m[5]) : '');
+    else if ((m = /^(poco|honor) ?([a-z]?\d{1,3}[a-z]?) ?(pro|lite|plus|gt)?(?![a-z0-9])/.exec(x))) out = m[1] + ' ' + m[2].toUpperCase() + (m[3] ? ' ' + m[3] : '');
+    return out.replace(/^[a-z]+/, (w) => BR[w]).replace(/ ([a-z])/g, (_, c) => ' ' + c.toUpperCase());
+  };
+  const PHCAT = ['telefon', 'tech'];
+  const modelP = (p) => { if (p._mt !== p.ru) { p._mt = p.ru; p._m = PHCAT.includes(p.cat) && goods(p) ? modelOf(p.ru) || modelOf(p.uz) : ''; } return p._m; };
+  // цены модели: без ошибок ввода (в 2,5 раза дальше от середины); меньше пяти цен или трёх продавцов — не показываем
+  function modelStat(m, id) {
+    if (!m) return null;
+    const all = D.products.filter((x) => modelP(x) === m && !x.dup), pr = all.filter((x) => x.price > 0).map((x) => x.price).sort((a, b) => a - b), c = pr[pr.length >> 1], ok = pr.filter((v) => v >= c * 0.4 && v <= c * 2.5);
+    if (ok.length < 5 || new Set(all.map((x) => x.shop)).size < 3) return null;
+    return { m: m, n: all.length, k: ok.length, lo: ok[0], hi: ok[ok.length - 1], mid: ok[(ok.length - 1) >> 1], pr: ok, oth: all.filter((x) => x.id !== id && x.price >= c * 0.4 && x.price <= c * 2.5).map((x) => x.price) };
+  }
+  const mlnS = (v) => (v >= 1e6 ? String(Math.round(v / 1e5) / 10).replace('.', ',') + ' ' + t('mln') : Math.round(v / 1e3) + ' ' + t('th'));
+  const cmpTxt = (x) => (S.lang === 'uz' ? x.m + ': bozorda ' + mlnS(x.lo) + ' so‘mdan ' + mlnS(x.hi) + ' so‘mgacha, yarmi ' + mlnS(x.mid) + ' so‘mdan oshmaydi (' + x.k + ' ta narx)' : x.m + ' на базаре: от ' + mlnS(x.lo) + ' до ' + mlnS(x.hi) + ' сум, половина не дороже ' + mlnS(x.mid) + ' сум (цен: ' + x.k + ')');
+  function cmpBox(p) {
+    const x = modelStat(modelP(p), p.id); if (!x || x.hi <= x.lo) return '';
+    const uz = S.lang === 'uz', at = (v) => Math.round((v - x.lo) / (x.hi - x.lo) * 1000) / 10, inn = p.price >= x.lo && p.price <= x.hi, n = x.oth.length;
+    const more = x.oth.filter((v) => v > p.price).length, less = x.oth.filter((v) => v < p.price).length;
+    const say = !(p.price > 0) || !n ? '' : more >= less ? (uz ? n + ' ta boshqa e’londan ' + more + ' tasidan arzon' : 'Дешевле, чем ' + more + ' из ' + n + ' других') : (uz ? n + ' ta boshqa e’londan ' + less + ' tasidan qimmat' : 'Дороже, чем ' + less + ' из ' + n + ' других');
+    return '<div class="pcmp"><div class="pch"><b>' + esc(x.m) + (uz ? ' bozorda' : ' на базаре') + '</b><span class="small muted">' + (uz ? x.k + ' ta narx' : 'цен: ' + x.k) + '</span></div>' +
+      '<div class="pbar" aria-hidden="true">' + x.pr.map((v) => '<i style="left:' + at(v) + '%"></i>').join('') + (inn ? '<b style="left:' + at(p.price) + '%"></b>' : '') + '</div>' +
+      '<div class="pch small"><span>' + mlnS(x.lo) + '</span><span class="muted">' + (uz ? 'yarmi ' + mlnS(x.mid) + ' so‘mgacha' : 'половина до ' + mlnS(x.mid) + ' сум') + '</span><span>' + mlnS(x.hi) + '</span></div>' +
+      (say ? '<div class="pcs">' + say + '</div>' : '') + '<div class="small muted">' + (uz ? 'Xotirasi va holati har xil, tavsifni solishtiring' : 'Память и состояние разные, сравните описания') + '</div>' +
+      '<button class="chip" data-go="#same/' + p.id + '">' + (uz ? x.n + ' ta e’lonni solishtirish' : 'Сравнить объявления: ' + x.n) + '</button></div>';
+  }
+  V.same = (id) => {
+    const p = prodById(id), m = p && modelP(p); if (!m) return header({ back: true, title: '' }) + (D.loaded && !D.wait ? goneBlock() : loading());
+    const low = (x) => (x.price > 0 ? x.price : 1e15), list = D.products.filter((x) => modelP(x) === m && !x.dup).sort((a, b) => low(a) - low(b)), x = modelStat(m, id);
+    return header({ back: true, title: m }) + '<div class="sec"><div class="muted small" style="margin-bottom:8px">' + (x ? esc(cmpTxt(x)) : plural(list.length)) + (S.lang === 'uz' ? '. Avval arzonlari' : '. Сначала дешёвые') + '</div>' + pgrid(list) + '</div>' + tabbar('catalog');
+  };
+  // подсказка продавцу под полем цены
+  const cmpHint = () => { const el = document.getElementById('n_cmp'); if (!el) return; const v = (i) => (document.getElementById(i) || {}).value || '', x = modelStat(modelOf(v('n_ru')) || modelOf(v('n_uz')), ''); el.textContent = x ? cmpTxt(x) : ''; };
+  document.addEventListener('input', (e) => { if (e.target.id === 'n_ru' || e.target.id === 'n_uz') cmpHint(); });
+  // похожие: сначала та же модель, потом больше общих слов в названии, потом ближе цена
+  const twords = (p) => { if (p._wt !== p.ru) { p._wt = p.ru; p._w = [...new Set(norm(p.ru || p.uz).split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !/^\d+(?:gb|tb|sm|mm|m)?$/.test(w)))]; } return p._w; };
+  function similOf(p) {
+    const m = modelP(p), w = twords(p), sc = new Map(), near = (x) => (p.price > 0 && x.price > 0 ? Math.abs(Math.log(x.price / p.price)) : 9);
+    const list = D.products.filter((x) => x.cat === p.cat && x.shop !== p.shop && !x.dup);
+    list.forEach((x) => { const xw = twords(x); sc.set(x, (m && modelP(x) === m ? 100 : 0) + w.filter((y) => xw.includes(y)).length); });
+    return list.sort((a, b) => sc.get(b) - sc.get(a) || (b.pn > 0) - (a.pn > 0) || near(a) - near(b)).slice(0, 4);
+  }
   V.p = (id) => {
     const p = prodById(id);
     // полное описание: краткая карточка, другой язык или перевод без оригинала
@@ -1201,7 +1252,7 @@
     const gallery = p.photos.length || p.video ? '<div class="gallery">' + (p.video ? vtag(p) : '') + p.photos.map(gimg).join('') + gph(p).repeat(Math.max(0, p.pn - p.photos.length)) + '</div>' + gdots(Math.max(p.pn, p.photos.length) + (p.video ? 1 : 0)) : '<div class="ppic noimg"' + tint(sh) + '>' + noPhoto(p) + '</div>';
     const vars = p.vars.length ? '<div class="small muted" style="font-weight:700">' + t('variant') + '</div><div class="vars">' + p.vars.map((v) => '<button class="var ' + (sel[id] === v ? 'on' : '') + '" data-var="' + esc(v) + '">' + esc(bi(v)) + '</button>').join('') + '</div>' : '';
     const more = D.products.filter((x) => x.shop === p.shop && x.id !== p.id && !x.dup).slice(0, 4);
-    const simil = D.products.filter((x) => x.cat === p.cat && x.shop !== p.shop && !x.dup).sort((a, b) => Math.abs(a.price - p.price) - Math.abs(b.price - p.price)).slice(0, 4);
+    const simil = similOf(p);
     // продавец не подключён: вместо остатка на складе (его никто не проверял) — одна строка «город · дата · объявление из Telegram»
     const joined = sh.chat === true || ownShop(sh.id);
     const meta = joined ? (p.created ? '<div class="small muted">' + Is('🕒') + when(p) + '</div>' : '') + (isS(p) ? '' : '<div class="small muted">' + t('stock') + ': ' + p.stock + ' ' + t('pcs') + (p.sold ? ' · ' + p.sold + ' ' + t('sold') : '') + '</div>')
@@ -1209,7 +1260,7 @@
         (fromTg(sh) && sh.chat !== true ? '<a class="link small myad" data-cl="1" href="https://t.me/savdex_admin?text=' + encodeURIComponent(p.id) + '" target="_blank" rel="noopener">' + t('myAd') + '</a>' : ''); // только у собранных карточек
     return header({ back: true, title: L(catById(p.cat)) }) + gallery + '<div class="pp">' + (mine && mine.status !== 'ok' ? '<div class="note">' + Is('👁') + t('prevNote') + ' · ' + esc(stLbl(mine)) + '</div>' : '') +
       '<div class="row"><div class="price">' + pr(p) + '</div>' + (p.old ? '<span class="old">' + money(p.old) + '</span>' : '') + favBtn(p.id, 'pfav', 24) + '</div>' + (p.usd && p.price > 0 ? '<div class="small muted usdn">' + t('usdNote') + '</div>' : '') +
-      '<h1>' + esc(h1Name(p, sh)) + '</h1>' + meta + '<div style="height:10px"></div>' + (p.vlink ? '<div style="margin-bottom:12px">' + vbtn(p) + '</div>' : '') + vars + topBox(p) +
+      '<h1>' + esc(h1Name(p, sh)) + '</h1>' + meta + '<div style="height:10px"></div>' + (p.vlink ? '<div style="margin-bottom:12px">' + vbtn(p) + '</div>' : '') + vars + cmpBox(p) + topBox(p) +
       '<div class="h2">' + t('desc') + '</div><div class="desc" id="pdesc">' + descHtml(p) + '</div><!--specs-->' + (isS(p) ? '' : terms(sh)) +
       askBlock(p, sh) +
       '<button class="shopbox" data-go="#shop/' + sh.id + '"><div class="slogo" style="background:' + color(sh) + '">' + I(sh.emoji || '🏪') + '</div><div style="flex:1"><b>' + esc(snm(sh)) + '</b><div class="small muted">' + Is('📍') + esc(cityAt(p, sh)) + rateTxt(sh) + '</div></div>›</button>' + shopGeo(sh) + extNote(sh) +
@@ -1554,7 +1605,7 @@
         (upl[k] ? '<div class="ph add upl" role="status"><span>' + t('upN').replace('{i}', upl[k].done + 1).replace('{n}', upl[k].n) + '</span></div>' : '') +
         (photos.length + (upl[k] ? upl[k].n - upl[k].done : 0) < 6 ? '<label class="ph add">' + t('addPhoto') + '<input id="n_file" type="file" accept="image/*" multiple hidden></label>' : '') + '</div></div>' +
         '<div class="field"><label for="n_' + main + '">' + (rq ? t('reqWhat') : t('titleL')) + ' *</label>' + inp('n_' + main, p ? p[main] : ask ? ask.title : '', rq ? m.ph : m.product ? ex[uzl ? 0 : 1] : '') + '</div>' +
-        '<div class="field"><label for="n_price">' + (sv ? K(pc, 'Price') : t('price')) + (sv ? '' : ' *') + '</label>' + price('n_price', p ? p.price : '', ex[2]) + '</div>' +
+        '<div class="field"><label for="n_price">' + (sv ? K(pc, 'Price') : t('price')) + (sv ? '' : ' *') + '</label>' + price('n_price', p ? p.price : '', ex[2]) + '<div class="small muted" id="n_cmp" style="margin-top:4px"></div></div>' +
         (m.req ? '<div id="mmfields">' + m.req + '</div>' : '') +
         '<div class="field"><label for="n_cat">' + t('shopCat') + '</label><select id="n_cat">' + CATS.map((c) => '<option value="' + c.id + '"' + (c.id === pc ? ' selected' : '') + '>' + esc(L(c)) + '</option>').join('') + '</select></div>' +
         (rq ? '<div class="field"><label for="n_descr">' + t('reqDetails') + '</label><textarea id="n_descr" rows="4" maxlength="2000">' + esc(p ? p.descr : '') + '</textarea></div><input id="n_old" type="hidden" value=""><input id="n_qty" type="hidden" value="1">' + (m.opt ? '<div id="mmopt">' + m.opt + '</div>' : '') :
@@ -1740,7 +1791,7 @@
     let [r, a, b, b2] = route().split('/');
     if (r === 'chat' && !(a === 'new' ? UUID.test(b) && (!b2 || UUID.test(b2)) : UUID.test(a))) r = 'home'; // чужой формат id — на главную
     if (r === 'chat' && chatKeep(a, b)) return;
-    const html = r === 'chat' ? V.chat(a, b, b2) : r === 'chats' ? V.chats() : r === 'catalog' ? V.catalog(a) : r === 'p' ? V.p(a) : r === 'shop' ? V.shop(a) : r === 'shops' ? V.shops() : r === 'favs' ? V.favs() : r === 'cart' ? V.cart() : r === 'checkout' ? V.checkout() : r === 'ok' ? V.ok() :
+    const html = r === 'chat' ? V.chat(a, b, b2) : r === 'chats' ? V.chats() : r === 'catalog' ? V.catalog(a) : r === 'p' ? V.p(a) : r === 'same' ? V.same(a) : r === 'shop' ? V.shop(a) : r === 'shops' ? V.shops() : r === 'favs' ? V.favs() : r === 'cart' ? V.cart() : r === 'checkout' ? V.checkout() : r === 'ok' ? V.ok() :
       r === 'orders' ? V.orders() : r === 'profile' ? V.profile() : r === 'seller' ? V.seller(a) : r === 'admin' ? V.admin() : r === 'help' ? V.help() : r === 'rules' ? V.rules() : V.home();
     const pv = document.querySelector('#app .pv'), playing = pv && !pv.paused;
     const cs = render.r === r ? [...document.querySelectorAll('#app .chips')].map((x) => x.scrollLeft) : []; render.r = r;
@@ -1760,7 +1811,7 @@
     document.documentElement.lang = S.lang;
     pgWire(); chatHook(r);
     if (tg) { if (r === 'home') tg.BackButton.hide(); else tg.BackButton.show(); }
-    draftOpen(); errPaint();
+    draftOpen(); errPaint(); cmpHint();
     if (focusQ) { focusQ = false; const q = document.getElementById('q'); if (q) { q.focus(); const n = q.value.length; try { q.setSelectionRange(n, n); } catch (x) {} } }
   }
   // при каждом входе в заказы/кабинет/модерацию — тихо подтягиваем свежие данные
