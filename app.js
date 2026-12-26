@@ -56,6 +56,8 @@
       askS: { when: 'Qachon kela olasiz?', visit: 'Uyga kelib xizmat ko‘rsatasizmi?', cost: 'Mening ishim qanchaga tushadi?', guar: 'Ishingizga kafolat berasizmi?', works: 'Ishlaringizdan namuna ko‘rsata olasizmi?' },
       sum: 'so‘m', nothing: 'Hech narsa topilmadi', sPop: 'Ommabop', sCheap: 'Arzonroq', sExp: 'Qimmatroq', sNew: 'Yangi', products: 'mahsulot', seeAll: 'Barchasi', more: 'Yana ko‘rsatish', shown: '{n} / {m} ko‘rsatildi',
       banner1: 'Telegramdan chiqmasdan xarid qiling', banner1s: 'Do‘konlar va mahsulotlar bir joyda', banner2: 'Do‘koningizni 5 daqiqada oching', banner2s: 'Bepul. Komissiyasiz.', banner3: 'Sotuvchilar uchun', banner3s: 'O‘z havolangiz — Instagram va kanal uchun',
+      stockLeft: '«{p}»: faqat {n} dona qoldi', stockOut: '«{p}» qolmadi', stockShort: '«{p}»: omborda yetarli emas. Miqdorini kamaytiring.', stockHave: 'Omborda {n} dona, savatda {m} dona. Miqdorini kamaytiring.', fixQty: 'Miqdorini kamaytiring',
+      wantL: 'Yangi so‘rovlar haqida xabar', wantH: 'Bo‘limingizda xaridor so‘rov qoldirsa, bot yozadi: kuniga 3 tagacha, kechasi yozmaydi. Barcha bozorlar uchun bitta sozlama.', wantT: 'So‘rov xabarlari', wantOff: 'Yangi so‘rovlar haqidagi xabarlar o‘chirildi', wantOn: 'Yangi so‘rovlar haqidagi xabarlar yoqildi', wantErr: 'Sozlama saqlanmadi. Internetni tekshirib, yana urinib ko‘ring.',
       copied: 'Havola nusxalandi', copiedMsg: 'Xabar nusxalandi. Yozishmada matn bo‘lmasa, joylashtiring', msgSeller: 'Sotuvchiga yozish', wrMaster: 'Ustaga yozish', wrJob: 'Ish beruvchiga yozish', cartOff: 'Savat orqali buyurtma hozircha yo‘q. Sotuvchiga yozing', aTg: 'Telegram’da yozish', aWa: 'WhatsApp’da yozish', aIg: 'Instagram’da yozish', aCall: 'Qo‘ng‘iroq qilish', aRow: 'Bog‘lanish', buyerHi: 'Assalomu alaykum! TG-Bozordagi buyurtmangiz bo‘yicha yozyapman: №', shopHi: 'Assalomu alaykum! TG-Bozordagi do‘koningiz bo‘yicha yozyapman:', ordHi: 'Assalomu alaykum! TG-Bozordagi buyurtmam bo‘yicha yozyapman:', msgTg: 'Telegram’da yozish', okGuest: 'Buyurtma sotuvchiga yuborildi. Tezroq javob olish uchun sotuvchiga yozing:', guestNote: 'Buyurtma holati shu yerda ko‘rinadi. Ro‘yxat faqat shu brauzerda saqlanadi.', rate: 'Baholang', thanks: 'Rahmat! Baho qabul qilindi', reviewQ: 'Izoh (ixtiyoriy):', reviewsT: 'Sharhlar', noReviews: 'Hali sharh yo‘q', webOrder: 'saytdan', hello: 'Assalomu alaykum! TG-Bozor orqali buyurtma', fromSite: 'Ism', postBtn: '📋 Guruhlar uchun matn', postCopied: 'E’lon matni nusxalandi — guruhga joylang', pasteLbl: 'Telegramdagi e’loningizni joylang — maydonlar o‘zi to‘ladi', pasteBtn: '✨ To‘ldirish', pasted: 'To‘ldirildi, tekshiring', dupBtn: '📄 Nusxa', allCities: 'Barcha shaharlar', similar: 'O‘xshash mahsulotlar', order: 'Buyurtma', added: 'Savatga qo‘shildi', welcome: 'Salom', guest: 'Mehmon', youPhone: 'Telefoningizni faqat sotuvchi, buyurtmani qabul qilgach ko‘radi.',
       openShop: 'Do‘konni ko‘rish', addFirst: 'Hali mahsulot yo‘q — birinchisini qo‘shing', empty: 'Hozircha mahsulotlar yo‘q', emptyS: 'Birinchi sotuvchi bo‘ling — do‘kon ochish bepul!',
       openTg: 'Bu amal uchun ilovani Telegramda oching', openTgBtn: 'Telegramda ochish', loading: 'Yuklanmoqda…', loadFail: 'Yuklab bo‘lmadi', loadFailS: 'Internetni tekshirib, qayta urinib ko‘ring', retry: 'Qayta urinish', staleNote: 'Saqlangan ma’lumotlar ko‘rsatilmoqda', noStock: 'hozir mavjud emas', rmItem: 'Olib tashlash', allShops: 'Barcha do‘konlar', shopsN: 'Do‘konlar: {n}', err: 'Xatolik. Qayta urinib ko‘ring.', saved: 'Saqlandi',
@@ -140,6 +142,8 @@
       askS: { when: 'Когда сможете приехать?', visit: 'Выезжаете на дом?', cost: 'Сколько будет стоить моя работа?', guar: 'Даёте гарантию на работу?', works: 'Можно примеры ваших работ?' },
       sum: 'сум', nothing: 'Ничего не найдено', sPop: 'Популярные', sCheap: 'Дешевле', sExp: 'Дороже', sNew: 'Новые', products: 'товаров', seeAll: 'Все', more: 'Показать ещё', shown: 'Показано {n} из {m}',
       banner1: 'Покупки, не выходя из Telegram', banner1s: 'Магазины и товары в одном месте', banner2: 'Откройте магазин за 5 минут', banner2s: 'Бесплатно. Без комиссии.', banner3: 'Для продавцов', banner3s: 'Своя ссылка-витрина для Instagram и канала',
+      stockLeft: '«{p}»: осталось только {n} шт.', stockOut: '«{p}» закончился', stockShort: '«{p}»: столько нет в наличии. Уменьшите количество.', stockHave: 'В наличии {n} шт., в корзине {m} шт. Уменьшите количество.', fixQty: 'Уменьшите количество',
+      wantL: 'Сообщать о новых заявках', wantH: 'Бот напишет, если покупатель оставил заявку в вашем разделе: не больше 3 в день, ночью не пишет. Настройка одна для всех базаров.', wantT: 'Сообщения о заявках', wantOff: 'Сообщения о новых заявках отключены', wantOn: 'Сообщения о новых заявках включены', wantErr: 'Настройка не сохранилась. Проверьте интернет и повторите.',
       copied: 'Ссылка скопирована', copiedMsg: 'Сообщение скопировано. Если в чате пусто, вставьте его', msgSeller: 'Написать продавцу', wrMaster: 'Написать мастеру', wrJob: 'Написать работодателю', cartOff: 'Заказ через корзину пока недоступен. Напишите продавцу', aTg: 'Написать в Telegram', aWa: 'Написать в WhatsApp', aIg: 'Написать в Instagram', aCall: 'Позвонить', aRow: 'Связаться', buyerHi: 'Здравствуйте! Пишу по вашему заказу на TG-Bozor: №', shopHi: 'Здравствуйте! Пишу по вашему магазину на TG-Bozor:', ordHi: 'Здравствуйте! Пишу по моему заказу на TG-Bozor:', msgTg: 'Написать в Telegram', okGuest: 'Заказ отправлен продавцу. Чтобы ответили быстрее, напишите продавцу:', guestNote: 'Статус заказа виден здесь. Список хранится только в этом браузере.', rate: 'Оцените', thanks: 'Спасибо! Оценка принята', reviewQ: 'Отзыв (необязательно):', reviewsT: 'Отзывы', noReviews: 'Отзывов пока нет', webOrder: 'с сайта', hello: 'Здравствуйте! Заказ через TG-Bozor', fromSite: 'Имя', postBtn: '📋 Текст для групп', postCopied: 'Текст объявления скопирован — вставьте в группу', pasteLbl: 'Вставьте ваше объявление из Telegram — поля заполнятся сами', pasteBtn: '✨ Заполнить', pasted: 'Заполнено, проверьте', dupBtn: '📄 Копия', allCities: 'Все города', similar: 'Похожие товары', order: 'Заказ', added: 'Добавлено в корзину', welcome: 'Привет', guest: 'Гость', youPhone: 'Телефон увидит только продавец и только после принятия заказа.',
       openShop: 'Посмотреть магазин', addFirst: 'Товаров пока нет — добавьте первый', empty: 'Товаров пока нет', emptyS: 'Станьте первым продавцом — открыть магазин бесплатно!',
       openTg: 'Для этого откройте приложение в Telegram', openTgBtn: 'Открыть в Telegram', loading: 'Загрузка…', loadFail: 'Не удалось загрузить', loadFailS: 'Проверьте интернет и попробуйте ещё раз', retry: 'Повторить', staleNote: 'Показаны сохранённые данные', noStock: 'нет в наличии', rmItem: 'Убрать', allShops: 'Все магазины', shopsN: 'Магазинов: {n}', err: 'Ошибка. Попробуйте ещё раз.', saved: 'Сохранено',
@@ -659,6 +663,7 @@
     if (claimCode) { try { await api('claim', { code: claimCode }); D.joined = true; } catch (e) { ce = e; } claimCode = ''; } // личная ссылка продавца: магазин становится его
     try { const d = await api('me'); meIn(d); D.myProducts = (d.products || []).map(pmap); if (d.joined) D.joined = true; } catch (e) { D.me = { error: true }; }
     if (ce && !D.joined) fail(ce);
+    if (wantsOffAsked) { wantsOffAsked = false; wantsOffNow(); }
     if (D.joined) D.shopOrders = null; // заказы, пришедшие до входа продавца
     rerender(); chatMe();
   }
@@ -786,13 +791,19 @@
   const skelGrid = (n) => '<div class="grid" aria-hidden="true">' + '<div class="card sk"><div class="pic"></div><div class="ci"><i class="b w1"></i><i class="b w2"></i><i class="b w3"></i><i class="b w4"></i></div></div>'.repeat(n || 6) + '</div><span class="vh" role="status">' + t('loading') + '</span>';
   const skelCatalog = () => '<div class="sec" aria-busy="true" style="padding-top:12px"><div class="chips sk-chips" aria-hidden="true" style="padding:0 0 12px"><i></i><i></i><i></i><i></i></div>' + skelGrid(6) + '</div>';
   const rulesFoot = () => '<div class="rfoot"><button class="link small" data-go="#rules">' + t('rulesLink') + '</button></div>';
+  // all sizes and colours of one product share one stock (the server counts them together)
+  const inCartQ = (pid) => S.cart.reduce((a, c) => a + (c.pid === pid ? c.q : 0), 0);
+  const overStock = (pid) => { const p = prodById(pid); return !!p && inCartQ(pid) > p.stock; };
+  const overAny = () => S.cart.some((c) => avail(c) && overStock(c.pid));
+  const stockMsg = (p) => t(p.stock > 0 ? 'stockLeft' : 'stockOut').replace('{p}', () => L(p)).replace('{n}', p.stock);
   function addToCart(pid, v) {
     { const p0 = prodById(pid); if (p0 && !(p0.price > 0)) { toast(t('negot'), '💬'); return; } }
     const p = prodById(pid); if (!p) return;
     if (isS(p) || !linked(shopById(p.shop))) { location.hash = '#p/' + pid; return; }
     if (p.vars.length && !v) { location.hash = '#p/' + pid; return; }
     const ex = S.cart.find((c) => c.pid === pid && c.v === (v || ''));
-    if (ex) { if (ex.q < p.stock) ex.q++; } else S.cart.push({ pid: pid, v: v || '', q: 1, nm: [p.uz, p.ru] });
+    if (inCartQ(pid) >= p.stock) { toast(stockMsg(p), '⚠️'); return; }
+    if (ex) ex.q++; else S.cart.push({ pid: pid, v: v || '', q: 1, nm: [p.uz, p.ru] });
     save(); haptic('medium'); toast(t('added')); render(); cartFx(pid);
   }
 
@@ -1341,12 +1352,13 @@
       return '<div class="cgroup"><div class="gh">' + Is(sh.emoji || '🏪') + esc(snm(sh)) + '<span class="muted small" style="margin-left:auto">' + esc(cityName(sh.city || '')) + '</span></div>' + by[sid].map((c) => {
         const i = S.cart.findIndex((x) => x.pid === c.pid && x.v === c.v);
         return '<div class="citem"><div class="mini"' + tint(shopById(c.p.shop)) + '>' + pic(c.p, 'im') + '</div><div class="cn"><div>' + esc(L(c.p)) + '</div>' + (c.v ? '<div class="small muted">' + esc(bi(c.v)) + '</div>' : '') + '<b>' + money(c.p.price * c.q) + '</b></div>' +
-          '<div class="qty"><button data-q="' + i + ':-1">−</button><span>' + c.q + '</span><button data-q="' + i + ':1">+</button></div></div>';
+          '<div class="qty"><button data-q="' + i + ':-1">−</button><span>' + c.q + '</span><button data-q="' + i + ':1">+</button></div></div>' +
+          (overStock(c.pid) && by[sid].find((x) => x.pid === c.pid).v === c.v ? '<div class="stockwarn" role="alert">' + esc(t(c.p.stock > 0 ? 'stockHave' : 'stockOut').replace('{p}', () => L(c.p)).replace('{n}', c.p.stock).replace('{m}', inCartQ(c.pid))) + '</div>' : '');
       }).join('') + '</div>';
     }).join('') + off +
       '<div class="sum"><span>' + t('goods') + ' (' + items.reduce((a, c) => a + c.q, 0) + ')</span><span>' + money(total) + '</span></div><div class="sum"><span>' + t('delivery') + '</span><span class="muted">' + t(Object.keys(by).some((id) => ((shopById(id) || {}).delivery || []).length) ? 'dAtCheckout' : 'byShop') + '</span></div>' +
       '<div class="sum total"><span>' + t('total') + '</span><span>' + money(total) + '</span></div><div style="height:70px"></div></div>' +
-      '<div class="action"><div class="in"><button class="btn" data-go="#checkout">' + t('checkout') + ' · ' + money(total) + '</button></div></div>' + tabbar('cart');
+      '<div class="action"><div class="in">' + (overAny() ? '<button class="btn" disabled>' + t('fixQty') + '</button>' : '<button class="btn" data-go="#checkout">' + t('checkout') + ' · ' + money(total) + '</button>') + '</div></div>' + tabbar('cart');
   };
   let way = 'courier', busy = false;
   V.favs = () => {
@@ -1357,7 +1369,7 @@
     return h + '<div class="sec">' + grid(l) + '</div>' + tabbar('favs');
   };
   V.checkout = () => {
-    if (!S.cart.length || cartHold() || !S.cart.some(avail)) return V.cart();
+    if (!S.cart.length || cartHold() || !S.cart.some(avail) || overAny()) return V.cart();
     const by = {}; S.cart.filter(avail).forEach((c) => { const p = prodById(c.pid); by[p.shop] = (by[p.shop] || 0) + p.price * c.q; });
     const ds = Object.keys(by).map((id) => { const sh = shopById(id) || {}; return { sh: sh, v: dprice(sh, by[id]) }; });
     const goods = Object.values(by).reduce((a, b) => a + b, 0), total = goods + ds.reduce((a, x) => a + Math.max(0, x.v || 0), 0);
@@ -1652,6 +1664,7 @@
       (ro ? '<div class="note">' + Is('ℹ') + t('mmClient') + '</div>' : '<div class="stats"><div class="stat"><b>' + views + '</b><span>' + t('views') + '</span></div><div class="stat"><b>' + inc.length + '</b><span>' + t('orders') + '</span></div><div class="stat"><b>' + (rev >= 1e6 ? (rev / 1e6).toFixed(1) + 'M' : rev ? Math.round(rev / 1000) + 'k' : '0') + '</b><span>' + t('revenue') + '</span></div></div>') +
       (sh.status === 'ok' && !ro ? '<div class="field"><label>' + t('shopLink') + '</label><div class="linkbox"><code>' + link + '</code><button class="chip on" data-copy="' + link + '">' + t('copy') + '</button></div></div><div class="row" style="gap:8px;margin-bottom:14px"><button class="btn ghost" data-share="' + sh.id + '">' + Is('🔗') + t('share') + '</button><button class="btn ghost" data-go="#shop/' + sh.id + '">' + Is('👀') + t('openShop') + '</button></div>' : '') +
       (chatSys() ? '<button class="row helpl" data-go="#chats/s">' + Is('💬') + t('chats') + '<span id="chus">' + cntHtml(CH.unread.s) + '</span></button>' : '') +
+      (!ro && D.me.want_notify !== undefined ? wantRow(D.me.want_notify) : '') +
       '<button class="row helpl" data-go="#help">' + Is('📘') + t('help') + '<span>›</span></button>' +
       (ro ? '' : '<div class="h2">' + t('incoming') + '</div>' + (D.shopOrders ? (inc.length ? '<div class="olist">' + inc.map((o) => orderCard(o, 'seller')).join('') + '</div>' : '<div class="muted small">' + t('noOrders') + '</div>') : loading())) +
       '<div class="h2" style="margin-top:18px">' + t(ro ? 'mmMyReq' : 'myProducts') + ' (' + prods.length + ')</div>' +
@@ -1703,6 +1716,41 @@
       '<div class="h2" style="margin-top:16px">' + t('allOrders') + '</div>' + ((a.orders || []).length ? '<div class="olist">' + a.orders.map((o) => orderCard(o, 'admin')).join('') + '</div>' : '<div class="muted small">' + t('noOrders') + '</div>') +
       '</div>' + tabbar('profile');
   };
+
+  // ---------- notices about new buyer requests (one switch per user for all bazaars) ----------
+  let wantVal = 1, wantState = '', wantBusy = false, wantsOffAsked = false; // wantState: '' waiting | 'done' | 'err'
+  const wantRow = (on) => '<label class="wantsw"><input type="checkbox" data-want="1"' + (on ? ' checked' : '') + (wantBusy ? ' disabled' : '') + '><span><b>' + t('wantL') + '</b><small>' + t('wantH') + '</small></span></label>';
+  async function setWants(on) {
+    if (wantBusy) return false;
+    wantBusy = true; let done = false;
+    try {
+      const r = await api('wantNotify', { on: on }, 20000);
+      wantVal = r.on ? 1 : 0; done = true;
+      if (D.me && D.me.want_notify !== undefined) D.me.want_notify = wantVal;
+      toast(t(wantVal ? 'wantOn' : 'wantOff'));
+    } catch (x) { toast(t('wantErr'), '⚠️'); }
+    wantBusy = false; rerender(); return done;
+  }
+  // the «switch off» button under the bot notice: ?go=wants_off
+  async function wantsOffNow() {
+    wantState = ''; rerender();
+    const done = await setWants(false);
+    wantState = done ? 'done' : 'err';
+    if (done) { // a reload of the app must not switch it off again after the seller turned it back on
+      const q = new URLSearchParams(location.search); q.delete('go');
+      try { history.replaceState(history.state, '', location.pathname + (String(q) ? '?' + q : '') + location.hash); } catch (x) {}
+    }
+    rerender();
+  }
+  V.wants = () => {
+    const h = header({ back: true, title: t('wantT') });
+    if (!tg) return h + needTg() + tabbar('profile');
+    if (wantState === 'err' || (wantState !== 'done' && D.me && D.me.error)) return h + '<div class="empty" role="alert">' + art('offline', '📡') + t('wantErr') + '<br><br><button class="btn" style="padding:12px 22px" data-wantoff="1">' + t('retry') + '</button></div>' + tabbar('profile');
+    if (wantState !== 'done' && (wantBusy || wantsOffAsked || !D.me)) return h + loading() + tabbar('profile');
+    const on = D.me && D.me.want_notify !== undefined ? D.me.want_notify : wantVal;
+    return h + '<div class="sec"><div class="note" role="status">' + Is('✅') + t(on ? 'wantOn' : 'wantOff') + '</div>' + wantRow(on) + '<button class="btn ghost" style="width:100%" data-go="#seller">' + t('myShop') + '</button></div>' + tabbar('profile');
+  };
+  document.addEventListener('change', (e) => { if (e.target.dataset && e.target.dataset.want) setWants(e.target.checked); });
 
   // ---------- инструкция для продавцов ----------
   const HH = { uz: [657, 712, 687, 421, 232, 686], ru: [638, 729, 704, 442, 232, 686] }; // высота картинок шагов при ширине 390
@@ -1801,7 +1849,7 @@
     if (r === 'chat' && !(a === 'new' ? UUID.test(b) && (!b2 || UUID.test(b2)) : UUID.test(a))) r = 'home'; // чужой формат id — на главную
     if (r === 'chat' && chatKeep(a, b)) return;
     const html = r === 'chat' ? V.chat(a, b, b2) : r === 'chats' ? V.chats() : r === 'catalog' ? V.catalog(a) : r === 'p' ? V.p(a) : r === 'same' ? V.same(a) : r === 'shop' ? V.shop(a) : r === 'shops' ? V.shops() : r === 'favs' ? V.favs() : r === 'cart' ? V.cart() : r === 'checkout' ? V.checkout() : r === 'ok' ? V.ok() :
-      r === 'orders' ? V.orders() : r === 'profile' ? V.profile() : r === 'seller' ? V.seller(a) : r === 'admin' ? V.admin() : r === 'help' ? V.help() : r === 'rules' ? V.rules() : V.home();
+      r === 'orders' ? V.orders() : r === 'profile' ? V.profile() : r === 'seller' ? V.seller(a) : r === 'admin' ? V.admin() : r === 'help' ? V.help() : r === 'wants' ? V.wants() : r === 'rules' ? V.rules() : V.home();
     const pv = document.querySelector('#app .pv'), playing = pv && !pv.paused;
     const cs = render.r === r ? [...document.querySelectorAll('#app .chips')].map((x) => x.scrollLeft) : []; render.r = r;
     const bo = document.querySelector('#app .banners,#app .gallery'), bl = bo && render.k === route() ? bo.scrollLeft : 0;
@@ -2646,7 +2694,7 @@
 
   // ---------- действия ----------
   document.addEventListener('click', async (e) => {
-    const el = e.target.closest('[data-more],[data-act],[data-go],[data-lang],[data-tr],[data-add],[data-fav],[data-var],[data-buy],[data-q],[data-way],[data-place],[data-contact],[data-sort],[data-semo],[data-pemo],[data-color],[data-saveshop],[data-saveprod],[data-newp],[data-editp],[data-hidep],[data-delp],[data-rmph],[data-copy],[data-share],[data-sharehome],[data-tgl],[data-os],[data-mod],[data-contact-seller],[data-cl],[data-report],[data-sharep],[data-post],[data-parse],[data-dupp],[data-city],[data-cityopen],[data-rate],[data-msg],[data-vlink],[data-rmvid],[data-dadd],[data-ddel],[data-paychk],[data-shareh],[data-ask],[data-flt],[data-fpanel],[data-fpr],[data-svc],[data-walink],[data-retry],[data-rm],[data-full],[data-adm]');
+    const el = e.target.closest('[data-more],[data-act],[data-go],[data-lang],[data-tr],[data-add],[data-fav],[data-var],[data-buy],[data-q],[data-way],[data-place],[data-contact],[data-sort],[data-semo],[data-pemo],[data-color],[data-saveshop],[data-saveprod],[data-newp],[data-editp],[data-hidep],[data-delp],[data-rmph],[data-copy],[data-share],[data-sharehome],[data-tgl],[data-os],[data-mod],[data-contact-seller],[data-cl],[data-report],[data-sharep],[data-post],[data-parse],[data-dupp],[data-city],[data-cityopen],[data-rate],[data-msg],[data-vlink],[data-rmvid],[data-dadd],[data-ddel],[data-paychk],[data-shareh],[data-ask],[data-flt],[data-fpanel],[data-fpr],[data-svc],[data-walink],[data-retry],[data-rm],[data-full],[data-adm],[data-wantoff]');
     if (!el) return;
     const inner = e.target.closest('[data-ch]'); if (inner && inner !== el && el.contains(inner)) return; // свою кнопку внутри карточки обрабатывает XA
     const d = el.dataset;
@@ -2655,6 +2703,7 @@
     if (d.contactSeller) { e.stopPropagation(); openContact(d.contactSeller, d); return; }
     if (d.cl) { const u = el.getAttribute('href') || ''; if (!/^https:/.test(u)) return; const tx = /^https:\/\/t\.me\//.test(u) && new URL(u).searchParams.get('text'); if (tx && navigator.clipboard) navigator.clipboard.writeText(tx).catch(() => {}); e.preventDefault(); if (!tg) window.open(u, '_blank', 'noopener'); else if (u.startsWith('https://t.me/')) tg.openTelegramLink(u); else tg.openLink(u); return; }
     if (d.more) { pgMore(); return; }
+    if (d.wantoff) { wantsOffNow(); return; }
     if (d.retry) { if (D.slow) { D.slow = false; catSeq++; catRun = null; } D.loadErr = false; D.stale = false; if (!D.products.length || D.part) D.loaded = false; fsClear(); D.wait = true; render(); loadCatalog(); return; }
     if (d.full) { if (FS[d.full] !== 'load') loadFull(d.full, true); fullDraw(d.full); return; }
     if (d.adm) { adminAct(d.adm); return; }
@@ -2664,7 +2713,7 @@
     if (d.tr) { const p = prodById(d.tr); if (!p) return; if (!ORIG.delete(p.id)) ORIG.add(p.id); if (ORIG.has(p.id) && !p.orig && FS[p.id] !== 'load') loadFull(p.id, true); const ds = document.getElementById('pdesc'); ds.innerHTML = descHtml(p); ds.querySelector('.trline').focus({ preventScroll: true }); return; }
     if (d.var) { sel[route().split('/')[1]] = d.var; render(); return; }
     if (d.buy) { const p = prodById(d.buy); if (p.vars.length && !sel[p.id]) { toast(t('variant'), '👆'); return; } addToCart(p.id, sel[p.id] || ''); return; }
-    if (d.q) { const [i, k] = d.q.split(':').map(Number); const c = S.cart[i]; if (!c) return; const p = prodById(c.pid); c.q += k; if (p && c.q > p.stock) c.q = p.stock; if (c.q <= 0) S.cart.splice(i, 1); save(); render(); return; }
+    if (d.q) { const [i, k] = d.q.split(':').map(Number); const c = S.cart[i]; if (!c) return; const p = prodById(c.pid); if (k > 0 && p && inCartQ(c.pid) >= p.stock) { toast(stockMsg(p), '⚠️'); return; } c.q += k; if (p && p.stock > 0 && c.q > p.stock) c.q = p.stock; if (c.q <= 0) S.cart.splice(i, 1); save(); render(); return; }
     if (d.way) { if (val('f_addr')) S.user.addr = val('f_addr'); way = d.way; rerender(); return; }
     if (d.contact) {
       try { tg.requestContact((ok, res) => { const ph = res && res.responseUnsafe && res.responseUnsafe.contact && res.responseUnsafe.contact.phone_number; if (ph) { const f = document.getElementById('f_phone'); if (f) f.value = '+' + String(ph).replace(/^\+/, ''); } }); } catch (x) {}
@@ -2898,7 +2947,13 @@
       try { tg.HapticFeedback.notificationOccurred('success'); } catch (x) {}
       location.hash = '#ok'; loadCatalog(1);
     } catch (x) {
-      if (x.message === 'nodeliv' || x.message === 'nopickup') { fail(x); loadCatalog(1); } else if (x.code === 409) { const g = /^gone:(.+)$/.exec(x.message || ''); if (g) GONE.add(g[1]); toast(t('gone'), '⚠️'); await loadCatalog(); location.hash = '#cart'; } else fail(x);
+      if (x.message === 'nodeliv' || x.message === 'nopickup') { fail(x); loadCatalog(1); } else if (x.code === 409 && /^stock:/.test(x.message || '')) {
+        // say which product and how many are left; the numbers come from a fresh catalog
+        const pid = x.message.slice(6), line = sendL.find((c) => c.pid === pid);
+        await loadCatalog(1); location.hash = '#cart';
+        const p = prodById(pid);
+        toast(!p ? (line && line.nm ? t('stockOut').replace('{p}', () => cName(line)) : t('gone')) : p.stock < inCartQ(pid) ? stockMsg(p) : t('stockShort').replace('{p}', () => L(p)), '⚠️');
+      } else if (x.code === 409) { const g = /^gone:(.+)$/.exec(x.message || ''); if (g) GONE.add(g[1]); toast(t('gone'), '⚠️'); await loadCatalog(); location.hash = '#cart'; } else fail(x);
     } finally { busy = false; if (route() === 'checkout') rerender(); }
   }
   // нет связи или ответ не дождались: говорим про интернет, а не «Ошибка»
@@ -2992,16 +3047,21 @@
   // тема рынка ставится стилем/классом на <html> позже запуска: цвет шапки Telegram и theme-color догоняют её сами
   try { new MutationObserver(() => applyChrome()).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class', 'data-market'] }); } catch (x) {}
   if (tg) { document.body.classList.add('tg'); tg.BackButton.onClick(() => (zoomClose() || sheetClose() ? 0 : goBack())); try { tg.disableVerticalSwipes(); } catch (x) {} }
-  const sp = (tg && tg.initDataUnsafe.start_param) || new URLSearchParams(location.search).get('startapp') || '';
+  const startRaw = (tg && tg.initDataUnsafe.start_param) || new URLSearchParams(location.search).get('startapp') || '';
+  // «--kanal» says where the link was posted: cut off before the target is read, counted as the source
+  const cut = startRaw.indexOf('--'), sp = cut < 0 ? startRaw : startRaw.slice(0, cut), mark = cut < 0 ? '' : startRaw.slice(cut + 2).toLowerCase();
   const go = new URLSearchParams(location.search).get('go') || '';
   if (sp.startsWith('s_')) location.hash = '#shop/' + sp.slice(2);
   else if (sp.startsWith('p_')) location.hash = '#p/' + sp.slice(2);
   else if (sp.startsWith('c_')) { claimCode = sp.slice(2); location.hash = '#seller'; }
   else if (sp.startsWith('m_')) location.hash = UUID.test(sp.slice(2)) ? '#chat/' + sp.slice(2) : '#home';
   else if (sp === 'help') location.hash = '#help';
+  else if (sp === 'post') { if (!(MM && MM.post())) location.hash = '#home'; }
+  else if (sp === 'seller') location.hash = '#seller';
+  else if (go === 'wants_off') { wantsOffAsked = true; location.hash = '#wants'; }
   else if (/^(seller|orders|admin|catalog|cart|help|chats|chats\/s)$/.test(go) || (go.startsWith('chat/') && UUID.test(go.slice(5)))) location.hash = '#' + go;
   else if (location.hash.indexOf('tgWebApp') >= 0) history.replaceState(null, '', location.pathname + location.search + '#home');
-  ST.init({ market: V2 ? MK.id : 'tg', tg: !!tg, start: sp, search: location.search, ref: document.referrer, origin: location.origin, cat: stCat,
+  ST.init({ market: V2 ? MK.id : 'tg', tg: !!tg, start: sp, search: /^[a-z]{2,10}$/.test(mark) ? '?from=' + mark : location.search, ref: document.referrer, origin: location.origin, cat: stCat,
     send: (list) => fetch(API, { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ action: 'stat', ev: list }, V2 ? { market: MK.id } : null)) }) });
   navEnter(); bootNav = navId; loadCached(); D.wait = true; render(); loadCatalog(); loadMe(); if (!tg) refresh();
 })();

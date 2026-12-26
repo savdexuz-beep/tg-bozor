@@ -325,6 +325,8 @@ a.btn { text-decoration: none; text-align: center; }
 .drow select{flex:1.3;min-width:0}.drow input{flex:1;min-width:0}
 .drow button{flex:0 0 44px;height:44px;border-radius:var(--r-sm);background:var(--danger-soft);color:var(--danger);font-weight:800}
 .chk{margin:0 0 8px;font-size:14px}.chk input{width:auto;accent-color:var(--accent)}
+.wantsw{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:10px 0;margin-bottom:6px;cursor:pointer}.wantsw input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--accent)}.wantsw b{display:block;font-size:14px}.wantsw small{display:block;color:var(--muted);font-size:12.5px;line-height:1.45}
+.stockwarn{color:var(--danger);font-size:12.5px;line-height:1.45;margin:-2px 0 0;padding:0 14px 10px}
 .paybox{background:var(--accent-soft);border:1px solid var(--lime-line);border-radius:var(--r-sm);padding:12px;margin-top:10px;font-size:13.5px;line-height:1.45}
 .paybox .linkbox{background:var(--bg);margin:8px 0}
 .paybox code{font-size:16px;font-weight:700}

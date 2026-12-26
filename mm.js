@@ -481,7 +481,8 @@ window.BOZOR_MM = function (E) {
       if (!(D.me && D.me.performer)) { done(); toast(t('perfHint'), 'ℹ️'); location.hash = '#seller'; }
     }
   }, true);
-  // ?go=post — сразу форма заявки (кнопка бота «So‘rov qoldirish»)
-  if (KINDS.request && new URLSearchParams(location.search).get('go') === 'post') { preKind = 'request'; location.hash = '#seller/add'; }
+  // ?go=post — сразу форма заявки (кнопка бота «So‘rov qoldirish»); startapp=post открывает её же из app.js
+  H.post = () => { if (!KINDS.request) return false; preKind = 'request'; location.hash = '#seller/add'; return true; };
+  if (new URLSearchParams(location.search).get('go') === 'post') H.post();
   return H;
 };
