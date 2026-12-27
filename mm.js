@@ -370,7 +370,7 @@ window.BOZOR_MM = function (E) {
   V.home = () => {
     // the type picked by a home tile must not outlive the list: from the home page everything is searched again
     if (F.kind) { F.kind = ''; F.at = {}; }
-    const hd = E.header({ search: true }) + E.partBar(), top = E.homeBanners() + kindBtns(), cats = homeCats();
+    const hd = E.header({ search: true }) + E.homeHero() + E.partBar(), top = E.homeBanners() + kindBtns(), cats = homeCats();
     // разделы сразу под поиском, под ними баннер, потом новые объявления (решение владельца 25.12)
     if (!D.loaded && !D.part) return hd + cats + top + '<div class="sec newest" aria-busy="true"><div class="h2">' + t('newest') + '</div>' + E.skelGrid(4) + '</div>' + E.rulesFoot() + E.tabbar('home');
     if (E.noData()) return hd + E.errBlock() + cats + top + E.rulesFoot() + E.tabbar('home');

@@ -1019,13 +1019,21 @@
   // на корневой главной вместо строки-подсказки — пять базаров (высота та же, поиск/категории/баннер/товары не сдвигаются, D129)
   const BZS = [['mebel', 'tg_mebel_bot', 'Mebel', 'Мебель'], ['texnika', 'texnikabozoruz_bot', 'Texnika', 'Техника'], ['material', 'materialbozor_bot', 'Material', 'Материалы'], ['dizayn', 'dizaynbozor_bot', 'Dizayn', 'Дизайн'], ['it', 'itbozor_bot', 'IT', 'IT']];
   const bzRow = () => '<nav class="bzrow" aria-label="' + t('bzNav') + '">' + BZS.map((b) => '<a ' + (tg ? 'data-cl="1" href="https://t.me/' + b[1] + '?startapp=home--hub"' : 'href="' + b[0] + '/"') + '>' + (S.lang === 'uz' ? b[2] : b[3]) + '</a>').join('') + '</nav>';
+  // объёмная картинка; не загрузилась — показывается прежний значок
+  const p3 = (k, lazy) => '<img class="p3" src="../g/a/' + k + '.webp" alt="" decoding="async"' + (lazy ? ' loading="lazy"' : '') + ' onerror="this.parentNode.classList.add(\'no3\');this.remove()">';
+  const b3 = (k) => '<span class="b3i" aria-hidden="true">' + p3('b_' + BZ + '_' + k) + '</span>';
+  // большая шапка-баннер под поиском (владелец, 27.12): первый баннер ленты крупно, с картинкой на весь блок
+  const homeHero = () => {
+    if (!V2) return '';
+    return '<div class="uhero" data-go="#catalog"><span class="uimg" aria-hidden="true">' + p3('hero_' + BZ) + '</span><b>' + t('greetQ') + '</b><small>' + t('banner1s') + '</small><span class="ugo">' + t('bGo1') + ' ›</span></div>';
+  };
   const homeBanners = () => {
     const sellerFirst = V2 && ['mebel', 'texnika', 'material'].includes(MK.id); // вход продавца виден сразу
-    const buy = '<div class="banner b1" data-go="#catalog"><span class="bnew">' + t('bNew') + '</span><b>' + t('banner1') + '</b><small>' + t('banner1s') + '</small><span class="bgo">' + t('bGo1') + ' →</span>' + bnImg('buy') + '</div>';
-    const open = '<div class="banner b2" data-go="#seller"><b>' + t('banner2') + '</b><small>' + t('banner2s') + '</small><span class="bgo">' + t('bGo2') + ' →</span>' + bnImg('seller', !sellerFirst) + '</div>';
-    const share = '<div class="banner b3" data-go="#seller"><b>' + t('banner3') + '</b><small>' + t('banner3s') + '</small><span class="bgo">' + t('bGo3') + ' →</span>' + bnImg('share', 1) + '</div>';
-    return '<div class="banners">' + (sellerFirst ? open + buy : buy + open) + share + '</div>' +
-      '<div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>' +
+    const buy = '<div class="banner b1" data-go="#catalog"><span class="bnew">' + t('bNew') + '</span><b>' + t('banner1') + '</b><small>' + t('banner1s') + '</small><span class="bgo">' + t('bGo1') + ' →</span>' + (V2 ? '' : bnImg('buy')) + '</div>';
+    const open = '<div class="banner b2" data-go="#seller"><b>' + t('banner2') + '</b><small>' + t('banner2s') + '</small><span class="bgo">' + t('bGo2') + ' →</span>' + (V2 ? b3('seller') : bnImg('seller', !sellerFirst)) + '</div>';
+    const share = '<div class="banner b3" data-go="#seller"><b>' + t('banner3') + '</b><small>' + t('banner3s') + '</small><span class="bgo">' + t('bGo3') + ' →</span>' + (V2 ? b3('share') : bnImg('share', 1)) + '</div>';
+    return '<div class="banners">' + (V2 ? open : sellerFirst ? open + buy : buy + open) + share + '</div>' +
+      '<div class="dots" aria-hidden="true"><i class="on"></i><i></i>' + (V2 ? '' : '<i></i>') + '</div>' +
       (V2 ? '<div class="bhint"><span>' + t('buyHint') + '</span><button class="chip" data-sharehome="1">' + Is('🔗') + t('shareBz') + '</button></div>'
         : '<div class="bhint bzhint">' + bzRow() + '<button class="chip" data-sharehome="1" aria-label="' + t('shareBz') + '" title="' + t('shareBz') + '">' + Is('🔗') + '</button></div>');
   };
@@ -1033,7 +1041,7 @@
   // категории всегда сразу под поиском: крупные значки в два ряда, вбок листаются (владелец, 25.12)
   // длинные слова не наезжают на соседнюю плитку: мягкий перенос или чуть уже буквы
   const catName = (s) => esc(s).replace(/(металло|пило|автома|avtomat)(?=прокат|материал|тизац|lashtir)/gi, '$1&shy;');
-  const catTop = (l) => '<div class="cattop"><div class="h2">' + t('cats') + '<a href="#catalog">' + t('seeAll') + ' →</a></div><div class="chips homecats">' + l.map((c) => '<button class="cat' + (/[^\s\/-]{12,}/.test(L(c)) ? ' lw' : '') + '" data-go="#catalog/' + esc(c.id) + '"><i>' + CI(c) + '</i>' + catName(L(c)) + '</button>').join('') + '</div></div>';
+  const catTop = (l) => '<div class="cattop"><div class="h2">' + t('cats') + '<a href="#catalog">' + t('seeAll') + ' →</a></div><div class="chips homecats">' + l.map((c) => '<button class="cat' + (/[^\s\/-]{12,}/.test(L(c)) ? ' lw' : '') + '" data-go="#catalog/' + esc(c.id) + '"><i>' + CI(c) + (V2 ? p3('c_' + BZ + '_' + c.id, l.indexOf(c) > 9) : '') + '</i>' + catName(L(c)) + '</button>').join('') + '</div></div>';
   const homeCats = () => catTop(CATS.filter((c) => !NOC.includes(c.id)));
   // «Популярное»: по просмотрам (или продажам), без того, что уже стоит в «Новинках»; меньше 4 таких — блока нет
   const popular = (list) => { const skip = new Set(topFirst(list.slice().sort(mediaFirst((a, b) => b.created - a.created))).slice(0, 6)), w = (p) => p.views || p.sold; const l = list.filter((p) => w(p) > 0 && !skip.has(p)).sort((a, b) => w(b) - w(a)).slice(0, 6); return l.length < 4 ? [] : l; };
@@ -3055,7 +3063,7 @@
   }
 
   // другой базар: тексты, виды объявлений, поля, «скоро» — в mm.js; для TG-Bozor MM = null и ни один хук не срабатывает
-  const MM = V2 && window.BOZOR_MM ? window.BOZOR_MM({ fieldErr: fieldErr, pickList: pickList, isS: isS, bi: bi, snm: snm, MK: MK, T: T, S: S, D: D, F: F, V: V, IX: IX, topFirst: topFirst, CATS: CATS, NOC: NOC, tg: tg, W: W, BOT: BOT, esc: esc, t: t, L: L, money: money, catById: catById, shopById: shopById, prodById: prodById, th: th, api: api, toast: toast, render: render, rerender: rerender, save: save, header: header, tabbar: tabbar, catTop: catTop, homeBanners: homeBanners, grid: grid, pgrid: pgrid, skelGrid: skelGrid, errBlock: errBlock, noData: noData, partBar: partBar, rulesFoot: rulesFoot, loading: loading, route: route, haptic: haptic, color: color, cityOf: cityOf }) : null;
+  const MM = V2 && window.BOZOR_MM ? window.BOZOR_MM({ fieldErr: fieldErr, pickList: pickList, isS: isS, bi: bi, snm: snm, MK: MK, T: T, S: S, D: D, F: F, V: V, IX: IX, topFirst: topFirst, CATS: CATS, NOC: NOC, tg: tg, W: W, BOT: BOT, esc: esc, t: t, L: L, money: money, catById: catById, shopById: shopById, prodById: prodById, th: th, api: api, toast: toast, render: render, rerender: rerender, save: save, header: header, tabbar: tabbar, catTop: catTop, homeBanners: homeBanners, homeHero: homeHero, grid: grid, pgrid: pgrid, skelGrid: skelGrid, errBlock: errBlock, noData: noData, partBar: partBar, rulesFoot: rulesFoot, loading: loading, route: route, haptic: haptic, color: color, cityOf: cityOf }) : null;
   // ---------- запуск ----------
   const cssv = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const hex = (v) => (/^#[0-9a-f]{6}$/i.test(v) ? v : '');
