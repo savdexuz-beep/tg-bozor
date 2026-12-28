@@ -1015,25 +1015,22 @@
   // ---------- экраны ----------
   const V = {};
   // баннеры и категории не зависят от ответа сервера: показываем сразу, чтобы экран не прыгал
-  const bnImg = (k, lazy) => '<span class="be" aria-hidden="true"><img src="' + (V2 ? '../g/' : 'g/') + 'banners/' + BZ + '-' + k + '.svg" width="72" height="72" alt=""' + (lazy ? ' loading="lazy"' : '') + '></span>';
   // на корневой главной вместо строки-подсказки — пять базаров (высота та же, поиск/категории/баннер/товары не сдвигаются, D129)
   const BZS = [['mebel', 'tg_mebel_bot', 'Mebel', 'Мебель'], ['texnika', 'texnikabozoruz_bot', 'Texnika', 'Техника'], ['material', 'materialbozor_bot', 'Material', 'Материалы'], ['dizayn', 'dizaynbozor_bot', 'Dizayn', 'Дизайн'], ['it', 'itbozor_bot', 'IT', 'IT']];
   const bzRow = () => '<nav class="bzrow" aria-label="' + t('bzNav') + '">' + BZS.map((b) => '<a ' + (tg ? 'data-cl="1" href="https://t.me/' + b[1] + '?startapp=home--hub"' : 'href="' + b[0] + '/"') + '>' + (S.lang === 'uz' ? b[2] : b[3]) + '</a>').join('') + '</nav>';
   // объёмная картинка; не загрузилась — показывается прежний значок
-  const p3 = (k, lazy) => '<img class="p3" src="../g/a/' + k + '.webp" alt="" decoding="async"' + (lazy ? ' loading="lazy"' : '') + ' onerror="this.parentNode.classList.add(\'no3\');this.remove()">';
-  const b3 = (k) => '<span class="b3i" aria-hidden="true">' + p3('b_' + BZ + '_' + k) + '</span>';
+  const p3 = (k, lazy) => '<img class="p3" src="' + (V2 ? '../' : '') + 'g/a/' + k + '.webp" alt="" decoding="async"' + (lazy ? ' loading="lazy"' : '') + ' onerror="this.parentNode.classList.add(\'no3\');this.remove()">';
+  const BP = V2 ? BZ : 'tgbozor';
+  const b3 = (k) => '<span class="b3i" aria-hidden="true">' + p3('b_' + BP + '_' + k) + '</span>';
   // большая шапка-баннер под поиском (владелец, 27.12): первый баннер ленты крупно, с картинкой на весь блок
   const homeHero = () => {
-    if (!V2) return '';
-    return '<div class="uhero" data-go="#catalog"><span class="uimg" aria-hidden="true">' + p3('hero_' + BZ) + '</span><b>' + t('greetQ') + '</b><small>' + t('banner1s') + '</small><span class="ugo">' + t('bGo1') + ' ›</span></div>';
+    return '<div class="uhero" data-go="#catalog"><span class="uimg" aria-hidden="true">' + p3('hero_' + BP) + '</span><b>' + t('greetQ') + '</b><small>' + t('banner1s') + '</small><span class="ugo">' + t('bGo1') + ' ›</span></div>';
   };
   const homeBanners = () => {
-    const sellerFirst = V2 && ['mebel', 'texnika', 'material'].includes(MK.id); // вход продавца виден сразу
-    const buy = '<div class="banner b1" data-go="#catalog"><span class="bnew">' + t('bNew') + '</span><b>' + t('banner1') + '</b><small>' + t('banner1s') + '</small><span class="bgo">' + t('bGo1') + ' →</span>' + (V2 ? '' : bnImg('buy')) + '</div>';
-    const open = '<div class="banner b2" data-go="#seller"><b>' + t('banner2') + '</b><small>' + t('banner2s') + '</small><span class="bgo">' + t('bGo2') + ' →</span>' + (V2 ? b3('seller') : bnImg('seller', !sellerFirst)) + '</div>';
-    const share = '<div class="banner b3" data-go="#seller"><b>' + t('banner3') + '</b><small>' + t('banner3s') + '</small><span class="bgo">' + t('bGo3') + ' →</span>' + (V2 ? b3('share') : bnImg('share', 1)) + '</div>';
-    return '<div class="banners">' + (V2 ? open : sellerFirst ? open + buy : buy + open) + share + '</div>' +
-      '<div class="dots" aria-hidden="true"><i class="on"></i><i></i>' + (V2 ? '' : '<i></i>') + '</div>' +
+    const open = '<div class="banner b2" data-go="#seller"><b>' + t('banner2') + '</b><small>' + t('banner2s') + '</small><span class="bgo">' + t('bGo2') + ' →</span>' + b3('seller') + '</div>';
+    const share = '<div class="banner b3" data-go="#seller"><b>' + t('banner3') + '</b><small>' + t('banner3s') + '</small><span class="bgo">' + t('bGo3') + ' →</span>' + b3('share') + '</div>';
+    return '<div class="banners">' + open + share + '</div>' +
+      '<div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>' +
       (V2 ? '<div class="bhint"><span>' + t('buyHint') + '</span><button class="chip" data-sharehome="1">' + Is('🔗') + t('shareBz') + '</button></div>'
         : '<div class="bhint bzhint">' + bzRow() + '<button class="chip" data-sharehome="1" aria-label="' + t('shareBz') + '" title="' + t('shareBz') + '">' + Is('🔗') + '</button></div>');
   };
@@ -1041,7 +1038,7 @@
   // категории всегда сразу под поиском: крупные значки в два ряда, вбок листаются (владелец, 25.12)
   // длинные слова не наезжают на соседнюю плитку: мягкий перенос или чуть уже буквы
   const catName = (s) => esc(s).replace(/(металло|пило|автома|avtomat)(?=прокат|материал|тизац|lashtir)/gi, '$1&shy;');
-  const catTop = (l) => '<div class="cattop"><div class="h2">' + t('cats') + '<a href="#catalog">' + t('seeAll') + ' →</a></div><div class="chips homecats">' + l.map((c) => '<button class="cat' + (/[^\s\/-]{12,}/.test(L(c)) ? ' lw' : '') + '" data-go="#catalog/' + esc(c.id) + '"><i>' + CI(c) + (V2 ? p3('c_' + BZ + '_' + c.id, l.indexOf(c) > 9) : '') + '</i>' + catName(L(c)) + '</button>').join('') + '</div></div>';
+  const catTop = (l) => '<div class="cattop"><div class="h2">' + t('cats') + '<a href="#catalog">' + t('seeAll') + ' →</a></div><div class="chips homecats">' + l.map((c) => '<button class="cat' + (/[^\s\/-]{12,}/.test(L(c)) ? ' lw' : '') + '" data-go="#catalog/' + esc(c.id) + '"><i>' + CI(c) + p3('c_' + BZ + '_' + c.id, l.indexOf(c) > 9) + '</i>' + catName(L(c)) + '</button>').join('') + '</div></div>';
   const homeCats = () => catTop(CATS.filter((c) => !NOC.includes(c.id)));
   // «Популярное»: по просмотрам (или продажам), без того, что уже стоит в «Новинках»; меньше 4 таких — блока нет
   const popular = (list) => { const skip = new Set(topFirst(list.slice().sort(mediaFirst((a, b) => b.created - a.created))).slice(0, 6)), w = (p) => p.views || p.sold; const l = list.filter((p) => w(p) > 0 && !skip.has(p)).sort((a, b) => w(b) - w(a)).slice(0, 6); return l.length < 4 ? [] : l; };
@@ -1049,8 +1046,8 @@
   document.addEventListener('click', (e) => { if (!e.target.closest('[data-rclear]')) return; S.recent = []; save(); render(); });
   V.home = () => {
     const banners = homeBanners(), cats = homeCats();
-    if (!D.loaded && !D.part) return header({ search: true, hero: true }) + cats + banners + '<div class="sec" aria-busy="true"><div class="h2">' + t('newest') + '</div>' + skelGrid(4) + '</div>' + rulesFoot() + tabbar('home');
-    if (noData()) return header({ search: true, hero: true }) + errBlock() + cats + banners + rulesFoot() + tabbar('home');
+    if (!D.loaded && !D.part) return header({ search: true }) + homeHero() + cats + banners + '<div class="sec" aria-busy="true"><div class="h2">' + t('newest') + '</div>' + skelGrid(4) + '</div>' + rulesFoot() + tabbar('home');
+    if (noData()) return header({ search: true }) + homeHero() + errBlock() + cats + banners + rulesFoot() + tabbar('home');
     // списки главной считаем один раз на каталог, а не на каждую перерисовку
     const H = IX.home || (IX.home = (() => {
       const list = D.products.filter((p) => !p.dup && !isS(p)), svc = D.products.filter((p) => !p.dup && isS(p)).sort(mediaFirst((a, b) => b.created - a.created));
@@ -1064,8 +1061,8 @@
       (jobs.length ? '<div class="h2" style="margin-top:14px">' + t('jobT') + '<a href="#catalog/' + JOB + '">' + t('seeAll') + ' →</a></div>' + grid(jobs.slice(0, 4)) : '') + '</div>';
     const newest = H.newest, pop = H.pop;
     // магазины и «Популярное» по первой порции не считаем: список целиком другой
-    if (!list.length && !D.part) return header({ search: true, hero: true }) + cats + banners + tiles + svcBlock + '<div class="empty">' + art('shop', '🏪') + '<b>' + t('empty') + '</b><br>' + t('emptyS') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + t('becomeSeller') + '</button></div>' + rulesFoot() + tabbar('home');
-    return header({ search: true, hero: true }) + partBar() + cats + banners + tiles +
+    if (!list.length && !D.part) return header({ search: true }) + homeHero() + cats + banners + tiles + svcBlock + '<div class="empty">' + art('shop', '🏪') + '<b>' + t('empty') + '</b><br>' + t('emptyS') + '<br><br><button class="btn" style="padding:12px 22px" data-go="#seller">' + t('becomeSeller') + '</button></div>' + rulesFoot() + tabbar('home');
+    return header({ search: true }) + homeHero() + partBar() + cats + banners + tiles +
       (!list.length ? '' : '<div class="sec newest"><div class="h2">' + t('newest') + '<a href="#catalog">' + t('seeAll') + ' →</a></div>' + grid(newest.slice(0, 6)) + '</div>') + recentBlock() + svcBlock +
       (IX.shops.length && !D.part ? '<div class="sec"><div class="h2">' + t('shops') + '</div><div class="chips" style="padding:0">' + IX.shops.slice(0, 20).map((s) => '<button class="chip" data-go="#shop/' + esc(s.id) + '">' + I(s.emoji || '🏪') + ' ' + esc(snm(s)) + '</button>').join('') + (IX.shops.length > 20 ? '<button class="chip on" data-go="#shops">' + t('allShops') + ' ›</button>' : '') + '</div></div>' : '') +
       (pop.length && !D.part ? '<div class="sec"><div class="h2">' + t('popular') + '</div>' + grid(pop) + '</div>' : '') + rulesFoot() + tabbar('home');
